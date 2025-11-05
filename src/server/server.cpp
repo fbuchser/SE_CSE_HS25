@@ -64,12 +64,6 @@ void Server::waitForPlayers() {
   }
 }
 
-void Server::setNumberOfAIPlayers(int count) {
-  std::cout << "setNumberOfAIPlayers called with count: " << count << std::endl
-            << std::flush;
-  numberOfComputerPlayers_ = count;
-}
-
 void Server::markPlayerReady(int playerId) {
   playerReadyStatus_[playerId] = true;
 }
@@ -187,19 +181,7 @@ void Server::processPlayerActions(int playerIndex) {
       auto parsedMessage = Message::fromJson(messageJson);
       MessageType messageType = parsedMessage->getMessageType();
 
-      if (messageType == MessageType::SET_AI_PLAYERS) {
-        auto* setAIMessage =
-            static_cast<SetAIPlayersMessage*>(parsedMessage.get());
-        int aiCount = setAIMessage->count;
-        setNumberOfAIPlayers(aiCount);
-        std::cout << "Number of Computer Players: " << aiCount << std::endl;
-
-        // Broadcast update to all players
-        AIPlayersUpdateMessage aiUpdateMessage(aiCount);
-        for (auto& [index, client] : clients_) {
-          client->write(aiUpdateMessage.toJson().dump() + "\n");
-        }
-      } else if (messageType == MessageType::READY) {
+      if (messageType == MessageType::READY) {
         markPlayerReady((playerIndex));
         playerReadyStatus_[playerIndex] = true;
         std::cout << "Player " << playerIndex << " is ready!" << std::endl

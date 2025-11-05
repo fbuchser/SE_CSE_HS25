@@ -17,8 +17,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
     switch (messageType) {
       case MessageType::SET_NAME:
         return SetNameMessage::fromJson(json);
-      case MessageType::SET_AI_PLAYERS:
-        return SetAIPlayersMessage::fromJson(json);
       case MessageType::READY:
         return ReadyMessage::fromJson(json);
       case MessageType::START_GAME:
@@ -29,8 +27,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
         return DrawCardMessage::fromJson(json);
       case MessageType::FOLD:
         return FoldMessage::fromJson(json);
-      case MessageType::AI_PLAYERS_UPDATE:
-        return AIPlayersUpdateMessage::fromJson(json);
       case MessageType::PLAYER_LIST_UPDATE:
         return PlayerListUpdateMessage::fromJson(json);
       case MessageType::GAME_START_NOTIFICATION:
