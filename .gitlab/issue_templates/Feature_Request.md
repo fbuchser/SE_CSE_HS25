@@ -1,12 +1,9 @@
-### Title
-[Component] Short summary of the task
-
 ### Description
-Briefly describe what needs to be implemented or changed.
+Summarize what needs to be implemented or changed.
 
 ### Requirements
 - [ ] Key functions, data structures, or interfaces  
-- [ ] Any relevant references (e.g., SDS section, related issues)
+- [ ] Any relevant references if necessary (e.g., SDS section, related issues)
 
 ### To-Do
 - [ ] Step 1  
