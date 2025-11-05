@@ -1,0 +1,87 @@
+@startuml
+title Client Module
+
+class PlayerStatus {
+  + name: string
+  + isReady: bool
+}
+
+class Client {
+  - connection: tcp_connector
+  - listenerThread: thread
+  - playerIndex: int
+  - updateCallback: function
+  - running: bool
+  - playerList_: List<PlayerStatus>
+  + Client(serverAddress, port, playerName)
+  + sendName(name)
+  + sendReady()
+  + sendDraw()
+  + sendPlay(cardValue)
+  + sendSetAIPlayer(count)
+  + sendStartGame()
+  + getPlayerList(): List<PlayerStatus>
+  + areAllPlayersReady(): bool
+}
+
+class ConnectionFrame {
+  + ConnectionFrame(parent)
+  + OnConnectButtonClicked(event)
+  + GetServerAddress(): string
+  + GetPort(): int
+  + getPlayerName(): string
+}
+
+class LobbyFrame {
+  + LobbyFrame(parent, client)
+  + OnReadyButtonClicked(event)
+  + OnSetAIButtonClicked(event)
+  + OnStartGameButtonClicked(event)
+  + OnServerUpdate(event)
+}
+
+class MainGameFrame {
+  + MainGameFrame(title, client, numAI, numReal)
+  + OnFoldButtonClicked(event)
+  + OnDeckClicked(event)
+  + OnHandCardClicked(idx)
+  + OnServerUpdate(event)
+  + UpdateGamestate()
+  + UpdatePositions()
+  + isPlayerTurn(): bool
+  + warnPlayerTurnOrder()
+}
+
+class InputField {
+  + getValue(): string
+}
+
+class ImagePanel {
+  + paintEvent(event)
+  + onSize(event)
+}
+
+class Game {
+    + (see shared diagram for full info)
+}
+
+' Composition: UI controls within ConnectionFrame
+ConnectionFrame *-- InputField : sends login info
+ConnectionFrame *-- ImagePanel : contains logo
+
+' Navigation: opening frames
+ConnectionFrame --> LobbyFrame : opens
+LobbyFrame --> MainGameFrame : launches
+
+' Dependency: all frames use Client
+ConnectionFrame --> Client : creates
+LobbyFrame --> Client : informs
+MainGameFrame --> Client : informs
+
+' Domain: Client manages PlayerStatus entries
+Client --> PlayerStatus : uses
+
+' Domain: Main Game Frame has instance of Game
+MainGameFrame *-- Game
+
+@enduml

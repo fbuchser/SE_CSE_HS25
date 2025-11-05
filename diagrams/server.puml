@@ -1,0 +1,37 @@
+@startuml
+title Server Model
+
+class Server {
+  - playerReadyStatus_: Map<int,bool>
+  - port_: int
+  - serverAddress_: string
+  - numberOfComputerPlayers_: int
+  - numberOfRealPlayers_: int
+  - acceptor_: tcp_acceptor
+  - clients_: Map<int, tcp_socket>
+  - game_: Game
+  - running_: bool
+  - playerNames_: List<string>
+  + Server(address: string, port: int)
+  + ~Server()
+  + start()
+  + stop()
+  + waitForPlayers()
+  + run()
+  + setNumberOfAIPlayers(count: int)
+  + markPlayerReady(playerId: int)
+  + areAllPlayersReady(): bool
+  - logPlayerAction(playerIndex: int, actionJson)
+  - handleNewConnection(sock, &playerCounter): int
+  - processPlayerActions(playerIndex: int)
+  - handlePostConnection(playerIndex: int)
+  - startGame()
+  - getNextMove(currentPlayerIndex: size_t)
+  - broadcastGameState()
+  - simulatePlayerAction(playerIndex: size_t)
+}
+
+Server --> Game
+Server --> "1" tcp_acceptor
+Server --> "many" tcp_socket : clients_
+@enduml

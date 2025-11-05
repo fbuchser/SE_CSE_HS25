@@ -1,0 +1,194 @@
+@startuml
+
+package "wxWidgets Framework" {
+  abstract class wxObject {
+    + GetClassInfo(): wxClassInfo*
+    + IsKindOf(info: wxClassInfo*): bool
+    + Ref(): void
+    + UnRef(): void
+  }
+
+  abstract class wxEvtHandler {
+    + Bind(eventType, handler): void
+    + ProcessEvent(event: wxEvent&): bool
+    + SetNextHandler(handler: wxEvtHandler*): void
+    - m_nextHandler: wxEvtHandler*
+    - m_previousHandler: wxEvtHandler*
+  }
+
+  abstract class wxWindow {
+    + Show(show: bool = true): bool
+    + Hide(): bool
+    + SetSize(size: wxSize): void
+    + GetPosition(): wxPoint
+    + SetPosition(pos: wxPoint): void
+    + GetParent(): wxWindow*
+    + SetParent(parent: wxWindow*): void
+    + Close(force: bool = false): bool
+    + Destroy(): bool
+    - m_parent: wxWindow*
+    - m_children: wxWindowList
+  }
+
+  abstract class wxTopLevelWindow {
+    + SetTitle(title: wxString): void
+    + GetTitle(): wxString
+    + SetIcon(icon: wxIcon): void
+    + Maximize(maximize: bool = true): void
+    + Iconize(iconize: bool = true): void
+  }
+
+  class wxFrame {
+    + wxFrame(parent: wxWindow*, id: wxWindowID, title: wxString)
+    + CreateStatusBar(number: int = 1): wxStatusBar*
+    + CreateToolBar(): wxToolBar*
+    + SetMenuBar(menuBar: wxMenuBar*): void
+    + SetSizerAndFit(sizer: wxSizer*): void
+  }
+
+  class wxDialog {
+    + wxDialog(parent: wxWindow*, id: wxWindowID, title: wxString)
+    + ShowModal(): int
+    + EndModal(retCode: int): void
+    + SetReturnCode(retCode: int): void
+  }
+
+  abstract class wxControl {
+    + SetLabel(label: wxString): void
+    + GetLabel(): wxString
+    + Enable(enable: bool = true): void
+    + Disable(): void
+  }
+
+  class wxButton {
+    + wxButton(parent: wxWindow*, id: wxWindowID, label: wxString)
+    + SetDefault(): wxWindow*
+  }
+
+  class wxTextCtrl {
+    + wxTextCtrl(parent: wxWindow*, id: wxWindowID, value: wxString)
+    + GetValue(): wxString
+    + SetValue(value: wxString): void
+    + AppendText(text: wxString): void
+  }
+
+  class wxPanel {
+    + wxPanel(parent: wxWindow*, id: wxWindowID)
+  }
+
+  abstract class wxSizer {
+    + Add(window: wxWindow*, proportion: int, flag: int): wxSizerItem*
+    + SetSizeHints(window: wxWindow*): void
+    + Fit(window: wxWindow*): wxSize
+    + Layout(): bool
+  }
+
+  class wxBoxSizer {
+    + wxBoxSizer(orient: int)
+    - m_orient: int
+  }
+
+  abstract class wxApp {
+    + OnInit(): bool
+    + OnExit(): int
+    + MainLoop(): int
+    + ExitMainLoop(): void
+  }
+
+  class wxEvent {
+    + GetEventType(): wxEventType
+    + GetId(): int
+    + Skip(): void
+    + StopPropagation(): void
+  }
+
+  class wxCommandEvent {
+    + GetString(): wxString
+    + GetInt(): int
+    + SetString(s: wxString): void
+  }
+}
+
+package "Your Application" {
+  class LamaGame {
+    + OnInit(): bool
+  }
+
+  class ConnectionFrame {
+    - serverAddressField: InputField*
+    - portField: InputField*
+    - playerNameField: InputField*
+    + ConnectionFrame(parent: wxWindow*)
+    + OnConnectButtonClicked(event: wxCommandEvent&): void
+    + randNameGenerator(): wxString
+  }
+
+  class LobbyFrame {
+    - client: Client*
+    + LobbyFrame(parent: wxWindow*, client: Client*)
+    + updatePlayerList(): void
+  }
+
+  class InputField {
+    + InputField(parent: wxWindow*, label: wxString, labelWidth: int, value: wxString, fieldWidth: int)
+    + getValue(): wxString
+  }
+
+  class ImagePanel {
+    + ImagePanel(parent: wxWindow*, file: wxString, type: wxBitmapType, pos: wxPoint, size: wxSize)
+  }
+
+  class Client {
+    - connection: sockpp::tcp_socket
+    - playerIndex: int
+    + Client(serverAddress: string, port: int, playerName: string)
+    + sendName(name: string): void
+    + getPlayerIndex(): int
+  }
+}
+
+' Inheritance relationships
+wxObject <|-- wxEvtHandler
+wxEvtHandler <|-- wxWindow
+wxWindow <|-- wxTopLevelWindow
+wxWindow <|-- wxControl
+wxWindow <|-- wxPanel
+wxTopLevelWindow <|-- wxFrame
+wxTopLevelWindow <|-- wxDialog
+wxControl <|-- wxButton
+wxControl <|-- wxTextCtrl
+wxEvtHandler <|-- wxApp
+wxObject <|-- wxEvent
+wxEvent <|-- wxCommandEvent
+wxObject <|-- wxSizer
+wxSizer <|-- wxBoxSizer
+
+' Your application inheritance
+wxApp <|-- LamaGame
+wxFrame <|-- ConnectionFrame
+wxFrame <|-- LobbyFrame
+wxPanel <|-- InputField
+wxPanel <|-- ImagePanel
+
+' Composition relationships
+ConnectionFrame *-- InputField : contains
+ConnectionFrame o-- Client : creates
+LobbyFrame *-- Client : uses
+wxFrame *-- wxSizer : layout
+
+' Dependencies (dashed arrows)
+ConnectionFrame ..> wxCommandEvent : handles
+ConnectionFrame ..> LobbyFrame : creates
+LamaGame ..> ConnectionFrame : creates
+
+note top of wxObject : "Base class for all wxWidgets objects\nProvides reference counting and RTTI"
+
+note top of wxEvtHandler : "Handles events and can be part of\nan event handling chain"
+
+note top of wxWindow : "Base class for all UI elements\nManages parent-child relationships"
+
+note right of wxFrame : "Top-level window with\ntitle bar, menu bar, etc."
+
+note bottom of ConnectionFrame : "Your custom frame that\nhandles server connection"
+
+@enduml

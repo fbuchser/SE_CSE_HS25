@@ -1,0 +1,60 @@
+@startuml
+title Shared & Game Model
+
+class Card {
+  + value: int
+  + isPlayable(topCard): bool
+  + operator==(other): bool
+}
+
+class Player {
+  + name: string
+  + hand: List<Card>
+  + penaltyPoints: int
+  + hasFolded: bool
+}
+
+class GameState {
+  + players: List<Player>
+  + deck: List<Card>
+  + discardPile: List<Card>
+  + topCard: Card
+  + currentPlayer: size_t
+}
+
+class Game {
+  + Game()
+  + Game(numberOfPlayers)
+  + drawCard(playerIndex)
+  + playCard(playerIndex, cardValue)
+  + foldRound(playerIndex)
+  + startGame()
+  + isDrawable(): bool
+  + getPlayerName(idx): string
+  + getPlayerSize(): size_t
+  + getCurrentPlayerIndex(): size_t
+  + getPlayerHandCardSize(idx): size_t
+  + getPlayerHandCardValue(idx,h): int
+  + isPlayerHandCardPlayable(idx,h): bool
+  + getTopCard(): int
+  + hasPlayerFolded(idx): bool
+  + getPlayerPoints(idx): int
+  + calculatePlayerPoints(idx): int
+  + whoHasWon(): string
+  + checkEndConditions(): bool
+  + playersRemaining(): int
+  + logGameState()
+  + serializeGameState(): string
+  + deserializeGameState(str)
+  + initializeGame(count)
+  + resetGame()
+  + getGameState(): GameState
+  + nextPlayer()
+  + endRound()
+}
+
+Card --> Player : in hand
+GameState --> Player
+GameState --> Card
+Game *-- GameState
+@enduml

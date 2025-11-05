@@ -1,0 +1,54 @@
+@startuml
+
+actor "User" as U
+participant "ConnectionFrame" as CF
+participant "Client" as C
+participant "Server" as S
+participant "WelcomeMessage" as WM
+
+== User Initiates Connection ==
+U -> CF: Click "Connect" button
+activate CF
+CF -> CF: OnConnectButtonClicked()
+CF -> CF: Extract serverAddress, port, playerName
+
+== Client Creation and Connection ==
+CF -> C: new Client(serverAddress, port, playerName)
+activate C
+C -> S: TCP connection request (sockpp::tcp_connector)
+activate S
+S -> S: acceptor_.accept()
+S -> C: TCP connection established
+note right: Connection successful
+
+== Welcome Message Flow ==
+S -> S: handleNewConnection()
+S -> S: playerIndex = playerCounter++
+S -> WM: new WelcomeMessage(playerIndex)
+activate WM
+WM -> WM: toJson()
+note right: Creates JSON: {"action":"welcome","playerIndex":0}
+WM -> S: JSON string
+deactivate WM
+
+S -> C: welcomeMessage.toJson().dump()
+note right: Sends welcome message over TCP
+
+== Client Processes Welcome Message ==
+C -> C: connection.read(buf, sizeof(buf))
+C -> C: nlohmann::json::parse(message)
+C -> C: Message::fromJson(welcomeJson)
+note left: Factory creates WelcomeMessage instance
+C -> C: welcome = static_cast<WelcomeMessage*>(...)
+C -> C: playerIndex = welcome->playerIndex
+note left: Stores player index: 0
+
+C -> C: Start ServerListener thread
+C -> CF: Constructor returns successfully
+
+== Connection Complete ==
+CF -> CF: Create LobbyFrame
+CF -> CF: Show LobbyFrame
+CF -> CF: Close ConnectionFrame
+deactivate C
+@enduml
