@@ -11,17 +11,14 @@
 
 /**
  * @class Server
- * @brief Handles the game server, including player connections and game logic.
- *
- * This is a minimal version that handles connection/lobby infrastructure.
- * Game logic should be implemented according to Brändi Dog SDS.
+ * @brief Handles the game server, including client connections and invoking game logic.
  */
 class Server {
  public:
   /**
    * @brief Constructs a Server object.
    * @param serverAddress The address of the server.
-   * @param port The port number to listen on.
+   * @param port The port number the server listens on.
    */
   Server(std::string serverAddress, int port);
 
@@ -48,7 +45,7 @@ class Server {
   void waitForPlayers();
 
   /**
-   * @brief Runs the game loop (placeholder - needs Brändi Dog implementation).
+   * @brief Runs the game loop
    */
   void run();
 
