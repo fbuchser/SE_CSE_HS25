@@ -116,12 +116,12 @@ else()
     set(GAME_WX_LIBS wx::core wx::base)
 endif()
 
-# # GoogleTest
-# CPMAddPackage(
-#     NAME googletest
-#     GITHUB_REPOSITORY google/googletest
-#     VERSION 1.15.2
-# )
+# GoogleTest
+CPMAddPackage(
+    NAME googletest
+    GITHUB_REPOSITORY google/googletest
+    VERSION 1.15.2
+)
 
 # --- Clang-Format Integration ---
 # Locate the clang-format executable on the system.
@@ -177,24 +177,26 @@ target_link_libraries(Server PRIVATE
     sockpp
 )
 
-# # Tests
-# add_executable(test_game
-#     tests/test_game.cpp
-    #     tests/test_messages.cpp
-#     src/shared/game.cpp
+# Tests
+add_executable(test_game
+    tests/test_game.cpp
+    src/shared/game.cpp
+    src/shared/game_types.cpp
+    src/shared/game_objects.cpp
+#     tests/test_messages.cpp
 #     src/shared/messages.cpp
-# )
+)
 
-# target_include_directories(test_game PRIVATE
-#     ${CMAKE_SOURCE_DIR}/src
-#     ${CMAKE_SOURCE_DIR}/tests
-#     ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
-# )
+target_include_directories(test_game PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/tests
+    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+)
 
-# target_link_libraries(test_game PRIVATE
-#     gtest gtest_main
-#     nlohmann_json::nlohmann_json
-# )
+target_link_libraries(test_game PRIVATE
+    gtest gtest_main
+    nlohmann_json::nlohmann_json
+)
 
 # add_executable(test_broken
 #     tests/test_broken.cpp
@@ -216,16 +218,12 @@ target_link_libraries(Server PRIVATE
 
 enable_coverage_for(Client)
 enable_coverage_for(Server)
-# enable_coverage_for(test_game)
+enable_coverage_for(test_game)
 
 # ================================
 # CTest / GoogleTest discovery
 # ================================
-# include(GoogleTest)
-# gtest_discover_tests(test_game
-#     EXTRA_ARGS "127.0.0.1" "12345"
-# )
+include(GoogleTest)
+gtest_discover_tests(test_game)
 
-# enable_testing()
-
-# add_test(NAME test_game COMMAND test_game)
+enable_testing()

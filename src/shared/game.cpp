@@ -34,15 +34,9 @@ void Game::startGame() {
 
   gameState.gameStarted = true;
   gameState.currentPlayer = 0;
-
-  std::cout << "Game started with " << gameState.players.size() << " players"
-            << std::endl;
-
-  // TODO: Implement Brändi Dog game start:
-  // - Initialize board with marbles in home positions
-  // - Shuffle and prepare deck
-  // - Deal initial cards
-  // - Set up game clock
+  
+  std::cout << "Game started with " << gameState.players.size() << " players" << std::endl;
+  
 }
 
 // Utility functions
