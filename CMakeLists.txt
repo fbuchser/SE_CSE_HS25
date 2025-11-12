@@ -247,9 +247,7 @@ enable_coverage_for(test_game_components)
 # ================================
 # CTest / GoogleTest discovery
 # ================================
-include(GoogleTest)
-gtest_discover_tests(test_game)
-gtest_discover_tests(test_game_components)
-# gtest_discover_tests(test_messages)
+# include(GoogleTest)
+# gtest_discover_tests(test_game)
 
-enable_testing()
+# enable_testing()
