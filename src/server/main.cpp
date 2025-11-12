@@ -31,7 +31,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Create a server instance with the given parameters
-    Server server(serverAddress, port);
+    Server server(serverAddress, port, 30);
     server.start();  // Start the server
   } catch (const std::exception& e) {
     // Catch and display any errors that occur
