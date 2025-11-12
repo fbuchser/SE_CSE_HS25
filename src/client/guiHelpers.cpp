@@ -2,8 +2,7 @@
 
 // InputField
 InputField::InputField(wxWindow *parent, const wxString &label, int labelWidth, const wxString &fieldValue,
-                       int fieldWidth) :
-    wxPanel(parent, wxID_ANY) {
+                       int fieldWidth) : wxPanel(parent, wxID_ANY) {
     auto horizontalLayout = new wxBoxSizer(wxHORIZONTAL);
 
     this->label = new wxStaticText(this, wxID_ANY, label, wxDefaultPosition, wxSize(labelWidth, -1));
@@ -19,8 +18,7 @@ wxString InputField::getValue() { return this->textCtrl->GetValue(); }
 
 // ImagePanel
 ImagePanel::ImagePanel(wxWindow *parent, wxString const &file, wxBitmapType format, wxPoint position, wxSize size,
-                       double rotation) :
-    wxPanel(parent, wxID_ANY, position, size) {
+                       double rotation) : wxPanel(parent, wxID_ANY, position, size) {
     if (!wxFileExists(file)) {
         wxMessageBox("Could not find file: " + file, "File error", wxICON_ERROR);
         return;
