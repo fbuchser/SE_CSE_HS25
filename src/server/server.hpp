@@ -11,7 +11,8 @@
 
 /**
  * @class Server
- * @brief Handles the game server, including client connections and invoking game logic.
+ * @brief Handles the game server, including client connections and invoking
+ * game logic.
  */
 class Server {
  public:

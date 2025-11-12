@@ -6,7 +6,8 @@
 
 // Function to print usage instructions for running the server
 void printUsage(const char* programName) {
-  std::cout << "Usage: " << programName << " <ServerAddress> <port>" << std::endl;
+  std::cout << "Usage: " << programName << " <ServerAddress> <port>"
+            << std::endl;
   std::cout << "  <ServerAddress>: Default server host address." << std::endl;
   std::cout << "  <port>: Port number the server listens on." << std::endl;
 }
@@ -25,7 +26,8 @@ int main(int argc, char* argv[]) {
 
     // Validate input values to ensure they are reasonable
     if (port < 1024 || port > 65535) {
-      throw std::invalid_argument("Invalid port number. Port must be between 1024 and 65535.");
+      throw std::invalid_argument(
+          "Invalid port number. Port must be between 1024 and 65535.");
     }
 
     // Create a server instance with the given parameters
