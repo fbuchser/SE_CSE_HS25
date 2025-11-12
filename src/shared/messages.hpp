@@ -530,13 +530,17 @@ class PlayerJoinedMessage : public BroadcastMessage {
  */
 class GameStartMessage : public BroadcastMessage {
  public:
-  GameStartMessage() : BroadcastMessage(MessageType::BRDC_GAME_START) {}
+  std::string numPlayers;
+
+  GameStartNotificationMessage(unsigned int numPlayers)
+      : numPlayers(std::to_string(numPlayers)) {}
+  GameStartNotificationMessage() = default;
 
   MessageType getMessageType() const override {
     return MessageType::BRDC_GAME_START;
   }
 
-  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, numPlayers)
 };
 
 /**

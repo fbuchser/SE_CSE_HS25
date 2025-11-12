@@ -90,14 +90,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
     MessageType messageType = parsedMessage->getMessageType();
 
     switch (messageType) {
-      case MessageType::AI_PLAYERS_UPDATE: {
-        auto* aiMessage =
-            static_cast<AIPlayersUpdateMessage*>(parsedMessage.get());
-        std::cout << "AI Player Count Updated: " << aiMessage->count
-                  << std::endl;
-        notifyUpdate(message.dump());
-        break;
-      }
       case MessageType::PLAYER_LIST_UPDATE: {
         auto* playerListMessage =
             static_cast<PlayerListUpdateMessage*>(parsedMessage.get());
@@ -126,7 +118,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
       }
       case MessageType::WELCOME:
       case MessageType::SET_NAME:
-      case MessageType::SET_AI_PLAYERS:
       case MessageType::READY:
       case MessageType::START_GAME:
       case MessageType::PLAY_CARD:
@@ -220,12 +211,6 @@ void Client::sendReady() {
   sendAction(actionJson);
 }
 
-// Sends the number of AI players to be set for the game
-void Client::sendSetAIPlayer(unsigned int count) {
-  SetAIPlayersMessage message(count);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
 
 // Sends a "start_game" command to the server to begin the game
 void Client::sendStartGame() {

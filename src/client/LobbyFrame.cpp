@@ -99,8 +99,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::GAME_START_NOTIFICATION: {
       auto* startMessage =
           static_cast<GameStartNotificationMessage*>(message.get());
-      unsigned numAIPlayers = std::stoi(startMessage->num_AI_Players);
-      unsigned numRealPlayers = std::stoi(startMessage->num_Real_Players);
+      unsigned numAIPlayers = 0;
+      unsigned numRealPlayers = std::stoi(startMessage->numPlayers);
 
       // Transition to the MainGameFrame
       auto mainGameFrame = new MainGameFrame(
@@ -115,22 +115,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       this->Close();
       break;
     }
-    case MessageType::AI_PLAYERS_UPDATE: {
-      auto* aiMessage = static_cast<AIPlayersUpdateMessage*>(message.get());
-      int aiCount = static_cast<int>(aiMessage->count);
-      std::cout << "Action is AI Players Update" << std::endl;
-
-      wxLogMessage("Computer Player Count updated to: %d", aiCount);
-
-      // Update the SpinCtrl directly (this updates the UI for this client)
-      if (aiCountField) {
-        aiCountField->SetValue(aiCount);
-      }
-      break;
-    }
     case MessageType::WELCOME:
     case MessageType::SET_NAME:
-    case MessageType::SET_AI_PLAYERS:
     case MessageType::READY:
     case MessageType::START_GAME:
     case MessageType::PLAY_CARD:
