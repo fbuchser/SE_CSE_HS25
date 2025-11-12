@@ -13,9 +13,9 @@
 #include "shared/messages.hpp"
 
 // Constructor: Establishes a connection to the server
-Client::Client(const std::string& serverAddress, const int port,
+Client::Client(const std::string &serverAddress, const int port,
                const std::string playerName) {
-  // Attempt to connect to the server -> establish TCP connection
+  // Attempt to connect to the server
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
   if (!connection) {
@@ -70,9 +70,9 @@ Client::Client(const std::string& serverAddress, const int port,
 
 // Destructor: Ensures the listener thread is properly terminated
 Client::~Client() {
-    if (listenerThread.joinable()) {
-        listenerThread.join();
-    }
+  if (listenerThread.joinable()) {
+    listenerThread.join();
+  }
 }
 
 //// Interface Methods ////
@@ -109,17 +109,23 @@ void Client::ServerListener() {
           nlohmann::json receivedJson = nlohmann::json::parse(message);
           handleServerMessage(receivedJson);
         }
-    }
+      }
 
-    std::cout << "Listener thread exiting..." << std::endl;
-    running = false; // Securely stop the loop
+    } catch (const std::exception &ex) {
+      std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
+      break;
+    }
+  }
+
+  std::cout << "Listener thread exiting..." << std::endl;
+  running = false;  // Securely stop the loop
 }
 
 // Centralized server message handler
 void Client::handleServerMessage(const nlohmann::json &message) {
-    try {
-        auto parsedMessage = Message::fromJson(message);
-        MessageType messageType = parsedMessage->getMessageType();
+  try {
+    auto parsedMessage = Message::fromJson(message);
+    MessageType messageType = parsedMessage->getMessageType();
 
     switch (messageType) {
       // BRDC_* messages from server
@@ -127,8 +133,8 @@ void Client::handleServerMessage(const nlohmann::json &message) {
         auto* playerListMessage =
             static_cast<PlayerJoinedMessage*>(parsedMessage.get());
 
-                // Clear the current list
-                playerList_.clear();
+        // Clear the current list
+        playerList_.clear();
 
         for (const auto& playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
@@ -210,16 +216,20 @@ void Client::handleServerMessage(const nlohmann::json &message) {
     } catch (const std::exception &ex) {
         std::cerr << "Error handling server message: " << ex.what() << std::endl;
     }
+
+  } catch (const std::exception &ex) {
+    std::cerr << "Error handling server message: " << ex.what() << std::endl;
+  }
 }
 
 void Client::notifyUpdate(const std::string &message) {
-    if (updateCallback) {
-        // Check if there's a valid callback set
-        updateCallback(message);
-    } else {
-        // If no callback, store the message for later delivery
-        pendingMessage = message;
-    }
+  if (updateCallback) {
+    // Check if there's a valid callback set
+    updateCallback(message);
+  } else {
+    // If no callback, store the message for later delivery
+    pendingMessage = message;
+  }
 }
 
 // Sends a JSON action to the server
@@ -231,14 +241,15 @@ void Client::sendAction(nlohmann::json& actionJson) {
 }
 
 // Sets a callback function for receiving updates from the server
-void Client::setUpdateCallback(std::function<void(const std::string &)> callback) {
-    updateCallback = callback;
+void Client::setUpdateCallback(
+    std::function<void(const std::string &)> callback) {
+  updateCallback = callback;
 
-    // If there was a pending message, send it now
-    if (!pendingMessage.empty()) {
-        updateCallback(pendingMessage);
-        pendingMessage.clear(); // Clear stored message after sending
-    }
+  // If there was a pending message, send it now
+  if (!pendingMessage.empty()) {
+    updateCallback(pendingMessage);
+    pendingMessage.clear();  // Clear stored message after sending
+  }
 }
 
 //// Getters ////

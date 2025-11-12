@@ -170,49 +170,50 @@ inline MessageType stringToMessageType(const std::string& s) {
  * concrete message type.
  */
 class Message {
-public:
-    /**
-     * @brief Virtual destructor for proper inheritance cleanup.
-     */
-    virtual ~Message() = default;
+ public:
+  /**
+   * @brief Virtual destructor for proper inheritance cleanup.
+   */
+  virtual ~Message() = default;
 
-    /**
-     * @brief Gets the message type identifier.
-     * @return MessageType enum identifying the specific message type.
-     */
-    virtual MessageType getMessageType() const = 0;
+  /**
+   * @brief Gets the message type identifier.
+   * @return MessageType enum identifying the specific message type.
+   */
+  virtual MessageType getMessageType() const = 0;
 
-    /**
-     * @brief Serializes the message to JSON.
-     * @return JSON representation of the message.
-     */
-    virtual nlohmann::json toJson() const = 0;
+  /**
+   * @brief Serializes the message to JSON.
+   * @return JSON representation of the message.
+   */
+  virtual nlohmann::json toJson() const = 0;
 
-    /**
-     * @brief Creates a Message instance from JSON data.
-     * @param json The JSON data to parse.
-     * @return Unique pointer to the created message, or nullptr if parsing fails.
-     */
-    static std::unique_ptr<Message> fromJson(const nlohmann::json &json);
+  /**
+   * @brief Creates a Message instance from JSON data.
+   * @param json The JSON data to parse.
+   * @return Unique pointer to the created message, or nullptr if parsing fails.
+   */
+  static std::unique_ptr<Message> fromJson(const nlohmann::json &json);
 
-    /**
-     * @brief Template method to deserialize any message type from JSON.
-     * @param json The JSON data to parse.
-     * @return Unique pointer to the created message. Crashes if parsing fails.
-     */
-    template<typename T>
-    static std::unique_ptr<T> fromJsonImpl(const nlohmann::json &json) {
-        try {
-            auto msg = std::make_unique<T>();
-            json.get_to(*msg);
-            return msg;
-        } catch (const std::exception &e) {
-            std::cerr << "FATAL ERROR in Message::fromJsonImpl(): Failed to "
-                         "deserialize message of type "
-                      << typeid(T).name() << " from JSON: " << json.dump() << " Error: " << e.what() << std::endl;
-            std::abort();
-        }
+  /**
+   * @brief Template method to deserialize any message type from JSON.
+   * @param json The JSON data to parse.
+   * @return Unique pointer to the created message. Crashes if parsing fails.
+   */
+  template <typename T>
+  static std::unique_ptr<T> fromJsonImpl(const nlohmann::json &json) {
+    try {
+      auto msg = std::make_unique<T>();
+      json.get_to(*msg);
+      return msg;
+    } catch (const std::exception &e) {
+      std::cerr << "FATAL ERROR in Message::fromJsonImpl(): Failed to "
+                   "deserialize message of type "
+                << typeid(T).name() << " from JSON: " << json.dump()
+                << " Error: " << e.what() << std::endl;
+      std::abort();
     }
+  }
 
   /**
    * @brief Returns a readable string version of the message.
@@ -243,25 +244,25 @@ public:
 /**
  * @brief Macro to implement standard toJson() method for messages with fields.
  */
-#define IMPLEMENT_MESSAGE_TOJSON()                                                                                     \
-    nlohmann::json toJson() const override {                                                                           \
-        nlohmann::json json;                                                                                           \
-        addMessageType(json, getMessageType());                                                                        \
-        nlohmann::json data = *this;                                                                                   \
-        json.update(data);                                                                                             \
-        return json;                                                                                                   \
-    }
+#define IMPLEMENT_MESSAGE_TOJSON()          \
+  nlohmann::json toJson() const override {  \
+    nlohmann::json json;                    \
+    addMessageType(json, getMessageType()); \
+    nlohmann::json data = *this;            \
+    json.update(data);                      \
+    return json;                            \
+  }
 
 /**
  * @brief Macro to implement standard toJson() method for messages without
  * fields.
  */
-#define IMPLEMENT_EMPTY_MESSAGE_TOJSON()                                                                               \
-    nlohmann::json toJson() const override {                                                                           \
-        nlohmann::json json;                                                                                           \
-        addMessageType(json, getMessageType());                                                                        \
-        return json;                                                                                                   \
-    }
+#define IMPLEMENT_EMPTY_MESSAGE_TOJSON()    \
+  nlohmann::json toJson() const override {  \
+    nlohmann::json json;                    \
+    addMessageType(json, getMessageType()); \
+    return json;                            \
+  }
 
 /**
  * @brief Abstract base class for client-to-server request messages that include
@@ -505,10 +506,10 @@ class DisconnectRequestMessage : public ClientRequest {
  * @brief Player status information for player list updates.
  */
 struct PlayerInfo {
-    std::string name;
-    bool ready = false;
+  std::string name;
+  bool ready = false;
 
-    NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
 };
 
 /**

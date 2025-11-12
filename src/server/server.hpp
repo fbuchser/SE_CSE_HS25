@@ -26,21 +26,21 @@ class Server {
    */
   Server(std::string serverAddress, int port, int connectionTimeout);
 
-    /**
-     * @brief Destructs a Server object.
-     */
-    ~Server();
+  /**
+   * @brief Destructs a Server object.
+   */
+  ~Server();
 
-    /**
-     * @brief Starts the server and initializes the game.
-     * @throws std::runtime_error if the server fails to start.
-     */
-    void start();
+  /**
+   * @brief Starts the server and initializes the game.
+   * @throws std::runtime_error if the server fails to start.
+   */
+  void start();
 
-    /**
-     * @brief Stops the server.
-     */
-    void stop();
+  /**
+   * @brief Stops the server.
+   */
+  void stop();
 
   /**
    * @brief Runs the game loop
@@ -59,11 +59,11 @@ class Server {
    */
   void setPlayerReady(int playerId);
 
-    /**
-     * @brief Checks if all players are ready to start the game.
-     * @return True if all players are ready, false otherwise.
-     */
-    bool areAllPlayersReady() const;
+  /**
+   * @brief Checks if all players are ready to start the game.
+   * @return True if all players are ready, false otherwise.
+   */
+  bool areAllPlayersReady() const;
 
  private:
   /** @brief Player-specific data slot. */
@@ -125,10 +125,10 @@ class Server {
    */
   void checkConnections();
 
-    /**
-     * @brief Starts the game when all players are ready.
-     */
-    void startGame();
+  /**
+   * @brief Starts the game when all players are ready.
+   */
+  void startGame();
 
   /**
    * @brief Processes actions from a connected player.
@@ -169,4 +169,4 @@ class Server {
   void logPlayerAction(int playerId, const nlohmann::json& actionJson) const;
 };
 
-#endif // SERVER_HPP
+#endif  // SERVER_HPP
