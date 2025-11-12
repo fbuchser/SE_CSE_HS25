@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD 20)
 # ================================
 # Download a known CPM version at configure time and include it.
 set(CPM_DOWNLOAD_VERSION 0.39.0)
-set(CPM_DOWNLOAD_LOCATION "${CMAKE_BINARY_DIR}/cmake/CPM.cmake")
+set(CPM_DOWNLOAD_LOCATION "${CMAKE_BINARY_DIR}/CPM.cmake")
 
 if(NOT EXISTS "${CPM_DOWNLOAD_LOCATION}")
     message(STATUS "Downloading CPM.cmake v${CPM_DOWNLOAD_VERSION}...")
