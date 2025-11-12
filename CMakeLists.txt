@@ -222,10 +222,6 @@ enable_coverage_for(Server)
 # CTest / GoogleTest discovery
 # ================================
 # include(GoogleTest)
-# gtest_discover_tests(test_game
-#     EXTRA_ARGS "127.0.0.1" "12345"
-# )
+# gtest_discover_tests(test_game)
 
 # enable_testing()
-
-# add_test(NAME test_game COMMAND test_game)
