@@ -15,14 +15,12 @@
 enum class MessageType {
   // Server-to-Client messages
   WELCOME,
-  AI_PLAYERS_UPDATE,
   PLAYER_LIST_UPDATE,
   GAME_START_NOTIFICATION,
   GAME_STATE_UPDATE,
 
   // Client-to-Server messages
   SET_NAME,
-  SET_AI_PLAYERS,
   READY,
   START_GAME,
   PLAY_CARD,
@@ -39,8 +37,6 @@ inline std::string messageTypeToString(MessageType type) {
   switch (type) {
     case MessageType::SET_NAME:
       return "set_name";
-    case MessageType::SET_AI_PLAYERS:
-      return "set_ai_players";
     case MessageType::READY:
       return "ready";
     case MessageType::START_GAME:
@@ -51,8 +47,6 @@ inline std::string messageTypeToString(MessageType type) {
       return "draw";
     case MessageType::FOLD:
       return "fold";
-    case MessageType::AI_PLAYERS_UPDATE:
-      return "ai_players_update";
     case MessageType::PLAYER_LIST_UPDATE:
       return "update_player_list";
     case MessageType::GAME_START_NOTIFICATION:
@@ -78,8 +72,6 @@ inline std::string messageTypeToString(MessageType type) {
  */
 inline MessageType stringToMessageType(const std::string& typeStr) {
   if (typeStr == "set_name") return MessageType::SET_NAME;
-  if (typeStr == "set_ai_players") return MessageType::SET_AI_PLAYERS;
-  if (typeStr == "ai_players_update") return MessageType::AI_PLAYERS_UPDATE;
   if (typeStr == "ready") return MessageType::READY;
   if (typeStr == "start_game") return MessageType::START_GAME;
   if (typeStr == "play") return MessageType::PLAY_CARD;
@@ -207,29 +199,6 @@ class SetNameMessage : public Message {
 };
 
 /**
- * @brief Message to set the number of AI players.
- */
-class SetAIPlayersMessage : public Message {
- public:
-  unsigned int count;
-
-  explicit SetAIPlayersMessage(unsigned int aiCount) : count(aiCount) {}
-  SetAIPlayersMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::SET_AI_PLAYERS;
-  }
-  IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<SetAIPlayersMessage> fromJson(
-      const nlohmann::json& json) {
-    return fromJsonImpl<SetAIPlayersMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetAIPlayersMessage, count)
-};
-
-/**
  * @brief Message indicating the player is ready.
  */
 class ReadyMessage : public Message {
@@ -353,29 +322,6 @@ struct PlayerInfo {
 };
 
 /**
- * @brief Message to update the AI player count (server-to-client).
- */
-class AIPlayersUpdateMessage : public Message {
- public:
-  unsigned int count;
-
-  explicit AIPlayersUpdateMessage(unsigned int aiCount) : count(aiCount) {}
-  AIPlayersUpdateMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::AI_PLAYERS_UPDATE;
-  }
-  IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<AIPlayersUpdateMessage> fromJson(
-      const nlohmann::json& json) {
-    return fromJsonImpl<AIPlayersUpdateMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(AIPlayersUpdateMessage, count)
-};
-
-/**
  * @brief Message to update the player list.
  */
 class PlayerListUpdateMessage : public Message {
@@ -404,12 +350,10 @@ class PlayerListUpdateMessage : public Message {
  */
 class GameStartNotificationMessage : public Message {
  public:
-  std::string num_AI_Players;
   std::string num_Real_Players;
 
   GameStartNotificationMessage(unsigned int aiPlayers, unsigned int realPlayers)
-      : num_AI_Players(std::to_string(aiPlayers)),
-        num_Real_Players(std::to_string(realPlayers)) {}
+      : num_Real_Players(std::to_string(realPlayers)) {}
   GameStartNotificationMessage() = default;
 
   MessageType getMessageType() const override {
@@ -422,8 +366,7 @@ class GameStartNotificationMessage : public Message {
     return fromJsonImpl<GameStartNotificationMessage>(json);
   }
 
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, num_AI_Players,
-                                 num_Real_Players)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, num_Real_Players)
 };
 
 /**
