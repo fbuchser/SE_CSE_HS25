@@ -13,17 +13,17 @@ set(CMAKE_CXX_STANDARD 20)
 # ================================
 # Download a known CPM version at configure time and include it.
 set(CPM_DOWNLOAD_VERSION 0.39.0)
-set(CPM_DOWNLOAD_LOCATION "${CMAKE_BINARY_DIR}/cmake/CPM.cmake")
+set(CPM_DOWNLOAD_LOCATION "${CMAKE_BINARY_DIR}/CPM.cmake")
 
 if(NOT EXISTS "${CPM_DOWNLOAD_LOCATION}")
     message(STATUS "Downloading CPM.cmake v${CPM_DOWNLOAD_VERSION}...")
     file(DOWNLOAD
             https://github.com/cpm-cmake/CPM.cmake/releases/latest/download/CPM.cmake
-            "${CMAKE_BINARY_DIR}/CPM.cmake"
+            "${CPM_DOWNLOAD_LOCATION}"
     )
 endif()
 # Include CPM to allow adding external dependencies easily.
-include("${CMAKE_BINARY_DIR}/CPM.cmake")
+include("${CPM_DOWNLOAD_LOCATION}")
 
 
 # --- Option ---
@@ -152,7 +152,6 @@ add_executable(Client
 
 target_include_directories(Client PRIVATE
     ${CMAKE_SOURCE_DIR}/src
-    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
 )
 
 target_link_libraries(Client PRIVATE
@@ -181,7 +180,7 @@ target_link_libraries(Server PRIVATE
 # # Tests
 # add_executable(test_game
 #     tests/test_game.cpp
-#     tests/test_messages.cpp
+    #     tests/test_messages.cpp
 #     src/shared/game.cpp
 #     src/shared/messages.cpp
 # )
