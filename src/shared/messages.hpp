@@ -13,19 +13,35 @@
  * @brief Enumeration of all message types in the client-server communication.
  */
 enum class MessageType {
-  // Server-to-Client messages
-  WELCOME,
-  PLAYER_LIST_UPDATE,
-  GAME_START_NOTIFICATION,
-  GAME_STATE_UPDATE,
+  // Server-to-Client responses
+  RESP_CONNECT,
+  RESP_START_GAME,
+  RESP_PLAY_CARD,
+  RESP_SKIP_TURN,
+  RESP_DISCONNECT,
 
-  // Client-to-Server messages
-  SET_NAME,
-  READY,
-  START_GAME,
-  PLAY_CARD,
-  DRAW_CARD,
-  FOLD
+  // Server broadcast messages
+  BRDC_PLAYER_LIST_UPDATE,
+  BRDC_GAME_START,
+  BRDC_GAMESTATE_UPDATE,
+  BRDC_PLAYER_DISCONNECTED,
+  BRDC_PLAYER_FINISHED,
+  BRDC_RESULTS,
+  BRDC_NEXT_ROUND,
+
+  // Server private messages
+  PRIV_CARDS_DEALT,
+
+  // Client-to-Server requests
+  REQ_CONNECT,
+  REQ_START_GAME,
+  REQ_PLAY_CARD,
+  REQ_SKIP_TURN,
+  REQ_DISCONNECT,
+
+  // Meta
+  ERROR,
+  // HEARTBEAT
 };
 
 /**
@@ -35,59 +51,109 @@ enum class MessageType {
  */
 inline std::string messageTypeToString(MessageType type) {
   switch (type) {
-    case MessageType::SET_NAME:
-      return "set_name";
-    case MessageType::READY:
-      return "ready";
-    case MessageType::START_GAME:
-      return "start_game";
-    case MessageType::PLAY_CARD:
-      return "play";
-    case MessageType::DRAW_CARD:
-      return "draw";
-    case MessageType::FOLD:
-      return "fold";
-    case MessageType::PLAYER_LIST_UPDATE:
-      return "update_player_list";
-    case MessageType::GAME_START_NOTIFICATION:
-      return "game_start_notification";
-    case MessageType::GAME_STATE_UPDATE:
-      return "GameStateUpdate";
-    case MessageType::WELCOME:
-      return "welcome";
+    case MessageType::RESP_CONNECT:
+      return "RESP_CONNECT";
+    case MessageType::RESP_START_GAME:
+      return "RESP_START_GAME";
+    case MessageType::RESP_PLAY_CARD:
+      return "RESP_PLAY_CARD";
+    case MessageType::RESP_SKIP_TURN:
+      return "RESP_SKIP_TURN";
+    case MessageType::RESP_DISCONNECT:
+      return "RESP_DISCONNECT";
+
+    case MessageType::BRDC_PLAYER_LIST_UPDATE:
+      return "BRDC_PLAYER_LIST_UPDATE";
+    case MessageType::BRDC_GAME_START:
+      return "BRDC_GAME_START";
+    case MessageType::BRDC_GAMESTATE_UPDATE:
+      return "BRDC_GAMESTATE_UPDATE";
+    case MessageType::BRDC_PLAYER_DISCONNECTED:
+      return "BRDC_PLAYER_DISCONNECTED";
+    case MessageType::BRDC_PLAYER_FINISHED:
+      return "BRDC_PLAYER_FINISHED";
+    case MessageType::BRDC_RESULTS:
+      return "BRDC_RESULTS";
+
+    case MessageType::PRIV_CARDS_DEALT:
+      return "PRIV_CARDS_DEALT";
+
+    case MessageType::REQ_CONNECT:
+      return "REQ_CONNECT";
+    case MessageType::REQ_START_GAME:
+      return "REQ_START_GAME";
+    case MessageType::REQ_PLAY_CARD:
+      return "REQ_PLAY_CARD";
+    case MessageType::REQ_SKIP_TURN:
+      return "REQ_SKIP_TURN";
+    case MessageType::REQ_DISCONNECT:
+      return "REQ_DISCONNECT";
+
+    case MessageType::ERROR:
+      return "ERROR";
+      // case MessageType::HEARTBEAT: return "HEARTBEAT";
   }
-  // This should never be reached - all enum values are handled above
-  std::cerr
-      << "FATAL ERROR in messageTypeToString():Unknown MessageType enum value: "
-      << static_cast<int>(type) << std::endl;
-  std::abort();  // Crash immediately with message
+  std::cerr << "Unknown MessageType: " << static_cast<int>(type) << std::endl;
+  std::abort();
 }
 
 /**
  * @brief Converts string to MessageType enum for JSON deserialization.
- * @param typeStr The string to convert.
+ * @param s The string to convert.
  * @return MessageType enum value.
  * @note This function will crash if given an unknown string - all valid message
  * types must be handled.
  */
-inline MessageType stringToMessageType(const std::string& typeStr) {
-  if (typeStr == "set_name") return MessageType::SET_NAME;
-  if (typeStr == "ready") return MessageType::READY;
-  if (typeStr == "start_game") return MessageType::START_GAME;
-  if (typeStr == "play") return MessageType::PLAY_CARD;
-  if (typeStr == "draw") return MessageType::DRAW_CARD;
-  if (typeStr == "fold") return MessageType::FOLD;
-  if (typeStr == "update_player_list") return MessageType::PLAYER_LIST_UPDATE;
-  if (typeStr == "game_start_notification")
-    return MessageType::GAME_START_NOTIFICATION;
-  if (typeStr == "GameStateUpdate") return MessageType::GAME_STATE_UPDATE;
-  if (typeStr == "welcome") return MessageType::WELCOME;
+inline MessageType stringToMessageType(const std::string& s) {
+  if (s == "RESP_CONNECT")
+    return MessageType::RESP_CONNECT;  // server
+  else if (s == "RESP_START_GAME")
+    return MessageType::RESP_START_GAME;  // server
+  else if (s == "RESP_PLAY_CARD")
+    return MessageType::RESP_PLAY_CARD;
+  else if (s == "RESP_SKIP_TURN")
+    return MessageType::RESP_SKIP_TURN;
+  else if (s == "RESP_DISCONNECT")
+    return MessageType::RESP_DISCONNECT;  // server
+
+  else if (s == "BRDC_PLAYER_LIST_UPDATE")
+    return MessageType::BRDC_PLAYER_LIST_UPDATE;  // server
+  else if (s == "BRDC_GAME_START")
+    return MessageType::BRDC_GAME_START;  // server
+  else if (s == "BRDC_GAMESTATE_UPDATE")
+    return MessageType::BRDC_GAMESTATE_UPDATE;
+  else if (s == "BRDC_PLAYER_DISCONNECTED")
+    return MessageType::BRDC_PLAYER_DISCONNECTED;  // server
+  else if (s == "BRDC_PLAYER_FINISHED")
+    return MessageType::BRDC_PLAYER_FINISHED;
+  else if (s == "BRDC_RESULTS")
+    return MessageType::BRDC_RESULTS;
+
+  else if (s == "PRIV_CARDS_DEALT")
+    return MessageType::PRIV_CARDS_DEALT;
+
+  else if (s == "REQ_CONNECT")
+    return MessageType::REQ_CONNECT;  // server
+  else if (s == "REQ_START_GAME")
+    return MessageType::REQ_START_GAME;  // server
+  else if (s == "REQ_PLAY_CARD")
+    return MessageType::REQ_PLAY_CARD;
+  else if (s == "REQ_SKIP_TURN")
+    return MessageType::REQ_SKIP_TURN;
+  else if (s == "REQ_DISCONNECT")
+    return MessageType::REQ_DISCONNECT;  // server
+
+  else if (s == "ERROR")
+    return MessageType::ERROR;
+  // else if (s == "HEARTBEAT") return MessageType::HEARTBEAT; // server
 
   // Unknown string - crash with informative message
   std::cerr << "FATAL ERROR in stringToMessageType(): Unknown action string: '"
-            << typeStr << "'" << std::endl;
+            << s << "'" << std::endl;
   std::abort();
 }
+
+// *** Abstract Base Classes ***
 
 /**
  * @brief Base class for all messages in the client-server communication.
@@ -176,241 +242,439 @@ class Message {
     return json;                            \
   }
 
-// ==================== CLIENT-TO-SERVER MESSAGES ====================
+/**
+ * @brief Abstract base class for all client-to-server request messages (REQ_*).
+ * Adds player identification to the base Message class.
+ */
+class ClientRequest : public Message {
+ protected:
+  MessageType msgType_;
+  size_t playerId_;  ///< ID of the player sending this request
+
+ public:
+  /**
+   * @brief Constructs a client request message.
+   * @param t Message type
+   * @param id ID of the player sending the request
+   */
+  ClientRequest(MessageType t, size_t id) : msgType_(t), playerId_(id) {}
+  ClientRequest() = default;
+
+  /**
+   * @brief Gets the player ID of the sender.
+   * @return Player ID
+   */
+  size_t getPlayerId() const { return playerId_; }
+
+  /**
+   * @brief Gets the type of this message.
+   * @return MessageType of the request
+   */
+  MessageType getMessageType() const override { return msgType_; }
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ClientRequest, playerId_)
+};
 
 /**
- * @brief Message to set the player's name.
+ * @brief Abstract base class for all server-to-client response messages
+ * (RESP_*). Responses include success or failure of client requests.
  */
-class SetNameMessage : public Message {
+class ServerResponse : public Message {
+ protected:
+  MessageType msgType_;
+  bool success_;          ///< Whether the request was successfully processed
+  std::string errorMsg_;  ///< Error message if the request failed
+
+ public:
+  /**
+   * @brief Constructs a server response.
+   * @param t Message type
+   * @param success Whether the response indicates success
+   * @param errorMsg Optional error message (empty if success)
+   */
+  ServerResponse(MessageType t, bool success, std::string errorMsg = "")
+      : msgType_(t), success_(success), errorMsg_(std::move(errorMsg)) {}
+  ServerResponse() = default;
+
+  /**
+   * @brief Checks if the request was successful.
+   * @return True if successful, false otherwise
+   */
+  bool getSuccess() const { return success_; }
+
+  /**
+   * @brief Returns the error message if the response failed.
+   * @return Error message string
+   */
+  std::string getErrorMsg() const { return errorMsg_; }
+
+  /**
+   * @brief Gets the message type.
+   * @return MessageType of the response
+   */
+  MessageType getMessageType() const override { return msgType_; }
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ServerResponse, success_, errorMsg_)
+};
+
+/**
+ * @brief Abstract base class for all server-to-all-clients broadcast messages
+ * (BRDC_*). Used for updates that all players should receive.
+ */
+class BroadcastMessage : public Message {
+ protected:
+  MessageType msgType_;
+
+  /**
+   * @brief Constructs a broadcast message.
+   * @param t Message type
+   */
+  explicit BroadcastMessage(MessageType t) : msgType_(t) {}
+  BroadcastMessage() = default;
+
+  /**
+   * @brief Gets the message type.
+   * @return MessageType of the broadcast
+   */
+  MessageType getMessageType() const override { return msgType_; }
+
+  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
+};
+
+/**
+ * @brief Abstract base class for all server-to-specific-client messages
+ * (PRIV_*). Used for messages that only one player should receive (e.g., dealt
+ * cards).
+ */
+class PrivateMessage : public Message {
+ protected:
+  MessageType msgType_;
+  size_t playerID_;  ///< ID of the recipient player
+
+ public:
+  /**
+   * @brief Constructs a private message.
+   * @param t Message type
+   * @param id Player ID of the recipient
+   */
+  PrivateMessage(MessageType t, size_t id) : msgType_(t), playerID_(id) {}
+  PrivateMessage() = default;
+
+  /**
+   * @brief Gets the player ID of the recipient.
+   * @return Player ID
+   */
+  size_t getPlayerID() const { return playerID_; }
+
+  /**
+   * @brief Gets the message type.
+   * @return MessageType of the private message
+   */
+  MessageType getMessageType() const override { return msgType_; }
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PrivateMessage, playerID_)
+};
+
+/**
+ * @brief Abstract base class for meta/utility messages (e.g., ERROR,
+ * HEARTBEAT). Used for connection monitoring and error reporting.
+ */
+class MetaMessage : public Message {
+ protected:
+  MessageType msgType_;
+
+ public:
+  /**
+   * @brief Constructs a meta message.
+   * @param t Message type
+   */
+  explicit MetaMessage(MessageType t) : msgType_(t) {}
+  MetaMessage() = default;
+
+  /**
+   * @brief Gets the message type.
+   * @return MessageType of the meta message
+   */
+  MessageType getMessageType() const override { return msgType_; }
+
+  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
+};
+
+/**
+ * @brief Client request to connect to the server.
+ */
+class ConnectionRequestMessage : public ClientRequest {
  public:
   std::string name;
 
-  explicit SetNameMessage(const std::string& playerName) : name(playerName) {}
-  SetNameMessage() = default;
+  ConnectionRequestMessage(size_t id, std::string name)
+      : ClientRequest(MessageType::REQ_CONNECT, id), name(std::move(name)) {}
+  ConnectionRequestMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::SET_NAME; }
   IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<SetNameMessage> fromJson(const nlohmann::json& json) {
-    return fromJsonImpl<SetNameMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(SetNameMessage, name)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionRequestMessage, playerId_, name)
 };
 
 /**
- * @brief Message indicating the player is ready.
+ * @brief Client request to start a new game.
  */
-class ReadyMessage : public Message {
+class StartGameRequestMessage : public ClientRequest {
  public:
-  ReadyMessage() = default;
+  StartGameRequestMessage(size_t id)
+      : ClientRequest(MessageType::REQ_START_GAME, id) {}
+  StartGameRequestMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::READY; }
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
-
-  static std::unique_ptr<ReadyMessage> fromJson(const nlohmann::json& json) {
-    return fromJsonImpl<ReadyMessage>(json);
-  }
-
-  // No fields to serialize - empty implementation
-  friend void to_json(nlohmann::json& j, const ReadyMessage& m) { (void)m; }
-  friend void from_json(const nlohmann::json& j, ReadyMessage& m) {
-    (void)j;
-    (void)m;
-  }
 };
 
 /**
- * @brief Message to start the game.
+ * @brief Client request to play a card.
  */
-class StartGameMessage : public Message {
+class PlayCardRequestMessage : public ClientRequest {
  public:
-  StartGameMessage() = default;
+  // TODO: implement
+  int cardIdx;
 
-  MessageType getMessageType() const override {
-    return MessageType::START_GAME;
-  }
-  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
+  PlayCardRequestMessage(size_t id, int card)
+      : ClientRequest(MessageType::REQ_PLAY_CARD, id), cardIdx(card) {}
+  PlayCardRequestMessage() = default;
 
-  static std::unique_ptr<StartGameMessage> fromJson(
-      const nlohmann::json& json) {
-    return fromJsonImpl<StartGameMessage>(json);
-  }
-
-  // No fields to serialize - empty implementation
-  friend void to_json(nlohmann::json& j, const StartGameMessage& m) { (void)m; }
-  friend void from_json(const nlohmann::json& j, StartGameMessage& m) {
-    (void)j;
-    (void)m;
-  }
-};
-
-/**
- * @brief Message to play a card.
- */
-class PlayCardMessage : public Message {
- public:
-  int card;  // Field name should match JSON key
-
-  explicit PlayCardMessage(int cardVal) : card(cardVal) {}
-  PlayCardMessage() = default;
-
-  MessageType getMessageType() const override { return MessageType::PLAY_CARD; }
   IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<PlayCardMessage> fromJson(const nlohmann::json& json) {
-    return fromJsonImpl<PlayCardMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardMessage, card)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardRequestMessage, playerId_, cardIdx)
 };
 
 /**
- * @brief Message to draw a card.
+ * @brief Client request to skip a turn.
  */
-class DrawCardMessage : public Message {
+class SkipTurnRequestMessage : public ClientRequest {
  public:
-  DrawCardMessage() = default;
+  SkipTurnRequestMessage(size_t id)
+      : ClientRequest(MessageType::REQ_SKIP_TURN, id) {}
+  SkipTurnRequestMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::DRAW_CARD; }
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
-
-  static std::unique_ptr<DrawCardMessage> fromJson(const nlohmann::json& json) {
-    return fromJsonImpl<DrawCardMessage>(json);
-  }
-
-  // No fields to serialize - empty implementation
-  friend void to_json(nlohmann::json& j, const DrawCardMessage& m) { (void)m; }
-  friend void from_json(const nlohmann::json& j, DrawCardMessage& m) {
-    (void)j;
-    (void)m;
-  }
 };
 
 /**
- * @brief Message to fold from the current round.
+ * @brief Client request to disconnect from the game.
  */
-class FoldMessage : public Message {
+class DisconnectRequestMessage : public ClientRequest {
  public:
-  FoldMessage() = default;
+  DisconnectRequestMessage(size_t id)
+      : ClientRequest(MessageType::REQ_DISCONNECT, id) {}
+  DisconnectRequestMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::FOLD; }
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
-
-  static std::unique_ptr<FoldMessage> fromJson(const nlohmann::json& json) {
-    return fromJsonImpl<FoldMessage>(json);
-  }
-
-  // No fields to serialize - empty implementation
-  friend void to_json(nlohmann::json& j, const FoldMessage& m) { (void)m; }
-  friend void from_json(const nlohmann::json& j, FoldMessage& m) {
-    (void)j;
-    (void)m;
-  }
-};
-
-// ==================== SERVER-TO-CLIENT MESSAGES ====================
-
-/**
- * @brief Player status information for player list updates.
- */
-struct PlayerInfo {
-  std::string name;
-  bool ready = false;
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
 };
 
 /**
- * @brief Message to update the player list.
+ * @brief Server response acknowledging a connection attempt.
  */
-class PlayerListUpdateMessage : public Message {
+class ConnectionResponseMessage : public ServerResponse {
  public:
-  std::vector<PlayerInfo> players;
+  size_t playerId;
 
-  explicit PlayerListUpdateMessage(const std::vector<PlayerInfo>& playerList)
-      : players(playerList) {}
+  ConnectionResponseMessage(bool success, std::string err, size_t id)
+      : ServerResponse(MessageType::RESP_CONNECT, success, std::move(err)),
+        playerId(id) {}
+  ConnectionResponseMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionResponseMessage, success_, errorMsg_,
+                                 playerId)
+};
+
+/**
+ * @brief Server response confirming the start of a game.
+ */
+class StartGameResponseMessage : public ServerResponse {
+ public:
+  StartGameResponseMessage(bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_START_GAME, success, std::move(err)) {}
+  StartGameResponseMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Server response to a card play action.
+ */
+class PlayCardResponseMessage : public ServerResponse {
+ public:
+  PlayCardResponseMessage(bool success, std::string err, int card)
+      : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)) {}
+  PlayCardResponseMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Server response to a skip turn request.
+ */
+class SkipTurnResponseMessage : public ServerResponse {
+ public:
+  SkipTurnResponseMessage(bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_SKIP_TURN, success, std::move(err)) {}
+  SkipTurnResponseMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Server response confirming disconnection.
+ */
+class DisconnectResponseMessage : public ServerResponse {
+ public:
+  DisconnectResponseMessage(bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_DISCONNECT, success, std::move(err)) {}
+  DisconnectResponseMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Broadcast message updating the player list.
+ */
+class PlayerListUpdateMessage : public BroadcastMessage {
+ public:
+  std::vector<std::string> playerList;
+
+  explicit PlayerListUpdateMessage(std::vector<std::string> names)
+      : BroadcastMessage(MessageType::BRDC_PLAYER_LIST_UPDATE),
+        playerList(std::move(names)) {}
   PlayerListUpdateMessage() = default;
 
-  MessageType getMessageType() const override {
-    return MessageType::PLAYER_LIST_UPDATE;
-  }
   IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<PlayerListUpdateMessage> fromJson(
-      const nlohmann::json& json) {
-    return fromJsonImpl<PlayerListUpdateMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, players)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, playerList)
 };
 
 /**
- * @brief Message to notify that the game is starting.
+ * @brief Broadcast announcing game start.
  */
-class GameStartNotificationMessage : public Message {
+class GameStartMessage : public BroadcastMessage {
  public:
-  std::string num_Real_Players;
+  // TODO: the game start message should include the game state
 
-  GameStartNotificationMessage(unsigned int aiPlayers, unsigned int realPlayers)
-      : num_Real_Players(std::to_string(realPlayers)) {}
-  GameStartNotificationMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::GAME_START_NOTIFICATION;
-  }
-  IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<GameStartNotificationMessage> fromJson(
-      const nlohmann::json& json) {
-    return fromJsonImpl<GameStartNotificationMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, num_Real_Players)
+  GameStartMessage() : BroadcastMessage(MessageType::BRDC_GAME_START) {}
+  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
 };
 
 /**
- * @brief Message to update the game state.
+ * @brief Broadcast containing updated game state.
  */
-class GameStateUpdateMessage : public Message {
+class GameStateUpdateMessage : public BroadcastMessage {
  public:
-  ::GameState GameState;  // Use global GameState type, field name matches JSON
+  // TODO: implement according to actual game state
+  ::GameState state;
 
-  explicit GameStateUpdateMessage(const ::GameState& state)
-      : GameState(state) {}
+  explicit GameStateUpdateMessage(const ::GameState& s)
+      : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE), state(s) {}
   GameStateUpdateMessage() = default;
 
-  MessageType getMessageType() const override {
-    return MessageType::GAME_STATE_UPDATE;
-  }
   IMPLEMENT_MESSAGE_TOJSON()
-
-  static std::unique_ptr<GameStateUpdateMessage> fromJson(
-      const nlohmann::json& json) {
-    return fromJsonImpl<GameStateUpdateMessage>(json);
-  }
-
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStateUpdateMessage, GameState)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStateUpdateMessage, state)
 };
 
 /**
- * @brief Welcome message sent to new connections.
+ * @brief Broadcast notifying that a player disconnected.
  */
-class WelcomeMessage : public Message {
+class PlayerDisconnectedMessage : public BroadcastMessage {
  public:
-  int playerIndex;
+  size_t playerId;
+  ::GameState gameState;  // TODO: implement
 
-  explicit WelcomeMessage(int index) : playerIndex(index) {}
-  WelcomeMessage() = default;
+  explicit PlayerDisconnectedMessage(size_t id, GameState gameState)
+      : BroadcastMessage(MessageType::BRDC_PLAYER_DISCONNECTED),
+        playerId(id),
+        gameState(std::move(gameState)) {}
+  PlayerDisconnectedMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::WELCOME; }
   IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerDisconnectedMessage, playerId, gameState)
+};
 
-  static std::unique_ptr<WelcomeMessage> fromJson(const nlohmann::json& json) {
-    return fromJsonImpl<WelcomeMessage>(json);
-  }
+/**
+ * @brief Broadcast notifying that a player has finished.
+ */
+class PlayerFinishedMessage : public BroadcastMessage {
+ public:
+  size_t playerId;
+  std::string name;
+  size_t finishPosition;
+  size_t elapsedTime;
 
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(WelcomeMessage, playerIndex)
+  explicit PlayerFinishedMessage(size_t id, std::string name,
+                                 size_t finishPosition, size_t elapsedTime)
+      : BroadcastMessage(MessageType::BRDC_PLAYER_FINISHED),
+        playerId(id),
+        name(name),
+        finishPosition(finishPosition),
+        elapsedTime(elapsedTime) {}
+  PlayerFinishedMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerFinishedMessage, playerId, name,
+                                 finishPosition, elapsedTime)
+};
+
+/**
+ * @brief Broadcast with final game results.
+ */
+class GameResultsMessage : public BroadcastMessage {
+ public:
+  std::vector<int> leaderboard;  // TODO: implement
+
+  explicit GameResultsMessage(std::vector<int> leaderboard)
+      : BroadcastMessage(MessageType::BRDC_RESULTS),
+        leaderboard(std::move(leaderboard)) {}
+  GameResultsMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameResultsMessage, leaderboard)
+};
+
+/**
+ * @brief Private message delivering cards to a specific player.
+ */
+class CardsDealtMessage : public PrivateMessage {
+ public:
+  std::vector<int> cards;  // TODO: implement "cards" as described in SDS/as
+                           // implemented in the game pacakge
+
+  CardsDealtMessage(size_t id, std::vector<int> cards)
+      : PrivateMessage(MessageType::PRIV_CARDS_DEALT, id),
+        cards(std::move(cards)) {}
+  CardsDealtMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerID_, cards)
+};
+
+/**
+ * @brief Meta message for error reporting.
+ */
+class ErrorMessage : public MetaMessage {
+ public:
+  size_t playerId;
+  size_t errorCode;
+  std::string errorMsg;
+
+  explicit ErrorMessage(size_t id, size_t code, std::string msg)
+      : MetaMessage(MessageType::ERROR),
+        playerId(id),
+        errorCode(code),
+        errorMsg(std::move(msg)) {}
+  ErrorMessage() = default;
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, playerId, errorCode, errorMsg)
 };
 
 #endif  // MESSAGES_HPP
