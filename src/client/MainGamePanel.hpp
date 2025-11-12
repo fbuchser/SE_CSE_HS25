@@ -1,6 +1,9 @@
 #pragma once
 
 #include <wx/wx.h>
+#include <vector>
+#include <map>
+#include <string>
 
 // Forward declarations
 class Client;
@@ -18,20 +21,30 @@ class MainGameFrame : public wxFrame {
 
   // Client reference
   Client* client;
-
-  // Game parameters (stored but not used yet)
+  
+  // Game parameters
   unsigned int numPlayers;
+  
+  // Board data
+  std::vector<wxPoint> boardSpots;
+  std::map<std::string, std::vector<int>> spotGroups; 
+  std::vector<std::vector<int>> playerMarbles;
+  
+  // Plot a function
+  void OnPaint(wxPaintEvent& event);
+  void DrawBoard(wxDC& dc);
+  void DrawMarbles(wxDC& dc);
+  void InitializeBoardData();
 
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);
   void OnResize(wxSizeEvent& event);
+  void OnCardSelected(int cardIndex);
+  void OnMarbleClicked(wxMouseEvent& event);
 
   // Helper methods
   void UpdateGamestate();
   void UpdatePositions();
-
-  // TODO: Add Brändi Dog game methods here when implementing
-  // void OnMarbleClicked(wxMouseEvent& event);
-  // void OnPositionClicked(wxMouseEvent& event);
-  // void OnCardSelected(int cardIndex);
+  bool isPlayerTurn() const;
+  void warnPlayerTurnOrder();
 };
