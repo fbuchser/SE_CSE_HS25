@@ -6,9 +6,7 @@
 // Constructor definitions
 Game::Game() = default;
 
-Game::Game(int numberOfPlayers) { 
-  initializeGame(numberOfPlayers); 
-}
+Game::Game(int numberOfPlayers) { initializeGame(numberOfPlayers); }
 
 // Game setup
 void Game::initializeGame(int numberOfPlayers) {
@@ -24,8 +22,9 @@ void Game::initializeGame(int numberOfPlayers) {
 
   gameState.currentPlayer = 0;
   gameState.gameStarted = false;
-  
-  std::cout << "Game initialized with " << numberOfPlayers << " players" << std::endl;
+
+  std::cout << "Game initialized with " << numberOfPlayers << " players"
+            << std::endl;
 }
 
 void Game::startGame() {
@@ -35,9 +34,10 @@ void Game::startGame() {
 
   gameState.gameStarted = true;
   gameState.currentPlayer = 0;
-  
-  std::cout << "Game started with " << gameState.players.size() << " players" << std::endl;
-  
+
+  std::cout << "Game started with " << gameState.players.size() << " players"
+            << std::endl;
+
   // TODO: Implement Brändi Dog game start:
   // - Initialize board with marbles in home positions
   // - Shuffle and prepare deck
@@ -53,13 +53,9 @@ std::string Game::getPlayerName(size_t playerIndex) const {
   return gameState.players.at(playerIndex).name;
 }
 
-size_t Game::getPlayerSize() const { 
-  return gameState.players.size(); 
-}
+size_t Game::getPlayerSize() const { return gameState.players.size(); }
 
-size_t Game::getCurrentPlayerIndex() const { 
-  return gameState.currentPlayer; 
-}
+size_t Game::getCurrentPlayerIndex() const { return gameState.currentPlayer; }
 
 bool Game::checkEndConditions() const {
   // TODO: Implement Brändi Dog end conditions:
@@ -77,13 +73,14 @@ std::string Game::whoHasWon() const {
 // Debugging and I/O
 void Game::logGameState() const {
   std::cout << "---- Game State ----\n"
-            << "Game Started: " << (gameState.gameStarted ? "Yes" : "No") << '\n'
+            << "Game Started: " << (gameState.gameStarted ? "Yes" : "No")
+            << '\n'
             << "Current Player: " << (gameState.currentPlayer + 1) << '\n'
             << "Number of Players: " << gameState.players.size() << '\n';
 
   for (size_t i = 0; i < gameState.players.size(); ++i) {
     const auto& player = gameState.players[i];
-    std::cout << "  Player " << (i + 1) << ": " << player.name 
+    std::cout << "  Player " << (i + 1) << ": " << player.name
               << " (Active: " << (player.isActive ? "Yes" : "No") << ")\n";
   }
 
@@ -100,16 +97,18 @@ void Game::deserializeGameState(const std::string& serializedState) {
 
     // Basic validation
     if (!jsonState.contains("players") || !jsonState["players"].is_array()) {
-      throw std::runtime_error("Invalid game state: Missing or malformed 'players'.");
+      throw std::runtime_error(
+          "Invalid game state: Missing or malformed 'players'.");
     }
 
     // Deserialize
     gameState = jsonState.get<GameState>();
-    
+
     std::cout << "Game state deserialized successfully" << std::endl;
   } catch (const nlohmann::json::exception& e) {
     std::cerr << "JSON deserialization error: " << e.what() << std::endl;
-    throw std::runtime_error(std::string("JSON deserialization error: ") + e.what());
+    throw std::runtime_error(std::string("JSON deserialization error: ") +
+                             e.what());
   } catch (const std::runtime_error& e) {
     std::cerr << "Game state validation error: " << e.what() << std::endl;
     throw;

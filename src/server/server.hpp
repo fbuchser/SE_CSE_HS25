@@ -12,7 +12,7 @@
 /**
  * @class Server
  * @brief Handles the game server, including player connections and game logic.
- * 
+ *
  * This is a minimal version that handles connection/lobby infrastructure.
  * Game logic should be implemented according to Brändi Dog SDS.
  */
@@ -66,15 +66,15 @@ class Server {
 
  private:
   std::unordered_map<int, bool>
-      playerReadyStatus_;  ///< Tracks readiness of players
-  int port_;               ///< Port number for the server.
+      playerReadyStatus_;          ///< Tracks readiness of players
+  int port_;                       ///< Port number for the server.
   std::string serverAddress_;      ///< Address of the server.
-  int numberOfPlayers;        ///< Number of human players.
+  int numberOfPlayers;             ///< Number of human players.
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.
   std::unordered_map<int, std::unique_ptr<sockpp::tcp_socket>>
       clients_;                           ///< Connected clients.
   Game game_;                             ///< Game instance.
-  bool running_ = false;                   ///< Flag to control server status
+  bool running_ = false;                  ///< Flag to control server status
   std::vector<std::string> playerNames_;  ///< Names of players
 
   /**

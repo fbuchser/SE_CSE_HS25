@@ -16,8 +16,9 @@ ConnectionFrame::ConnectionFrame(wxWindow* parent)
               wxSize(500, 400)) {
   auto verticalLayout = new wxBoxSizer(wxVERTICAL);
 
-  auto logo = new ImagePanel(this, "../assets/braendi_dog_logo.png", wxBITMAP_TYPE_ANY,
-                             wxDefaultPosition, wxSize(200, 250));
+  auto logo =
+      new ImagePanel(this, "../assets/braendi_dog_logo.png", wxBITMAP_TYPE_ANY,
+                     wxDefaultPosition, wxSize(200, 250));
   verticalLayout->Add(logo, 0, wxALIGN_CENTER | wxTOP | wxLEFT | wxRIGHT, 10);
 
   this->serverAddressField =

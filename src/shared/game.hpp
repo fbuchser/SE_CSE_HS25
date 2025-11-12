@@ -12,7 +12,7 @@
 struct Player {
   std::string name;      ///< Name of the player.
   bool isActive = true;  ///< Whether player is still in the game.
-  
+
   // TODO: Add Brändi Dog specific attributes:
   // - Marble positions
   // - Card hand (as card indices)
@@ -27,7 +27,7 @@ struct GameState {
   std::vector<Player> players;  ///< List of players in the game.
   size_t currentPlayer = 0;     ///< Index of the current player.
   bool gameStarted = false;     ///< Whether the game has started.
-  
+
   // TODO: Add Brändi Dog specific state:
   // - Board state (track, home, finish positions)
   // - Deck
@@ -37,7 +37,7 @@ struct GameState {
 
 /**
  * @brief Minimal Game class - placeholder for Brändi Dog implementation.
- * 
+ *
  * This is a gutted version that provides minimal functionality to keep
  * the server/client infrastructure working while Brändi Dog game logic
  * is implemented according to the SDS.
@@ -130,10 +130,7 @@ class Game {
 // JSON serialization functions
 
 inline void to_json(nlohmann::json& j, const Player& player) {
-  j = nlohmann::json{
-      {"name", player.name},
-      {"isActive", player.isActive}
-  };
+  j = nlohmann::json{{"name", player.name}, {"isActive", player.isActive}};
 }
 
 inline void from_json(const nlohmann::json& j, Player& player) {
@@ -144,11 +141,9 @@ inline void from_json(const nlohmann::json& j, Player& player) {
 }
 
 inline void to_json(nlohmann::json& j, const GameState& gameState) {
-  j = nlohmann::json{
-      {"players", gameState.players},
-      {"currentPlayer", gameState.currentPlayer},
-      {"gameStarted", gameState.gameStarted}
-  };
+  j = nlohmann::json{{"players", gameState.players},
+                     {"currentPlayer", gameState.currentPlayer},
+                     {"gameStarted", gameState.gameStarted}};
 }
 
 inline void from_json(const nlohmann::json& j, GameState& gameState) {

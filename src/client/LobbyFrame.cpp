@@ -103,8 +103,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       unsigned numRealPlayers = std::stoi(startMessage->num_Real_Players);
 
       // Transition to the MainGameFrame
-      auto mainGameFrame = new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client,
-                                             numAIPlayers, numRealPlayers);
+      auto mainGameFrame = new MainGameFrame(
+          L"BRÄNDI DOG Multiplayer Game", client, numAIPlayers, numRealPlayers);
 
       // Get the current position and open the MainGameFrame at the previous
       // location
@@ -137,8 +137,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::DRAW_CARD:
     case MessageType::FOLD:
     case MessageType::GAME_STATE_UPDATE:
-      //std::cerr << "Unexpected message type in lobby: "
-                //<< static_cast<int>(messageType) << std::endl;
+      // std::cerr << "Unexpected message type in lobby: "
+      //<< static_cast<int>(messageType) << std::endl;
       break;
   }
 }

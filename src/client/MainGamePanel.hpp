@@ -16,10 +16,10 @@ class MainGameFrame : public wxFrame {
   wxStaticText* statusText;
   wxStaticText* playerInfoText;
   wxStaticText* placeholderText;
-  
+
   // Client reference
   Client* client;
-  
+
   // Game parameters (stored but not used yet)
   unsigned int numPlayers;
 
@@ -30,7 +30,7 @@ class MainGameFrame : public wxFrame {
   // Helper methods
   void UpdateGamestate();
   void UpdatePositions();
-  
+
   // TODO: Add Brändi Dog game methods here when implementing
   // void OnMarbleClicked(wxMouseEvent& event);
   // void OnPositionClicked(wxMouseEvent& event);

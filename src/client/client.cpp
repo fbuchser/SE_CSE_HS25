@@ -57,7 +57,7 @@ void Client::ServerListener() {
         notifyUpdate("");  // Notify GUI of a potential disconnect
         break;
       }
-      
+
       // Append new data to buffer
       buffer.append(buf, n);
 
@@ -66,7 +66,7 @@ void Client::ServerListener() {
       while ((pos = buffer.find('\n')) != std::string::npos) {
         std::string message = buffer.substr(0, pos);
         buffer.erase(0, pos + 1);  // Remove processed message
-        
+
         if (!message.empty()) {
           nlohmann::json receivedJson = nlohmann::json::parse(message);
           handleServerMessage(receivedJson);

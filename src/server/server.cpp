@@ -83,13 +83,14 @@ bool Server::areAllPlayersReady() const {
 void Server::run() {
   game_ = Game(numberOfComputerPlayers_ + numberOfRealPlayers_);
   game_.startGame();
-  
-  std::cout << "Game started on server (placeholder - no game logic yet)" << std::endl;
+
+  std::cout << "Game started on server (placeholder - no game logic yet)"
+            << std::endl;
   game_.logGameState();
-  
+
   // Send initial game state to all clients
   broadcastGameState();
-  
+
   // TODO: Implement Brändi Dog game loop:
   // - Deal cards to players (send PRIV_CARDS_DEALT)
   // - Wait for player moves (REQ_PLAY_CARD messages)
@@ -98,9 +99,10 @@ void Server::run() {
   // - Broadcast BRDC_GAMESTATE_UPDATE after each move
   // - Check win conditions
   // - Send BRDC_RESULTS when game ends
-  
-  std::cout << "Game loop placeholder - waiting for Brändi Dog implementation" << std::endl;
-  
+
+  std::cout << "Game loop placeholder - waiting for Brändi Dog implementation"
+            << std::endl;
+
   // For now, just keep server running
   while (running_) {
     std::this_thread::sleep_for(std::chrono::seconds(1));
@@ -115,9 +117,10 @@ void Server::broadcastGameState() {
   for (auto& [playerIndex, client] : clients_) {
     try {
       client->write(gameStateMessage.toJson().dump() + "\n");
-      std::cout << "Game state broadcasted to player " << playerIndex << std::endl;
+      std::cout << "Game state broadcasted to player " << playerIndex
+                << std::endl;
     } catch (const std::exception& e) {
-      std::cerr << "Error broadcasting to player " << playerIndex << ": " 
+      std::cerr << "Error broadcasting to player " << playerIndex << ": "
                 << e.what() << std::endl;
     }
   }
@@ -213,7 +216,7 @@ void Server::processPlayerActions(int playerIndex) {
       // - REQ_PLAY_CARD: Validate and execute marble moves
       // - REQ_SKIP_TURN: Handle when player has no valid moves
       // - REQ_DISCONNECT: Handle player leaving
-      
+
     } catch (const std::exception& ex) {
       std::cerr << "Error handling action from player " << playerIndex << ": "
                 << ex.what() << std::endl;
