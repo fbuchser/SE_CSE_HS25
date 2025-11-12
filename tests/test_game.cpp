@@ -124,8 +124,60 @@ TEST(CardTest, JsonSerialization) {
     }
 }
 
+// Test
+TEST(PlayerTest, CreateAndGettersSetters) {
+    size_t playerID = 1;
+    std::string playerName = "TestPlayer";
+    Player testPlayer(playerID, playerName);
+    
+    // Check initial values
+    EXPECT_EQ(testPlayer.getId(), playerID);
+    EXPECT_EQ(testPlayer.getName(), playerName);
+    EXPECT_EQ(testPlayer.getStartField(), 16 * playerID);
+    EXPECT_EQ(testPlayer.getMarbles().size(), 4);
+    EXPECT_TRUE(testPlayer.isActiveInRound());
+    EXPECT_TRUE(testPlayer.getHand().empty());
+    
+    // Set active in round
+    testPlayer.setActiveInRound(false);
+    EXPECT_FALSE(testPlayer.isActiveInRound());
+    
+    // Set hand
+    std::vector<size_t> handCards = {3, 7, 11};
+    testPlayer.setHand(handCards);
+    EXPECT_EQ(testPlayer.getHand().size(), handCards.size());
+    for (size_t i = 0; i < handCards.size(); ++i) {
+        EXPECT_EQ(testPlayer.getHand()[i], handCards[i]);
+    }
+}
 
-
+// Test Player JSON round-trip
+TEST(PlayerTest, JsonSerialization) {
+    size_t playerID = 2;
+    std::string playerName = "JsonPlayer";
+    Player originalPlayer(playerID, playerName);
+    
+    // Set some hand cards
+    std::vector<size_t> handCards = {5, 10, 15};
+    originalPlayer.setHand(handCards);
+    
+    // Serialize to JSON
+    auto json = originalPlayer.toJson();
+    
+    // Deserialize back
+    Player restoredPlayer = Player::fromJson(json);
+    
+    // Check equality
+    EXPECT_EQ(restoredPlayer.getId(), originalPlayer.getId());
+    EXPECT_EQ(restoredPlayer.getName(), originalPlayer.getName());
+    EXPECT_EQ(restoredPlayer.getStartField(), originalPlayer.getStartField());
+    EXPECT_EQ(restoredPlayer.getMarbles().size(), originalPlayer.getMarbles().size());
+    EXPECT_EQ(restoredPlayer.isActiveInRound(), originalPlayer.isActiveInRound());
+    EXPECT_EQ(restoredPlayer.getHand().size(), originalPlayer.getHand().size());
+    for (size_t i = 0; i < restoredPlayer.getHand().size(); ++i) {
+        EXPECT_EQ(restoredPlayer.getHand()[i], originalPlayer.getHand()[i]);
+    }
+}
 
 // // Test Game Initialization
 // TEST(GameTest, Initialization) {

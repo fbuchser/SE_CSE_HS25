@@ -101,4 +101,88 @@ namespace BraendiDog {
     return Card(r, s, rules);
   }
 
+  // Player Methods
+
+  // Player Constructor
+  Player::Player(size_t playerID, const std::string& playerName)
+      : id(playerID), name(playerName), startField(16 * playerID),
+        marbles{ 
+          Marble(Position(BoardLocation::HOME, 0, playerID), playerID),
+          Marble(Position(BoardLocation::HOME, 1, playerID), playerID),
+          Marble(Position(BoardLocation::HOME, 2, playerID), playerID),
+          Marble(Position(BoardLocation::HOME, 3, playerID), playerID)
+        },
+        activeInRound(true),
+        hand(std::vector<size_t>()) {}
+
+  // Get Player ID
+  size_t Player::getId() const {
+    return id;
+  }
+
+  // Get Player Name
+  std::string Player::getName() const {
+    return name;
+  }
+
+  // Get Player Start Field
+  size_t Player::getStartField() const {
+    return startField;
+  }
+
+  // Get Player Marbles
+  std::array<Marble, 4> Player::getMarbles() const {
+    return marbles;
+  }
+
+  // Get Player Hand
+  std::vector<size_t> Player::getHand() const {
+    return hand;
+  }
+
+  // Check if Player is Active in Round
+  bool Player::isActiveInRound() const {
+    return activeInRound;
+  }
+
+  // Set Player Active in Round
+  void Player::setActiveInRound(bool isActive) {
+    activeInRound = isActive;
+  }
+
+  // Set Player Hand
+  void Player::setHand(const std::vector<size_t>& cardIds) {
+    hand = cardIds;
+  }
+
+  // JSON Serialization
+  nlohmann::json Player::toJson() const {
+    nlohmann::json j;
+    j["id"] = id;
+    j["name"] = name;
+    j["startField"] = startField;
+    j["marbles"] = nlohmann::json::array();
+    for (const auto& marble : marbles) {
+      j["marbles"].push_back(marble.toJson());
+    }
+    j["activeInRound"] = activeInRound;
+    j["hand"] = hand;
+    return j;
+  }
+
+  // JSON Deserialization
+  Player Player::fromJson(const nlohmann::json& j) {
+    size_t playerID = j["id"];
+    std::string playerName = j["name"];
+    Player player(playerID, playerName);
+    player.startField = j["startField"];
+    for (size_t i = 0; i < 4; ++i) {
+      player.marbles[i] = Marble::fromJson(j["marbles"][i]);
+    }
+    player.activeInRound = j["activeInRound"];
+    player.hand = j["hand"].get<std::vector<size_t>>();
+    return player;
+  }
+
+
 }

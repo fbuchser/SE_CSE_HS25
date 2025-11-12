@@ -9,7 +9,7 @@
  * @brief Minimal Player representation for Brändi Dog.
  * TODO: Replace with full Brändi Dog player structure from SDS.
  */
-struct Player {
+struct DummyPlayer {
   std::string name;      ///< Name of the player.
   bool isActive = true;  ///< Whether player is still in the game.
 
@@ -24,7 +24,7 @@ struct Player {
  * TODO: Replace with full Brändi Dog game state from SDS.
  */
 struct GameState {
-  std::vector<Player> players;  ///< List of players in the game.
+  std::vector<DummyPlayer> players;  ///< List of players in the game.
   size_t currentPlayer = 0;     ///< Index of the current player.
   bool gameStarted = false;     ///< Whether the game has started.
 
@@ -129,11 +129,14 @@ class Game {
 
 // JSON serialization functions
 
-inline void to_json(nlohmann::json& j, const Player& player) {
-  j = nlohmann::json{{"name", player.name}, {"isActive", player.isActive}};
+inline void to_json(nlohmann::json& j, const DummyPlayer& player) {
+  j = nlohmann::json{
+      {"name", player.name},
+      {"isActive", player.isActive}
+  };
 }
 
-inline void from_json(const nlohmann::json& j, Player& player) {
+inline void from_json(const nlohmann::json& j, DummyPlayer& player) {
   j.at("name").get_to(player.name);
   if (j.contains("isActive")) {
     j.at("isActive").get_to(player.isActive);

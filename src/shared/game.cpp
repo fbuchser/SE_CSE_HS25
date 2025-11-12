@@ -14,7 +14,7 @@ void Game::initializeGame(int numberOfPlayers) {
   gameState.players.reserve(numberOfPlayers);
 
   for (int i = 0; i < numberOfPlayers; ++i) {
-    Player player;
+    DummyPlayer player;
     player.name = "Player " + std::to_string(i + 1);
     player.isActive = true;
     gameState.players.push_back(player);
