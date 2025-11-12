@@ -12,13 +12,13 @@
  * This frame displays the list of players and allows starting the game.
  */
 class LobbyFrame : public wxFrame {
- public:
-  /**
-   * @brief Constructs the lobby frame.
-   * @param parent The parent window for this frame.
-   * @param client The client instance that represents the user.
-   */
-  LobbyFrame(wxWindow* parent, Client* client);
+public:
+    /**
+     * @brief Constructs the lobby frame.
+     * @param parent The parent window for this frame.
+     * @param client The client instance that represents the user.
+     */
+    LobbyFrame(wxWindow *parent, Client *client);
 
  private:
   Client* client;         ///< Client handling network communication.
@@ -26,17 +26,17 @@ class LobbyFrame : public wxFrame {
   ///< instance.
   wxButton* startGameButton;  ///< The button for starting the game.
 
-  /**
-   * @brief The function that is called when the "Ready" button is pressed.
-   * @param event The specific event that triggered the function call.
-   */
-  void OnReadyButtonClicked(wxCommandEvent& event);
+    /**
+     * @brief The function that is called when the "Ready" button is pressed.
+     * @param event The specific event that triggered the function call.
+     */
+    void OnReadyButtonClicked(wxCommandEvent &event);
 
-  /**
-   * @brief The function that is called when the "Start Game" button is pressed.
-   * @param event The specific event that triggered the function call.
-   */
-  void OnStartGameButtonClicked(wxCommandEvent& event);
+    /**
+     * @brief The function that is called when the "Start Game" button is pressed.
+     * @param event The specific event that triggered the function call.
+     */
+    void OnStartGameButtonClicked(wxCommandEvent &event);
 
   // /**
   //  * @brief The function that is called when the "Set AI Player" button is
@@ -45,12 +45,12 @@ class LobbyFrame : public wxFrame {
   //  */
   // void OnSetAIButtonClicked(wxCommandEvent& event);
 
-  /**
-   * @brief Callback function that is triggered when the server sends an update
-   * (like update the player list).
-   * @param event The specific event that triggered the function call.
-   */
-  void OnServerUpdate(wxThreadEvent& event);
+    /**
+     * @brief Callback function that is triggered when the server sends an update
+     * (like update the player list).
+     * @param event The specific event that triggered the function call.
+     */
+    void OnServerUpdate(wxThreadEvent &event);
 };
 
-#endif  // LOBBYFRAME_HPP
+#endif // LOBBYFRAME_HPP
