@@ -5,11 +5,13 @@
 #include <utility>
 #include <nlohmann/json.hpp>
 
-//forward declaration for marble
-class Marble;
+
 
 namespace BraendiDog {
 
+  //forward declaration for marble
+  class Marble;
+  
   /**
    * @brief Card ranks for Brändi Dog.
    * TODO: Modify to include full card deck (i.e. all ranks)

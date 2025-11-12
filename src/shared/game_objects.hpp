@@ -1,8 +1,10 @@
 #pragma once
-#include "game_types.hpp"
+#include "shared/game_types.hpp"
 #include <nlohmann/json.hpp>
 
 #include <cstddef>
+#include <vector>
+#include <utility>
 
 namespace BraendiDog {
 
@@ -28,6 +30,28 @@ namespace BraendiDog {
       nlohmann::json toJson() const;
       static Marble fromJson(const nlohmann::json& j);
   };
-  
-  
-}
+
+  /**
+   * @brief Card objects.
+   */
+  class Card {
+    private:
+      Rank rank;
+      Suit suit;
+      std::vector<std::pair<MoveType, int>> moveRules;
+
+    public:
+      // Constructors and Methods
+      Card(Rank r, Suit s, std::vector<std::pair<MoveType, int>> rules);
+        
+      Rank getRank() const;
+      Suit getSuit() const;
+      const std::vector<std::pair<MoveType, int>>& getMoveRules() const;
+        
+      // JSON serialization
+      nlohmann::json toJson() const;
+      static Card fromJson(const nlohmann::json& j);  
+  };
+
+
+} // namespace BraendiDog

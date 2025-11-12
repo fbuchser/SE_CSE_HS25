@@ -6,7 +6,6 @@
 #include "shared/game_types.hpp"
 #include "shared/game_objects.hpp"
 
-
 using namespace BraendiDog; 
 
 // Test Position creation and equality
@@ -34,6 +33,98 @@ TEST(PositionTest, JsonSerialization) {
     EXPECT_EQ(restored.index, 2);
     EXPECT_EQ(restored.playerID, 1);
 }
+
+// Test Marble creation, all getters and setters
+TEST(MarbleTest, CreateAndPosition) {
+    size_t playerID = 1;
+    Position startPos(BoardLocation::HOME, 0, playerID);
+    Position copyPos(BoardLocation::HOME, 0, playerID);
+    Marble marble(startPos, playerID);
+    
+    // All getters should reflect initial state
+    EXPECT_EQ(marble.getPlayerID(), playerID);
+    EXPECT_TRUE(marble.getPosition().equals(copyPos));
+    EXPECT_TRUE(marble.isInHome());
+    EXPECT_FALSE(marble.isInFinish());
+    
+    // Check moved position
+    Position newPos(BoardLocation::TRACK, 16, playerID);
+    Position copyNewPos(BoardLocation::TRACK, 16, playerID);
+    marble.setPosition(newPos);
+
+    EXPECT_TRUE(marble.getPosition().equals(copyNewPos));
+    EXPECT_FALSE(marble.isInHome());
+    EXPECT_FALSE(marble.isInFinish());
+}
+
+// Test Marble JSON round-trip
+TEST(MarbleTest, JsonSerialization) {
+    size_t playerID = 2;
+    Position pos(BoardLocation::FINISH, 3, playerID);
+    Marble originalMarble(pos, playerID);
+    
+    // Serialize to JSON
+    auto json = originalMarble.toJson();
+    
+    // Deserialize back
+    Marble restoredMarble = Marble::fromJson(json);
+    
+    // Check equality
+    EXPECT_EQ(restoredMarble.getPlayerID(), originalMarble.getPlayerID());
+    EXPECT_TRUE(restoredMarble.getPosition().equals(originalMarble.getPosition()));
+}
+
+// Test Card creation and getters
+TEST(CardTest, CreateAndGetters) {
+    Rank rank = Rank::ACE;
+    Suit suit = Suit::HEARTS;
+    std::vector<std::pair<MoveType, int>> moveRules = {
+        {MoveType::SIMPLE, 1},
+        {MoveType::SIMPLE, 11},
+        {MoveType::START, 0}
+    };
+    
+    Card card(rank, suit, moveRules);
+    
+    EXPECT_EQ(card.getRank(), rank);
+    EXPECT_EQ(card.getSuit(), suit);
+    EXPECT_EQ(card.getMoveRules().size(), moveRules.size());
+    EXPECT_EQ(card.getMoveRules()[0].first, MoveType::SIMPLE);
+    EXPECT_EQ(card.getMoveRules()[0].second, 1);
+    EXPECT_EQ(card.getMoveRules()[1].first, MoveType::SIMPLE);
+    EXPECT_EQ(card.getMoveRules()[1].second, 11);
+    EXPECT_EQ(card.getMoveRules()[2].first, MoveType::START);
+    EXPECT_EQ(card.getMoveRules()[2].second, 0);
+}
+
+// Test Card JSON round-trip
+TEST(CardTest, JsonSerialization) {
+    Rank rank = Rank::KING;
+    Suit suit = Suit::SPADES;
+    std::vector<std::pair<MoveType, int>> moveRules = {
+        {MoveType::SIMPLE, 13},
+        {MoveType::START, 0}
+    };
+    
+    Card originalCard(rank, suit, moveRules);
+    
+    // Serialize to JSON
+    auto json = originalCard.toJson();
+    
+    // Deserialize back
+    Card restoredCard = Card::fromJson(json);
+    
+    // Check equality
+    EXPECT_EQ(restoredCard.getRank(), originalCard.getRank());
+    EXPECT_EQ(restoredCard.getSuit(), originalCard.getSuit());
+    EXPECT_EQ(restoredCard.getMoveRules().size(), originalCard.getMoveRules().size());
+    for (size_t i = 0; i < restoredCard.getMoveRules().size(); ++i) {
+        EXPECT_EQ(restoredCard.getMoveRules()[i].first, originalCard.getMoveRules()[i].first);
+        EXPECT_EQ(restoredCard.getMoveRules()[i].second, originalCard.getMoveRules()[i].second);
+    }
+}
+
+
 
 
 // // Test Game Initialization
