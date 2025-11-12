@@ -10,8 +10,8 @@
 // MainGameFrame
 MainGameFrame::MainGameFrame(const wxString &title, Client *client, const unsigned int numAIPlayers,
                              const unsigned int numRealPlayers) :
-    wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1000, 800)),
-    client(client), numPlayers(numAIPlayers + numRealPlayers) {
+    wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1000, 800)), client(client),
+    numPlayers(numAIPlayers + numRealPlayers) {
 
     // Create main panel with white background
     panel = new wxPanel(this, wxID_ANY);
