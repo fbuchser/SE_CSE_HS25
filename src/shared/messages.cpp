@@ -4,38 +4,71 @@
 
 std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
   try {
-    if (!json.contains("action")) {
+    // Check for both "msgType" (spec) and "action" (legacy) for backward compatibility
+    std::string msgTypeStr;
+    if (json.contains("msgType")) {
+      msgTypeStr = json.at("msgType").get<std::string>();
+    } else if (json.contains("action")) {
+      msgTypeStr = json.at("action").get<std::string>();
+    } else {
       std::cerr << "FATAL ERROR in Message::fromJson(): Message missing "
-                   "'action' field in JSON: "
+                   "'msgType' or 'action' field in JSON: "
                 << json.dump() << std::endl;
       std::abort();
     }
 
-    std::string actionStr = json.at("action").get<std::string>();
-    MessageType messageType = stringToMessageType(actionStr);
+    MessageType messageType = stringToMessageType(msgTypeStr);
 
     switch (messageType) {
-      case MessageType::SET_NAME:
-        return SetNameMessage::fromJson(json);
-      case MessageType::READY:
-        return ReadyMessage::fromJson(json);
-      case MessageType::START_GAME:
-        return StartGameMessage::fromJson(json);
-      case MessageType::PLAY_CARD:
-        return PlayCardMessage::fromJson(json);
-      case MessageType::DRAW_CARD:
-        return DrawCardMessage::fromJson(json);
-      case MessageType::FOLD:
-        return FoldMessage::fromJson(json);
-      case MessageType::PLAYER_LIST_UPDATE:
-        return PlayerListUpdateMessage::fromJson(json);
-      case MessageType::GAME_START_NOTIFICATION:
-        return GameStartNotificationMessage::fromJson(json);
-      case MessageType::GAME_STATE_UPDATE:
-        return GameStateUpdateMessage::fromJson(json);
-      case MessageType::WELCOME:
-        return WelcomeMessage::fromJson(json);
+      // Client-to-Server requests
+      case MessageType::REQ_CONNECT:
+        return Message::fromJsonImpl<ConnectionRequestMessage>(json);
+      case MessageType::REQ_START_GAME:
+        return Message::fromJsonImpl<StartGameRequestMessage>(json);
+      case MessageType::REQ_PLAY_CARD:
+        return Message::fromJsonImpl<PlayCardRequestMessage>(json);
+      case MessageType::REQ_SKIP_TURN:
+        return Message::fromJsonImpl<SkipTurnRequestMessage>(json);
+      case MessageType::REQ_DISCONNECT:
+        return Message::fromJsonImpl<DisconnectRequestMessage>(json);
+
+      // Server-to-Client responses
+      case MessageType::RESP_CONNECT:
+        return Message::fromJsonImpl<ConnectionResponseMessage>(json);
+      case MessageType::RESP_START_GAME:
+        return Message::fromJsonImpl<StartGameResponseMessage>(json);
+      case MessageType::RESP_PLAY_CARD:
+        return Message::fromJsonImpl<PlayCardResponseMessage>(json);
+      case MessageType::RESP_SKIP_TURN:
+        return Message::fromJsonImpl<SkipTurnResponseMessage>(json);
+      case MessageType::RESP_DISCONNECT:
+        return Message::fromJsonImpl<DisconnectResponseMessage>(json);
+
+      // Server broadcast messages
+      case MessageType::BRDC_PLAYER_JOINED:
+        return Message::fromJsonImpl<PlayerJoinedMessage>(json);
+      case MessageType::BRDC_GAME_START:
+        return Message::fromJsonImpl<GameStartMessage>(json);
+      case MessageType::BRDC_GAMESTATE_UPDATE:
+        return Message::fromJsonImpl<GameStateUpdateMessage>(json);
+      case MessageType::BRDC_PLAYER_DISCONNECTED:
+        return Message::fromJsonImpl<PlayerDisconnectedMessage>(json);
+      case MessageType::BRDC_PLAYER_FINISHED:
+        return Message::fromJsonImpl<PlayerFinishedMessage>(json);
+      case MessageType::BRDC_RESULTS:
+        return Message::fromJsonImpl<GameResultsMessage>(json);
+
+      // Server private messages
+      case MessageType::PRIV_CARDS_DEALT:
+        return Message::fromJsonImpl<CardsDealtMessage>(json);
+
+      // Meta messages
+      case MessageType::ERROR:
+        return Message::fromJsonImpl<ErrorMessage>(json);
+      case MessageType::HEARTBEAT:
+        return Message::fromJsonImpl<HeartbeatMessage>(json);
     }
+
     // This should never be reached - all enum values are handled above
     std::cerr
         << "FATAL ERROR: Message::fromJson() switch reached unreachable code! "

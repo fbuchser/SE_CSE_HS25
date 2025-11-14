@@ -2,6 +2,7 @@
 #define MESSAGES_HPP
 
 #include <iostream>
+#include <map>
 #include <memory>
 #include <nlohmann/json.hpp>
 #include <string>
@@ -21,13 +22,12 @@ enum class MessageType {
   RESP_DISCONNECT,
 
   // Server broadcast messages
-  BRDC_PLAYER_LIST_UPDATE,
+  BRDC_PLAYER_JOINED,
   BRDC_GAME_START,
   BRDC_GAMESTATE_UPDATE,
   BRDC_PLAYER_DISCONNECTED,
   BRDC_PLAYER_FINISHED,
   BRDC_RESULTS,
-  BRDC_NEXT_ROUND,
 
   // Server private messages
   PRIV_CARDS_DEALT,
@@ -41,7 +41,7 @@ enum class MessageType {
 
   // Meta
   ERROR,
-  // HEARTBEAT
+  HEARTBEAT,
 };
 
 /**
@@ -62,8 +62,8 @@ inline std::string messageTypeToString(MessageType type) {
     case MessageType::RESP_DISCONNECT:
       return "RESP_DISCONNECT";
 
-    case MessageType::BRDC_PLAYER_LIST_UPDATE:
-      return "BRDC_PLAYER_LIST_UPDATE";
+    case MessageType::BRDC_PLAYER_JOINED:
+      return "BRDC_PLAYER_JOINED";
     case MessageType::BRDC_GAME_START:
       return "BRDC_GAME_START";
     case MessageType::BRDC_GAMESTATE_UPDATE:
@@ -91,7 +91,8 @@ inline std::string messageTypeToString(MessageType type) {
 
     case MessageType::ERROR:
       return "ERROR";
-      // case MessageType::HEARTBEAT: return "HEARTBEAT";
+    case MessageType::HEARTBEAT:
+      return "HEARTBEAT";
   }
   std::cerr << "Unknown MessageType: " << static_cast<int>(type) << std::endl;
   std::abort();
@@ -106,24 +107,24 @@ inline std::string messageTypeToString(MessageType type) {
  */
 inline MessageType stringToMessageType(const std::string& s) {
   if (s == "RESP_CONNECT")
-    return MessageType::RESP_CONNECT;  // server
+    return MessageType::RESP_CONNECT;
   else if (s == "RESP_START_GAME")
-    return MessageType::RESP_START_GAME;  // server
+    return MessageType::RESP_START_GAME;
   else if (s == "RESP_PLAY_CARD")
     return MessageType::RESP_PLAY_CARD;
   else if (s == "RESP_SKIP_TURN")
     return MessageType::RESP_SKIP_TURN;
   else if (s == "RESP_DISCONNECT")
-    return MessageType::RESP_DISCONNECT;  // server
+    return MessageType::RESP_DISCONNECT;
 
-  else if (s == "BRDC_PLAYER_LIST_UPDATE")
-    return MessageType::BRDC_PLAYER_LIST_UPDATE;  // server
+  else if (s == "BRDC_PLAYER_JOINED")
+    return MessageType::BRDC_PLAYER_JOINED;
   else if (s == "BRDC_GAME_START")
-    return MessageType::BRDC_GAME_START;  // server
+    return MessageType::BRDC_GAME_START;
   else if (s == "BRDC_GAMESTATE_UPDATE")
     return MessageType::BRDC_GAMESTATE_UPDATE;
   else if (s == "BRDC_PLAYER_DISCONNECTED")
-    return MessageType::BRDC_PLAYER_DISCONNECTED;  // server
+    return MessageType::BRDC_PLAYER_DISCONNECTED;
   else if (s == "BRDC_PLAYER_FINISHED")
     return MessageType::BRDC_PLAYER_FINISHED;
   else if (s == "BRDC_RESULTS")
@@ -133,22 +134,23 @@ inline MessageType stringToMessageType(const std::string& s) {
     return MessageType::PRIV_CARDS_DEALT;
 
   else if (s == "REQ_CONNECT")
-    return MessageType::REQ_CONNECT;  // server
+    return MessageType::REQ_CONNECT;
   else if (s == "REQ_START_GAME")
-    return MessageType::REQ_START_GAME;  // server
+    return MessageType::REQ_START_GAME;
   else if (s == "REQ_PLAY_CARD")
     return MessageType::REQ_PLAY_CARD;
   else if (s == "REQ_SKIP_TURN")
     return MessageType::REQ_SKIP_TURN;
   else if (s == "REQ_DISCONNECT")
-    return MessageType::REQ_DISCONNECT;  // server
+    return MessageType::REQ_DISCONNECT;
 
   else if (s == "ERROR")
     return MessageType::ERROR;
-  // else if (s == "HEARTBEAT") return MessageType::HEARTBEAT; // server
+  else if (s == "HEARTBEAT")
+    return MessageType::HEARTBEAT;
 
   // Unknown string - crash with informative message
-  std::cerr << "FATAL ERROR in stringToMessageType(): Unknown action string: '"
+  std::cerr << "FATAL ERROR in stringToMessageType(): Unknown msgType string: '"
             << s << "'" << std::endl;
   std::abort();
 }
@@ -215,7 +217,7 @@ class Message {
    * @param messageType The message type to add.
    */
   static void addMessageType(nlohmann::json& json, MessageType messageType) {
-    json["action"] = messageTypeToString(messageType);
+    json["msgType"] = messageTypeToString(messageType);
   }
 };
 
@@ -243,8 +245,11 @@ class Message {
   }
 
 /**
- * @brief Abstract base class for all client-to-server request messages (REQ_*).
- * Adds player identification to the base Message class.
+ * @brief Abstract base class for client-to-server request messages that include
+ * a player ID (REQ_START_GAME, REQ_DISCONNECT).
+ * 
+ * Note: REQ_CONNECT does NOT inherit from this class as it doesn't have a
+ * playerId initially (playerId is assigned by the server).
  */
 class ClientRequest : public Message {
  protected:
@@ -331,7 +336,7 @@ class BroadcastMessage : public Message {
    * @brief Constructs a broadcast message.
    * @param t Message type
    */
-  explicit BroadcastMessage(MessageType t) : msgType_(t) {}
+  BroadcastMessage(MessageType t) : msgType_(t) {}
   BroadcastMessage() = default;
 
   /**
@@ -351,7 +356,7 @@ class BroadcastMessage : public Message {
 class PrivateMessage : public Message {
  protected:
   MessageType msgType_;
-  size_t playerID_;  ///< ID of the recipient player
+  size_t playerId_;  ///< ID of the recipient player
 
  public:
   /**
@@ -359,14 +364,14 @@ class PrivateMessage : public Message {
    * @param t Message type
    * @param id Player ID of the recipient
    */
-  PrivateMessage(MessageType t, size_t id) : msgType_(t), playerID_(id) {}
+  PrivateMessage(MessageType t, size_t id) : msgType_(t), playerId_(id) {}
   PrivateMessage() = default;
 
   /**
    * @brief Gets the player ID of the recipient.
    * @return Player ID
    */
-  size_t getPlayerID() const { return playerID_; }
+  size_t getPlayerId() const { return playerId_; }
 
   /**
    * @brief Gets the message type.
@@ -375,7 +380,7 @@ class PrivateMessage : public Message {
   MessageType getMessageType() const override { return msgType_; }
 
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PrivateMessage, playerID_)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PrivateMessage, playerId_)
 };
 
 /**
@@ -391,7 +396,7 @@ class MetaMessage : public Message {
    * @brief Constructs a meta message.
    * @param t Message type
    */
-  explicit MetaMessage(MessageType t) : msgType_(t) {}
+  MetaMessage(MessageType t) : msgType_(t) {}
   MetaMessage() = default;
 
   /**
@@ -403,19 +408,28 @@ class MetaMessage : public Message {
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
 };
 
+// *** Client-to-Server Request Messages ***
+
 /**
  * @brief Client request to connect to the server.
+ * 
+ * Note: This does NOT inherit from ClientRequest because it doesn't have a
+ * playerId initially - the playerId is assigned by the server in RESP_CONNECT.
  */
-class ConnectionRequestMessage : public ClientRequest {
+class ConnectionRequestMessage : public Message {
  public:
-  std::string name;
+  std::string name;  ///< Player's display name
 
-  ConnectionRequestMessage(size_t id, std::string name)
-      : ClientRequest(MessageType::REQ_CONNECT, id), name(std::move(name)) {}
+  ConnectionRequestMessage(std::string name)
+      : name(std::move(name)) {}
   ConnectionRequestMessage() = default;
 
+  MessageType getMessageType() const override {
+    return MessageType::REQ_CONNECT;
+  }
+
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionRequestMessage, playerId_, name)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionRequestMessage, name)
 };
 
 /**
@@ -426,34 +440,6 @@ class StartGameRequestMessage : public ClientRequest {
   StartGameRequestMessage(size_t id)
       : ClientRequest(MessageType::REQ_START_GAME, id) {}
   StartGameRequestMessage() = default;
-
-  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
-};
-
-/**
- * @brief Client request to play a card.
- */
-class PlayCardRequestMessage : public ClientRequest {
- public:
-  // TODO: implement
-  int cardIdx;
-
-  PlayCardRequestMessage(size_t id, int card)
-      : ClientRequest(MessageType::REQ_PLAY_CARD, id), cardIdx(card) {}
-  PlayCardRequestMessage() = default;
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardRequestMessage, playerId_, cardIdx)
-};
-
-/**
- * @brief Client request to skip a turn.
- */
-class SkipTurnRequestMessage : public ClientRequest {
- public:
-  SkipTurnRequestMessage(size_t id)
-      : ClientRequest(MessageType::REQ_SKIP_TURN, id) {}
-  SkipTurnRequestMessage() = default;
 
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
 };
@@ -470,12 +456,14 @@ class DisconnectRequestMessage : public ClientRequest {
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
 };
 
+// *** Server-to-Client Response Messages ***
+
 /**
  * @brief Server response acknowledging a connection attempt.
  */
 class ConnectionResponseMessage : public ServerResponse {
  public:
-  size_t playerId;
+  size_t playerId;  ///< Assigned player ID (only if success is true)
 
   ConnectionResponseMessage(bool success, std::string err, size_t id)
       : ServerResponse(MessageType::RESP_CONNECT, success, std::move(err)),
@@ -484,7 +472,7 @@ class ConnectionResponseMessage : public ServerResponse {
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionResponseMessage, success_, errorMsg_,
-                                 playerId)
+                                  playerId)
 };
 
 /**
@@ -501,32 +489,6 @@ class StartGameResponseMessage : public ServerResponse {
 };
 
 /**
- * @brief Server response to a card play action.
- */
-class PlayCardResponseMessage : public ServerResponse {
- public:
-  PlayCardResponseMessage(bool success, std::string err, int card)
-      : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)) {}
-  PlayCardResponseMessage() = default;
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
-};
-
-/**
- * @brief Server response to a skip turn request.
- */
-class SkipTurnResponseMessage : public ServerResponse {
- public:
-  SkipTurnResponseMessage(bool success, std::string err = "")
-      : ServerResponse(MessageType::RESP_SKIP_TURN, success, std::move(err)) {}
-  SkipTurnResponseMessage() = default;
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnResponseMessage, success_, errorMsg_)
-};
-
-/**
  * @brief Server response confirming disconnection.
  */
 class DisconnectResponseMessage : public ServerResponse {
@@ -539,20 +501,28 @@ class DisconnectResponseMessage : public ServerResponse {
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectResponseMessage, success_, errorMsg_)
 };
 
-/**
- * @brief Broadcast message updating the player list.
- */
-class PlayerListUpdateMessage : public BroadcastMessage {
- public:
-  std::vector<std::string> playerList;
+// *** Server Broadcast Messages ***
 
-  explicit PlayerListUpdateMessage(std::vector<std::string> names)
-      : BroadcastMessage(MessageType::BRDC_PLAYER_LIST_UPDATE),
-        playerList(std::move(names)) {}
-  PlayerListUpdateMessage() = default;
+/**
+ * @brief Broadcast message updating the player list when a player joins.
+ * 
+ * Note: Uses map<size_t, string> per spec (playerId to username mapping)
+ */
+class PlayerJoinedMessage : public BroadcastMessage {
+ public:
+  std::map<size_t, std::string> players;  ///< Map of playerId to username
+
+  PlayerJoinedMessage(std::map<size_t, std::string> playerMap)
+      : BroadcastMessage(MessageType::BRDC_PLAYER_JOINED),
+        players(std::move(playerMap)) {}
+  PlayerJoinedMessage() = default;
+
+  MessageType getMessageType() const override {
+    return MessageType::BRDC_PLAYER_JOINED;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, playerList)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerJoinedMessage, players)
 };
 
 /**
@@ -560,26 +530,13 @@ class PlayerListUpdateMessage : public BroadcastMessage {
  */
 class GameStartMessage : public BroadcastMessage {
  public:
-  // TODO: the game start message should include the game state
-
   GameStartMessage() : BroadcastMessage(MessageType::BRDC_GAME_START) {}
+
+  MessageType getMessageType() const override {
+    return MessageType::BRDC_GAME_START;
+  }
+
   IMPLEMENT_EMPTY_MESSAGE_TOJSON()
-};
-
-/**
- * @brief Broadcast containing updated game state.
- */
-class GameStateUpdateMessage : public BroadcastMessage {
- public:
-  // TODO: implement according to actual game state
-  ::GameState state;
-
-  explicit GameStateUpdateMessage(const ::GameState& s)
-      : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE), state(s) {}
-  GameStateUpdateMessage() = default;
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStateUpdateMessage, state)
 };
 
 /**
@@ -587,94 +544,174 @@ class GameStateUpdateMessage : public BroadcastMessage {
  */
 class PlayerDisconnectedMessage : public BroadcastMessage {
  public:
-  size_t playerId;
-  ::GameState gameState;  // TODO: implement
+  size_t playerId;  ///< ID of the player who disconnected
 
-  explicit PlayerDisconnectedMessage(size_t id, GameState gameState)
+  PlayerDisconnectedMessage(size_t id)
       : BroadcastMessage(MessageType::BRDC_PLAYER_DISCONNECTED),
-        playerId(id),
-        gameState(std::move(gameState)) {}
+        playerId(id) {}
   PlayerDisconnectedMessage() = default;
 
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerDisconnectedMessage, playerId, gameState)
-};
-
-/**
- * @brief Broadcast notifying that a player has finished.
- */
-class PlayerFinishedMessage : public BroadcastMessage {
- public:
-  size_t playerId;
-  std::string name;
-  size_t finishPosition;
-  size_t elapsedTime;
-
-  explicit PlayerFinishedMessage(size_t id, std::string name,
-                                 size_t finishPosition, size_t elapsedTime)
-      : BroadcastMessage(MessageType::BRDC_PLAYER_FINISHED),
-        playerId(id),
-        name(name),
-        finishPosition(finishPosition),
-        elapsedTime(elapsedTime) {}
-  PlayerFinishedMessage() = default;
+  MessageType getMessageType() const override {
+    return MessageType::BRDC_PLAYER_DISCONNECTED;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerFinishedMessage, playerId, name,
-                                 finishPosition, elapsedTime)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerDisconnectedMessage, playerId)
 };
 
-/**
- * @brief Broadcast with final game results.
- */
-class GameResultsMessage : public BroadcastMessage {
- public:
-  std::vector<int> leaderboard;  // TODO: implement
-
-  explicit GameResultsMessage(std::vector<int> leaderboard)
-      : BroadcastMessage(MessageType::BRDC_RESULTS),
-        leaderboard(std::move(leaderboard)) {}
-  GameResultsMessage() = default;
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameResultsMessage, leaderboard)
-};
-
-/**
- * @brief Private message delivering cards to a specific player.
- */
-class CardsDealtMessage : public PrivateMessage {
- public:
-  std::vector<int> cards;  // TODO: implement "cards" as described in SDS/as
-                           // implemented in the game pacakge
-
-  CardsDealtMessage(size_t id, std::vector<int> cards)
-      : PrivateMessage(MessageType::PRIV_CARDS_DEALT, id),
-        cards(std::move(cards)) {}
-  CardsDealtMessage() = default;
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerID_, cards)
-};
+// *** Meta Messages ***
 
 /**
  * @brief Meta message for error reporting.
  */
 class ErrorMessage : public MetaMessage {
  public:
-  size_t playerId;
-  size_t errorCode;
-  std::string errorMsg;
+  size_t errorCode;  ///< Numeric error code (400, 401, 500, 503)
+  std::string errorMsg;  ///< Human-readable error description
 
-  explicit ErrorMessage(size_t id, size_t code, std::string msg)
+  ErrorMessage(size_t code, std::string msg)
       : MetaMessage(MessageType::ERROR),
-        playerId(id),
         errorCode(code),
         errorMsg(std::move(msg)) {}
   ErrorMessage() = default;
 
+  MessageType getMessageType() const override { return MessageType::ERROR; }
+
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, playerId, errorCode, errorMsg)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, errorCode, errorMsg)
+};
+
+// **TO BE IMPLEMENTED MESSAGES**
+
+/**
+ * @brief Client request to play a card and execute a move.
+ * TODO: Implement according to spec section 4.1.7
+ */
+class PlayCardRequestMessage : public ClientRequest {
+ public:
+  // TODO: Add fields: cardIdx, handIdx, Move structure
+  PlayCardRequestMessage(size_t id) : ClientRequest(MessageType::REQ_PLAY_CARD, id) {}
+  PlayCardRequestMessage() = default;
+  IMPLEMENT_EMPTY_MESSAGE_TOJSON() // TODO: Implement according to spec section 4.1.7
+};
+
+/**
+ * @brief Client request to skip a turn.
+ * TODO: Implement according to spec section 4.1.9
+ */
+class SkipTurnRequestMessage : public ClientRequest {
+ public:
+  SkipTurnRequestMessage(size_t id) : ClientRequest(MessageType::REQ_SKIP_TURN, id) {}
+  SkipTurnRequestMessage() = default;
+  IMPLEMENT_EMPTY_MESSAGE_TOJSON() // TODO: Implement according to spec section 4.1.9
+};
+
+/**
+ * @brief Server response to a card play action.
+ * TODO: Implement according to spec section 4.1.8
+ */
+class PlayCardResponseMessage : public ServerResponse {
+ public:
+  PlayCardResponseMessage(bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)) {}
+  PlayCardResponseMessage() = default;
+  IMPLEMENT_MESSAGE_TOJSON() // TODO: Implement according to spec section 4.1.8
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Server response to a skip turn request.
+ * TODO: Implement according to spec section 4.1.10
+ */
+class SkipTurnResponseMessage : public ServerResponse {
+ public:
+  SkipTurnResponseMessage(bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_SKIP_TURN, success, std::move(err)) {}
+  SkipTurnResponseMessage() = default;
+  IMPLEMENT_MESSAGE_TOJSON() // TODO: Implement according to spec section 4.1.10
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Broadcast containing updated game state.
+ * TODO: Implement according to spec section 4.1.11
+ */
+class GameStateUpdateMessage : public BroadcastMessage {
+ public:
+  // TODO: Add implement GameState & serializablegameState
+  ::GameState gameState;
+  GameStateUpdateMessage() : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE) {}
+  
+  MessageType getMessageType() const override { return MessageType::BRDC_GAMESTATE_UPDATE; }
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStateUpdateMessage, gameState)
+};
+
+/**
+ * @brief Broadcast notifying that a player has finished.
+ * TODO: Implement according to spec section 4.1.13
+ */
+class PlayerFinishedMessage : public BroadcastMessage {
+ public:
+  int placeholder;
+  // TODO: Add fields: playerId, username, finishPosition, elapsedTime
+  PlayerFinishedMessage(int placeholder) : BroadcastMessage(MessageType::BRDC_PLAYER_FINISHED),
+        placeholder(placeholder) {}
+  PlayerFinishedMessage() = default;
+  MessageType getMessageType() const override { return MessageType::BRDC_PLAYER_FINISHED; }
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerFinishedMessage, placeholder)
+};
+
+/**
+ * @brief Broadcast with final game results.
+ * TODO: Implement according to spec section 4.1.17
+ */
+class GameResultsMessage : public BroadcastMessage {
+ public:
+ int placeholder;
+  // TODO: Add fields: leaderboard (vector<LeaderboardEntry>), totalGameTime
+  GameResultsMessage(int placeholder) : BroadcastMessage(MessageType::BRDC_RESULTS),
+        placeholder(placeholder) {}
+  GameResultsMessage() = default;
+  MessageType getMessageType() const override { return MessageType::BRDC_RESULTS; }
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameResultsMessage, placeholder)
+};
+
+/**
+ * @brief Private message delivering cards to a specific player.
+ * TODO: Implement according to spec section 4.1.12
+ */
+class CardsDealtMessage : public PrivateMessage {
+ public:
+  // TODO: Add field: cards (vector<size_t>)
+  std::vector<size_t> cards;
+  
+  CardsDealtMessage(size_t id, std::vector<size_t> cards) : PrivateMessage(MessageType::PRIV_CARDS_DEALT, id),
+        cards(std::move(cards)) {}
+  CardsDealtMessage() = default;
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerId_, cards)
+};
+
+/**
+ * @brief Heartbeat message for connection health monitoring.
+ * TODO: Implement according to spec section 4.1.18
+ */
+class HeartbeatMessage : public MetaMessage {
+ public:
+  size_t playerId;
+  size_t timestamp;
+
+  HeartbeatMessage(size_t id, size_t ts) : MetaMessage(MessageType::HEARTBEAT),
+        playerId(id),
+        timestamp(ts) {}
+  HeartbeatMessage() = default;
+  MessageType getMessageType() const override { return MessageType::HEARTBEAT; }
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(HeartbeatMessage, playerId, timestamp)
 };
 
 #endif  // MESSAGES_HPP
