@@ -211,7 +211,6 @@ void Client::sendReady() {
   sendAction(actionJson);
 }
 
-
 // Sends a "start_game" command to the server to begin the game
 void Client::sendStartGame() {
   StartGameMessage message;
