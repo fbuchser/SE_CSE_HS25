@@ -4,7 +4,8 @@
 
 std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
   try {
-    // Check for both "msgType" (spec) and "action" (legacy) for backward compatibility
+    // Check for both "msgType" (spec) and "action" (legacy) for backward
+    // compatibility
     std::string msgTypeStr;
     if (json.contains("msgType")) {
       msgTypeStr = json.at("msgType").get<std::string>();
