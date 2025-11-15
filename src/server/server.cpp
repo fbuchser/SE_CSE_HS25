@@ -11,7 +11,8 @@
 // ID Assignment order for new connections
 const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 
-// Constructor: Initializes the server with the given address, port, and connection timeout limit
+// Constructor: Initializes the server with the given address, port, and
+// connection timeout limit
 Server::Server(std::string serverAddress, int port, int connectionTimeout)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
@@ -67,7 +68,7 @@ void Server::stop() {
 
 // Main game loop
 void Server::run() {
-  game_ = Game(numPlayers_); // TODO: update after Game package is implemented
+  game_ = Game(numPlayers_);  // TODO: update after Game package is implemented
   game_.startGame();
 
   log("Game started with " + std::to_string(numPlayers_) + " players");
@@ -168,7 +169,8 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   std::string receivedData(buf, n);
   nlohmann::json receivedJson = nlohmann::json::parse(receivedData);
   auto nameMessage = Message::fromJson(receivedJson);
-  auto* setNameMessage = static_cast<ConnectionRequestMessage*>(nameMessage.get());
+  auto* setNameMessage =
+      static_cast<ConnectionRequestMessage*>(nameMessage.get());
   std::string playerName = setNameMessage->name;
   players_[playerId].name = playerName;
 
@@ -218,25 +220,29 @@ void Server::handleNewMessage(int playerId) {
         log("Player " + std::to_string(playerId) + " requested to start game");
 
         if (playerId != 0) {
-          logError("Start Game request denied: Only the first player can request to start game.");
+          logError(
+              "Start Game request denied: Only the first player can request to "
+              "start game.");
         } else if (areAllPlayersReady()) {
           startGame();
         } else {
-           logError("Start Game request denied: Not all players are ready");
+          logError("Start Game request denied: Not all players are ready");
         }
       } else if (messageType == MessageType::REQ_PLAY_CARD) {
-        log("Player " + std::to_string(playerId) + " requested to player a card");
+        log("Player " + std::to_string(playerId) +
+            " requested to player a card");
 
       } else if (messageType == MessageType::REQ_SKIP_TURN) {
-        log("Player " + std::to_string(playerId) + " requested to skip their turn");
-        
+        log("Player " + std::to_string(playerId) +
+            " requested to skip their turn");
+
       } else if (messageType == MessageType::REQ_DISCONNECT) {
         log("Player " + std::to_string(playerId) + " requested to disconnect");
-
       }
 
     } catch (const std::exception& ex) {
-      logError("Error handling action from player " + std::to_string(playerId) + ": " + ex.what());
+      logError("Error handling action from player " + std::to_string(playerId) +
+               ": " + ex.what());
       break;
     }
   }
@@ -329,8 +335,8 @@ void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
     std::string data = message.dump() + "\n";
     p.socket->write(data);
   } catch (const std::exception& e) {
-    logError("Failed to send message to player " + std::to_string(playerId) + ": " +
-        e.what());
+    logError("Failed to send message to player " + std::to_string(playerId) +
+             ": " + e.what());
   }
 }
 
@@ -361,17 +367,14 @@ void Server::log(const std::string& message) const {
 }
 
 void Server::logError(const std::string& message) const {
-  std::cout << "[ERROR] " << message
-                    << std::endl
-                    << std::flush;
+  std::cout << "[ERROR] " << message << std::endl << std::flush;
 
-  std::cerr << "[ERROR] " << message
-                    << std::endl
-                    << std::flush;
+  std::cerr << "[ERROR] " << message << std::endl << std::flush;
 }
 
 // Logs a player's action to the console
-void Server::logPlayerAction(int playerId, const nlohmann::json& actionJson) const {
+void Server::logPlayerAction(int playerId,
+                             const nlohmann::json& actionJson) const {
   std::cout << "[Action] Player " << playerId << ": " << actionJson.dump()
             << std::endl;
 }

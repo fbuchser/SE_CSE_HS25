@@ -76,23 +76,23 @@ class Server {
   struct ClientInfo {
     int id = -1;  ///< ID of the player
     std::unique_ptr<sockpp::tcp_socket>
-        socket;            ///< Connection socket of the client
-    std::string name;      ///< Player name.
-    bool isActive = false;   ///< Whether the player is connected.
-    bool isReady = false;  ///< Whether the player is ready to start.
+        socket;             ///< Connection socket of the client
+    std::string name;       ///< Player name.
+    bool isActive = false;  ///< Whether the player is connected.
+    bool isReady = false;   ///< Whether the player is ready to start.
     std::chrono::steady_clock::time_point
         lastHeartbeat;  ///< Last heartbeat timestamp.
   };
 
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.
-  
-  std::string serverAddress_;      ///< Address of the server.
-  int port_;                       ///< Port number for the server.
+
+  std::string serverAddress_;  ///< Address of the server.
+  int port_;                   ///< Port number for the server.
 
   int numPlayers_ = 0;  ///< Number of players.
   std::array<ClientInfo, 4>
       players_;  ///< Fixed slots for up to 4 players in the game (IDs 0–3).
-      
+
   static const std::vector<int> idAssignmentOrder;
 
   Game game_;            ///< Game instance.
@@ -118,7 +118,7 @@ class Server {
    */
   void broadcastPlayerlist() const;
 
-/**
+  /**
    * @brief Checks the connection status of all clients, and updates any
    * disconnected players.
    */
