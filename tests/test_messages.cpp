@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+
 #include <nlohmann/json.hpp>
 
 #include "shared/messages.hpp"
@@ -278,10 +279,9 @@ TEST_F(MessageTest, ErrorMessage) {
 
 TEST_F(MessageTest, HeartbeatMessage) {
   auto now = std::chrono::steady_clock::now();
-  size_t ts =
-      std::chrono::duration_cast<std::chrono::milliseconds>(
-          now.time_since_epoch())
-          .count();
+  size_t ts = std::chrono::duration_cast<std::chrono::milliseconds>(
+                  now.time_since_epoch())
+                  .count();
   HeartbeatMessage msg = HeartbeatMessage(1, ts);
   nlohmann::json j = msg.toJson();
   EXPECT_EQ(j["msgType"], "HEARTBEAT");

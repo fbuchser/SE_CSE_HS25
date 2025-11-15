@@ -308,7 +308,7 @@ class ClientRequest : public Message {
 class ServerResponse : public Message {
  protected:
   MessageType msgType_;
-  bool success_ = true;          ///< Whether the request was successfully processed
+  bool success_ = true;  ///< Whether the request was successfully processed
   std::string errorMsg_ = "";  ///< Error message if the request failed
 
  public:
@@ -457,8 +457,7 @@ class ConnectionRequestMessage : public Message {
  */
 class ReadyMessage : public ClientRequest {
  public:
-  ReadyMessage(size_t id)
-      : ClientRequest(MessageType::REQ_READY, id) {}
+  ReadyMessage(size_t id) : ClientRequest(MessageType::REQ_READY, id) {}
   ReadyMessage() = default;
 
   MessageType getMessageType() const override { return MessageType::REQ_READY; }
@@ -476,8 +475,9 @@ class StartGameRequestMessage : public ClientRequest {
       : ClientRequest(MessageType::REQ_START_GAME, id) {}
   StartGameRequestMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::REQ_START_GAME; }
-
+  MessageType getMessageType() const override {
+    return MessageType::REQ_START_GAME;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameRequestMessage, playerId_)
@@ -491,8 +491,10 @@ class DisconnectRequestMessage : public ClientRequest {
   DisconnectRequestMessage(size_t id)
       : ClientRequest(MessageType::REQ_DISCONNECT, id) {}
   DisconnectRequestMessage() = default;
-  
-  MessageType getMessageType() const override { return MessageType::REQ_DISCONNECT; }
+
+  MessageType getMessageType() const override {
+    return MessageType::REQ_DISCONNECT;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectRequestMessage, playerId_)
@@ -521,7 +523,9 @@ class ConnectionResponseMessage : public ServerResponse {
         playerId(id) {}
   ConnectionResponseMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::RESP_CONNECT; }
+  MessageType getMessageType() const override {
+    return MessageType::RESP_CONNECT;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionResponseMessage, success_, errorMsg_,
@@ -537,7 +541,9 @@ class StartGameResponseMessage : public ServerResponse {
       : ServerResponse(MessageType::RESP_START_GAME, success, std::move(err)) {}
   StartGameResponseMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::RESP_START_GAME; }
+  MessageType getMessageType() const override {
+    return MessageType::RESP_START_GAME;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameResponseMessage, success_, errorMsg_)
@@ -552,7 +558,9 @@ class DisconnectResponseMessage : public ServerResponse {
       : ServerResponse(MessageType::RESP_DISCONNECT, success, std::move(err)) {}
   DisconnectResponseMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::RESP_DISCONNECT; }
+  MessageType getMessageType() const override {
+    return MessageType::RESP_DISCONNECT;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectResponseMessage, success_, errorMsg_)
@@ -590,7 +598,7 @@ class GameStartMessage : public BroadcastMessage {
   GameStartMessage(int numPlayers)
       : BroadcastMessage(MessageType::BRDC_GAME_START),
         numPlayers(numPlayers) {}
-  
+
   GameStartMessage() = default;
 
   MessageType getMessageType() const override {
@@ -685,7 +693,9 @@ class SkipTurnRequestMessage : public ClientRequest {
       : ClientRequest(MessageType::REQ_SKIP_TURN, id) {}
   SkipTurnRequestMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::REQ_SKIP_TURN; }
+  MessageType getMessageType() const override {
+    return MessageType::REQ_SKIP_TURN;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
                               // section 4.1.9
@@ -702,7 +712,9 @@ class PlayCardResponseMessage : public ServerResponse {
       : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)) {}
   PlayCardResponseMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::RESP_PLAY_CARD; }
+  MessageType getMessageType() const override {
+    return MessageType::RESP_PLAY_CARD;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec section 4.1.8
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
@@ -718,7 +730,9 @@ class SkipTurnResponseMessage : public ServerResponse {
       : ServerResponse(MessageType::RESP_SKIP_TURN, success, std::move(err)) {}
   SkipTurnResponseMessage() = default;
 
-  MessageType getMessageType() const override { return MessageType::RESP_SKIP_TURN; }
+  MessageType getMessageType() const override {
+    return MessageType::RESP_SKIP_TURN;
+  }
 
   IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
                               // section 4.1.10
