@@ -162,13 +162,12 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   }
 
   ++numPlayers_;
-  log("Client assigned to slot/ID " + std::to_string(playerId));
 
   // Send client its ID
   ConnectionResponseMessage welcomeMessage(true, "", playerId);
   messagePlayer(playerId, welcomeMessage.toJson());
 
-  log("Client " + std::to_string(playerId) + " connected!");
+  log("Player " + std::to_string(playerId) + " connected!");
 
   // Get player name from the client
   char buf[1024];
