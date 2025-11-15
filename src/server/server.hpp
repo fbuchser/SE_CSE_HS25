@@ -8,6 +8,7 @@
 #include <unordered_map>
 
 #include "shared/game.hpp"
+#include "shared/messages.hpp"
 
 /**
  * @class Server
@@ -62,7 +63,7 @@ class Server {
    * @brief Marks a player as ready.
    * @param playerId The ID of the player
    */
-  void markPlayerReady(int playerId);
+  void setPlayerReady(int playerId);
 
   /**
    * @brief Checks if all players are ready to start the game.
@@ -72,48 +73,33 @@ class Server {
 
  private:
   /** @brief Player-specific data slot. */
-  struct PlayerSlot {
+  struct ClientInfo {
     int id = -1;  ///< ID of the player
     std::unique_ptr<sockpp::tcp_socket>
         socket;            ///< Connection socket of the client
     std::string name;      ///< Player name.
-    bool active = false;   ///< Whether the player is connected.
+    bool isActive = false;   ///< Whether the player is connected.
     bool isReady = false;  ///< Whether the player is ready to start.
     std::chrono::steady_clock::time_point
         lastHeartbeat;  ///< Last heartbeat timestamp.
   };
 
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.
-  int port_;                       ///< Port number for the server.
+  
   std::string serverAddress_;      ///< Address of the server.
+  int port_;                       ///< Port number for the server.
 
   int numPlayers_ = 0;  ///< Number of players.
-  std::array<PlayerSlot, 4>
+  std::array<ClientInfo, 4>
       players_;  ///< Fixed slots for up to 4 players in the game (IDs 0–3).
+      
+  static const std::vector<int> idAssignmentOrder;
 
   Game game_;            ///< Game instance.
   bool running_ = true;  ///< Flag to control server status
 
   int connectionTimeout_ =
       30;  ///< Seconds until an unresponsive client is considered disconnected.
-
-  /**
-   * @brief Logs general server information or state.
-   */
-  void log(const std::string& message) const;
-
-  /**
-   * @brief Logs a player's action.
-   * @param playerId The ID of the player.
-   * @param actionJson The JSON representation of the action.
-   */
-  void logPlayerAction(int playerId, const nlohmann::json& actionJson);
-
-  /**
-   * @brief Checks the connection status of all clients, and updates any
-   * disconnected players.
-   */
-  void checkConnections();
 
   /**
    * @brief Handles when a new player joins the server.
@@ -123,15 +109,20 @@ class Server {
   int handleNewConnection(sockpp::tcp_socket sock);
 
   /**
-   * @brief Processes actions from a connected player.
-   * @param playerId The ID of the player.
-   */
-  void processPlayerActions(int playerId);
-
-  /**
    * @brief Handles post-connection workflow (broadcasts player list).
    */
-  void handlePostConnection();
+  void onSuccessfulConnection();
+
+  /**
+   * @brief Sends a broadcast of the current player list to all active clients.
+   */
+  void broadcastPlayerlist() const;
+
+/**
+   * @brief Checks the connection status of all clients, and updates any
+   * disconnected players.
+   */
+  void checkConnections();
 
   /**
    * @brief Starts the game when all players are ready.
@@ -139,19 +130,42 @@ class Server {
   void startGame();
 
   /**
-   * @brief Broadcasts the game state to all connected players.
+   * @brief Processes actions from a connected player.
+   * @param playerId The ID of the player.
    */
-  void broadcastGameState();
+  void handleNewMessage(int playerId);
 
   /**
-   * @brief Sends a message to a specific player if active.
+   * @brief Broadcasts the game state to all connected players.
    */
-  void sendMessageToPlayer(int playerId, const nlohmann::json& message);
+  void broadcastGameState() const;
+
+  /**
+   * @brief Sends a message to a specific player.
+   */
+  void messagePlayer(int playerId, const nlohmann::json& message) const;
 
   /**
    * @brief Broadcasts a message to all active players.
    */
-  void broadcastMessage(const nlohmann::json& message);
+  void broadcastMessage(const nlohmann::json& message) const;
+
+  /**
+   * @brief Logs general server information or state.
+   */
+  void log(const std::string& message) const;
+
+  /**
+   * @brief Logs error messages to CERR.
+   */
+  void logError(const std::string& message) const;
+
+  /**
+   * @brief Logs a player's action.
+   * @param playerId The ID of the player.
+   * @param actionJson The JSON representation of the action.
+   */
+  void logPlayerAction(int playerId, const nlohmann::json& actionJson) const;
 };
 
 #endif  // SERVER_HPP
