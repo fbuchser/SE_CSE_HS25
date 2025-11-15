@@ -1,5 +1,4 @@
-#ifndef GAME_HPP
-#define GAME_HPP
+#pragma once
 
 #include <nlohmann/json.hpp>
 #include <string>
@@ -156,5 +155,3 @@ inline void from_json(const nlohmann::json& j, GameState& gameState) {
     j.at("gameStarted").get_to(gameState.gameStarted);
   }
 }
-
-#endif  // GAME_HPP

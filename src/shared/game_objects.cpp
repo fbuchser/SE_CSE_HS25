@@ -7,51 +7,6 @@
 
 namespace BraendiDog {
 
-  // Marble Methods
-
-  // Marble Constructor
-  Marble::Marble(Position pos, size_t pID)
-      : position(pos), playerID(pID) {}
-
-  // Get Marble Position
-  Position Marble::getPosition() const {
-    return position;
-  }
-
-  // Get Marble Player ID
-  size_t Marble::getPlayerID() const {
-    return playerID;
-  }
-
-  // Set Marble Position
-  void Marble::setPosition(Position pos) {
-    position = pos;
-  }
-
-  // isInHome Method
-  bool Marble::isInHome() const {
-    return position.boardLocation == BoardLocation::HOME;
-  } 
-  // isInFinish Method
-  bool Marble::isInFinish() const {
-    return position.boardLocation == BoardLocation::FINISH;
-  }
-
-  // JSON Serialization
-  nlohmann::json Marble::toJson() const {
-    nlohmann::json j;
-    j["position"] = position.toJson();
-    j["playerID"] = playerID;
-    return j;
-  }
-
-  // JSON Deserialization
-  Marble Marble::fromJson(const nlohmann::json& j) {
-    Position pos = Position::fromJson(j["position"]);
-    size_t pID = j["playerID"];
-    return Marble(pos, pID);
-  }
-
   // Card Methods
 
   // Card Constructor
@@ -106,13 +61,14 @@ namespace BraendiDog {
   // Player Constructor
   Player::Player(size_t playerID, const std::string& playerName)
       : id(playerID), name(playerName), startField(16 * playerID),
-        marbles{ 
-          Marble(Position(BoardLocation::HOME, 0, playerID), playerID),
-          Marble(Position(BoardLocation::HOME, 1, playerID), playerID),
-          Marble(Position(BoardLocation::HOME, 2, playerID), playerID),
-          Marble(Position(BoardLocation::HOME, 3, playerID), playerID)
-        },
+        startBlocked(std::nullopt),
         activeInRound(true),
+        marbles{ 
+          Position(BoardLocation::HOME, 0, playerID), 
+          Position(BoardLocation::HOME, 1, playerID), 
+          Position(BoardLocation::HOME, 2, playerID), 
+          Position(BoardLocation::HOME, 3, playerID),
+        },
         hand(std::vector<size_t>()) {}
 
   // Get Player ID
@@ -130,14 +86,13 @@ namespace BraendiDog {
     return startField;
   }
 
-  // Get Player Marbles
-  std::array<Marble, 4> Player::getMarbles() const {
-    return marbles;
+  std::optional<size_t> Player::getStartBlocked() const {
+    return startBlocked;
   }
 
-  // Get Player Hand
-  std::vector<size_t> Player::getHand() const {
-    return hand;
+  // Get Player Start Blocked Status
+  bool Player::isStartBlocked() const {
+    return startBlocked.has_value();
   }
 
   // Check if Player is Active in Round
@@ -145,9 +100,55 @@ namespace BraendiDog {
     return activeInRound;
   }
 
+  // Get Player Marbles
+  const std::array<Position, 4>& Player::getMarbles() const {
+    return marbles;
+  }
+
+  // Get Marble Position by Index
+  const Position& Player::getMarblePosition(size_t marbleIndex) const {
+    if (marbleIndex >= marbles.size()) {
+      throw std::out_of_range("Marble index out of range");
+    }
+    return marbles[marbleIndex];
+  }
+
+  // Get Marble Index by Position
+  std::optional<size_t> Player::getMarbleIndexByPos(const Position& pos) const {
+    for (size_t i = 0; i < marbles.size(); ++i) {
+      if (marbles[i].equals(pos)) {
+        return i;
+      }
+    }
+    return std::nullopt;
+  }
+
+  // Get Player Hand
+  const std::vector<size_t>& Player::getHand() const {
+    return hand;
+  }
+
+  // Set Marble Position by Index
+  void Player::setMarblePosition(size_t marbleIndex, const Position& newPosition) {
+    if (marbleIndex >= marbles.size()) {
+      throw std::out_of_range("Marble index out of range");
+    }
+    marbles[marbleIndex] = newPosition;
+  }
+ 
   // Set Player Active in Round
   void Player::setActiveInRound(bool isActive) {
     activeInRound = isActive;
+  }
+
+  // Set Player Start Blocked Status
+  void Player::setStartBlocked(size_t blocked) {
+    startBlocked = blocked;
+  }
+
+  // Reset Player Start Blocked Status
+  void Player::resetStartBlocked() {
+    startBlocked = std::nullopt;
   }
 
   // Set Player Hand
@@ -155,12 +156,32 @@ namespace BraendiDog {
     hand = cardIds;
   }
 
+  // Pop Card From Hand
+  size_t Player::popCardFromHand(size_t handIndex) {
+    if (handIndex >= hand.size()) {
+      throw std::out_of_range("Hand index out of range");
+    }
+    size_t cardId = hand[handIndex];
+    hand.erase(hand.begin() + handIndex);
+    return cardId;
+  }
+
+  // Check if Player has Finished
+  bool Player::checkFinished() const {
+    for (const auto& marble : marbles) {
+      if (!marble.isInFinish()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   // JSON Serialization
   nlohmann::json Player::toJson() const {
     nlohmann::json j;
     j["id"] = id;
     j["name"] = name;
-    j["startField"] = startField;
+    j["startBlocked"] = startBlocked.has_value() ? nlohmann::json(startBlocked.value()) : nlohmann::json(nullptr);
     j["marbles"] = nlohmann::json::array();
     for (const auto& marble : marbles) {
       j["marbles"].push_back(marble.toJson());
@@ -175,14 +196,14 @@ namespace BraendiDog {
     size_t playerID = j["id"];
     std::string playerName = j["name"];
     Player player(playerID, playerName);
-    player.startField = j["startField"];
+    if (!j["startBlocked"].is_null()) {
+      player.startBlocked = j["startBlocked"].get<size_t>();
+    }
     for (size_t i = 0; i < 4; ++i) {
-      player.marbles[i] = Marble::fromJson(j["marbles"][i]);
+      player.marbles[i] = Position::fromJson(j["marbles"][i]);
     }
     player.activeInRound = j["activeInRound"];
     player.hand = j["hand"].get<std::vector<size_t>>();
     return player;
   }
-
-
 }

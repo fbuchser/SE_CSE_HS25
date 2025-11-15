@@ -131,7 +131,7 @@ if(CLANG_FORMAT)
         format
         COMMAND ${CLANG_FORMAT} -i -style=google
                 ${CMAKE_SOURCE_DIR}/src/*/*.cpp
-                # ${CMAKE_SOURCE_DIR}/tests/*/*.cpp
+                ${CMAKE_SOURCE_DIR}/tests/*/*.cpp
     )
 endif()
 
@@ -178,13 +178,12 @@ target_link_libraries(Server PRIVATE
 )
 
 # Tests
+## Test Game (Logic)
 add_executable(test_game
     tests/test_game.cpp
     src/shared/game.cpp
     src/shared/game_types.cpp
     src/shared/game_objects.cpp
-#     tests/test_messages.cpp
-#     src/shared/messages.cpp
 )
 
 target_include_directories(test_game PRIVATE
@@ -198,32 +197,59 @@ target_link_libraries(test_game PRIVATE
     nlohmann_json::nlohmann_json
 )
 
-# add_executable(test_broken
-#     tests/test_broken.cpp
-#     src/shared/game.cpp
-#     )
+## Test Game Components
+add_executable(test_game_components
+    tests/test_game_components.cpp
+    src/shared/game_types.cpp
+    src/shared/game_objects.cpp
+)
 
-# target_include_directories(test_broken PRIVATE
-#     ${CMAKE_SOURCE_DIR}/src
-#     ${CMAKE_SOURCE_DIR}/tests
-#     ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
-# )
+target_include_directories(test_game_components PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/tests
+    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+)
 
-# target_link_libraries(test_broken PRIVATE
-#     gtest gtest_main
-#     nlohmann_json::nlohmann_json
-# )
+target_link_libraries(test_game_components PRIVATE
+    gtest gtest_main
+    nlohmann_json::nlohmann_json
+)
+
+## Test Messages
+add_executable(test_messages
+    tests/test_messages.cpp
+    src/shared/messages.cpp
+    src/shared/game.cpp
+    src/shared/game_types.cpp
+    src/shared/game_objects.cpp
+)
+
+target_include_directories(test_messages PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/tests
+    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+)
+
+target_link_libraries(test_messages PRIVATE
+    gtest gtest_main
+    nlohmann_json::nlohmann_json
+)
+
 
 # ================================
 
 enable_coverage_for(Client)
 enable_coverage_for(Server)
 enable_coverage_for(test_game)
+enable_coverage_for(test_game_components)
+# enable_coverage_for(test_messages)
 
 # ================================
 # CTest / GoogleTest discovery
 # ================================
 include(GoogleTest)
 gtest_discover_tests(test_game)
+gtest_discover_tests(test_game_components)
+# gtest_discover_tests(test_messages)
 
 enable_testing()

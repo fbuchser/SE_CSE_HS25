@@ -9,9 +9,6 @@
 
 namespace BraendiDog {
 
-  //forward declaration for marble
-  class Marble;
-  
   /**
    * @brief Card ranks for Brändi Dog.
    * TODO: Modify to include full card deck (i.e. all ranks)
@@ -50,7 +47,7 @@ namespace BraendiDog {
     JOKER,
     START
   };
-
+  
   /**
    * @brief Represents the position on the Brändi Dog board. 
    */
@@ -61,10 +58,30 @@ namespace BraendiDog {
     
     // Constructors and Methods
     Position(BoardLocation loc, size_t idx, size_t pID);
+
     bool equals(const Position& other) const;
+    bool isInHome() const;
+    bool isInFinish() const;
+
     nlohmann::json toJson() const;
     static Position fromJson(const nlohmann::json& j);
   };
+
+  /**
+   * @brief Represents a marble identifier for moves.
+   */
+  
+  struct MarbleIdentifier { 
+    size_t playerID;
+    size_t marbleIdx;
+
+    MarbleIdentifier(size_t pID, size_t mIdx);
+
+    // Add these:
+    nlohmann::json toJson() const;
+    static MarbleIdentifier fromJson(const nlohmann::json& j);
+  };
+  
 
   /**
    * @brief Represents one move including the card utilised, where said card lies in the player's hand, and what marbles get moved.  (includes affected marbles in case of swaps or sending home and actively moved marbles)
@@ -72,10 +89,16 @@ namespace BraendiDog {
   struct Move {
     size_t cardID;          // The card used for the move, referenced by it's index in the deck
     size_t handIndex;   // The index of the card in the player's hand
-    std::vector<std::pair<Marble*, Position>> movements; // The marbles being moved by this move and their target positions
+    std::vector<std::pair<MarbleIdentifier, Position>> movements; // The marbles being moved by this move and their target positions
     
     // Constructors and Methods
-    Move(size_t cID, size_t hIndex, std::vector<std::pair<Marble*, Position>> moves);
+    Move(size_t cID, size_t hIndex, std::vector<std::pair<MarbleIdentifier, Position>> moves);
+    
+    // Getters
+    size_t getCardID() const;
+    size_t getHandIndex() const;
+    const std::vector<std::pair<MarbleIdentifier, Position>>& getMovements() const;
+
     nlohmann::json toJson() const;
     static Move fromJson(const nlohmann::json& j);
   };
