@@ -13,7 +13,7 @@ const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 
 // Constructor: Initializes the server with the given address, port, and
 // connection timeout limit
-Server::Server(std::string serverAddress, int port, int connectionTimeout = 30)
+Server::Server(std::string serverAddress, int port, int connectionTimeout)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
       connectionTimeout_(std::chrono::seconds(connectionTimeout)),
@@ -151,6 +151,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   log("Connecting player with ID " + std::to_string(playerId));
 
   ClientInfo& p = players_[playerId];
+  p.id = playerId;
   p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
   p.isActive = true;
   p.isReady = false;
@@ -297,8 +298,8 @@ void Server::setPlayerReady(int playerId) {
 bool Server::areAllPlayersReady() const {
   log("areAllPlayersReady Function called.");
   for (const auto& player : players_) {
-    std::cout << "playerId" << index << std::endl << std::flush;
     if (!player.isReady) {
+      log("Player " + std::to_string(player.id) + " is not ready");
       return false;  // If any player is not ready, return false
     }
   }
