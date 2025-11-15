@@ -54,8 +54,6 @@ inline std::string messageTypeToString(MessageType type) {
   switch (type) {
     case MessageType::RESP_CONNECT:
       return "RESP_CONNECT";
-    case MessageType::REQ_READY:
-      return "REQ_READY";
     case MessageType::RESP_START_GAME:
       return "RESP_START_GAME";
     case MessageType::RESP_PLAY_CARD:
@@ -83,6 +81,8 @@ inline std::string messageTypeToString(MessageType type) {
 
     case MessageType::REQ_CONNECT:
       return "REQ_CONNECT";
+    case MessageType::REQ_READY:
+      return "REQ_READY";
     case MessageType::REQ_START_GAME:
       return "REQ_START_GAME";
     case MessageType::REQ_PLAY_CARD:
@@ -308,8 +308,8 @@ class ClientRequest : public Message {
 class ServerResponse : public Message {
  protected:
   MessageType msgType_;
-  bool success_;          ///< Whether the request was successfully processed
-  std::string errorMsg_;  ///< Error message if the request failed
+  bool success_ = true;          ///< Whether the request was successfully processed
+  std::string errorMsg_ = "";  ///< Error message if the request failed
 
  public:
   /**
@@ -457,6 +457,8 @@ class ConnectionRequestMessage : public Message {
  */
 class ReadyMessage : public ClientRequest {
  public:
+  ReadyMessage(size_t id)
+      : ClientRequest(MessageType::REQ_READY, id) {}
   ReadyMessage() = default;
 
   MessageType getMessageType() const override { return MessageType::REQ_READY; }
@@ -474,6 +476,9 @@ class StartGameRequestMessage : public ClientRequest {
       : ClientRequest(MessageType::REQ_START_GAME, id) {}
   StartGameRequestMessage() = default;
 
+  MessageType getMessageType() const override { return MessageType::REQ_START_GAME; }
+
+
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameRequestMessage, playerId_)
 };
@@ -486,6 +491,8 @@ class DisconnectRequestMessage : public ClientRequest {
   DisconnectRequestMessage(size_t id)
       : ClientRequest(MessageType::REQ_DISCONNECT, id) {}
   DisconnectRequestMessage() = default;
+  
+  MessageType getMessageType() const override { return MessageType::REQ_DISCONNECT; }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectRequestMessage, playerId_)
@@ -514,6 +521,8 @@ class ConnectionResponseMessage : public ServerResponse {
         playerId(id) {}
   ConnectionResponseMessage() = default;
 
+  MessageType getMessageType() const override { return MessageType::RESP_CONNECT; }
+
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(ConnectionResponseMessage, success_, errorMsg_,
                                  playerId)
@@ -528,6 +537,8 @@ class StartGameResponseMessage : public ServerResponse {
       : ServerResponse(MessageType::RESP_START_GAME, success, std::move(err)) {}
   StartGameResponseMessage() = default;
 
+  MessageType getMessageType() const override { return MessageType::RESP_START_GAME; }
+
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameResponseMessage, success_, errorMsg_)
 };
@@ -540,6 +551,8 @@ class DisconnectResponseMessage : public ServerResponse {
   DisconnectResponseMessage(bool success, std::string err = "")
       : ServerResponse(MessageType::RESP_DISCONNECT, success, std::move(err)) {}
   DisconnectResponseMessage() = default;
+
+  MessageType getMessageType() const override { return MessageType::RESP_DISCONNECT; }
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectResponseMessage, success_, errorMsg_)
@@ -577,6 +590,8 @@ class GameStartMessage : public BroadcastMessage {
   GameStartMessage(int numPlayers)
       : BroadcastMessage(MessageType::BRDC_GAME_START),
         numPlayers(numPlayers) {}
+  
+  GameStartMessage() = default;
 
   MessageType getMessageType() const override {
     return MessageType::BRDC_GAME_START;
@@ -626,6 +641,23 @@ class ErrorMessage : public MetaMessage {
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, errorCode, errorMsg)
 };
 
+/**
+ * @brief Heartbeat message for connection health monitoring.
+ * TODO: Implement according to spec section 4.1.18
+ */
+class HeartbeatMessage : public MetaMessage {
+ public:
+  size_t playerId;
+  size_t timestamp;
+
+  HeartbeatMessage(size_t id, size_t ts)
+      : MetaMessage(MessageType::HEARTBEAT), playerId(id), timestamp(ts) {}
+  HeartbeatMessage() = default;
+  MessageType getMessageType() const override { return MessageType::HEARTBEAT; }
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(HeartbeatMessage, playerId, timestamp)
+};
+
 // **TO BE IMPLEMENTED MESSAGES**
 
 /**
@@ -652,6 +684,9 @@ class SkipTurnRequestMessage : public ClientRequest {
   SkipTurnRequestMessage(size_t id)
       : ClientRequest(MessageType::REQ_SKIP_TURN, id) {}
   SkipTurnRequestMessage() = default;
+
+  MessageType getMessageType() const override { return MessageType::REQ_SKIP_TURN; }
+
   IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
                               // section 4.1.9
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnRequestMessage, playerId_)
@@ -666,6 +701,9 @@ class PlayCardResponseMessage : public ServerResponse {
   PlayCardResponseMessage(bool success, std::string err = "")
       : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)) {}
   PlayCardResponseMessage() = default;
+
+  MessageType getMessageType() const override { return MessageType::RESP_PLAY_CARD; }
+
   IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec section 4.1.8
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
 };
@@ -679,6 +717,9 @@ class SkipTurnResponseMessage : public ServerResponse {
   SkipTurnResponseMessage(bool success, std::string err = "")
       : ServerResponse(MessageType::RESP_SKIP_TURN, success, std::move(err)) {}
   SkipTurnResponseMessage() = default;
+
+  MessageType getMessageType() const override { return MessageType::RESP_SKIP_TURN; }
+
   IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
                               // section 4.1.10
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnResponseMessage, success_, errorMsg_)
@@ -755,23 +796,6 @@ class CardsDealtMessage : public PrivateMessage {
   CardsDealtMessage() = default;
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerId_, cards)
-};
-
-/**
- * @brief Heartbeat message for connection health monitoring.
- * TODO: Implement according to spec section 4.1.18
- */
-class HeartbeatMessage : public MetaMessage {
- public:
-  size_t playerId;
-  size_t timestamp;
-
-  HeartbeatMessage(size_t id, size_t ts)
-      : MetaMessage(MessageType::HEARTBEAT), playerId(id), timestamp(ts) {}
-  HeartbeatMessage() = default;
-  MessageType getMessageType() const override { return MessageType::HEARTBEAT; }
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(HeartbeatMessage, playerId, timestamp)
 };
 
 #endif  // MESSAGES_HPP
