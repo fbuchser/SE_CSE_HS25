@@ -43,12 +43,6 @@ class Server {
   void stop();
 
   /**
-   * @brief Waits for human players to connect.
-   * @throws std::runtime_error if connection issues occur.
-   */
-  void waitForPlayers();
-
-  /**
    * @brief Runs the game loop
    */
   void run();
@@ -98,8 +92,15 @@ class Server {
   Game game_;            ///< Game instance.
   bool running_ = true;  ///< Flag to control server status
 
-  int connectionTimeout_ =
-      30;  ///< Seconds until an unresponsive client is considered disconnected.
+  std::chrono::seconds
+      connectionTimeout_;  ///< Seconds until an unresponsive client is
+                           ///< considered disconnected.
+
+  /**
+   * @brief Waits for human players to connect.
+   * @throws std::runtime_error if connection issues occur.
+   */
+  void waitForPlayers();
 
   /**
    * @brief Handles when a new player joins the server.
@@ -116,7 +117,7 @@ class Server {
   /**
    * @brief Sends a broadcast of the current player list to all active clients.
    */
-  void broadcastPlayerlist() const;
+  void broadcastPlayerList() const;
 
   /**
    * @brief Checks the connection status of all clients, and updates any

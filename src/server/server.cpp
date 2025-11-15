@@ -13,10 +13,10 @@ const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 
 // Constructor: Initializes the server with the given address, port, and
 // connection timeout limit
-Server::Server(std::string serverAddress, int port, int connectionTimeout)
+Server::Server(std::string serverAddress, int port, int connectionTimeout = 30)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
-      connectionTimeout_(connectionTimeout),
+      connectionTimeout_(std::chrono::seconds(connectionTimeout)),
       acceptor_() {
   if (!acceptor_.open(sockpp::inet_address(port_))) {
     throw std::runtime_error("Error creating the server: " +
@@ -77,14 +77,25 @@ void Server::run() {
   // Send initial game state to all clients
   broadcastGameState();
 
-  std::cout << "Game loop placeholder - waiting for Brändi Dog implementation"
-            << std::endl;
+  // TODO: Deal cards and send each player a CardsDealtMessage.
 
   // For now, just keep server running
   while (running_) {
+    // Heartbeat and connection checking
+    // If a player disconnects, broadcast PlayerDisconnectedMessage.
     checkConnections();
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
+
+    // TODO: Wait for a valid move or skip request from the current player
+    // thread. Validate the move If valid → update state and broadcast a new
+    // GameStateUpdateMessage. If invalid → respond with
+    // PlayCardResponseMessage(success=false, err="Invalid move").
+
+    // Detect if a player has finished → send PlayerFinishedMessage.
+    // If game over → broadcast GameResultsMessage.
   }
+
+  // TODO: Clean up
 }
 
 int Server::getNumPlayers() const { return numPlayers_; }
@@ -113,7 +124,7 @@ void Server::waitForPlayers() {
     // Handle post-connection workflow (e.g., broadcast updates, check
     // readiness)
     // onSuccessfulConnection();
-    broadcastPlayerlist();
+    broadcastPlayerList();
   }
 }
 
@@ -180,7 +191,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   return playerId;
 }
 
-void Server::broadcastPlayerlist() const {
+void Server::broadcastPlayerList() const {
   std::vector<PlayerInfo> playersInfo;
 
   for (const auto& p : players_) {
@@ -212,9 +223,12 @@ void Server::handleNewMessage(int playerId) {
       auto parsedMessage = Message::fromJson(messageJson);
       MessageType messageType = parsedMessage->getMessageType();
 
+      log("Parsed message from player " + std::to_string(playerId) + ":\n " +
+          parsedMessage->toString());
+
       if (messageType == MessageType::REQ_READY) {
         setPlayerReady((playerId));
-        broadcastPlayerlist();
+        broadcastPlayerList();
 
       } else if (messageType == MessageType::REQ_START_GAME) {
         log("Player " + std::to_string(playerId) + " requested to start game");
@@ -249,7 +263,7 @@ void Server::handleNewMessage(int playerId) {
 }
 
 void Server::onSuccessfulConnection() {
-  broadcastPlayerlist();
+  broadcastPlayerList();
   // // Build and broadcast updated player list.
   // std::vector<PlayerInfo> playersInfo;
 
@@ -302,7 +316,7 @@ void Server::checkConnections() {
 
     if (player.lastHeartbeat.time_since_epoch().count() == 0) continue;
 
-    if (now - player.lastHeartbeat > std::chrono::seconds(connectionTimeout_)) {
+    if (now - player.lastHeartbeat > connectionTimeout_) {
       log("Player " + std::to_string(player.id) + " timed out.");
       player.socket->shutdown();
       player.socket->close();
@@ -314,7 +328,7 @@ void Server::checkConnections() {
       }
       // onSuccessfulConnection();
 
-      broadcastPlayerlist();
+      broadcastPlayerList();
     }
   }
 }
@@ -334,6 +348,8 @@ void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
   try {
     std::string data = message.dump() + "\n";
     p.socket->write(data);
+
+    log("Sending message to " + std::to_string(playerId) + ": " + data);
   } catch (const std::exception& e) {
     logError("Failed to send message to player " + std::to_string(playerId) +
              ": " + e.what());
