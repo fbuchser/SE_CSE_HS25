@@ -171,7 +171,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   auto nameMessage = Message::fromJson(receivedJson);
   auto* setNameMessage =
       static_cast<ConnectionRequestMessage*>(nameMessage.get());
-  std::string playerName = setNameMessage->name;
+  const std::string playerName = setNameMessage->name;
   players_[playerId].name = playerName;
 
   log("Player " + std::to_string(playerId) +

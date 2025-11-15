@@ -423,10 +423,9 @@ class MetaMessage : public Message {
  * playerId initially - the playerId is assigned by the server in RESP_CONNECT.
  */
 class ConnectionRequestMessage : public Message {
- private:
+ public:
   std::string name;  ///< Player's display name
 
- public:
   ConnectionRequestMessage(std::string name) : name(std::move(name)) {}
   ConnectionRequestMessage() = default;
 
@@ -493,10 +492,8 @@ struct PlayerInfo {
  * @brief Server response acknowledging a connection attempt.
  */
 class ConnectionResponseMessage : public ServerResponse {
- private:
-  size_t playerId;  ///< Assigned player ID (only if success is true)
-
  public:
+  size_t playerId;  ///< Assigned player ID (only if success is true)
   ConnectionResponseMessage(bool success, std::string err, size_t id)
       : ServerResponse(MessageType::RESP_CONNECT, success, std::move(err)),
         playerId(id) {}
@@ -541,10 +538,8 @@ class DisconnectResponseMessage : public ServerResponse {
  * Note: Uses map<size_t, string> per spec (playerId to username mapping)
  */
 class PlayerJoinedMessage : public BroadcastMessage {
- private:
-  std::vector<PlayerInfo> playersList;  ///< Map of playerId to username
-
  public:
+  std::vector<PlayerInfo> playersList;  ///< Map of playerId to username
   PlayerJoinedMessage(std::vector<PlayerInfo> playersInfo)
       : BroadcastMessage(MessageType::BRDC_PLAYER_JOINED),
         playersList(std::move(playersInfo)) {}
@@ -562,10 +557,8 @@ class PlayerJoinedMessage : public BroadcastMessage {
  * @brief Broadcast announcing game start.
  */
 class GameStartMessage : public BroadcastMessage {
- private:
-  size_t numPlayers;
-
  public:
+  size_t numPlayers;
   GameStartMessage(int numPlayers)
       : BroadcastMessage(MessageType::BRDC_GAME_START),
         numPlayers(numPlayers) {}
@@ -582,10 +575,8 @@ class GameStartMessage : public BroadcastMessage {
  * @brief Broadcast notifying that a player disconnected.
  */
 class PlayerDisconnectedMessage : public BroadcastMessage {
- private:
-  size_t playerId;  ///< ID of the player who disconnected
-
  public:
+  size_t playerId;  ///< ID of the player who disconnected
   PlayerDisconnectedMessage(size_t id)
       : BroadcastMessage(MessageType::BRDC_PLAYER_DISCONNECTED), playerId(id) {}
   PlayerDisconnectedMessage() = default;
@@ -756,17 +747,16 @@ class CardsDealtMessage : public PrivateMessage {
  * TODO: Implement according to spec section 4.1.18
  */
 class HeartbeatMessage : public MetaMessage {
- private:
-  size_t playerId_;
-  size_t timestamp_;
-
  public:
+  size_t playerId;
+  size_t timestamp;
+
   HeartbeatMessage(size_t id, size_t ts)
-      : MetaMessage(MessageType::HEARTBEAT), playerId_(id), timestamp_(ts) {}
+      : MetaMessage(MessageType::HEARTBEAT), playerId(id), timestamp(ts) {}
   HeartbeatMessage() = default;
   MessageType getMessageType() const override { return MessageType::HEARTBEAT; }
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(HeartbeatMessage, playerId_, timestamp_)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(HeartbeatMessage, playerId, timestamp)
 };
 
 #endif  // MESSAGES_HPP

@@ -24,6 +24,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
       // Client-to-Server requests
       case MessageType::REQ_CONNECT:
         return Message::fromJsonImpl<ConnectionRequestMessage>(json);
+      case MessageType::REQ_READY:
+        return Message::fromJsonImpl<ReadyMessage>(json);
       case MessageType::REQ_START_GAME:
         return Message::fromJsonImpl<StartGameRequestMessage>(json);
       case MessageType::REQ_PLAY_CARD:
