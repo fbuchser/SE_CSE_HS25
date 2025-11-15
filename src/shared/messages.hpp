@@ -215,6 +215,21 @@ class Message {
     }
   }
 
+  /**
+   * @brief Returns a readable string version of the message.
+   * @param indent Number of spaces to indent.
+   * @return A formatted JSON string of the message.
+   */
+  std::string toString(int indent = 2) const {
+    try {
+      return toJson().dump(indent);
+    } catch (const std::exception& e) {
+      std::cerr << "Error serializing message to string: " << e.what()
+                << std::endl;
+      return "{}";
+    }
+  }
+
  protected:
   /**
    * @brief Helper to add the message type to JSON.
