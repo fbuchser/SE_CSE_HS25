@@ -65,7 +65,7 @@ MainGameFrame::MainGameFrame(const wxString &title, Client *client,
 
 void MainGameFrame::InitializeBoardData() {
   std::vector<wxPoint> points = {
-      
+
       // anti-clockwise
       wxPoint(179, 749), wxPoint(212, 716),
       wxPoint(245, 683), wxPoint(278, 650),  // 0,1,2,3
