@@ -69,7 +69,7 @@ class Server {
       playerReadyStatus_;          ///< Tracks readiness of players
   int port_;                       ///< Port number for the server.
   std::string serverAddress_;      ///< Address of the server.
-  int numberOfPlayers;             ///< Number of human players.
+  int numberOfPlayers_;             ///< Number of human players.
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.
   std::unordered_map<int, std::unique_ptr<sockpp::tcp_socket>>
       clients_;                           ///< Connected clients.

@@ -84,12 +84,6 @@ class Client {
   void sendReady();
 
   /**
-   * @brief Sends the number of AI players to play in the game.
-   * @param count The number of AI players to set.
-   */
-  void sendSetAIPlayer(unsigned int count);
-
-  /**
    * @brief Sends the start signal to the server once all players are ready.
    */
   void sendStartGame();

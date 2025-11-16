@@ -1,8 +1,8 @@
 #include "ConnectionFrame.hpp"
 
-wxIMPLEMENT_APP(LamaGame);
+wxIMPLEMENT_APP(BraendiDogGame);
 
-bool LamaGame::OnInit() {
+bool BraendiDogGame::OnInit() {
   wxInitAllImageHandlers();
 
   // Create the connection frame

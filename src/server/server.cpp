@@ -11,8 +11,7 @@
 Server::Server(std::string serverAddress, int port)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
-      numberOfComputerPlayers_(0),
-      numberOfRealPlayers_(0),
+      numberOfPlayers_(0),
       acceptor_(sockpp::inet_address(serverAddress_, port_)) {
   if (!acceptor_) {
     throw std::runtime_error("Error creating the server: " +
@@ -81,7 +80,7 @@ bool Server::areAllPlayersReady() const {
 
 // Main game loop: Minimal placeholder version
 void Server::run() {
-  game_ = Game(numberOfComputerPlayers_ + numberOfRealPlayers_);
+  game_ = Game(numberOfPlayers_);
   game_.startGame();
 
   std::cout << "Game started on server (placeholder - no game logic yet)"
@@ -160,9 +159,9 @@ int Server::handleNewConnection(sockpp::tcp_socket sock, int& playerCounter) {
 
   playerNames_.push_back(playerName);       // Store the player's name
   playerReadyStatus_[playerIndex] = false;  // Set as not ready initially
-  numberOfRealPlayers_++;                   // Increment real player count
+  numberOfPlayers_++;                   // Increment real player count
 
-  std::cout << "Current number of real players: " << numberOfRealPlayers_
+  std::cout << "Current number of real players: " << numberOfPlayers_
             << std::endl;
   return playerIndex;
 }
@@ -242,8 +241,7 @@ void Server::handlePostConnection(int playerIndex) {
 }
 
 void Server::startGame() {
-  GameStartNotificationMessage startGameMessage(numberOfComputerPlayers_,
-                                                numberOfRealPlayers_);
+  GameStartNotificationMessage startGameMessage(numberOfPlayers_);
   for (const auto& [playerIndex, client] : clients_) {
     client->write(startGameMessage.toJson().dump() + "\n");
   }

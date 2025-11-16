@@ -350,10 +350,10 @@ class PlayerListUpdateMessage : public Message {
  */
 class GameStartNotificationMessage : public Message {
  public:
-  std::string num_Real_Players;
+  std::string num_Players;
 
-  GameStartNotificationMessage(unsigned int aiPlayers, unsigned int realPlayers)
-      : num_Real_Players(std::to_string(realPlayers)) {}
+  GameStartNotificationMessage(unsigned int players)
+      : num_Players(std::to_string(players)) {}
   GameStartNotificationMessage() = default;
 
   MessageType getMessageType() const override {
@@ -366,7 +366,7 @@ class GameStartNotificationMessage : public Message {
     return fromJsonImpl<GameStartNotificationMessage>(json);
   }
 
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, num_Real_Players)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameStartNotificationMessage, num_Players)
 };
 
 /**
