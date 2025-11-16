@@ -159,7 +159,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock, int& playerCounter) {
 
   playerNames_.push_back(playerName);       // Store the player's name
   playerReadyStatus_[playerIndex] = false;  // Set as not ready initially
-  numberOfPlayers_++;                   // Increment real player count
+  numberOfPlayers_++;                       // Increment real player count
 
   std::cout << "Current number of real players: " << numberOfPlayers_
             << std::endl;

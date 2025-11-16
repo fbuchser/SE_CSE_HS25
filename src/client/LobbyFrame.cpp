@@ -85,8 +85,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       unsigned numPlayers = std::stoi(startMessage->num_Players);
 
       // Transition to the MainGameFrame
-      auto mainGameFrame = new MainGameFrame(
-          L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
+      auto mainGameFrame =
+          new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
 
       // Get the current position and open the MainGameFrame at the previous
       // location
