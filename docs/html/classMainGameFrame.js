@@ -1,0 +1,25 @@
+var classMainGameFrame =
+[
+    [ "MainGameFrame", "classMainGameFrame.html#a5f6e555585c1cc84222b7e21da400b3a", null ],
+    [ "DrawBoard", "classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8", null ],
+    [ "DrawMarbles", "classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8", null ],
+    [ "InitializeBoardData", "classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db", null ],
+    [ "isPlayerTurn", "classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29", null ],
+    [ "OnCardSelected", "classMainGameFrame.html#aa8464e8cabc1bd720994a2a369b432db", null ],
+    [ "OnMarbleClicked", "classMainGameFrame.html#a95cd958f4ef05d7e82d4807e9dfb107e", null ],
+    [ "OnPaint", "classMainGameFrame.html#aabb14c00b1e05702e3f378bf56d17684", null ],
+    [ "OnResize", "classMainGameFrame.html#ac3defa9f86941b4e9a420e48b86fcda1", null ],
+    [ "OnServerUpdate", "classMainGameFrame.html#aa8ed462cd0e9589b20f7815306b5dcd9", null ],
+    [ "UpdateGamestate", "classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0", null ],
+    [ "UpdatePositions", "classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a", null ],
+    [ "warnPlayerTurnOrder", "classMainGameFrame.html#aa1a41bbc0fd6986e766b34c1573d8df3", null ],
+    [ "boardSpots", "classMainGameFrame.html#abe25b26045fe34ad08733b8b0279fe48", null ],
+    [ "client", "classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f", null ],
+    [ "numPlayers", "classMainGameFrame.html#a65e114ed0debca265ed01ad128e2054d", null ],
+    [ "panel", "classMainGameFrame.html#af00e7ece8d92c30e52338c5377e8b5b3", null ],
+    [ "placeholderText", "classMainGameFrame.html#aa22a5fb3aed9c51c5441547253aa1652", null ],
+    [ "playerInfoText", "classMainGameFrame.html#a18a5a1e45bec2b6b8ad3947dd04b657a", null ],
+    [ "playerMarbles", "classMainGameFrame.html#a881bf6eb63cc145a8263d2f40f75ca7e", null ],
+    [ "spotGroups", "classMainGameFrame.html#a8175ccdf3188eb959fe4c91218ced4d0", null ],
+    [ "statusText", "classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac", null ]
+];

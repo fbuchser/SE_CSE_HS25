@@ -1,0 +1,5 @@
+<map id="ConnectionFrame" name="ConnectionFrame">
+<area shape="rect" id="Node000001" title="Frame for connecting to the game server. This frame allows the user to enter the server address and p..." alt="" coords="5,79,141,104"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="32,5,115,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,44,76,79,71,79,71,44"/>
+</map>

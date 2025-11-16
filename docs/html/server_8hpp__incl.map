@@ -1,0 +1,18 @@
+<map id="src/server/server.hpp" name="src/server/server.hpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="308,5,467,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,172,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="340,33,151,78,150,73,339,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="196,79,349,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="370,33,304,74,302,69,368,28"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="378,152,525,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="392,31,401,64,415,103,437,139,432,142,410,105,396,65,387,32"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="425,79,549,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="405,29,461,68,458,73,402,33"/>
+<area shape="rect" id="Node000006" href="$game_8hpp.html" title=" " alt="" coords="573,79,708,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="429,28,587,72,586,77,427,33"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="611,107,496,149,494,144,609,102"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="569,152,627,177"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="636,106,614,142,610,139,631,103"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="652,152,715,177"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="650,103,672,139,667,142,645,106"/>
+</map>

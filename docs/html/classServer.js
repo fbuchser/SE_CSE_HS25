@@ -1,0 +1,28 @@
+var classServer =
+[
+    [ "Server", "classServer.html#a6569ac93b37df5abe11de17d3b66cad8", null ],
+    [ "~Server", "classServer.html#a4b3aa2579cb1c8cd1d069582c14d0fa6", null ],
+    [ "areAllPlayersReady", "classServer.html#a1b4cc9a975377c0b50653883ae7282f2", null ],
+    [ "broadcastGameState", "classServer.html#a46a1814b08385bbcf4a289bf52bd686a", null ],
+    [ "handleNewConnection", "classServer.html#a6ffc9fe9c5b30a6d90936a999938c6c1", null ],
+    [ "handlePostConnection", "classServer.html#a8e4f2d241070e3b0cdecae3a8b9eeb14", null ],
+    [ "logPlayerAction", "classServer.html#a62d274f3d4b6b43afc57d6da040eb623", null ],
+    [ "markPlayerReady", "classServer.html#a7b5afa76e5435d4561598bda90f7d853", null ],
+    [ "processPlayerActions", "classServer.html#a36d29144bbee3d9f9ffef18091057f5d", null ],
+    [ "run", "classServer.html#abb27d30b40a94326e3fd629d3b30b7d5", null ],
+    [ "setNumberOfAIPlayers", "classServer.html#a7d0d0f3deca8c34c988a42d7346f07b6", null ],
+    [ "start", "classServer.html#a7eac07d2582fa01c2671362efa955b31", null ],
+    [ "startGame", "classServer.html#aa1574f3bedbb825909ce77fe986c87a8", null ],
+    [ "stop", "classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4", null ],
+    [ "waitForPlayers", "classServer.html#a51e70a4e47fd22661b0cda716d617de7", null ],
+    [ "acceptor_", "classServer.html#abceb98d2ad2920fe6a91b198c492c0a1", null ],
+    [ "clients_", "classServer.html#a1fdf719128ff0e0b847f65809146961d", null ],
+    [ "game_", "classServer.html#a147cdc012f0b1befe724a70a52bc7478", null ],
+    [ "numberOfComputerPlayers_", "classServer.html#a54865f95e524900f3d8782beabfaa3db", null ],
+    [ "numberOfRealPlayers_", "classServer.html#a936dde808087a5137994a8a17ac3a4ba", null ],
+    [ "playerNames_", "classServer.html#a89a044595ab54850cfbbfe2675c9650b", null ],
+    [ "playerReadyStatus_", "classServer.html#a211219c461f543d37f801892f49502f4", null ],
+    [ "port_", "classServer.html#afae16357ea27fbd44c37e63cc9481c13", null ],
+    [ "running_", "classServer.html#a47ffa90071b4fd66156ca624c628f3c1", null ],
+    [ "serverAddress_", "classServer.html#a0e3a55e91c596e3574af291f26debf9e", null ]
+];
