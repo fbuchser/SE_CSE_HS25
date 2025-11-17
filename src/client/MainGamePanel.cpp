@@ -2,6 +2,7 @@
 
 #include <wx/event.h>
 
+#include <cmath>
 #include <iostream>
 #include <set>
 
@@ -17,7 +18,13 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
   // Create main panel with white background
   panel = new wxPanel(this, wxID_ANY);
   panel->SetBackgroundColour(*wxWHITE);
-  
+
+  // Load player icons
+  yellowUserBitmap = wxBitmap("../assets/yellow_user.png", wxBITMAP_TYPE_PNG);
+  redUserBitmap = wxBitmap("../assets/red_user.png", wxBITMAP_TYPE_PNG);
+  blueUserBitmap = wxBitmap("../assets/blue_user.png", wxBITMAP_TYPE_PNG);
+  greenUserBitmap = wxBitmap("../assets/green_user.png", wxBITMAP_TYPE_PNG);
+
   InitializeBoardData();
   
   // 
@@ -32,7 +39,7 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
   statusText->SetFont(wxFont(12, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
                              wxFONTWEIGHT_NORMAL));
 
-  //
+  // Initialize player marbles
   playerMarbles.resize(numPlayers);
   for (unsigned int i = 0; i < numPlayers; i++) {
     playerMarbles[i].resize(4, -1);
@@ -54,6 +61,25 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
   placeholderText->SetFont(
       wxFont(18, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
 
+  // Initialize player name labels (only for existing players)
+  for (int i = 0; i < (int)numPlayers && i < 4; i++) {
+    std::string name = getPlayerDisplayName(i);
+    wxString playerName = wxString::FromUTF8(name.c_str());
+
+    if (i == client->getPlayerIndex()) {
+      playerName += " (You)";
+    }
+
+    playerNameLabels[i] =
+        new wxStaticText(panel, wxID_ANY, playerName, wxDefaultPosition);
+    playerNameLabels[i]->SetForegroundColour(wxColour(0, 0, 0));  // Black text
+    playerNameLabels[i]->SetFont(wxFont(10, wxFONTFAMILY_DEFAULT,
+                                        wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+  }
+
+  // Calculate initial positions for user icons
+  CalculateUserIconPositions();
+
   panel->Bind(wxEVT_PAINT, &MainGameFrame::OnPaint, this);
   panel->Bind(wxEVT_LEFT_DOWN, &MainGameFrame::OnMarbleClicked, this);
 
@@ -74,9 +100,20 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
   UpdateGamestate();
 }
 
-void MainGameFrame::InitializeBoardData() {
-  std::vector<wxPoint> points = {
+wxRect MainGameFrame::GetBoardRect() const {
+  int minX = INT_MAX, minY = INT_MAX, maxX = 0, maxY = 0;
+  for (const auto &point : boardSpots) {
+    minX = std::min(minX, point.x);
+    minY = std::min(minY, point.y);
+    maxX = std::max(maxX, point.x);
+    maxY = std::max(maxY, point.y);
+  }
+  return wxRect(minX, minY, maxX - minX, maxY - minY);
+}
 
+void MainGameFrame::InitializeBoardData() {
+  // Initialize all points on the board
+  std::vector<wxPoint> points = {
       // anti-clockwise
       wxPoint(179, 749), wxPoint(212, 716),
       wxPoint(245, 683), wxPoint(278, 650),  // 0,1,2,3
@@ -129,32 +166,35 @@ void MainGameFrame::InitializeBoardData() {
   };
 
   wxSize panelSize = panel->GetSize();
-  int minX = 1000, minY = 1000, maxX = 0, maxY = 0;
+  boardMinX = 1000, boardMinY = 1000, boardMaxX = 0, boardMaxY = 0;
   for (const wxPoint &p : points) {
-    minX = std::min(minX, p.x);
-    minY = std::min(minY, p.y);
-    maxX = std::max(maxX, p.x);
-    maxY = std::max(maxY, p.y);
+    boardMinX = std::min(boardMinX, p.x);
+    boardMinY = std::min(boardMinY, p.y);
+    boardMaxX = std::max(boardMaxX, p.x);
+    boardMaxY = std::max(boardMaxY, p.y);
   }
 
-  int boardWidth = maxX - minX;
-  int boardHeight = maxY - minY;
-  double scaleFactor = 1.0;
-  if (boardWidth > panelSize.GetWidth() * 0.8 ||
-      boardHeight > panelSize.GetHeight() * 0.8) {
-    double scaleX = (panelSize.GetWidth() * 0.8) / boardWidth;
-    double scaleY = (panelSize.GetHeight() * 0.8) / boardHeight;
-    scaleFactor = std::min(scaleX, scaleY);
-  }
+  boardWidth = boardMaxX - boardMinX + 50;
+  boardHeight = boardMaxY - boardMinY + 50;
+  boardScaleFactor = 1.0;
+  if (boardWidth > panelSize.GetWidth() * 0.7 ||
+      boardHeight > panelSize.GetHeight() * 0.7) {
+    double scaleX = (panelSize.GetWidth() * 0.7) / boardWidth;
+    double scaleY = (panelSize.GetHeight() * 0.7) / boardHeight;
+    boardScaleFactor = std::min(scaleX, scaleY);
+  }  // 1113
 
+  // Scale points based on panel size
   for (wxPoint &p : points) {
-    p.x = static_cast<int>((p.x - minX) * scaleFactor);
-    p.y = static_cast<int>((p.y - minY) * scaleFactor);
+    p.x = static_cast<int>((p.x - boardMinX) * boardScaleFactor);
+    p.y = static_cast<int>((p.y - boardMinY) * boardScaleFactor);
   }
 
-  int offsetX = (panelSize.GetWidth() - boardWidth * scaleFactor) / 2;
-  int offsetY = (panelSize.GetHeight() - boardHeight * scaleFactor) / 2;
+  // Center the board on the panel
+  int offsetX = (panelSize.GetWidth() - boardWidth * boardScaleFactor) / 2;
+  int offsetY = (panelSize.GetHeight() - boardHeight * boardScaleFactor) / 2;
 
+  // Apply offsets
   for (wxPoint &p : points) {
     p.x += offsetX;
     p.y += offsetY;
@@ -162,6 +202,60 @@ void MainGameFrame::InitializeBoardData() {
 
   boardSpots = points;
 
+  // --- Rotate board for this client's POV ---
+
+  // Canonical corner indices for players in the *base* orientation:
+  // 0 = lower-left, 1 = lower-right, 2 = upper-right, 3 = upper-left
+  // We want: player 0 -> LL (blue), player 1 -> UR (red),
+  //          player 2 -> LR (green), player 3 -> UL (yellow)
+  static const int cornerByPlayer[4] = {
+      0,  // player 0 corner (LL)
+      2,  // player 1 corner (UR)
+      1,  // player 2 corner (LR)
+      3   // player 3 corner (UL)
+  };
+
+  int self = client->getPlayerIndex();  // 0..3
+  int cornerIdx = 0;
+  if (self >= 0 && self < 4) {
+    cornerIdx = cornerByPlayer[self];
+  }
+
+  // How many 90° clockwise steps to bring self's corner to lower-left (corner
+  // 0)?
+  int cwSteps = (4 - cornerIdx) % 4;
+
+  if (cwSteps != 0) {
+    wxRect rect = GetBoardRect();
+    double cx = rect.GetX() + rect.GetWidth() / 2.0;
+    double cy = rect.GetY() + rect.GetHeight() / 2.0;
+
+    for (wxPoint &p : boardSpots) {
+      double dx = p.x - cx;
+      double dy = p.y - cy;
+      double rx = dx, ry = dy;
+
+      switch (cwSteps) {
+        case 1:  // 90° clockwise
+          rx = dy;
+          ry = -dx;
+          break;
+        case 2:  // 180°
+          rx = -dx;
+          ry = -dy;
+          break;
+        case 3:  // 270° clockwise
+          rx = -dy;
+          ry = dx;
+          break;
+      }
+
+      p.x = static_cast<int>(std::round(cx + rx));
+      p.y = static_cast<int>(std::round(cy + ry));
+    }
+  }
+
+  // Define spot groups for different areas on the board
   spotGroups["blue_start"] = {0};
   spotGroups["blue_home"] = {64, 65, 66, 67};
   spotGroups["blue_finish"] = {68, 69, 70, 71};
@@ -179,7 +273,158 @@ void MainGameFrame::InitializeBoardData() {
                          26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38,
                          39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51,
                          52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63};
+
+  CalculateUserIconPositions();  // 1113
 }
+
+void MainGameFrame::CalculateUserIconPositions() {
+  wxRect rect = GetBoardRect();
+  int centerX = rect.GetX() + rect.GetWidth() / 2;
+  int centerY = rect.GetY() + rect.GetHeight() / 2;
+
+  int boardSize = std::max(rect.GetWidth(), rect.GetHeight());
+  int iconSize = std::max(30, std::min(boardSize / 8, 80));
+
+  auto placeForGroup = [&](int playerIndex, const std::string &groupName) {
+    auto it = spotGroups.find(groupName);
+    if (it == spotGroups.end() || it->second.empty()) return;
+
+    double sumX = 0.0, sumY = 0.0;
+    int count = 0;
+
+    for (int idx : it->second) {
+      if (idx < 0 || idx >= static_cast<int>(boardSpots.size())) continue;
+      sumX += boardSpots[idx].x;
+      sumY += boardSpots[idx].y;
+      ++count;
+    }
+    if (count == 0) return;
+
+    wxPoint target(static_cast<int>(std::round(sumX / count)),
+                   static_cast<int>(std::round(sumY / count)));
+
+    PlaceIconAlongLine(playerIndex, centerX, centerY, target, iconSize);
+  };
+
+  // Map players to their home groups (colors)
+  for (int i = 0; i < static_cast<int>(numPlayers) && i < 4; ++i) {
+    switch (i) {
+      case 0:
+        placeForGroup(0, "blue_home");
+        break;
+      case 1:
+        placeForGroup(1, "red_home");
+        break;
+      case 2:
+        placeForGroup(2, "green_home");
+        break;
+      case 3:
+        placeForGroup(3, "yellow_home");
+        break;
+    }
+  }
+
+  UpdatePlayerNameLabelsPositions(iconSize);
+}  // 1113
+
+// place along line from center to target point
+void MainGameFrame::PlaceIconAlongLine(int playerIndex, int centerX,
+                                       int centerY, const wxPoint &targetPoint,
+                                       int iconSize) {
+  // center: center of the board
+  // targetPoint: center of the player's home fields
+  // dir: A vector from board center to the target
+  //      (that tells you in which direction (from the center) that corner of
+  //      the board is)
+  float dirX = targetPoint.x - centerX;
+  float dirY = targetPoint.y - centerY;
+
+  // distance from the center to the target
+  float length = std::sqrt(dirX * dirX + dirY * dirY);
+  if (length == 0.0f) {
+    // fallback, shouldn't really happen
+    userIconPositions[playerIndex] = wxPoint(centerX, centerY);
+    return;
+  }
+
+  // Unit direction from center -> home corner
+  dirX /= length;
+  dirY /= length;
+
+  float distance =
+      length * 1.1f;  // adjust factor to position the icon outside the board
+
+  // Base position along the radial line
+  float baseX = centerX + dirX * distance - iconSize / 2.0f;
+  float baseY = centerY + dirY * distance - iconSize / 2.0f;
+
+  // Which slot is this player in from *this client's* POV?
+  int slot = getSlotForPlayer(playerIndex);  // 0..3: 0=LL,1=LR,2=UR,3=UL
+
+  // Per-slot offsets in screen pixels
+  // NOTE: wx coords: +X = right, +Y = down
+  int offsetX = 0;
+  int offsetY = 0;
+
+  switch (slot) {
+    case 0:            // lower-left (your own POV seat)
+      offsetX = -250;  // left
+      offsetY = 20;    // down
+      break;
+    case 1:           // lower-right
+      offsetX = 20;   // right
+      offsetY = 250;  // down
+      break;
+    case 2:           // upper-right
+      offsetX = 250;  // right
+      offsetY = -20;  // up
+      break;
+    case 3:            // upper-left
+      offsetX = -20;   // left
+      offsetY = -250;  // up
+      break;
+  }
+
+  userIconPositions[playerIndex] =
+      wxPoint(static_cast<int>(std::round(baseX + offsetX)),
+              static_cast<int>(std::round(baseY + offsetY)));
+}  // 1113
+
+void MainGameFrame::testing_DebugUserIconPositions() {
+  std::cout << "--testing user position--" << std::endl;
+  for (int i = 0; i < 4; ++i) {
+    std::cout << "player " << i << " position: x=" << userIconPositions[i].x
+              << ", y=" << userIconPositions[i].y << std::endl;
+  }
+}
+
+void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
+  for (int player = 0; player < (int)numPlayers && player < 4; ++player) {
+    if (!playerNameLabels[player]) continue;
+
+    // iconPos: top-left of icon
+    const wxPoint &iconPos = userIconPositions[player];
+
+    // Get the label size to center it under the icon
+    wxSize labelSize = playerNameLabels[player]->GetSize();
+
+    // Center horizontally: icon center minus half label width
+    int labelX = iconPos.x + (iconSize - labelSize.GetWidth()) / 2 + 5;
+
+    // Place just below the icon (tweak "+ 10" to move closer/further)
+    int labelY = iconPos.y + iconSize + 10;
+
+    playerNameLabels[player]->SetPosition(wxPoint(labelX, labelY));
+    playerNameLabels[player]->Show();  // ensure visible
+  }
+
+  // Hide any leftover labels for non-existing players
+  for (int player = numPlayers; player < 4; ++player) {
+    if (playerNameLabels[player]) {
+      playerNameLabels[player]->Hide();
+    }
+  }
+}  // 1113
 
 void MainGameFrame::OnPaint(wxPaintEvent &event) {
   wxPaintDC dc(panel);
@@ -224,7 +469,7 @@ void MainGameFrame::DrawBoard(wxDC &dc) {
       if (idx >= static_cast<int>(boardSpots.size())) continue;
 
       if (isFinish || isStart) {
-        // Outline only (white interior), in the group's color
+        // Outline only in the group's color
         dc.SetBrush(
             wxBrush(wxColour(182, 153, 113)));  // or wxTRANSPARENT_BRUSH
         dc.SetPen(wxPen(color, 4));
@@ -243,6 +488,70 @@ void MainGameFrame::DrawBoard(wxDC &dc) {
       dc.DrawCircle(boardSpots[idx], 12);
     }
   }
+
+  int boardSize = std::max(boardWidth, boardHeight);
+  int iconSize = boardSize / 8;
+  iconSize = std::max(30, std::min(iconSize, 80));
+
+  wxImage blueImg = blueUserBitmap.ConvertToImage().Rescale(
+      iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
+  wxImage greenImg = greenUserBitmap.ConvertToImage().Rescale(
+      iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
+  wxImage redImg = redUserBitmap.ConvertToImage().Rescale(iconSize, iconSize,
+                                                          wxIMAGE_QUALITY_HIGH);
+  wxImage yellowImg = yellowUserBitmap.ConvertToImage().Rescale(
+      iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
+
+  wxBitmap playerBitmaps[4];
+  playerBitmaps[0] = wxBitmap(blueImg);    // player 0
+  playerBitmaps[1] = wxBitmap(redImg);     // player 1
+  playerBitmaps[2] = wxBitmap(greenImg);   // player 2
+  playerBitmaps[3] = wxBitmap(yellowImg);  // player 3
+
+  for (int player = 0; player < (int)numPlayers && player < 4; ++player) {
+    const wxPoint &pos = userIconPositions[player];
+    dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
+  }
+
+  // testing_DebugUserIconPositions();
+}
+
+int MainGameFrame::getSlotForPlayer(int playerIndex) {
+  static const int cycle[4] = {0, 2, 1, 3};  // global seating order
+
+  int self = client->getPlayerIndex();  // this client's own player index
+
+  // Find where "self" appears in the canonical cycle
+  int selfPos = 0;
+  for (int i = 0; i < 4; ++i) {
+    if (cycle[i] == self) {
+      selfPos = i;
+      break;
+    }
+  }
+
+  // Now rotate the cycle so that 'self' becomes slot 0
+  // cycle[(selfPos + slot) % 4] corresponds to slot 0..3
+  for (int slot = 0; slot < 4; ++slot) {
+    int indexInCycle = (selfPos + slot) % 4;
+    if (cycle[indexInCycle] == playerIndex) {
+      return slot;  // return 0..3
+    }
+  }
+
+  return 0;  // fallback (should not happen)
+}
+
+std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
+  // Get the latest player list from the client
+  auto players = client->getPlayerList();
+
+  if (i < players.size() && !players[i].name.empty()) {
+    return players[i].name;
+  }
+
+  // Fallback if we don't have a name yet
+  return "Player " + std::to_string(i + 1);
 }
 
 void MainGameFrame::DrawMarbles(wxDC &dc) {
@@ -253,42 +562,6 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
       wxColour(255, 255, 0),  // yellow
       wxColour(0, 180, 0)     // green
   };
-
-  // for (size_t playerIdx = 0; playerIdx < playerMarbles.size(); playerIdx++) {
-  //     dc.SetBrush(wxBrush(playerMarbleColors[playerIdx % 4]));
-  //     dc.SetPen(wxPen(wxColour(0, 0, 0), 1));
-
-  //     for (size_t marbleIdx = 0; marbleIdx < playerMarbles[playerIdx].size();
-  //     marbleIdx++) {
-  //         int position = playerMarbles[playerIdx][marbleIdx];
-
-  //
-  //         if (position >= 0 && position <
-  //         static_cast<int>(boardSpots.size())) {
-  //             dc.DrawCircle(boardSpots[position], 10);
-  //         }
-  //
-  //         else {
-  //
-  //             std::string homeBase;
-  //             switch (playerIdx % 4) {
-  //                 case 0: homeBase = "red_home"; break;
-  //                 case 1: homeBase = "blue_home"; break;
-  //                 case 2: homeBase = "yellow_home"; break;
-  //                 case 3: homeBase = "green_home"; break;
-  //             }
-
-  //
-  //             if (spotGroups.find(homeBase) != spotGroups.end() &&
-  //                 marbleIdx < spotGroups[homeBase].size()) {
-  //                 int homeIdx = spotGroups[homeBase][marbleIdx];
-  //                 if (homeIdx < static_cast<int>(boardSpots.size())) {
-  //                     dc.DrawCircle(boardSpots[homeIdx], 10);
-  //                 }
-  //             }
-  //         }
-  //     }
-  // }
 }
 
 void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
@@ -307,6 +580,8 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
 
     if (distance <= 12) {
       std::cout << "Spot clicked: " << i << std::endl;
+
+      // TODO: Handle spot click based on game rules
 
       break;
     }
@@ -351,19 +626,23 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
 }
 
 void MainGameFrame::UpdateGamestate() {
+  // Hide placeholder text when game starts
   if (placeholderText) {
     placeholderText->Hide();
   }
 
+  // For demonstration - place player 0's first marble at position 20
   if (playerMarbles.size() > 0) {
     playerMarbles[0][0] = 20;
   }
 
+  // Update status text
   statusText->SetLabel("Game in progress - Brändi Dog Board");
 
+  // Update player info text
   std::string playerInfo = "Player information: ";
   for (size_t i = 0; i < numPlayers; i++) {
-    playerInfo += "Player " + std::to_string(i + 1);
+    playerInfo += getPlayerDisplayName(i);
     if (i == static_cast<size_t>(client->getPlayerIndex())) {
       playerInfo += " (You)";
     }
@@ -371,16 +650,34 @@ void MainGameFrame::UpdateGamestate() {
   }
   playerInfoText->SetLabel(playerInfo);
 
+  // Update player name labels
+  for (size_t i = 0; i < numPlayers && i < 4; i++) {
+    std::string name = getPlayerDisplayName(i);
+    wxString playerName = wxString::FromUTF8(name.c_str());
+
+    if (i == static_cast<size_t>(client->getPlayerIndex())) {
+      playerName += " (You)";
+    }
+
+    if (playerNameLabels[i]) {
+      playerNameLabels[i]->SetLabel(playerName);
+      // You could highlight current player's turn here
+    }
+  }
+
   panel->Refresh();
 }
 
 void MainGameFrame::UpdatePositions() {
+  // Update status text position
   statusText->SetPosition(wxPoint(10, 10));
 
+  // Hide placeholder text if exists
   if (placeholderText) {
     placeholderText->Hide();
   }
 
+  // Update player info position at bottom of screen
   wxSize size = this->GetClientSize();
   int newY = size.GetHeight() - 30;
   playerInfoText->SetPosition(wxPoint(10, newY));
@@ -389,28 +686,29 @@ void MainGameFrame::UpdatePositions() {
 void MainGameFrame::OnResize(wxSizeEvent &event) {
   InitializeBoardData();
   UpdatePositions();
+  CalculateUserIconPositions();
   panel->Refresh();
   this->Update();
   event.Skip();
 }
 
 bool MainGameFrame::isPlayerTurn() const {
-  // TODO
+  // TODO: Implement logic to check if it's player's turn
   return true;
 }
 
 void MainGameFrame::warnPlayerTurnOrder() {
-  // TODO
+  // TODO: Show warning if player tries to act when it's not their turn
   wxMessageBox("It's not your turn!", "Error", wxOK | wxICON_WARNING);
 }
 
 void MainGameFrame::OnCardSelected(int cardIndex) {
-  // TODO
+  // TODO: Implement card selection logic
   if (!isPlayerTurn()) {
     warnPlayerTurnOrder();
     return;
   }
 
   std::cout << "Card selected: " << cardIndex << std::endl;
-  // TODO
+  // TODO: Handle card selection based on game rules
 }

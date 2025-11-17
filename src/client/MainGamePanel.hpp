@@ -14,6 +14,34 @@ class MainGameFrame : public wxFrame {
   MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
 
  private:
+  void PlaceIconAlongLine(int playerIndex, int centerX, int centerY,
+                          const wxPoint &targetPoint, int iconSize);
+
+  void UpdatePlayerNameLabelsPositions(int iconSize);
+  void testing_DebugUserIconPositions();
+
+  wxRect GetBoardRect() const;
+
+  int boardMinX, boardMinY, boardMaxX, boardMaxY;
+  int boardWidth, boardHeight;
+  double boardScaleFactor;
+  // User icons
+  wxBitmap yellowUserBitmap;
+  wxBitmap redUserBitmap;
+  wxBitmap blueUserBitmap;
+  wxBitmap greenUserBitmap;
+
+  // Player name labels
+  wxStaticText *playerNameLabels[4] = {nullptr};
+
+  // User icon positions
+  wxPoint userIconPositions[4];
+
+  // Calculate user icon positions based on board size and panel dimensions
+  void CalculateUserIconPositions();
+  int getSlotForPlayer(int playerIndex);
+  std::string getPlayerDisplayName(size_t i) const;
+
   // UI Components
   wxPanel* panel;
   wxStaticText* statusText;
