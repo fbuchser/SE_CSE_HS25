@@ -101,6 +101,7 @@ $(document).ready(function(){initNavTree('MainGamePanel_8cpp.html',''); initResi
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>&quot;</code><br />
 <code>#include &lt;wx/event.h&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;set&gt;</code><br />
 <code>#include &quot;<a class="el" href="client_8hpp_source.html">client/client.hpp</a>&quot;</code><br />
@@ -110,27 +111,29 @@ Include dependency graph for MainGamePanel.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="MainGamePanel_8cpp__incl.png" border="0" usemap="#asrc_2client_2MainGamePanel_8cpp" alt=""/></div>
 <map name="asrc_2client_2MainGamePanel_8cpp" id="asrc_2client_2MainGamePanel_8cpp">
-<area shape="rect" title=" " alt="" coords="334,5,553,31"/>
-<area shape="rect" href="MainGamePanel_8hpp.html" title=" " alt="" coords="163,152,319,177"/>
-<area shape="poly" title=" " alt="" coords="363,33,314,51,291,64,271,80,253,109,246,139,240,138,249,106,267,77,288,60,311,46,361,28"/>
-<area shape="rect" title=" " alt="" coords="281,79,376,104"/>
-<area shape="poly" title=" " alt="" coords="426,33,360,74,358,69,424,28"/>
+<area shape="rect" title=" " alt="" coords="307,5,526,31"/>
+<area shape="rect" href="MainGamePanel_8hpp.html" title=" " alt="" coords="81,152,237,177"/>
+<area shape="poly" title=" " alt="" coords="307,27,275,34,243,45,213,60,187,81,177,93,170,108,163,139,158,138,165,106,172,90,183,77,210,56,241,40,273,29,306,22"/>
+<area shape="rect" title=" " alt="" coords="197,79,292,104"/>
+<area shape="poly" title=" " alt="" coords="390,33,286,76,284,71,388,28"/>
+<area shape="rect" title=" " alt="" coords="316,79,379,104"/>
+<area shape="poly" title=" " alt="" coords="407,33,370,71,366,67,403,29"/>
 <area shape="rect" title=" " alt="" coords="494,152,574,177"/>
-<area shape="poly" title=" " alt="" coords="461,29,485,50,508,77,523,108,532,138,527,139,518,110,504,80,481,53,458,33"/>
-<area shape="rect" title=" " alt="" coords="451,79,494,104"/>
-<area shape="poly" title=" " alt="" coords="451,30,465,65,460,67,446,32"/>
+<area shape="poly" title=" " alt="" coords="446,28,480,48,511,77,526,107,534,138,529,139,521,109,507,80,476,52,443,33"/>
+<area shape="rect" title=" " alt="" coords="454,79,497,104"/>
+<area shape="poly" title=" " alt="" coords="428,29,459,67,455,70,424,33"/>
 <area shape="rect" href="client_8hpp.html" title=" " alt="" coords="343,152,469,177"/>
-<area shape="poly" title=" " alt="" coords="443,32,415,139,410,138,438,30"/>
+<area shape="poly" title=" " alt="" coords="418,31,411,138,405,138,413,31"/>
 <area shape="rect" href="messages_8hpp.html" title=" " alt="" coords="580,79,744,104"/>
-<area shape="poly" title=" " alt="" coords="479,28,614,72,613,77,478,33"/>
+<area shape="poly" title=" " alt="" coords="457,28,610,72,609,77,455,33"/>
 <area shape="rect" title=" " alt="" coords="5,225,81,251"/>
-<area shape="poly" title=" " alt="" coords="210,180,89,223,88,218,208,175"/>
+<area shape="poly" title=" " alt="" coords="142,180,75,220,73,216,139,175"/>
 <area shape="rect" title=" " alt="" coords="106,225,157,251"/>
-<area shape="poly" title=" " alt="" coords="225,180,162,220,159,215,222,175"/>
+<area shape="poly" title=" " alt="" coords="157,179,143,214,138,212,152,177"/>
 <area shape="rect" title=" " alt="" coords="581,225,639,251"/>
-<area shape="poly" title=" " alt="" coords="314,175,430,195,568,223,566,228,429,200,314,180"/>
+<area shape="poly" title=" " alt="" coords="238,172,387,191,567,223,567,228,386,197,237,177"/>
 <area shape="rect" title=" " alt="" coords="664,225,727,251"/>
-<area shape="poly" title=" " alt="" coords="319,174,491,197,651,223,650,228,490,203,319,179"/>
+<area shape="poly" title=" " alt="" coords="238,170,422,189,535,204,651,223,650,228,534,209,421,194,237,175"/>
 <area shape="poly" title=" " alt="" coords="440,175,569,220,567,225,438,180"/>
 <area shape="rect" title=" " alt="" coords="381,225,556,251"/>
 <area shape="poly" title=" " alt="" coords="418,176,451,213,447,217,414,179"/>

@@ -9,9 +9,10 @@ var searchData=
   ['playerlist_5f_6',['playerList_',['../classClient.html#aa76397f1769fa9b0ddc97a60c33a02dd',1,'Client']]],
   ['playermarbles_7',['playerMarbles',['../classMainGameFrame.html#a881bf6eb63cc145a8263d2f40f75ca7e',1,'MainGameFrame']]],
   ['playernamefield_8',['playerNameField',['../classConnectionFrame.html#a6edbb02e7f1b53db3fa8d97b8077bfda',1,'ConnectionFrame']]],
-  ['playernames_5f_9',['playerNames_',['../classServer.html#a89a044595ab54850cfbbfe2675c9650b',1,'Server']]],
-  ['playerreadystatus_5f_10',['playerReadyStatus_',['../classServer.html#a211219c461f543d37f801892f49502f4',1,'Server']]],
-  ['players_11',['players',['../structGameState.html#adc6e21955e4ff01e24bd7c3b13cae229',1,'GameState::players'],['../classPlayerListUpdateMessage.html#a3b925d8a11d95cd4b3975a7416493ba8',1,'PlayerListUpdateMessage::players']]],
-  ['port_5f_12',['port_',['../classServer.html#afae16357ea27fbd44c37e63cc9481c13',1,'Server']]],
-  ['portfield_13',['portField',['../classConnectionFrame.html#a32f0b75636ef9caedb91a25ad4130bd0',1,'ConnectionFrame']]]
+  ['playernamelabels_9',['playerNameLabels',['../classMainGameFrame.html#af0a6c2b71c08b30494b4823c0cc80955',1,'MainGameFrame']]],
+  ['playernames_5f_10',['playerNames_',['../classServer.html#a89a044595ab54850cfbbfe2675c9650b',1,'Server']]],
+  ['playerreadystatus_5f_11',['playerReadyStatus_',['../classServer.html#a211219c461f543d37f801892f49502f4',1,'Server']]],
+  ['players_12',['players',['../structGameState.html#adc6e21955e4ff01e24bd7c3b13cae229',1,'GameState::players'],['../classPlayerListUpdateMessage.html#a3b925d8a11d95cd4b3975a7416493ba8',1,'PlayerListUpdateMessage::players']]],
+  ['port_5f_13',['port_',['../classServer.html#afae16357ea27fbd44c37e63cc9481c13',1,'Server']]],
+  ['portfield_14',['portField',['../classConnectionFrame.html#a32f0b75636ef9caedb91a25ad4130bd0',1,'ConnectionFrame']]]
 ];
