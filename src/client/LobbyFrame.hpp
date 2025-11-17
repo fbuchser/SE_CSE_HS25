@@ -24,7 +24,7 @@ class LobbyFrame : public wxFrame {
   Client *client;         ///< Client handling network communication.
   wxListBox *playerList;  ///< List of Players that are connected to the server
   ///< instance.
-  wxButton* startGameButton;  ///< The button for starting the game.
+  wxButton *startGameButton;  ///< The button for starting the game.
 
   /**
    * @brief The function that is called when the "Ready" button is pressed.

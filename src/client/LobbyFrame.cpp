@@ -39,7 +39,7 @@ void LobbyFrame::OnReadyButtonClicked(wxCommandEvent &event) {
   client->sendReady();
 }
 
-void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent& event) {
+void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent &event) {
   client->sendStartGame();
 }
 
@@ -80,12 +80,13 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       break;
     }
     case MessageType::GAME_START_NOTIFICATION: {
-      auto* startMessage =
-          static_cast<GameStartNotificationMessage*>(message.get());
+      auto *startMessage =
+          static_cast<GameStartNotificationMessage *>(message.get());
       unsigned numPlayers = std::stoi(startMessage->num_Players);
 
       // Transition to the MainGameFrame
-      auto mainGameFrame = new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
+      auto mainGameFrame =
+          new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
 
       // Get the current position and open the MainGameFrame at the previous
       // location

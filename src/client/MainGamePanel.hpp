@@ -11,7 +11,7 @@ class Client;
 
 class MainGameFrame : public wxFrame {
  public:
-  MainGameFrame(const wxString& title, Client* client,
+  MainGameFrame(const wxString &title, Client *client,
                 unsigned int num_Players);
 
  private:
@@ -44,13 +44,13 @@ class MainGameFrame : public wxFrame {
   std::string getPlayerDisplayName(size_t i) const;
 
   // UI Components
-  wxPanel* panel;
-  wxStaticText* statusText;
-  wxStaticText* playerInfoText;
-  wxStaticText* placeholderText;
+  wxPanel *panel;
+  wxStaticText *statusText;
+  wxStaticText *playerInfoText;
+  wxStaticText *placeholderText;
 
   // Client reference
-  Client* client;
+  Client *client;
 
   // Game parameters
   unsigned int numPlayers;

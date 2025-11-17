@@ -607,7 +607,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
     // - BRDC_PLAYER_FINISHED: Show finish notification
     // - BRDC_RESULTS: Transition to results screen
 
-  } catch (const std::exception& e) {
+  } catch (const std::exception &e) {
     std::cerr << "Error processing server message: " << e.what() << std::endl;
     statusText->SetLabel("Error: " + std::string(e.what()));
   }

@@ -129,7 +129,7 @@ class Game {
 
 // JSON serialization functions
 
-inline void to_json(nlohmann::json& j, const Player& player) {
+inline void to_json(nlohmann::json &j, const Player &player) {
   j = nlohmann::json{{"name", player.name}, {"isActive", player.isActive}};
 }
 
@@ -140,7 +140,7 @@ inline void from_json(const nlohmann::json &j, Player &player) {
   }
 }
 
-inline void to_json(nlohmann::json& j, const GameState& gameState) {
+inline void to_json(nlohmann::json &j, const GameState &gameState) {
   j = nlohmann::json{{"players", gameState.players},
                      {"currentPlayer", gameState.currentPlayer},
                      {"gameStarted", gameState.gameStarted}};

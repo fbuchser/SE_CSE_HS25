@@ -91,7 +91,7 @@ std::string Game::serializeGameState() const {
   return nlohmann::json(gameState).dump();
 }
 
-void Game::deserializeGameState(const std::string &serializedState) {
+void Game::deserializeGameState(const std::string& serializedState) {
   try {
     auto jsonState = nlohmann::json::parse(serializedState);
 
@@ -105,7 +105,7 @@ void Game::deserializeGameState(const std::string &serializedState) {
     gameState = jsonState.get<GameState>();
 
     std::cout << "Game state deserialized successfully" << std::endl;
-  } catch (const nlohmann::json::exception &e) {
+  } catch (const nlohmann::json::exception& e) {
     std::cerr << "JSON deserialization error: " << e.what() << std::endl;
     throw std::runtime_error(std::string("JSON deserialization error: ") +
                              e.what());

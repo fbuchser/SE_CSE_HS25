@@ -118,7 +118,7 @@ void Server::broadcastGameState() {
       client->write(gameStateMessage.toJson().dump() + "\n");
       std::cout << "Game state broadcasted to player " << playerIndex
                 << std::endl;
-    } catch (const std::exception& e) {
+    } catch (const std::exception &e) {
       std::cerr << "Error broadcasting to player " << playerIndex << ": "
                 << e.what() << std::endl;
     }
@@ -216,7 +216,7 @@ void Server::processPlayerActions(int playerIndex) {
       // - REQ_SKIP_TURN: Handle when player has no valid moves
       // - REQ_DISCONNECT: Handle player leaving
 
-    } catch (const std::exception& ex) {
+    } catch (const std::exception &ex) {
       std::cerr << "Error handling action from player " << playerIndex << ": "
                 << ex.what() << std::endl;
       break;
@@ -242,7 +242,7 @@ void Server::handlePostConnection(int playerIndex) {
 
 void Server::startGame() {
   GameStartNotificationMessage startGameMessage(numberOfPlayers_);
-  for (const auto& [playerIndex, client] : clients_) {
+  for (const auto &[playerIndex, client] : clients_) {
     client->write(startGameMessage.toJson().dump() + "\n");
   }
   std::cout << "All players are ready. Starting game..." << std::endl;
