@@ -79,7 +79,7 @@ void Game::logGameState() const {
             << "Number of Players: " << gameState.players.size() << '\n';
 
   for (size_t i = 0; i < gameState.players.size(); ++i) {
-    const auto &player = gameState.players[i];
+    const auto& player = gameState.players[i];
     std::cout << "  Player " << (i + 1) << ": " << player.name
               << " (Active: " << (player.isActive ? "Yes" : "No") << ")\n";
   }
@@ -109,7 +109,7 @@ void Game::deserializeGameState(const std::string &serializedState) {
     std::cerr << "JSON deserialization error: " << e.what() << std::endl;
     throw std::runtime_error(std::string("JSON deserialization error: ") +
                              e.what());
-  } catch (const std::runtime_error &e) {
+  } catch (const std::runtime_error& e) {
     std::cerr << "Game state validation error: " << e.what() << std::endl;
     throw;
   }

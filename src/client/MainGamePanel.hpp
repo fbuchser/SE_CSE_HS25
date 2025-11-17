@@ -11,8 +11,8 @@ class Client;
 
 class MainGameFrame : public wxFrame {
  public:
-  MainGameFrame(const wxString &title, Client *client,
-                unsigned int numAIPlayers, unsigned int numRealPlayers);
+  MainGameFrame(const wxString& title, Client* client,
+                unsigned int num_Players);
 
  private:
   void PlaceIconAlongLine(int playerIndex, int centerX, int centerY,
@@ -44,13 +44,13 @@ class MainGameFrame : public wxFrame {
   std::string getPlayerDisplayName(size_t i) const;
 
   // UI Components
-  wxPanel *panel;
-  wxStaticText *statusText;
-  wxStaticText *playerInfoText;
-  wxStaticText *placeholderText;
+  wxPanel* panel;
+  wxStaticText* statusText;
+  wxStaticText* playerInfoText;
+  wxStaticText* placeholderText;
 
   // Client reference
-  Client *client;
+  Client* client;
 
   // Game parameters
   unsigned int numPlayers;
@@ -71,6 +71,7 @@ class MainGameFrame : public wxFrame {
   void OnResize(wxSizeEvent &event);
   void OnCardSelected(int cardIndex);
   void OnMarbleClicked(wxMouseEvent &event);
+  // void OnPositionClicked(wxMouseEvent& event);
 
   // Helper methods
   void UpdateGamestate();

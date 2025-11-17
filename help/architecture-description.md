@@ -30,7 +30,6 @@ The `Server` class manages the game and connected clients. It:
 - Listens for incoming client connections using `sockpp::tcp_acceptor`.
 - Assigns player indices and sends them to clients.
 - Receives player actions and updates the game state.
-- Simulates AI player actions.
 - Broadcasts game state updates to all players.
 
 Key Functions:
@@ -39,7 +38,6 @@ Key Functions:
 - `run()`: Main game loop handling player actions.
 - `getNextMove(size_t currentPlayerIndex)`: Receives an action from a player.
 - `broadcastGameState()`: Sends the updated game state to all players.
-- `simulatePlayerAction(size_t playerIndex)`: AI player logic.
 
 ### GUI Module (gui.cpp, gui.hpp)
 The GUI is built using wxWidgets and provides:
@@ -84,6 +82,5 @@ Key Functions:
 
 ## Future Improvements
 - Implementing a matchmaking lobby.
-- Enhancing AI decision-making.
 - Adding reconnection support for disconnected clients.
 - Adding more exhaustive and thorough tests.

@@ -8,10 +8,10 @@
 #include "guiHelpers.hpp"
 
 /**
- * @class LamaGame
- * @brief Main application class for the LAMA multiplayer game.
+ * @class BraendiDogGame
+ * @brief Main application class for the BRAENDI DOG multiplayer game.
  */
-class LamaGame : public wxApp {
+class BraendiDogGame : public wxApp {
  public:
   /**
    * @brief Initializes the GUI application.

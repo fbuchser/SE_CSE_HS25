@@ -24,9 +24,7 @@ class LobbyFrame : public wxFrame {
   Client *client;         ///< Client handling network communication.
   wxListBox *playerList;  ///< List of Players that are connected to the server
   ///< instance.
-  wxSpinCtrl *aiCountField;  ///< A Spin Control (i.e., integer increments and
-  ///< decrements) for controlling the number of AI players.
-  wxButton *startGameButton;  ///< The button for starting the game.
+  wxButton* startGameButton;  ///< The button for starting the game.
 
   /**
    * @brief The function that is called when the "Ready" button is pressed.
@@ -39,13 +37,6 @@ class LobbyFrame : public wxFrame {
    * @param event The specific event that triggered the function call.
    */
   void OnStartGameButtonClicked(wxCommandEvent &event);
-
-  /**
-   * @brief The function that is called when the "Set AI Player" button is
-   * pressed.
-   * @param event The specific event that triggered the function call.
-   */
-  void OnSetAIButtonClicked(wxCommandEvent &event);
 
   /**
    * @brief Callback function that is triggered when the server sends an update

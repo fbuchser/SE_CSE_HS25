@@ -11,8 +11,7 @@
 Server::Server(std::string serverAddress, int port)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
-      numberOfComputerPlayers_(0),
-      numberOfRealPlayers_(0),
+      numberOfPlayers_(0),
       acceptor_(sockpp::inet_address(serverAddress_, port_)) {
   if (!acceptor_) {
     throw std::runtime_error("Error creating the server: " +
@@ -64,12 +63,6 @@ void Server::waitForPlayers() {
   }
 }
 
-void Server::setNumberOfAIPlayers(int count) {
-  std::cout << "setNumberOfAIPlayers called with count: " << count << std::endl
-            << std::flush;
-  numberOfComputerPlayers_ = count;
-}
-
 void Server::markPlayerReady(int playerId) {
   playerReadyStatus_[playerId] = true;
 }
@@ -87,7 +80,7 @@ bool Server::areAllPlayersReady() const {
 
 // Main game loop: Minimal placeholder version
 void Server::run() {
-  game_ = Game(numberOfComputerPlayers_ + numberOfRealPlayers_);
+  game_ = Game(numberOfPlayers_);
   game_.startGame();
 
   std::cout << "Game started on server (placeholder - no game logic yet)"
@@ -125,7 +118,7 @@ void Server::broadcastGameState() {
       client->write(gameStateMessage.toJson().dump() + "\n");
       std::cout << "Game state broadcasted to player " << playerIndex
                 << std::endl;
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
       std::cerr << "Error broadcasting to player " << playerIndex << ": "
                 << e.what() << std::endl;
     }
@@ -166,9 +159,9 @@ int Server::handleNewConnection(sockpp::tcp_socket sock, int &playerCounter) {
 
   playerNames_.push_back(playerName);       // Store the player's name
   playerReadyStatus_[playerIndex] = false;  // Set as not ready initially
-  numberOfRealPlayers_++;                   // Increment real player count
+  numberOfPlayers_++;                       // Increment real player count
 
-  std::cout << "Current number of real players: " << numberOfRealPlayers_
+  std::cout << "Current number of real players: " << numberOfPlayers_
             << std::endl;
   return playerIndex;
 }
@@ -190,19 +183,7 @@ void Server::processPlayerActions(int playerIndex) {
       auto parsedMessage = Message::fromJson(messageJson);
       MessageType messageType = parsedMessage->getMessageType();
 
-      if (messageType == MessageType::SET_AI_PLAYERS) {
-        auto *setAIMessage =
-            static_cast<SetAIPlayersMessage *>(parsedMessage.get());
-        int aiCount = setAIMessage->count;
-        setNumberOfAIPlayers(aiCount);
-        std::cout << "Number of Computer Players: " << aiCount << std::endl;
-
-        // Broadcast update to all players
-        AIPlayersUpdateMessage aiUpdateMessage(aiCount);
-        for (auto &[index, client] : clients_) {
-          client->write(aiUpdateMessage.toJson().dump() + "\n");
-        }
-      } else if (messageType == MessageType::READY) {
+      if (messageType == MessageType::READY) {
         markPlayerReady((playerIndex));
         playerReadyStatus_[playerIndex] = true;
         std::cout << "Player " << playerIndex << " is ready!" << std::endl
@@ -235,7 +216,7 @@ void Server::processPlayerActions(int playerIndex) {
       // - REQ_SKIP_TURN: Handle when player has no valid moves
       // - REQ_DISCONNECT: Handle player leaving
 
-    } catch (const std::exception &ex) {
+    } catch (const std::exception& ex) {
       std::cerr << "Error handling action from player " << playerIndex << ": "
                 << ex.what() << std::endl;
       break;
@@ -260,9 +241,8 @@ void Server::handlePostConnection(int playerIndex) {
 }
 
 void Server::startGame() {
-  GameStartNotificationMessage startGameMessage(numberOfComputerPlayers_,
-                                                numberOfRealPlayers_);
-  for (const auto &[playerIndex, client] : clients_) {
+  GameStartNotificationMessage startGameMessage(numberOfPlayers_);
+  for (const auto& [playerIndex, client] : clients_) {
     client->write(startGameMessage.toJson().dump() + "\n");
   }
   std::cout << "All players are ready. Starting game..." << std::endl;

@@ -11,11 +11,10 @@
 
 // MainGameFrame
 MainGameFrame::MainGameFrame(const wxString &title, Client *client,
-                             const unsigned int numAIPlayers,
-                             const unsigned int numRealPlayers)
+                             const unsigned int num_Players)
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1200, 900)),
       client(client),
-      numPlayers(numAIPlayers + numRealPlayers) {
+      numPlayers(num_Players) {
   // Create main panel with white background
   panel = new wxPanel(this, wxID_ANY);
   panel->SetBackgroundColour(*wxWHITE);
@@ -608,7 +607,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
     // - BRDC_PLAYER_FINISHED: Show finish notification
     // - BRDC_RESULTS: Transition to results screen
 
-  } catch (const std::exception &e) {
+  } catch (const std::exception& e) {
     std::cerr << "Error processing server message: " << e.what() << std::endl;
     statusText->SetLabel("Error: " + std::string(e.what()));
   }

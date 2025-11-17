@@ -53,12 +53,6 @@ class Server {
   void run();
 
   /**
-   * @brief Sets the number of AI players.
-   * @param count The number of AI players to set.
-   */
-  void setNumberOfAIPlayers(int count);
-
-  /**
    * @brief Marks a player as ready.
    * @param playerId The ID of the player
    */
@@ -75,13 +69,12 @@ class Server {
       playerReadyStatus_;          ///< Tracks readiness of players
   int port_;                       ///< Port number for the server.
   std::string serverAddress_;      ///< Address of the server.
-  int numberOfComputerPlayers_;    ///< Number of computer players.
-  int numberOfRealPlayers_;        ///< Number of human players.
+  int numberOfPlayers_;            ///< Number of human players.
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.
   std::unordered_map<int, std::unique_ptr<sockpp::tcp_socket>>
       clients_;                           ///< Connected clients.
   Game game_;                             ///< Game instance.
-  bool running_ = true;                   ///< Flag to control server status
+  bool running_ = false;                  ///< Flag to control server status
   std::vector<std::string> playerNames_;  ///< Names of players
 
   /**
