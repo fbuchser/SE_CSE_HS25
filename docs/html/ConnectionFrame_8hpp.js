@@ -1,5 +1,5 @@
 var ConnectionFrame_8hpp =
 [
-    [ "LamaGame", "classLamaGame.html", "classLamaGame" ],
+    [ "BraendiDogGame", "classBraendiDogGame.html", "classBraendiDogGame" ],
     [ "ConnectionFrame", "classConnectionFrame.html", "classConnectionFrame" ]
 ];

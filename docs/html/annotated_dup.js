@@ -1,6 +1,6 @@
 var annotated_dup =
 [
-    [ "AIPlayersUpdateMessage", "classAIPlayersUpdateMessage.html", "classAIPlayersUpdateMessage" ],
+    [ "BraendiDogGame", "classBraendiDogGame.html", "classBraendiDogGame" ],
     [ "Client", "classClient.html", "classClient" ],
     [ "ConnectionFrame", "classConnectionFrame.html", "classConnectionFrame" ],
     [ "DrawCardMessage", "classDrawCardMessage.html", "classDrawCardMessage" ],
@@ -11,7 +11,6 @@ var annotated_dup =
     [ "GameStateUpdateMessage", "classGameStateUpdateMessage.html", "classGameStateUpdateMessage" ],
     [ "ImagePanel", "classImagePanel.html", "classImagePanel" ],
     [ "InputField", "classInputField.html", "classInputField" ],
-    [ "LamaGame", "classLamaGame.html", "classLamaGame" ],
     [ "LobbyFrame", "classLobbyFrame.html", "classLobbyFrame" ],
     [ "MainGameFrame", "classMainGameFrame.html", "classMainGameFrame" ],
     [ "Message", "classMessage.html", "classMessage" ],
@@ -22,7 +21,6 @@ var annotated_dup =
     [ "PlayerStatus", "structPlayerStatus.html", "structPlayerStatus" ],
     [ "ReadyMessage", "classReadyMessage.html", "classReadyMessage" ],
     [ "Server", "classServer.html", "classServer" ],
-    [ "SetAIPlayersMessage", "classSetAIPlayersMessage.html", "classSetAIPlayersMessage" ],
     [ "SetNameMessage", "classSetNameMessage.html", "classSetNameMessage" ],
     [ "StartGameMessage", "classStartGameMessage.html", "classStartGameMessage" ],
     [ "WelcomeMessage", "classWelcomeMessage.html", "classWelcomeMessage" ]

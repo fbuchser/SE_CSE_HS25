@@ -4,7 +4,6 @@ var hierarchy =
     [ "Game", "classGame.html", null ],
     [ "GameState", "structGameState.html", null ],
     [ "Message", "classMessage.html", [
-      [ "AIPlayersUpdateMessage", "classAIPlayersUpdateMessage.html", null ],
       [ "DrawCardMessage", "classDrawCardMessage.html", null ],
       [ "FoldMessage", "classFoldMessage.html", null ],
       [ "GameStartNotificationMessage", "classGameStartNotificationMessage.html", null ],
@@ -12,7 +11,6 @@ var hierarchy =
       [ "PlayCardMessage", "classPlayCardMessage.html", null ],
       [ "PlayerListUpdateMessage", "classPlayerListUpdateMessage.html", null ],
       [ "ReadyMessage", "classReadyMessage.html", null ],
-      [ "SetAIPlayersMessage", "classSetAIPlayersMessage.html", null ],
       [ "SetNameMessage", "classSetNameMessage.html", null ],
       [ "StartGameMessage", "classStartGameMessage.html", null ],
       [ "WelcomeMessage", "classWelcomeMessage.html", null ]
@@ -22,7 +20,7 @@ var hierarchy =
     [ "PlayerStatus", "structPlayerStatus.html", null ],
     [ "Server", "classServer.html", null ],
     [ "wxApp", null, [
-      [ "LamaGame", "classLamaGame.html", null ]
+      [ "BraendiDogGame", "classBraendiDogGame.html", null ]
     ] ],
     [ "wxFrame", null, [
       [ "ConnectionFrame", "classConnectionFrame.html", null ],

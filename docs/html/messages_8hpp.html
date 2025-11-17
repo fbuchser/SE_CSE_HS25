@@ -162,9 +162,6 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSetNameMessage.html">SetNameMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to set the player's name.  <a href="classSetNameMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSetAIPlayersMessage.html">SetAIPlayersMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to set the number of AI players.  <a href="classSetAIPlayersMessage.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classReadyMessage.html">ReadyMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> indicating the player is ready.  <a href="classReadyMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -182,9 +179,6 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structPlayerInfo.html">PlayerInfo</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structPlayer.html" title="Minimal Player representation for Brändi Dog. TODO: Replace with full Brändi Dog player structure fro...">Player</a> status information for player list updates.  <a href="structPlayerInfo.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classAIPlayersUpdateMessage.html">AIPlayersUpdateMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to update the AI player count (server-to-client).  <a href="classAIPlayersUpdateMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerListUpdateMessage.html">PlayerListUpdateMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to update the player list.  <a href="classPlayerListUpdateMessage.html#details">More...</a><br /></td></tr>
@@ -212,18 +206,16 @@ Macros</h2></td></tr>
 Enumerations</h2></td></tr>
 <tr class="memitem:ac6606ebe91c8ac66a2c314c79f5ab013" id="r_ac6606ebe91c8ac66a2c314c79f5ab013"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> { <br />
 &#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f">WELCOME</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a3a5f2faff5ae42516c0b784608db06a3">AI_PLAYERS_UPDATE</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2">PLAYER_LIST_UPDATE</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2d55fb7b97f02ce75a47d8d369bd8f32">GAME_START_NOTIFICATION</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2">GAME_STATE_UPDATE</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2">GAME_STATE_UPDATE</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2">SET_NAME</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a05aa0cfcc2ee64e87f1aad52d84b3bea">SET_AI_PLAYERS</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2">SET_NAME</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489">READY</a>
-, <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec">START_GAME</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec">START_GAME</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8e949deced5d7f34e9e0e198adf7b58e">PLAY_CARD</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a580e3e603b6815ac29f25bdfe418887a">DRAW_CARD</a>
+, <br />
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a580e3e603b6815ac29f25bdfe418887a">DRAW_CARD</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a18ecfd9398171a94e13ac6019ef27903">FOLD</a>
 <br />
  }</td></tr>
@@ -262,7 +254,7 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 <p>Macro to implement standard toJson() method for messages without fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00180">180</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00172">172</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -290,7 +282,7 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 <p>Macro to implement standard toJson() method for messages with fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00167">167</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00159">159</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -318,12 +310,10 @@ Functions</h2></td></tr>
 <p>Enumeration of all message types in the client-server communication. </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f" name="ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f"></a>WELCOME&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a3a5f2faff5ae42516c0b784608db06a3" name="ac6606ebe91c8ac66a2c314c79f5ab013a3a5f2faff5ae42516c0b784608db06a3"></a>AI_PLAYERS_UPDATE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2" name="ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2"></a>PLAYER_LIST_UPDATE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a2d55fb7b97f02ce75a47d8d369bd8f32" name="ac6606ebe91c8ac66a2c314c79f5ab013a2d55fb7b97f02ce75a47d8d369bd8f32"></a>GAME_START_NOTIFICATION&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2" name="ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2"></a>GAME_STATE_UPDATE&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2" name="ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2"></a>SET_NAME&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a05aa0cfcc2ee64e87f1aad52d84b3bea" name="ac6606ebe91c8ac66a2c314c79f5ab013a05aa0cfcc2ee64e87f1aad52d84b3bea"></a>SET_AI_PLAYERS&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489" name="ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489"></a>READY&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec" name="ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec"></a>START_GAME&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a8e949deced5d7f34e9e0e198adf7b58e" name="ac6606ebe91c8ac66a2c314c79f5ab013a8e949deced5d7f34e9e0e198adf7b58e"></a>PLAY_CARD&#160;</td><td class="fielddoc"></td></tr>
@@ -369,7 +359,7 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>String representation of the message type. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00038">38</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00036">36</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -407,7 +397,7 @@ Functions</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>MessageType enum value. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This function will crash if given an unknown string - all valid message types must be handled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00079">79</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00073">73</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>

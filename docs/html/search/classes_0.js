@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['aiplayersupdatemessage_0',['AIPlayersUpdateMessage',['../classAIPlayersUpdateMessage.html',1,'']]]
+  ['braendidoggame_0',['BraendiDogGame',['../classBraendiDogGame.html',1,'']]]
 ];

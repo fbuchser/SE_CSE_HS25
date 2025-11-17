@@ -1,27 +1,23 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="5,277,85,303"/>
-<area shape="rect" id="Node000001" href="$classAIPlayersUpdateMessage.html" title="Message to update the AI player count (server&#45;to&#45;client)." alt="" coords="152,5,340,31"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="45,263,51,215,65,154,90,93,109,64,132,40,150,28,153,32,135,44,113,68,95,95,70,156,56,215,50,263"/>
-<area shape="rect" id="Node000002" href="$classDrawCardMessage.html" title="Message to draw a card." alt="" coords="174,55,318,80"/>
-<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="48,263,56,224,72,177,96,129,113,108,132,89,151,77,173,70,174,75,153,82,135,93,117,111,101,132,77,179,61,225,53,264"/>
-<area shape="rect" id="Node000003" href="$classFoldMessage.html" title="Message to fold from the current round." alt="" coords="193,104,299,129"/>
-<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="52,263,80,200,103,167,132,138,161,124,192,116,193,122,163,129,135,143,107,170,84,203,57,265"/>
-<area shape="rect" id="Node000004" href="$classGameStartNotificationMessage.html" title="Message to notify that the game is starting." alt="" coords="133,153,359,179"/>
-<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="59,264,89,224,109,204,132,188,157,176,159,181,135,192,113,208,93,228,63,267"/>
-<area shape="rect" id="Node000005" href="$classGameStateUpdateMessage.html" title="Message to update the game state." alt="" coords="146,203,346,228"/>
-<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="75,267,132,237,169,226,170,231,134,242,78,272"/>
-<area shape="rect" id="Node000006" href="$classPlayCardMessage.html" title="Message to play a card." alt="" coords="177,252,315,277"/>
-<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="99,281,176,271,177,276,99,286"/>
-<area shape="rect" id="Node000007" href="$classPlayerListUpdateMessage.html" title="Message to update the player list." alt="" coords="151,301,341,327"/>
-<area shape="poly" id="edge7_Node000000_Node000007" title=" " alt="" coords="99,294,151,300,150,305,99,299"/>
-<area shape="rect" id="Node000008" href="$classReadyMessage.html" title="Message indicating the player is ready." alt="" coords="185,351,307,376"/>
-<area shape="poly" id="edge8_Node000000_Node000008" title=" " alt="" coords="78,307,134,336,186,350,184,356,132,340,76,312"/>
-<area shape="rect" id="Node000009" href="$classSetAIPlayersMessage.html" title="Message to set the number of AI players." alt="" coords="165,400,327,425"/>
-<area shape="poly" id="edge9_Node000000_Node000009" title=" " alt="" coords="64,312,94,350,113,369,135,385,166,398,163,403,132,390,110,373,90,354,59,316"/>
-<area shape="rect" id="Node000010" href="$classSetNameMessage.html" title="Message to set the player&#39;s name." alt="" coords="176,449,316,475"/>
-<area shape="poly" id="edge10_Node000000_Node000010" title=" " alt="" coords="57,315,85,376,107,408,135,435,155,446,176,453,175,458,152,450,132,439,103,411,81,379,52,317"/>
-<area shape="rect" id="Node000011" href="$classStartGameMessage.html" title="Message to start the game." alt="" coords="171,499,321,524"/>
-<area shape="poly" id="edge11_Node000000_Node000011" title=" " alt="" coords="53,316,62,354,77,400,101,446,117,466,135,484,152,495,171,502,169,507,150,499,132,488,113,470,97,448,73,402,57,356,48,317"/>
-<area shape="rect" id="Node000012" href="$classWelcomeMessage.html" title="Welcome message sent to new connections." alt="" coords="176,548,316,573"/>
-<area shape="poly" id="edge12_Node000000_Node000012" title=" " alt="" coords="51,316,56,364,70,422,95,483,113,510,135,533,154,546,177,554,175,559,152,551,132,537,109,513,91,485,65,424,51,365,45,317"/>
+<area shape="rect" id="Node000000" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="5,228,85,253"/>
+<area shape="rect" id="Node000001" href="$classDrawCardMessage.html" title="Message to draw a card." alt="" coords="174,5,318,31"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="48,214,56,175,72,128,96,80,113,59,132,40,151,28,173,20,174,25,153,33,135,44,117,62,101,83,77,130,61,176,53,215"/>
+<area shape="rect" id="Node000002" href="$classFoldMessage.html" title="Message to fold from the current round." alt="" coords="193,55,299,80"/>
+<area shape="poly" id="edge2_Node000000_Node000002" title=" " alt="" coords="52,214,80,151,103,117,132,89,161,75,192,67,193,72,163,80,135,94,107,121,84,153,57,216"/>
+<area shape="rect" id="Node000003" href="$classGameStartNotificationMessage.html" title="Message to notify that the game is starting." alt="" coords="133,104,359,129"/>
+<area shape="poly" id="edge3_Node000000_Node000003" title=" " alt="" coords="59,215,89,175,109,155,132,138,157,127,159,132,135,143,113,159,93,179,63,218"/>
+<area shape="rect" id="Node000004" href="$classGameStateUpdateMessage.html" title="Message to update the game state." alt="" coords="146,153,346,179"/>
+<area shape="poly" id="edge4_Node000000_Node000004" title=" " alt="" coords="75,218,132,188,169,176,170,181,134,192,78,222"/>
+<area shape="rect" id="Node000005" href="$classPlayCardMessage.html" title="Message to play a card." alt="" coords="177,203,315,228"/>
+<area shape="poly" id="edge5_Node000000_Node000005" title=" " alt="" coords="99,231,176,221,177,227,99,237"/>
+<area shape="rect" id="Node000006" href="$classPlayerListUpdateMessage.html" title="Message to update the player list." alt="" coords="151,252,341,277"/>
+<area shape="poly" id="edge6_Node000000_Node000006" title=" " alt="" coords="99,244,151,251,150,256,99,250"/>
+<area shape="rect" id="Node000007" href="$classReadyMessage.html" title="Message indicating the player is ready." alt="" coords="185,301,307,327"/>
+<area shape="poly" id="edge7_Node000000_Node000007" title=" " alt="" coords="78,258,134,286,186,301,184,306,132,291,76,263"/>
+<area shape="rect" id="Node000008" href="$classSetNameMessage.html" title="Message to set the player&#39;s name." alt="" coords="176,351,316,376"/>
+<area shape="poly" id="edge8_Node000000_Node000008" title=" " alt="" coords="64,263,94,301,113,320,135,336,177,352,175,357,132,340,110,324,90,305,59,266"/>
+<area shape="rect" id="Node000009" href="$classStartGameMessage.html" title="Message to start the game." alt="" coords="171,400,321,425"/>
+<area shape="poly" id="edge9_Node000000_Node000009" title=" " alt="" coords="57,266,85,327,107,359,135,385,171,402,169,407,132,390,103,362,81,329,52,268"/>
+<area shape="rect" id="Node000010" href="$classWelcomeMessage.html" title="Welcome message sent to new connections." alt="" coords="176,449,316,475"/>
+<area shape="poly" id="edge10_Node000000_Node000010" title=" " alt="" coords="53,267,62,305,77,350,101,396,117,417,135,435,155,447,177,454,175,459,152,451,132,439,113,420,97,399,73,353,57,306,48,268"/>
 </map>

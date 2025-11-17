@@ -13,7 +13,6 @@ var classClient =
     [ "sendName", "classClient.html#a6230d9875850ae2720a943e104abedf0", null ],
     [ "sendPlay", "classClient.html#af3a444a1fb297f703b98f7c98043da5c", null ],
     [ "sendReady", "classClient.html#a8dc1be0a70c52424c98892d9d52421c9", null ],
-    [ "sendSetAIPlayer", "classClient.html#a3b8a1972a827f9b7aa1c9cd8a362cefb", null ],
     [ "sendStartGame", "classClient.html#a413a49ec5f73926885b4615eae6c8df6", null ],
     [ "ServerListener", "classClient.html#a179dc7b2f6cd5450d6f08d497fef33e7", null ],
     [ "setUpdateCallback", "classClient.html#a7f73e02bcf5e128fe7d645a32a73a441", null ],

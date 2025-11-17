@@ -9,5 +9,6 @@ var searchData=
   ['boardscalefactor_6',['boardScaleFactor',['../classMainGameFrame.html#a3dc324889de23c549643660394baf0c1',1,'MainGameFrame']]],
   ['boardspots_7',['boardSpots',['../classMainGameFrame.html#abe25b26045fe34ad08733b8b0279fe48',1,'MainGameFrame']]],
   ['boardwidth_8',['boardWidth',['../classMainGameFrame.html#a8b437af58d73a7c75eef126bf856f4d5',1,'MainGameFrame']]],
-  ['broadcastgamestate_9',['broadcastGameState',['../classServer.html#a46a1814b08385bbcf4a289bf52bd686a',1,'Server']]]
+  ['braendidoggame_9',['BraendiDogGame',['../classBraendiDogGame.html',1,'']]],
+  ['broadcastgamestate_10',['broadcastGameState',['../classServer.html#a46a1814b08385bbcf4a289bf52bd686a',1,'Server']]]
 ];

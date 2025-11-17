@@ -142,9 +142,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abb27d30b40a94326e3fd629d3b30b7d5" id="r_abb27d30b40a94326e3fd629d3b30b7d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#abb27d30b40a94326e3fd629d3b30b7d5">run</a> ()</td></tr>
 <tr class="memdesc:abb27d30b40a94326e3fd629d3b30b7d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the game loop (placeholder - needs Brändi Dog implementation).  <br /></td></tr>
 <tr class="separator:abb27d30b40a94326e3fd629d3b30b7d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d0d0f3deca8c34c988a42d7346f07b6" id="r_a7d0d0f3deca8c34c988a42d7346f07b6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a7d0d0f3deca8c34c988a42d7346f07b6">setNumberOfAIPlayers</a> (int count)</td></tr>
-<tr class="memdesc:a7d0d0f3deca8c34c988a42d7346f07b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the number of AI players.  <br /></td></tr>
-<tr class="separator:a7d0d0f3deca8c34c988a42d7346f07b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b5afa76e5435d4561598bda90f7d853" id="r_a7b5afa76e5435d4561598bda90f7d853"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a7b5afa76e5435d4561598bda90f7d853">markPlayerReady</a> (int playerId)</td></tr>
 <tr class="memdesc:a7b5afa76e5435d4561598bda90f7d853"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a player as ready.  <br /></td></tr>
 <tr class="separator:a7b5afa76e5435d4561598bda90f7d853"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -184,12 +181,9 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a0e3a55e91c596e3574af291f26debf9e" id="r_a0e3a55e91c596e3574af291f26debf9e"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a0e3a55e91c596e3574af291f26debf9e">serverAddress_</a></td></tr>
 <tr class="memdesc:a0e3a55e91c596e3574af291f26debf9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Address of the server.  <br /></td></tr>
 <tr class="separator:a0e3a55e91c596e3574af291f26debf9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54865f95e524900f3d8782beabfaa3db" id="r_a54865f95e524900f3d8782beabfaa3db"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a54865f95e524900f3d8782beabfaa3db">numberOfComputerPlayers_</a></td></tr>
-<tr class="memdesc:a54865f95e524900f3d8782beabfaa3db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of computer players.  <br /></td></tr>
-<tr class="separator:a54865f95e524900f3d8782beabfaa3db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a936dde808087a5137994a8a17ac3a4ba" id="r_a936dde808087a5137994a8a17ac3a4ba"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a936dde808087a5137994a8a17ac3a4ba">numberOfRealPlayers_</a></td></tr>
-<tr class="memdesc:a936dde808087a5137994a8a17ac3a4ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of human players.  <br /></td></tr>
-<tr class="separator:a936dde808087a5137994a8a17ac3a4ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0709d19fe69ca083c9467cbea8c70fcb" id="r_a0709d19fe69ca083c9467cbea8c70fcb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a0709d19fe69ca083c9467cbea8c70fcb">numberOfPlayers_</a></td></tr>
+<tr class="memdesc:a0709d19fe69ca083c9467cbea8c70fcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of human players.  <br /></td></tr>
+<tr class="separator:a0709d19fe69ca083c9467cbea8c70fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abceb98d2ad2920fe6a91b198c492c0a1" id="r_abceb98d2ad2920fe6a91b198c492c0a1"><td class="memItemLeft" align="right" valign="top">sockpp::tcp_acceptor&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#abceb98d2ad2920fe6a91b198c492c0a1">acceptor_</a></td></tr>
 <tr class="memdesc:abceb98d2ad2920fe6a91b198c492c0a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">TCP acceptor for handling connections.  <br /></td></tr>
 <tr class="separator:abceb98d2ad2920fe6a91b198c492c0a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -199,7 +193,7 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a147cdc012f0b1befe724a70a52bc7478" id="r_a147cdc012f0b1befe724a70a52bc7478"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classGame.html">Game</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a147cdc012f0b1befe724a70a52bc7478">game_</a></td></tr>
 <tr class="memdesc:a147cdc012f0b1befe724a70a52bc7478"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classGame.html" title="Minimal Game class - placeholder for Brändi Dog implementation.">Game</a> instance.  <br /></td></tr>
 <tr class="separator:a147cdc012f0b1befe724a70a52bc7478"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47ffa90071b4fd66156ca624c628f3c1" id="r_a47ffa90071b4fd66156ca624c628f3c1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a47ffa90071b4fd66156ca624c628f3c1">running_</a> = true</td></tr>
+<tr class="memitem:a47ffa90071b4fd66156ca624c628f3c1" id="r_a47ffa90071b4fd66156ca624c628f3c1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a47ffa90071b4fd66156ca624c628f3c1">running_</a> = false</td></tr>
 <tr class="memdesc:a47ffa90071b4fd66156ca624c628f3c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flag to control server status.  <br /></td></tr>
 <tr class="separator:a47ffa90071b4fd66156ca624c628f3c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89a044595ab54850cfbbfe2675c9650b" id="r_a89a044595ab54850cfbbfe2675c9650b"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a89a044595ab54850cfbbfe2675c9650b">playerNames_</a></td></tr>
@@ -268,7 +262,7 @@ Private Attributes</h2></td></tr>
 
 <p>Destructs a <a class="el" href="classServer.html" title="Handles the game server, including player connections and game logic.">Server</a> object. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00024">24</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00023">23</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -291,7 +285,7 @@ Private Attributes</h2></td></tr>
 <p>Checks if all players are ready to start the game. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if all players are ready, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00077">77</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00070">70</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -320,7 +314,7 @@ Private Attributes</h2></td></tr>
 
 <p>Broadcasts the game state to all connected players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00119">119</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00112">112</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -368,7 +362,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns the new index for the newly connected player. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00142">142</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00135">135</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -404,7 +398,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00246">246</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00227">227</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -451,7 +445,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00136">136</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00129">129</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -479,7 +473,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00073">73</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00066">66</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -515,7 +509,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00176">176</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00169">169</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -536,35 +530,7 @@ Private Attributes</h2></td></tr>
 
 <p>Runs the game loop (placeholder - needs Brändi Dog implementation). </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00089">89</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
-
-</div>
-</div>
-<a id="a7d0d0f3deca8c34c988a42d7346f07b6" name="a7d0d0f3deca8c34c988a42d7346f07b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7d0d0f3deca8c34c988a42d7346f07b6">&#9670;&#160;</a></span>setNumberOfAIPlayers()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void Server::setNumberOfAIPlayers </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>count</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sets the number of AI players. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">count</td><td>The number of AI players to set. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00067">67</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00082">82</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -591,7 +557,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00029">29</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00028">28</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -620,7 +586,7 @@ Private Attributes</h2></td></tr>
 
 <p>Starts the game when all players are ready. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00262">262</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00243">243</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -641,7 +607,7 @@ Private Attributes</h2></td></tr>
 
 <p>Stops the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00034">34</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00033">33</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -668,7 +634,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00045">45</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00044">44</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -695,7 +661,7 @@ Private Attributes</h2></td></tr>
 
 <p>TCP acceptor for handling connections. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00080">80</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00073">73</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -721,7 +687,7 @@ Private Attributes</h2></td></tr>
 
 <p>Connected clients. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00082">82</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00075">75</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -747,12 +713,12 @@ Private Attributes</h2></td></tr>
 
 <p><a class="el" href="classGame.html" title="Minimal Game class - placeholder for Brändi Dog implementation.">Game</a> instance. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00083">83</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00076">76</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a54865f95e524900f3d8782beabfaa3db" name="a54865f95e524900f3d8782beabfaa3db"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a54865f95e524900f3d8782beabfaa3db">&#9670;&#160;</a></span>numberOfComputerPlayers_</h2>
+<a id="a0709d19fe69ca083c9467cbea8c70fcb" name="a0709d19fe69ca083c9467cbea8c70fcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0709d19fe69ca083c9467cbea8c70fcb">&#9670;&#160;</a></span>numberOfPlayers_</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -761,33 +727,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int Server::numberOfComputerPlayers_</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Number of computer players. </p>
-
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00078">78</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
-
-</div>
-</div>
-<a id="a936dde808087a5137994a8a17ac3a4ba" name="a936dde808087a5137994a8a17ac3a4ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a936dde808087a5137994a8a17ac3a4ba">&#9670;&#160;</a></span>numberOfRealPlayers_</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int Server::numberOfRealPlayers_</td>
+          <td class="memname">int Server::numberOfPlayers_</td>
         </tr>
       </table>
   </td>
@@ -799,7 +739,7 @@ Private Attributes</h2></td></tr>
 
 <p>Number of human players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00079">79</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00072">72</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -825,7 +765,7 @@ Private Attributes</h2></td></tr>
 
 <p>Names of players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00085">85</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00078">78</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -851,7 +791,7 @@ Private Attributes</h2></td></tr>
 
 <p>Tracks readiness of players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00075">75</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00069">69</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -877,7 +817,7 @@ Private Attributes</h2></td></tr>
 
 <p>Port number for the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00076">76</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00070">70</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -891,7 +831,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool Server::running_ = true</td>
+          <td class="memname">bool Server::running_ = false</td>
         </tr>
       </table>
   </td>
@@ -903,7 +843,7 @@ Private Attributes</h2></td></tr>
 
 <p>Flag to control server status. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00084">84</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00077">77</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
@@ -929,7 +869,7 @@ Private Attributes</h2></td></tr>
 
 <p>Address of the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00077">77</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8hpp_source.html#l00071">71</a> of file <a class="el" href="server_8hpp_source.html">server.hpp</a>.</p>
 
 </div>
 </div>
