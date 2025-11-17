@@ -43,10 +43,10 @@ class MainGameFrame : public wxFrame {
   std::string getPlayerDisplayName(size_t i) const;
 
   // UI Components
-  wxPanel* panel;
-  wxStaticText* statusText;
-  wxStaticText* playerInfoText;
-  wxStaticText* placeholderText;
+  wxPanel *panel;
+  wxStaticText *statusText;
+  wxStaticText *playerInfoText;
+  wxStaticText *placeholderText;
 
   // Client reference
   Client* client;

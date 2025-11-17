@@ -51,9 +51,8 @@ void LobbyFrame::OnReadyButtonClicked(wxCommandEvent &event) {
   client->sendReady();
 }
 
-void LobbyFrame::OnSetAIButtonClicked(wxCommandEvent &event) {
-  unsigned int aiCount = aiCountField->GetValue();
-  client->sendSetAIPlayer(aiCount);
+void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent &event) {
+  client->sendStartGame();
 }
 
 // void LobbyFrame::OnSetAIButtonClicked(wxCommandEvent& event) {
