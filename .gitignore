@@ -2,4 +2,5 @@ build/*
 cmake-build-debug/*
 docs/
 
-.idea/*
+.idea/**.Identifier
+*.Identifier

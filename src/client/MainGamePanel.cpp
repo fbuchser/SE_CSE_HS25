@@ -166,11 +166,11 @@ void MainGameFrame::InitializeBoardData() {
   boardHeight = boardMaxY - boardMinY + 50;
   boardScaleFactor = 1.0;
   if (boardWidth > panelSize.GetWidth() * 0.7 ||
-      boardHeight > panelSize.GetHeight() * 0.7) {
+      boardHeight > panelSize.GetHeight() * 0.6) {
     double scaleX = (panelSize.GetWidth() * 0.7) / boardWidth;
-    double scaleY = (panelSize.GetHeight() * 0.7) / boardHeight;
+    double scaleY = (panelSize.GetHeight() * 0.6) / boardHeight;
     boardScaleFactor = std::min(scaleX, scaleY);
-  }  // 1113
+  }  // 1118
 
   // Scale points based on panel size
   for (wxPoint &p : points) {
@@ -180,7 +180,7 @@ void MainGameFrame::InitializeBoardData() {
 
   // Center the board on the panel
   int offsetX = (panelSize.GetWidth() - boardWidth * boardScaleFactor) / 2;
-  int offsetY = (panelSize.GetHeight() - boardHeight * boardScaleFactor) / 2;
+  int offsetY = (panelSize.GetHeight() - boardHeight * boardScaleFactor) / 4;//1118
 
   // Apply offsets
   for (wxPoint &p : points) {
@@ -551,6 +551,71 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
       wxColour(0, 180, 0)     // green
   };
 }
+void MainGameFrame::UpdatePlayerHand() {
+    
+    for (auto card : playerHandCards) {
+        card->Destroy();
+    }
+    playerHandCards.clear();
+    
+    
+    // TODO
+    //std::vector<int> handCards = client->getPlayerHand();
+    std::vector<int> handCards = {1,5,32,33,45,53}; // for testing //1118
+    
+    wxSize size = panel->GetSize();
+    int playerCardWidth = 80;  
+    int playerCardHeight = 120; 
+    int numPlayerCards = handCards.size();
+    int spacing = 20;  
+    
+    int availableWidth = size.GetWidth();
+    int totalPlayerWidth = numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
+    
+    // // in case of too many cards->overlap display
+    // if (totalPlayerWidth > availableWidth) {
+    //     spacing = -playerCardWidth / 2;  
+    // }
+    
+    int startX = (availableWidth - (numPlayerCards * playerCardWidth + 
+                                  (numPlayerCards - 1) * spacing)) / 2;
+    int bottomMargin = 40;  
+    
+    // create card images
+    for (size_t i = 0; i < handCards.size(); i++) {
+        wxString imagePath = wxString::Format("../assets/Poker_%d.png", handCards[i]);
+        wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
+        
+        if (!bitmap.IsOk()) {
+            std::cout << "Failed to load card image: " << imagePath << std::endl;
+            continue;
+        }
+        int origWidth = bitmap.GetWidth();
+        int origHeight = bitmap.GetHeight();
+        
+        //convert the image into desired size
+        if (origWidth > 0 && origHeight > 0) {
+            wxImage img = bitmap.ConvertToImage();
+            img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
+            bitmap = wxBitmap(img);
+        }
+        
+        int xPos = startX + i * (playerCardWidth + spacing);
+        int yPos = size.GetHeight() - playerCardHeight - bottomMargin;
+        
+        auto image = new wxStaticBitmap(panel, wxID_ANY, bitmap, 
+                                       wxPoint(xPos, yPos), wxSize(playerCardWidth, playerCardHeight));
+        
+        // // bind click event
+        // image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
+        //     OnHandCardClicked(i);
+        // });
+        
+        // playerHandCards.push_back(image);
+    }
+    
+    panel->Refresh();
+}//1118
 
 void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
   if (!isPlayerTurn()) {
@@ -604,6 +669,9 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
 
     // TODO: Handle other message types:
     // - PRIV_CARDS_DEALT: Update player's hand display
+    /*else if (message->getMessageType() == MessageType::PRIV_CARDS_DEALT) {
+            UpdatePlayerHand();
+        }*///1118
     // - BRDC_PLAYER_FINISHED: Show finish notification
     // - BRDC_RESULTS: Transition to results screen
 
@@ -675,6 +743,7 @@ void MainGameFrame::OnResize(wxSizeEvent &event) {
   InitializeBoardData();
   UpdatePositions();
   CalculateUserIconPositions();
+  UpdatePlayerHand();
   panel->Refresh();
   this->Update();
   event.Skip();
@@ -700,3 +769,18 @@ void MainGameFrame::OnCardSelected(int cardIndex) {
   std::cout << "Card selected: " << cardIndex << std::endl;
   // TODO: Handle card selection based on game rules
 }
+// void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
+//     if (!isPlayerTurn()) {
+//         warnPlayerTurnOrder();
+//         return;
+//     }
+    
+//     std::vector<int> handCards = client->getPlayerHand();
+//     if (cardIndex < handCards.size()) {
+//         int cardValue = handCards[cardIndex];
+//         std::cout << "Playing card: " << cardValue << std::endl;
+        
+//         // send play to server
+//         client->sendPlay(cardValue);
+//     }
+// }//1118
