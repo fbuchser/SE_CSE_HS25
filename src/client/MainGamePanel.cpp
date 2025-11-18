@@ -20,10 +20,14 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
   panel->SetBackgroundColour(*wxWHITE);
 
   // Load player icons
-  yellowUserBitmap = wxBitmap("../assets/yellow_user.png", wxBITMAP_TYPE_PNG);
-  redUserBitmap = wxBitmap("../assets/red_user.png", wxBITMAP_TYPE_PNG);
-  blueUserBitmap = wxBitmap("../assets/blue_user.png", wxBITMAP_TYPE_PNG);
-  greenUserBitmap = wxBitmap("../assets/green_user.png", wxBITMAP_TYPE_PNG);
+  yellowUserBitmap =
+      wxBitmap("../assets/user_icons/yellow_user.png", wxBITMAP_TYPE_PNG);
+  redUserBitmap =
+      wxBitmap("../assets/user_icons/red_user.png", wxBITMAP_TYPE_PNG);
+  blueUserBitmap =
+      wxBitmap("../assets/user_icons/blue_user.png", wxBITMAP_TYPE_PNG);
+  greenUserBitmap =
+      wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
 
   InitializeBoardData();
   
@@ -597,7 +601,7 @@ void MainGameFrame::UpdatePlayerHand() {
   // create card images
   for (size_t i = 0; i < handCards.size(); i++) {
     wxString imagePath =
-        wxString::Format("../assets/Poker_%d.png", handCards[i]);
+        wxString::Format("../assets/cards/Poker_%d.png", handCards[i]);
     wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
 
     if (!bitmap.IsOk()) {
