@@ -192,7 +192,8 @@ void MainGameFrame::InitializeBoardData() {
 
   // Center the board on the panel
   int offsetX = (panelSize.GetWidth() - boardWidth * boardScaleFactor) / 2;
-  int offsetY = (panelSize.GetHeight() - boardHeight * boardScaleFactor) / 4;//1118
+  int offsetY =
+      (panelSize.GetHeight() - boardHeight * boardScaleFactor) / 4;  // 1118
 
   // Apply offsets
   for (wxPoint &p : points) {
@@ -564,70 +565,72 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
   };
 }
 void MainGameFrame::UpdatePlayerHand() {
-    
-    for (auto card : playerHandCards) {
-        card->Destroy();
+  for (auto card : playerHandCards) {
+    card->Destroy();
+  }
+  playerHandCards.clear();
+
+  // TODO
+  // std::vector<int> handCards = client->getPlayerHand();
+  std::vector<int> handCards = {1, 5, 32, 33, 45, 53};  // for testing //1118
+
+  wxSize size = panel->GetSize();
+  int playerCardWidth = 80;
+  int playerCardHeight = 120;
+  int numPlayerCards = handCards.size();
+  int spacing = 20;
+
+  int availableWidth = size.GetWidth();
+  int totalPlayerWidth =
+      numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
+
+  // // in case of too many cards->overlap display
+  // if (totalPlayerWidth > availableWidth) {
+  //     spacing = -playerCardWidth / 2;
+  // }
+
+  int startX = (availableWidth - (numPlayerCards * playerCardWidth +
+                                  (numPlayerCards - 1) * spacing)) /
+               2;
+  int bottomMargin = 40;
+
+  // create card images
+  for (size_t i = 0; i < handCards.size(); i++) {
+    wxString imagePath =
+        wxString::Format("../assets/Poker_%d.png", handCards[i]);
+    wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
+
+    if (!bitmap.IsOk()) {
+      std::cout << "Failed to load card image: " << imagePath << std::endl;
+      continue;
     }
-    playerHandCards.clear();
-    
-    
-    // TODO
-    //std::vector<int> handCards = client->getPlayerHand();
-    std::vector<int> handCards = {1,5,32,33,45,53}; // for testing //1118
-    
-    wxSize size = panel->GetSize();
-    int playerCardWidth = 80;  
-    int playerCardHeight = 120; 
-    int numPlayerCards = handCards.size();
-    int spacing = 20;  
-    
-    int availableWidth = size.GetWidth();
-    int totalPlayerWidth = numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
-    
-    // // in case of too many cards->overlap display
-    // if (totalPlayerWidth > availableWidth) {
-    //     spacing = -playerCardWidth / 2;  
-    // }
-    
-    int startX = (availableWidth - (numPlayerCards * playerCardWidth + 
-                                  (numPlayerCards - 1) * spacing)) / 2;
-    int bottomMargin = 40;  
-    
-    // create card images
-    for (size_t i = 0; i < handCards.size(); i++) {
-        wxString imagePath = wxString::Format("../assets/Poker_%d.png", handCards[i]);
-        wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
-        
-        if (!bitmap.IsOk()) {
-            std::cout << "Failed to load card image: " << imagePath << std::endl;
-            continue;
-        }
-        int origWidth = bitmap.GetWidth();
-        int origHeight = bitmap.GetHeight();
-        
-        //convert the image into desired size
-        if (origWidth > 0 && origHeight > 0) {
-            wxImage img = bitmap.ConvertToImage();
-            img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
-            bitmap = wxBitmap(img);
-        }
-        
-        int xPos = startX + i * (playerCardWidth + spacing);
-        int yPos = size.GetHeight() - playerCardHeight - bottomMargin;
-        
-        auto image = new wxStaticBitmap(panel, wxID_ANY, bitmap, 
-                                       wxPoint(xPos, yPos), wxSize(playerCardWidth, playerCardHeight));
-        
-        // // bind click event
-        // image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
-        //     OnHandCardClicked(i);
-        // });
-        
-        // playerHandCards.push_back(image);
+    int origWidth = bitmap.GetWidth();
+    int origHeight = bitmap.GetHeight();
+
+    // convert the image into desired size
+    if (origWidth > 0 && origHeight > 0) {
+      wxImage img = bitmap.ConvertToImage();
+      img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
+      bitmap = wxBitmap(img);
     }
-    
-    panel->Refresh();
-}//1118
+
+    int xPos = startX + i * (playerCardWidth + spacing);
+    int yPos = size.GetHeight() - playerCardHeight - bottomMargin;
+
+    auto image =
+        new wxStaticBitmap(panel, wxID_ANY, bitmap, wxPoint(xPos, yPos),
+                           wxSize(playerCardWidth, playerCardHeight));
+
+    // // bind click event
+    // image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
+    //     OnHandCardClicked(i);
+    // });
+
+    playerHandCards.push_back(image);
+  }
+
+  panel->Refresh();
+}  // 1118
 
 void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
   if (!isPlayerTurn()) {
@@ -786,12 +789,12 @@ void MainGameFrame::OnCardSelected(int cardIndex) {
 //         warnPlayerTurnOrder();
 //         return;
 //     }
-    
+
 //     std::vector<int> handCards = client->getPlayerHand();
 //     if (cardIndex < handCards.size()) {
 //         int cardValue = handCards[cardIndex];
 //         std::cout << "Playing card: " << cardValue << std::endl;
-        
+
 //         // send play to server
 //         client->sendPlay(cardValue);
 //     }

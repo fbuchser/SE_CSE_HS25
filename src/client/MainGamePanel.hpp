@@ -36,17 +36,16 @@ class MainGameFrame : public wxFrame {
 
   // User icon positions
   wxPoint userIconPositions[4];
-  
+
   // Calculate user icon positions based on board size and panel dimensions
   void CalculateUserIconPositions();
   int getSlotForPlayer(int playerIndex);
   std::string getPlayerDisplayName(size_t i) const;
 
   // Player hand cards
-  std::vector<wxStaticBitmap*> playerHandCards;
+  std::vector<wxStaticBitmap *> playerHandCards;
   void UpdatePlayerHand();
   // void OnHandCardClicked(size_t cardIndex);//1118
-
 
   // UI Components
   wxPanel *panel;
