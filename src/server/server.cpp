@@ -68,34 +68,34 @@ void Server::stop() {
 
 // Main game loop
 void Server::run() {
-  game_ = Game(numPlayers_);  // TODO: update after Game package is implemented
-  game_.startGame();
+  // game_ = Game(numPlayers_);  // TODO: update after Game package is implemented
+  // game_.startGame();
 
-  log("Game started with " + std::to_string(numPlayers_) + " players");
-  game_.logGameState();
+  // log("Game started with " + std::to_string(numPlayers_) + " players");
+  // game_.logGameState();
 
-  // Send initial game state to all clients
-  broadcastGameState();
+  // // Send initial game state to all clients
+  // broadcastGameState();
 
-  // TODO: Deal cards and send each player a CardsDealtMessage.
+  // // TODO: Deal cards and send each player a CardsDealtMessage.
 
-  // For now, just keep server running
-  while (running_) {
-    // Heartbeat and connection checking
-    // If a player disconnects, broadcast PlayerDisconnectedMessage.
-    checkConnections();
-    std::this_thread::sleep_for(std::chrono::milliseconds(500));
+  // // For now, just keep server running
+  // while (running_) {
+  //   // Heartbeat and connection checking
+  //   // If a player disconnects, broadcast PlayerDisconnectedMessage.
+  //   checkConnections();
+  //   std::this_thread::sleep_for(std::chrono::milliseconds(500));
 
-    // TODO: Wait for a valid move or skip request from the current player
-    // thread. Validate the move If valid → update state and broadcast a new
-    // GameStateUpdateMessage. If invalid → respond with
-    // PlayCardResponseMessage(success=false, err="Invalid move").
+  //   // TODO: Wait for a valid move or skip request from the current player
+  //   // thread. Validate the move If valid → update state and broadcast a new
+  //   // GameStateUpdateMessage. If invalid → respond with
+  //   // PlayCardResponseMessage(success=false, err="Invalid move").
 
-    // Detect if a player has finished → send PlayerFinishedMessage.
-    // If game over → broadcast GameResultsMessage.
-  }
+  //   // Detect if a player has finished → send PlayerFinishedMessage.
+  //   // If game over → broadcast GameResultsMessage.
+  // }
 
-  // TODO: Clean up
+  // // TODO: Clean up
 }
 
 int Server::getNumPlayers() const { return numPlayers_; }

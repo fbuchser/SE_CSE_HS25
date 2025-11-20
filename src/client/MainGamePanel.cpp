@@ -62,7 +62,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
     std::cout << "Received message type: "
               << static_cast<int>(message->getMessageType()) << std::endl;
 
-    if (message->getMessageType() == MessageType::GAME_STATE_UPDATE) {
+    if (message->getMessageType() == MessageType::BRDC_GAMESTATE_UPDATE) {
       std::cout << "Game state update received" << std::endl;
 
       // TODO: When implementing Brändi Dog:

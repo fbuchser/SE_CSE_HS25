@@ -1,20 +1,23 @@
 #include "client/client.hpp"
 
 #include <sockpp/tcp_connector.h>
+#include <nlohmann/json.hpp>
 
 #include <functional>
 #include <iostream>
 #include <map>
-#include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <thread>
 
 #include "shared/messages.hpp"
+#include "shared/game_types.hpp"
 
 // Constructor: Establishes a connection to the server
-Client::Client(const std::string& serverAddress, const int port,
+Client::Client(const std::string& serverAddress,
+               const int port,
                const std::string playerName) {
-  // Attempt to connect to the server
+  
+  // Attempt to connect to the server -> establish TCP connection 
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
   if (!connection) {
@@ -22,22 +25,47 @@ Client::Client(const std::string& serverAddress, const int port,
   }
   std::cout << "Connected to Server." << std::endl;
 
+  // Send connection request (REQ_CONNECT) and receive response (RESP_CONNECT)
+  ConnectionRequestMessage connReq(playerName);
+  std::string connReqJson = connReq.toJson().dump() + "\n";
+  if (connection.write(connReqJson) != connReqJson.size()) {
+    throw std::runtime_error("Failed to send connection request to server");
+  }
+  
   // Buffer to receive initial data from server
   char buf[1024];
+  // Read the response from the server
   ssize_t n = connection.read(buf, sizeof(buf));
-  if (n > 0) {
-    std::string message(buf, n);
-    nlohmann::json welcomeJson = nlohmann::json::parse(message);
-    auto welcomeMessage = Message::fromJson(welcomeJson);
-    auto* welcome = static_cast<WelcomeMessage*>(welcomeMessage.get());
-    playerIndex = welcome->playerIndex;
+    if (n <= 0) {
+    throw std::runtime_error("Failed to receive connection response");
   }
+  // Extract message (RESP_CONNECT) and handle newline 
+  std::string responseStr(buf, n);
+  size_t pos = responseStr.find('\n');
+  std::string firstMessage = responseStr.substr(0, pos);
+
+  // Pars
+  nlohmann::json responseJson = nlohmann::json::parse(firstMessage);
+  auto responseMessage = Message::fromJson(responseJson);
+  auto* connResponse = static_cast<ConnectionResponseMessage*>(responseMessage.get());
+
+  // Check success of connection
+  if (!connResponse->getSuccess()) {
+    throw std::runtime_error("Connection rejected by server: " +
+                             connResponse->getErrorMsg());
+  }
+  playerIndex = connResponse->playerId;
   std::cout << "Got Player Index: " << playerIndex << std::endl;
+
+  // Handle remaining messages from server (e.g., initial player list)
+  std::string remainder = responseStr.substr(pos + 1);  // everything after first \n
+  if (!remainder.empty()) {
+    // Store remainder for listener thread to process first
+    initialBuffer_ = remainder;
+  }
 
   // Start the listener thread to receive messages from the server
   listenerThread = std::thread(&Client::ServerListener, this);
-
-  sendName(playerName);  // Send player name to the server
 }
 
 // Destructor: Ensures the listener thread is properly terminated
@@ -47,8 +75,18 @@ Client::~Client() {
   }
 }
 
+//// Interface Methods ////
+
+// Listener thread function to receive messages from the server
 void Client::ServerListener() {
   std::string buffer;  // Accumulate data here
+
+  // If there's initial buffered data, process it first
+  if (!initialBuffer_.empty()) {
+    buffer += initialBuffer_;
+    initialBuffer_.clear();
+  }  
+
   char buf[4096];
   while (running) {  // Ensure the thread respects the running flag
     try {
@@ -90,14 +128,15 @@ void Client::handleServerMessage(const nlohmann::json& message) {
     MessageType messageType = parsedMessage->getMessageType();
 
     switch (messageType) {
-      case MessageType::PLAYER_LIST_UPDATE: {
+      // BRDC_* messages from server
+      case MessageType::BRDC_PLAYER_JOINED: {
         auto* playerListMessage =
-            static_cast<PlayerListUpdateMessage*>(parsedMessage.get());
+            static_cast<PlayerJoinedMessage*>(parsedMessage.get());
 
         // Clear the current list
         playerList_.clear();
 
-        for (const auto& playerInfo : playerListMessage->players) {
+        for (const auto& playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
@@ -106,23 +145,68 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         notifyUpdate(message.dump());
         break;
       }
-      case MessageType::GAME_START_NOTIFICATION: {
+      case MessageType::BRDC_GAME_START: {
         std::cout << "Game started by server!" << std::endl;
         notifyUpdate(message.dump());
         break;
       }
-      case MessageType::GAME_STATE_UPDATE: {
+      case MessageType::BRDC_GAMESTATE_UPDATE: {
         std::cout << "GameStateUpdate triggered \n";
         notifyUpdate(message.dump());
         break;
       }
-      case MessageType::WELCOME:
-      case MessageType::SET_NAME:
-      case MessageType::READY:
-      case MessageType::START_GAME:
-      case MessageType::PLAY_CARD:
-      case MessageType::DRAW_CARD:
-      case MessageType::FOLD:
+      case MessageType::BRDC_PLAYER_DISCONNECTED: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      case MessageType::BRDC_PLAYER_FINISHED: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      case MessageType::BRDC_RESULTS: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      // PRIV_* messages from server
+      case MessageType::PRIV_CARDS_DEALT: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      // RESP_* messages from server
+      case MessageType::RESP_START_GAME: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      case MessageType::RESP_PLAY_CARD: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      case MessageType::RESP_SKIP_TURN: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      case MessageType::RESP_DISCONNECT: {
+        notifyUpdate(message.dump());
+        break;
+      }
+      // META messages from server
+      case MessageType::ERROR: {
+        std::cerr << "Received ERROR message from server." << std::endl;
+        notifyUpdate(message.dump());
+        break;
+      }      
+      case MessageType::HEARTBEAT: {
+        // Optionally handle heartbeat messages if needed
+        break;
+      }
+      // Unexpected message types from server (all REQ_*)
+      case MessageType::REQ_CONNECT:
+      case MessageType::REQ_READY:
+      case MessageType::REQ_START_GAME:
+      case MessageType::REQ_PLAY_CARD:
+      case MessageType::REQ_SKIP_TURN:
+      case MessageType::REQ_DISCONNECT:
+      case MessageType::RESP_CONNECT: // Should not be received here only in constructor
         std::cerr << "Unexpected message type from server: "
                   << static_cast<int>(messageType) << std::endl;
         break;
@@ -143,20 +227,9 @@ void Client::notifyUpdate(const std::string& message) {
   }
 }
 
-std::vector<PlayerStatus> Client::getPlayerList() const { return playerList_; }
-
-bool Client::areAllPlayersReady() const {
-  for (const auto& player : playerList_) {
-    if (!player.isReady) {
-      return false;
-    }
-  }
-  return true;
-}
-
 // Sends a JSON action to the server
 void Client::sendAction(nlohmann::json& actionJson) {
-  std::string message = actionJson.dump();
+  std::string message = actionJson.dump() + "\n";
   if (connection.write(message) != message.size()) {
     throw std::runtime_error("Failed to send action to server");
   }
@@ -174,46 +247,65 @@ void Client::setUpdateCallback(
   }
 }
 
-void Client::sendName(const std::string& name) {
-  SetNameMessage message(name);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
+//// Getters ////
 
 // Retrieves the assigned player index from the server
 int Client::getPlayerIndex() const { return playerIndex; }
 
-// Sends a "fold" command to the server to indicate the player is leaving
-void Client::sendFold() {
-  FoldMessage message;
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
+// Retrieves the current list of players and their statuses
+std::vector<PlayerStatus> Client::getPlayerList() const { return playerList_; }
+
+// Checks if all players are marked as ready
+bool Client::areAllPlayersReady() const {
+  for (const auto& player : playerList_) {
+    if (!player.isReady) {
+      return false;
+    }
+  }
+  return true;
 }
 
-// Sends a "draw" command to request a new card from the server
-void Client::sendDraw() {
-  DrawCardMessage message;
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
-
-// Sends a "play" command to play a specific card value
-void Client::sendPlay(int cardValue) {
-  PlayCardMessage message(cardValue);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
+//// Client Action Methods ////
 
 // Sends a "ready" command to indicate the player is ready to play
 void Client::sendReady() {
-  ReadyMessage message;
+  ReadyMessage message = ReadyMessage(playerIndex);
   nlohmann::json actionJson = message.toJson();
   sendAction(actionJson);
 }
 
-// Sends a "start_game" command to the server to begin the game
+// Sends a request to start the game and switch to game panel
 void Client::sendStartGame() {
-  StartGameMessage message;
+  StartGameRequestMessage message(playerIndex);
+  nlohmann::json actionJson = message.toJson();
+  sendAction(actionJson);
+}
+
+// Sends a playCard command to play a specific move to the server
+void Client::sendPlayCard(BraendiDog::Move move) {
+  PlayCardRequestMessage message(playerIndex, move);
+  nlohmann::json actionJson = message.toJson();
+  sendAction(actionJson);
+}
+
+// Send skip turn request to server
+void Client::sendSkipTurn() {
+  SkipTurnRequestMessage message(playerIndex);
+  nlohmann::json actionJson = message.toJson();
+  sendAction(actionJson);
+}
+
+// Send disconnect request to server
+void Client::sendDisconnect() {
+  DisconnectRequestMessage message(playerIndex);
+  nlohmann::json actionJson = message.toJson();
+  sendAction(actionJson);
+}
+
+// Send hearbeat to server
+void Client::sendHeartbeat() {
+  size_t timestamp = -1; // <- TODO: Get current timestamp;
+  HeartbeatMessage message(playerIndex, timestamp);
   nlohmann::json actionJson = message.toJson();
   sendAction(actionJson);
 }

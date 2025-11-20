@@ -1,5 +1,4 @@
-#ifndef MESSAGES_HPP
-#define MESSAGES_HPP
+#pragma once
 
 #include <iostream>
 #include <map>
@@ -8,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "game_types.hpp"
 #include "game.hpp"
 
 /**
@@ -670,22 +670,23 @@ class HeartbeatMessage : public MetaMessage {
 
 /**
  * @brief Client request to play a card and execute a move.
- * TODO: Implement according to spec section 4.1.7
+ * 
+ * NOTE: Passes Move object (defined in game_types.hpp) to specify the move details.
  */
 class PlayCardRequestMessage : public ClientRequest {
  public:
-  // TODO: Add fields: cardIdx, handIdx, Move structure
-  PlayCardRequestMessage(size_t id)
-      : ClientRequest(MessageType::REQ_PLAY_CARD, id) {}
+  BraendiDog::Move move;
+
+  PlayCardRequestMessage(size_t playerId, BraendiDog::Move move)
+      : ClientRequest(MessageType::REQ_PLAY_CARD, playerId), move(move) {}
   PlayCardRequestMessage() = default;
-  IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
-                              // section 4.1.7
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardRequestMessage, playerId_)
+  
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardRequestMessage, playerId_, move)
 };
 
 /**
  * @brief Client request to skip a turn.
- * TODO: Implement according to spec section 4.1.9
  */
 class SkipTurnRequestMessage : public ClientRequest {
  public:
@@ -697,14 +698,12 @@ class SkipTurnRequestMessage : public ClientRequest {
     return MessageType::REQ_SKIP_TURN;
   }
 
-  IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
-                              // section 4.1.9
+  IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnRequestMessage, playerId_)
 };
 
 /**
  * @brief Server response to a card play action.
- * TODO: Implement according to spec section 4.1.8
  */
 class PlayCardResponseMessage : public ServerResponse {
  public:
@@ -716,13 +715,12 @@ class PlayCardResponseMessage : public ServerResponse {
     return MessageType::RESP_PLAY_CARD;
   }
 
-  IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec section 4.1.8
+  IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
 };
 
 /**
  * @brief Server response to a skip turn request.
- * TODO: Implement according to spec section 4.1.10
  */
 class SkipTurnResponseMessage : public ServerResponse {
  public:
@@ -734,8 +732,7 @@ class SkipTurnResponseMessage : public ServerResponse {
     return MessageType::RESP_SKIP_TURN;
   }
 
-  IMPLEMENT_MESSAGE_TOJSON()  // TODO: Implement according to spec
-                              // section 4.1.10
+  IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(SkipTurnResponseMessage, success_, errorMsg_)
 };
 
@@ -745,10 +742,12 @@ class SkipTurnResponseMessage : public ServerResponse {
  */
 class GameStateUpdateMessage : public BroadcastMessage {
  public:
-  // TODO: Add implement GameState & serializablegameState
-  ::GameState gameState;
-  GameStateUpdateMessage()
-      : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE) {}
+  BraendiDog::GameState gameState;
+
+  GameStateUpdateMessage() = default;
+
+  GameStateUpdateMessage(BraendiDog::GameState gameState)
+      : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE), gameState(gameState) {}
 
   MessageType getMessageType() const override {
     return MessageType::BRDC_GAMESTATE_UPDATE;
@@ -812,4 +811,3 @@ class CardsDealtMessage : public PrivateMessage {
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerId_, cards)
 };
 
-#endif  // MESSAGES_HPP

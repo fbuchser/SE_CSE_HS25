@@ -54,10 +54,10 @@ TEST(PositionTest, JsonSerialization) {
     Position original(BoardLocation::FINISH, 2, 1);
     
     // Serialize to JSON
-    auto json = original.toJson();
+    nlohmann::json json = original;
     
     // Deserialize back
-    Position restored = Position::fromJson(json);
+    Position restored = json.get<Position>();
     
     // Should be equal
     EXPECT_TRUE(original.equals(restored));
@@ -87,10 +87,10 @@ TEST(MarbleIdentifierTest, JsonSerialization) {
     MarbleIdentifier original(1, 2);
     
     // Serialize to JSON
-    auto json = original.toJson();
+    nlohmann::json json = original;
     
     // Deserialize back
-    MarbleIdentifier restored = MarbleIdentifier::fromJson(json);
+    MarbleIdentifier restored = json.get<MarbleIdentifier>();
     
     // Check equality
     EXPECT_EQ(restored.playerID, original.playerID);
@@ -168,10 +168,10 @@ TEST(CardTest, JsonSerialization) {
     Card originalCard(rank, suit, moveRules);
     
     // Serialize to JSON
-    auto json = originalCard.toJson();
+    nlohmann::json json = originalCard;
     
     // Deserialize back
-    Card restoredCard = Card::fromJson(json);
+    Card restoredCard = json.get<Card>();
     
     // Check equality
     EXPECT_EQ(restoredCard.getRank(), originalCard.getRank());
@@ -405,10 +405,10 @@ TEST(PlayerTest, JsonSerializationDefaultState) {
     Player originalPlayer(playerID, playerName);
     
     // Serialize to JSON
-    auto json = originalPlayer.toJson();
+    nlohmann::json json = originalPlayer;
     
     // Deserialize back
-    Player restoredPlayer = Player::fromJson(json);
+    Player restoredPlayer = json.get<Player>();
     
     // Check equality
     EXPECT_EQ(restoredPlayer.getId(), originalPlayer.getId());
@@ -439,10 +439,10 @@ TEST(PlayerTest, JsonSerializationWithModifiedState) {
     originalPlayer.setMarblePosition(2, Position(BoardLocation::FINISH, 1, playerID));
     
     // Serialize to JSON
-    auto json = originalPlayer.toJson();
+    nlohmann::json json = originalPlayer;
     
     // Deserialize back
-    Player restoredPlayer = Player::fromJson(json);
+    Player restoredPlayer = json.get<Player>();
     
     // Check all state was preserved
     EXPECT_EQ(restoredPlayer.getId(), originalPlayer.getId());
@@ -470,10 +470,10 @@ TEST(PlayerTest, JsonSerializationWithStartBlocked) {
     originalPlayer.setStartBlocked(1);
     
     // Serialize to JSON
-    auto json = originalPlayer.toJson();
+    nlohmann::json json = originalPlayer;
     
     // Deserialize back
-    Player restoredPlayer = Player::fromJson(json);
+    Player restoredPlayer = json.get<Player>();
     
     // Check startBlocked was preserved
     EXPECT_TRUE(restoredPlayer.isStartBlocked());
@@ -491,99 +491,12 @@ TEST(PlayerTest, JsonSerializationWithStartUnblocked) {
     originalPlayer.resetStartBlocked();
     
     // Serialize to JSON
-    auto json = originalPlayer.toJson();
+    nlohmann::json json = originalPlayer;
     
     // Deserialize back
-    Player restoredPlayer = Player::fromJson(json);
+    Player restoredPlayer = json.get<Player>();
     
     // Check startBlocked is not set
     EXPECT_FALSE(restoredPlayer.isStartBlocked());
     EXPECT_FALSE(restoredPlayer.getStartBlocked().has_value());
 }
-
-// // Test Player creation, getters and setters
-// TEST(PlayerTest, CreateAndGettersSetters) {
-//     size_t playerID = 1;
-//     std::string playerName = "TestPlayer";
-//     Player testPlayer(playerID, playerName);
-    
-//     // Check initial values
-//     EXPECT_EQ(testPlayer.getId(), playerID);
-//     EXPECT_EQ(testPlayer.getName(), playerName);
-//     EXPECT_EQ(testPlayer.getStartField(), 16 * playerID);
-//     EXPECT_EQ(testPlayer.getMarbles().size(), 4);
-//     EXPECT_TRUE(testPlayer.isActiveInRound());
-//     EXPECT_TRUE(testPlayer.getHand().empty());
-    
-//     // Set active in round
-//     testPlayer.setActiveInRound(false);
-//     EXPECT_FALSE(testPlayer.isActiveInRound());
-    
-//     // Set hand
-//     std::vector<size_t> handCards = {3, 7, 11};
-//     testPlayer.setHand(handCards);
-//     EXPECT_EQ(testPlayer.getHand().size(), handCards.size());
-//     for (size_t i = 0; i < handCards.size(); ++i) {
-//         EXPECT_EQ(testPlayer.getHand()[i], handCards[i]);
-//     }
-// }
-
-// // Test popCardFromHand, checkFinished
-// TEST(PlayerTest, PopCardAndCheckFinished) {
-//     size_t playerID = 0;
-//     std::string playerName = "ActivePlayer";
-//     Player testPlayer(playerID, playerName);
-    
-//     // Initially not finished
-//     EXPECT_FALSE(testPlayer.checkFinished());
-    
-//     // Set hand with cards
-//     std::vector<size_t> handCards = {4, 8, 12};
-//     testPlayer.setHand(handCards);
-    
-//     // Pop a card from hand
-//     size_t poppedCard = testPlayer.popCardFromHand(1); // Should pop '8'
-//     EXPECT_EQ(poppedCard, 8);
-//     EXPECT_EQ(testPlayer.getHand().size(), 2);
-//     EXPECT_EQ(testPlayer.getHand()[0], 4);
-//     EXPECT_EQ(testPlayer.getHand()[1], 12);
-    
-//     // Pop remaining cards
-//     testPlayer.popCardFromHand(0); // Pop '4'
-//     testPlayer.popCardFromHand(0); // Pop '12'
-    
-//     // Hand should be empty now
-//     EXPECT_TRUE(testPlayer.getHand().empty());
-// }
-
-
-
-
-// // Test Player JSON round-trip
-// TEST(PlayerTest, JsonSerialization) {
-//     size_t playerID = 2;
-//     std::string playerName = "JsonPlayer";
-//     Player originalPlayer(playerID, playerName);
-    
-//     // Set some hand cards
-//     std::vector<size_t> handCards = {5, 10, 15};
-//     originalPlayer.setHand(handCards);
-    
-//     // Serialize to JSON
-//     auto json = originalPlayer.toJson();
-    
-//     // Deserialize back
-//     Player restoredPlayer = Player::fromJson(json);
-    
-//     // Check equality
-//     EXPECT_EQ(restoredPlayer.getId(), originalPlayer.getId());
-//     EXPECT_EQ(restoredPlayer.getName(), originalPlayer.getName());
-//     EXPECT_EQ(restoredPlayer.getStartField(), originalPlayer.getStartField());
-//     EXPECT_EQ(restoredPlayer.getMarbles().size(), originalPlayer.getMarbles().size());
-//     EXPECT_EQ(restoredPlayer.isActiveInRound(), originalPlayer.isActiveInRound());
-//     EXPECT_EQ(restoredPlayer.getHand().size(), originalPlayer.getHand().size());
-//     for (size_t i = 0; i < restoredPlayer.getHand().size(); ++i) {
-//         EXPECT_EQ(restoredPlayer.getHand()[i], originalPlayer.getHand()[i]);
-//     }
-// }
-

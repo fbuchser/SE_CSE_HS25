@@ -1,157 +1,88 @@
 #pragma once
 
 #include <nlohmann/json.hpp>
+#include "shared/game_types.hpp"
+#include "shared/game_objects.hpp"
+
+#include <array>
+#include <cstddef>
 #include <string>
 #include <vector>
 
-/**
- * @brief Minimal Player representation for Brändi Dog.
- * TODO: Replace with full Brändi Dog player structure from SDS.
- */
-struct DummyPlayer {
-  std::string name;      ///< Name of the player.
-  bool isActive = true;  ///< Whether player is still in the game.
-
-  // TODO: Add Brändi Dog specific attributes:
-  // - Marble positions
-  // - Card hand (as card indices)
-  // - Player ID
-};
-
-/**
- * @brief Minimal GameState representation.
- * TODO: Replace with full Brändi Dog game state from SDS.
- */
-struct GameState {
-  std::vector<DummyPlayer> players;  ///< List of players in the game.
-  size_t currentPlayer = 0;     ///< Index of the current player.
-  bool gameStarted = false;     ///< Whether the game has started.
-
-  // TODO: Add Brändi Dog specific state:
-  // - Board state (track, home, finish positions)
-  // - Deck
-  // - Round information
-  // - Game clock
-};
-
-/**
- * @brief Minimal Game class - placeholder for Brändi Dog implementation.
- *
- * This is a gutted version that provides minimal functionality to keep
- * the server/client infrastructure working while Brändi Dog game logic
- * is implemented according to the SDS.
- */
-class Game {
- public:
-  /**
-   * @brief Default constructor.
-   */
-  Game();
+namespace BraendiDog {
 
   /**
-   * @brief Constructs a game instance with a specified number of players.
-   * @param numberOfPlayers The number of players in the game.
-   */
-  explicit Game(int numberOfPlayers);
+  * @brief GameState implementation.
+  * @param deck Full deck of cards.
+  * @param players List of players in the game.
+  * @param currentPlayer Index of the current player.
+  * @param roundStartPlayer Index of the player who started the current round.
+  * @param roundCardCount Number of cards dealt in the current round.
+  * @param lastPlayedCard ID of the last played card.
+  * @param leaderBoard Ordered list of player IDs based on their finishing position.
+  */
+  class GameState {
+    private:
+      std::array<Card, 52> deck;                       ///< Full deck of cards. //TODO: Adjust deck size for Implementation
+      std::array<std::optional<Player>, 4> players;    ///< List of players in the game.
+      size_t currentPlayer;                            ///< Index of the current player.
+      size_t roundStartPlayer;                         ///< Index of the player who started the current round.
+      size_t roundCardCount;                           ///< Number of cards dealt in the current round.
+      std::optional<size_t> lastPlayedCard;            ///< ID of the last played card.
+      std::array<size_t, 4> leaderBoard;               ///< Player IDs in finishing order.
+    
+    public:
+      // Constructors
+      GameState() = default;
+      GameState(const std::array<std::optional<std::string>, 4>& gamePlayers); // takes player names in array representing 4 players and IDs as indices
+      
+      // Friend declaration for JSON serialization
+      friend void to_json(nlohmann::json& j, const GameState& gs);
+      friend void from_json(const nlohmann::json& j, GameState& gs);
 
-  GameState gameState;  ///< Stores the current game state.
+      // Getters
+      const std::array<Card, 52>& getDeck() const; //TODO: Adjust deck size for Implementation
+      const std::array<std::optional<Player>, 4>& getPlayers() const;
+      size_t getCurrentPlayer() const;
+      size_t getRoundStartPlayer() const;
+      size_t getRoundCardCount() const;
+      std::optional<size_t> getLastPlayedCard() const;
+      const std::array<size_t, 4>& getLeaderBoard() const;
 
-  // Minimal game actions (stubs)
+      // Setters
+      void setCurrentPlayer(size_t playerIndex);
+      void updateRoundStartPlayer();
+      void updateRoundCardCount();
+      void setLastPlayedCard(std::optional<size_t> cardID);
+      void addLeaderBoardFinished(size_t playerID);
+      void addLeaderBoardDisconnected(size_t playerID);
 
-  /**
-   * @brief Starts the game.
-   * TODO: Implement Brändi Dog game start logic.
-   */
-  void startGame();
+      // Methods
 
-  // Minimal utility functions
+      // TODO: Implement game logic methods
 
-  /**
-   * @brief Gets the name of a player.
-   * @param playerIndex The index of the player.
-   * @return The player's name.
-   */
-  std::string getPlayerName(size_t playerIndex) const;
-
-  /**
-   * @brief Gets the total number of players.
-   * @return The number of players.
-   */
-  size_t getPlayerSize() const;
-
-  /**
-   * @brief Gets the index of the current player.
-   * @return The current player index.
-   */
-  size_t getCurrentPlayerIndex() const;
-
-  /**
-   * @brief Checks if the game has ended.
-   * @return Always returns false (stub).
-   * TODO: Implement Brändi Dog end condition checking.
-   */
-  bool checkEndConditions() const;
-
-  /**
-   * @brief Gets the winner name.
-   * @return Empty string (stub).
-   * TODO: Implement Brändi Dog winner determination.
-   */
-  std::string whoHasWon() const;
-
-  // Serialization
-
-  /**
-   * @brief Serializes the game state to JSON.
-   * @return JSON string of game state.
-   */
-  std::string serializeGameState() const;
-
-  /**
-   * @brief Deserializes game state from JSON.
-   * @param serializedState JSON string containing game state.
-   */
-  void deserializeGameState(const std::string& serializedState);
-
-  /**
-   * @brief Logs the current game state (for debugging).
-   */
-  void logGameState() const;
-
- private:
-  /**
-   * @brief Initializes the game with players.
-   * @param numberOfPlayers Number of players to create.
-   */
-  void initializeGame(int numberOfPlayers);
-};
-
-// JSON serialization functions
-
-inline void to_json(nlohmann::json& j, const DummyPlayer& player) {
-  j = nlohmann::json{
-      {"name", player.name},
-      {"isActive", player.isActive}
   };
-}
 
-inline void from_json(const nlohmann::json& j, DummyPlayer& player) {
-  j.at("name").get_to(player.name);
-  if (j.contains("isActive")) {
-    j.at("isActive").get_to(player.isActive);
-  }
-}
+  // Inline Serialization of GameState to JSON.
+  inline void to_json(nlohmann::json& j, const GameState& gs) {
+    j["deck"] = gs.getDeck();
+    j["players"] = gs.getPlayers();
+    j["currentPlayer"] = gs.getCurrentPlayer();
+    j["roundStartPlayer"] = gs.getRoundStartPlayer();
+    j["roundCardCount"] = gs.getRoundCardCount();
+    j["lastPlayedCard"] = gs.getLastPlayedCard();
+    j["leaderBoard"] = gs.getLeaderBoard();
+  };
 
-inline void to_json(nlohmann::json& j, const GameState& gameState) {
-  j = nlohmann::json{{"players", gameState.players},
-                     {"currentPlayer", gameState.currentPlayer},
-                     {"gameStarted", gameState.gameStarted}};
-}
+  // Inline Deserialization of GameState from JSON.
+  inline void from_json(const nlohmann::json& j, GameState& gs) {
+    gs.deck = j.at("deck").get<std::array<Card, 52>>();
+    gs.players = j.at("players").get<std::array<std::optional<Player>, 4>>();
+    gs.currentPlayer = j.at("currentPlayer").get<size_t>();
+    gs.roundStartPlayer = j.at("roundStartPlayer").get<size_t>();
+    gs.roundCardCount = j.at("roundCardCount").get<size_t>();
+    gs.lastPlayedCard = j.at("lastPlayedCard").get<std::optional<size_t>>();
+    gs.leaderBoard = j.at("leaderBoard").get<std::array<size_t, 4>>();
+  }; 
 
-inline void from_json(const nlohmann::json& j, GameState& gameState) {
-  j.at("players").get_to(gameState.players);
-  j.at("currentPlayer").get_to(gameState.currentPlayer);
-  if (j.contains("gameStarted")) {
-    j.at("gameStarted").get_to(gameState.gameStarted);
-  }
-}
+} // namespace BraendiDog

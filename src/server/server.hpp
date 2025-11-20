@@ -89,7 +89,7 @@ class Server {
 
   static const std::vector<int> idAssignmentOrder;
 
-  Game game_;            ///< Game instance.
+  BraendiDog::GameState game_;            ///< Game instance.
   bool running_ = true;  ///< Flag to control server status
 
   std::chrono::seconds

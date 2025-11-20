@@ -1,12 +1,13 @@
-#ifndef CLIENT_HPP
-#define CLIENT_HPP
+#pragma once
 
 #include <sockpp/tcp_connector.h>
+#include <nlohmann/json.hpp>
 
 #include <functional>
-#include <nlohmann/json.hpp>
 #include <string>
 #include <thread>
+
+#include "shared/game_types.hpp"
 
 /**
  * @struct Player
@@ -17,6 +18,7 @@ struct PlayerStatus {
   std::string name;  ///< Name of the player.
   bool isReady;      ///< Whether the player is ready.
 };
+
 /**
  * @class Client
  * @brief Handles the client-side networking and communication with the server.
@@ -38,6 +40,7 @@ class Client {
    */
   ~Client();
 
+
   /**
    * @brief Sends an action to the server.
    * @param actionJson JSON object representing the action.
@@ -50,33 +53,9 @@ class Client {
    */
   void setUpdateCallback(std::function<void(const std::string&)> callback);
 
-  /**
-   * @brief Gets the player's assigned index from the server.
-   * @return Player index as an integer.
-   */
-  int getPlayerIndex() const;
 
-  /**
-   * @brief Sends the player's name to the server.
-   * @param playerName The name of the player.
-   */
-  void sendName(const std::string& playerName);
 
-  /**
-   * @brief Sends a "fold" action to the server.
-   */
-  void sendFold();
-
-  /**
-   * @brief Sends a "draw" action to the server.
-   */
-  void sendDraw();
-
-  /**
-   * @brief Sends a "play" action to the server with a specified card.
-   * @param cardValue The value of the card to be played.
-   */
-  void sendPlay(int cardValue);
+  //// Client Action Methods ////
 
   /**
    * @brief Sends a ready signal to the server.
@@ -87,6 +66,35 @@ class Client {
    * @brief Sends the start signal to the server once all players are ready.
    */
   void sendStartGame();
+
+  /**
+   * @brief Sends a play card request to the server with move details.
+   * @param move The Move structure detailing the marbles to be moved.
+   */
+  void sendPlayCard(BraendiDog::Move move);
+
+  /**
+   * @brief Sends a skip turn request to the server.
+   */
+  void sendSkipTurn();
+
+  /**
+   * @brief Sends a disconnect request to the server.
+   */
+  void sendDisconnect();
+
+  /**
+   * @brief Sends a heartbeat message to the server to keep the connection alive.
+   */
+  void sendHeartbeat();
+  
+  //// Getters ////
+
+  /**
+   * @brief Gets the player's assigned index from the server.
+   * @return Player index as an integer.
+   */
+  int getPlayerIndex() const;
 
   /**
    * @brief Gets the list of players and their readiness status.
@@ -102,6 +110,7 @@ class Client {
 
  private:
   sockpp::tcp_connector connection;  ///< TCP connection to the server.
+  std::string initialBuffer_;  // Store any messages received during connection
   std::thread listenerThread;        ///< Thread to listen for server messages.
   int playerIndex = -1;  ///< Player's assigned index from the server.
   std::function<void(const std::string&)>
@@ -130,5 +139,3 @@ class Client {
    */
   void notifyUpdate(const std::string& message);
 };
-
-#endif  // CLIENT_HPP

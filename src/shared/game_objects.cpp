@@ -28,33 +28,6 @@ namespace BraendiDog {
     return moveRules;
   }
 
-  // JSON Serialization
-  nlohmann::json Card::toJson() const {
-    nlohmann::json j;
-    j["rank"] = static_cast<int>(rank);
-    j["suit"] = static_cast<int>(suit);
-    j["moveRules"] = nlohmann::json::array();
-    for (const auto& rule : moveRules) {
-      nlohmann::json ruleJson;
-      ruleJson["type"] = static_cast<int>(rule.first);
-      ruleJson["value"] = rule.second;
-      j["moveRules"].push_back(ruleJson);
-    } 
-    return j;
-  }
-
-  // JSON Deserialization
-  Card Card::fromJson(const nlohmann::json& j) {
-    Rank r = static_cast<Rank>(j["rank"].get<int>());
-    Suit s = static_cast<Suit>(j["suit"].get<int>());
-    std::vector<std::pair<MoveType, int>> rules;
-    for (const auto& ruleJson : j["moveRules"]) {
-      MoveType type = static_cast<MoveType>(ruleJson["type"].get<int>());
-      int value = ruleJson["value"];
-      rules.emplace_back(type, value);
-    }
-    return Card(r, s, rules);
-  }
 
   // Player Methods
 
@@ -174,36 +147,5 @@ namespace BraendiDog {
       }
     }
     return true;
-  }
-
-  // JSON Serialization
-  nlohmann::json Player::toJson() const {
-    nlohmann::json j;
-    j["id"] = id;
-    j["name"] = name;
-    j["startBlocked"] = startBlocked.has_value() ? nlohmann::json(startBlocked.value()) : nlohmann::json(nullptr);
-    j["marbles"] = nlohmann::json::array();
-    for (const auto& marble : marbles) {
-      j["marbles"].push_back(marble.toJson());
-    }
-    j["activeInRound"] = activeInRound;
-    j["hand"] = hand;
-    return j;
-  }
-
-  // JSON Deserialization
-  Player Player::fromJson(const nlohmann::json& j) {
-    size_t playerID = j["id"];
-    std::string playerName = j["name"];
-    Player player(playerID, playerName);
-    if (!j["startBlocked"].is_null()) {
-      player.startBlocked = j["startBlocked"].get<size_t>();
-    }
-    for (size_t i = 0; i < 4; ++i) {
-      player.marbles[i] = Position::fromJson(j["marbles"][i]);
-    }
-    player.activeInRound = j["activeInRound"];
-    player.hand = j["hand"].get<std::vector<size_t>>();
-    return player;
   }
 }

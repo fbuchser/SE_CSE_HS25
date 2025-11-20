@@ -1,4 +1,5 @@
 #include "shared/game_types.hpp"
+#include "shared/game_objects.hpp"
 
 #include <iostream>
 #include <nlohmann/json.hpp>
@@ -33,22 +34,8 @@ namespace BraendiDog {
     return boardLocation == BoardLocation::FINISH;
   }
 
-  // Position to JSON
-  nlohmann::json Position::toJson() const {
-    nlohmann::json j;
-    j["boardLocation"] = static_cast<int>(boardLocation);
-    j["index"] = index;
-    j["playerID"] = playerID;
-    return j;
-  }
 
-  // Position from JSON
-  Position Position::fromJson(const nlohmann::json& j) {
-    BoardLocation loc = static_cast<BoardLocation>(j.at("boardLocation").get<int>());
-    size_t idx = j.at("index").get<size_t>();
-    size_t pID = j.at("playerID").get<size_t>();
-    return Position(loc, idx, pID);
-  }
+  // MarbleIdentifier Methods
 
   // MarbleIdentifier
   MarbleIdentifier::MarbleIdentifier(size_t pID, size_t mIdx)
@@ -58,20 +45,6 @@ namespace BraendiDog {
         }
       }
   
-  // MarbleIdentifier to JSON
-  nlohmann::json MarbleIdentifier::toJson() const {
-    nlohmann::json j;
-    j["playerID"] = playerID;
-    j["marbleIdx"] = marbleIdx;
-    return j;
-  }
-
-  // MarbleIdentifier from JSON
-  MarbleIdentifier MarbleIdentifier::fromJson(const nlohmann::json& j) {
-    size_t pID = j.at("playerID").get<size_t>();
-    size_t mIdx = j.at("marbleIdx").get<size_t>();
-    return MarbleIdentifier(pID, mIdx);
-  }
 
   // Move Methods
   
@@ -97,33 +70,4 @@ namespace BraendiDog {
   const std::vector<std::pair<MarbleIdentifier, Position>>& Move::getMovements() const {
     return movements;
   }
-
-  // Move to JSON
-  nlohmann::json Move::toJson() const {
-    nlohmann::json j;
-    j["cardID"] = cardID;
-    j["handIndex"] = handIndex;
-    j["movements"] = nlohmann::json::array();
-    for (const auto& move : movements) {
-      nlohmann::json moveJson;
-      moveJson["marbleIdentifier"] = move.first.toJson();
-      moveJson["position"] = move.second.toJson();
-      j["movements"].push_back(moveJson);
-    }
-    return j;
-  }
-
-  // Move from JSON
-  Move Move::fromJson(const nlohmann::json& j) {
-    size_t cID = j.at("cardID").get<size_t>();
-    size_t hIndex = j.at("handIndex").get<size_t>();
-    std::vector<std::pair<MarbleIdentifier, Position>> moves;
-    for (const auto& moveJson : j.at("movements")) {
-      MarbleIdentifier mID = MarbleIdentifier::fromJson(moveJson.at("marbleIdentifier"));
-      Position pos = Position::fromJson(moveJson.at("position"));
-      moves.emplace_back(mID, pos);
-    }
-    return Move(cID, hIndex, moves);
-  }
-
 }
