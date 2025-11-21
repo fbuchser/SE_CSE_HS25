@@ -297,7 +297,7 @@ void Server::setPlayerReady(int playerId) {
 bool Server::areAllPlayersReady() const {
   log("areAllPlayersReady Function called.");
   for (const auto& player : players_) {
-    if (!player.isReady) {
+    if (player.isActive && !player.isReady) {
       log("Player " + std::to_string(player.id) + " is not ready");
       return false;  // If any player is not ready, return false
     }
