@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['readymessage_0',['ReadyMessage',['../classReadyMessage.html',1,'']]]
+  ['welcomemessage_0',['WelcomeMessage',['../classWelcomeMessage.html',1,'']]]
 ];

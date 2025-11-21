@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['waitforplayers_0',['waitForPlayers',['../classServer.html#a51e70a4e47fd22661b0cda716d617de7',1,'Server']]],
-  ['wximplement_5fapp_1',['wxIMPLEMENT_APP',['../ConnectionFrame_8cpp.html#a2e7d33c999618e0afbb9a982835a408a',1,'ConnectionFrame.cpp']]]
+  ['_7eclient_0',['~Client',['../classClient.html#a840e519ca781888cbd54181572ebe3a7',1,'Client']]],
+  ['_7emessage_1',['~Message',['../classMessage.html#a5a489bb5624b522457e07724510523ac',1,'Message']]],
+  ['_7eserver_2',['~Server',['../classServer.html#a4b3aa2579cb1c8cd1d069582c14d0fa6',1,'Server']]]
 ];

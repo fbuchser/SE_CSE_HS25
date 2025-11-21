@@ -1,5 +1,7 @@
 var searchData=
 [
-  ['hand_0',['hand',['../classBraendiDog_1_1Player.html#ad6f114bbd794ce8f4f0b4b11423a3d9b',1,'BraendiDog::Player']]],
-  ['handindex_1',['handIndex',['../structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9',1,'BraendiDog::Move']]]
+  ['name_0',['name',['../structPlayerStatus.html#ae20c5602d92b13bcb202edeabb07f413',1,'PlayerStatus::name'],['../structPlayer.html#af9c920fabaafdeb7961a645315b521ff',1,'Player::name'],['../classSetNameMessage.html#a3a89fac333ba10a46a1f4b9d0d805bdf',1,'SetNameMessage::name'],['../structPlayerInfo.html#a016f542d46ef9737c0c217643cb48258',1,'PlayerInfo::name']]],
+  ['num_5fplayers_1',['num_Players',['../classGameStartNotificationMessage.html#a44332e0ae7f55d325868bacfa9f7ed31',1,'GameStartNotificationMessage']]],
+  ['numberofplayers_5f_2',['numberOfPlayers_',['../classServer.html#a0709d19fe69ca083c9467cbea8c70fcb',1,'Server']]],
+  ['numplayers_3',['numPlayers',['../classMainGameFrame.html#a65e114ed0debca265ed01ad128e2054d',1,'MainGameFrame']]]
 ];

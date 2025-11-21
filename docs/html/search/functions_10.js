@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['to_5fjson_0',['to_json',['../structnlohmann_1_1adl__serializer_3_01std_1_1optional_3_01T_01_4_01_4.html#a09ba0101fa2f4ca8748b0e6b70937945',1,'nlohmann::adl_serializer&lt; std::optional&lt; T &gt; &gt;::to_json()'],['../namespaceBraendiDog.html#a1395127f1bc3566fdfe4269dd28ed025',1,'BraendiDog::to_json(nlohmann::json &amp;j, const GameState &amp;gs)'],['../namespaceBraendiDog.html#a80fde07e1606dd22af8a3f4d9a59e3be',1,'BraendiDog::to_json(nlohmann::json &amp;j, const Card &amp;card)'],['../namespaceBraendiDog.html#ab1068c97dd83442686c12745b96ba214',1,'BraendiDog::to_json(nlohmann::json &amp;j, const Player &amp;player)'],['../namespaceBraendiDog.html#a17aa0f11ddd0a31387644d2bbd44b8f1',1,'BraendiDog::to_json(nlohmann::json &amp;j, const Position &amp;pos)'],['../namespaceBraendiDog.html#ae15d85cc44e2c247a823e565f3638fc2',1,'BraendiDog::to_json(nlohmann::json &amp;j, const MarbleIdentifier &amp;mid)'],['../namespaceBraendiDog.html#aa23e07c7b629ac4232c25daf0810ec9b',1,'BraendiDog::to_json(nlohmann::json &amp;j, const Move &amp;move)']]],
-  ['tojson_1',['toJson',['../classMessage.html#af9c0a9c00b65407324b1542a0ab35498',1,'Message']]],
-  ['tostring_2',['toString',['../classMessage.html#a51ca48a9aa482eaadd3591fa7252acba',1,'Message']]]
+  ['updategamestate_0',['UpdateGamestate',['../classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0',1,'MainGameFrame']]],
+  ['updateplayerhand_1',['UpdatePlayerHand',['../classMainGameFrame.html#a9bf96bd1291e921c42a36e5b2742d0a6',1,'MainGameFrame']]],
+  ['updateplayernamelabelspositions_2',['UpdatePlayerNameLabelsPositions',['../classMainGameFrame.html#a75e1584f4ff251a7f360054bfd5e9ac8',1,'MainGameFrame']]],
+  ['updatepositions_3',['UpdatePositions',['../classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a',1,'MainGameFrame']]]
 ];

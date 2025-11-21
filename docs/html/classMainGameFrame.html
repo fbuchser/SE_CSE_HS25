@@ -131,22 +131,82 @@ Collaboration diagram for MainGameFrame:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a40259d41a223ab453f893c3a6c869159" id="r_a40259d41a223ab453f893c3a6c869159"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a40259d41a223ab453f893c3a6c869159">MainGameFrame</a> (const wxString &amp;title, <a class="el" href="classClient.html">Client</a> *<a class="el" href="classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f">client</a>, unsigned int <a class="el" href="classMainGameFrame.html#a65e114ed0debca265ed01ad128e2054d">numPlayers</a>)</td></tr>
-<tr class="separator:a40259d41a223ab453f893c3a6c869159"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac8f57d0ece8daafec1ecfb2ef3666b5e" id="r_ac8f57d0ece8daafec1ecfb2ef3666b5e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ac8f57d0ece8daafec1ecfb2ef3666b5e">MainGameFrame</a> (const wxString &amp;title, <a class="el" href="classClient.html">Client</a> *<a class="el" href="classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f">client</a>, unsigned int num_Players)</td></tr>
+<tr class="separator:ac8f57d0ece8daafec1ecfb2ef3666b5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a54b72e609e271b0f03683ce6c61df2d2" id="r_a54b72e609e271b0f03683ce6c61df2d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a54b72e609e271b0f03683ce6c61df2d2">PlaceIconAlongLine</a> (int playerIndex, int centerX, int centerY, const wxPoint &amp;targetPoint, int iconSize)</td></tr>
+<tr class="separator:a54b72e609e271b0f03683ce6c61df2d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75e1584f4ff251a7f360054bfd5e9ac8" id="r_a75e1584f4ff251a7f360054bfd5e9ac8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a75e1584f4ff251a7f360054bfd5e9ac8">UpdatePlayerNameLabelsPositions</a> (int iconSize)</td></tr>
+<tr class="separator:a75e1584f4ff251a7f360054bfd5e9ac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08d41c5b02275f36928aab0070c8ea2d" id="r_a08d41c5b02275f36928aab0070c8ea2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a08d41c5b02275f36928aab0070c8ea2d">testing_DebugUserIconPositions</a> ()</td></tr>
+<tr class="separator:a08d41c5b02275f36928aab0070c8ea2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e481a0cd848f06fa184c352666d14bb" id="r_a3e481a0cd848f06fa184c352666d14bb"><td class="memItemLeft" align="right" valign="top">wxRect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a3e481a0cd848f06fa184c352666d14bb">GetBoardRect</a> () const</td></tr>
+<tr class="separator:a3e481a0cd848f06fa184c352666d14bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7016651a4d49e1c1e092a624044c5cca" id="r_a7016651a4d49e1c1e092a624044c5cca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a7016651a4d49e1c1e092a624044c5cca">CalculateUserIconPositions</a> ()</td></tr>
+<tr class="separator:a7016651a4d49e1c1e092a624044c5cca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8de0d28ab73dcb4415579b1f637d4414" id="r_a8de0d28ab73dcb4415579b1f637d4414"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a8de0d28ab73dcb4415579b1f637d4414">getSlotForPlayer</a> (int playerIndex)</td></tr>
+<tr class="separator:a8de0d28ab73dcb4415579b1f637d4414"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a99364e8c756c8fcb5bf7c24b12c0f686" id="r_a99364e8c756c8fcb5bf7c24b12c0f686"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a99364e8c756c8fcb5bf7c24b12c0f686">getPlayerDisplayName</a> (size_t i) const</td></tr>
+<tr class="separator:a99364e8c756c8fcb5bf7c24b12c0f686"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9bf96bd1291e921c42a36e5b2742d0a6" id="r_a9bf96bd1291e921c42a36e5b2742d0a6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a9bf96bd1291e921c42a36e5b2742d0a6">UpdatePlayerHand</a> ()</td></tr>
+<tr class="separator:a9bf96bd1291e921c42a36e5b2742d0a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aabb14c00b1e05702e3f378bf56d17684" id="r_aabb14c00b1e05702e3f378bf56d17684"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aabb14c00b1e05702e3f378bf56d17684">OnPaint</a> (wxPaintEvent &amp;event)</td></tr>
+<tr class="separator:aabb14c00b1e05702e3f378bf56d17684"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbcae2d10394e88dac9ab9de155f26d8" id="r_abbcae2d10394e88dac9ab9de155f26d8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8">DrawBoard</a> (wxDC &amp;dc)</td></tr>
+<tr class="separator:abbcae2d10394e88dac9ab9de155f26d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd8f8498834056a77094a1969fe72bc8" id="r_acd8f8498834056a77094a1969fe72bc8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8">DrawMarbles</a> (wxDC &amp;dc)</td></tr>
+<tr class="separator:acd8f8498834056a77094a1969fe72bc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa88802ec648e9b6bb0e974f52bbcc8db" id="r_aa88802ec648e9b6bb0e974f52bbcc8db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db">InitializeBoardData</a> ()</td></tr>
+<tr class="separator:aa88802ec648e9b6bb0e974f52bbcc8db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa8ed462cd0e9589b20f7815306b5dcd9" id="r_aa8ed462cd0e9589b20f7815306b5dcd9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aa8ed462cd0e9589b20f7815306b5dcd9">OnServerUpdate</a> (wxThreadEvent &amp;event)</td></tr>
 <tr class="separator:aa8ed462cd0e9589b20f7815306b5dcd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac3defa9f86941b4e9a420e48b86fcda1" id="r_ac3defa9f86941b4e9a420e48b86fcda1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ac3defa9f86941b4e9a420e48b86fcda1">OnResize</a> (wxSizeEvent &amp;event)</td></tr>
 <tr class="separator:ac3defa9f86941b4e9a420e48b86fcda1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8464e8cabc1bd720994a2a369b432db" id="r_aa8464e8cabc1bd720994a2a369b432db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aa8464e8cabc1bd720994a2a369b432db">OnCardSelected</a> (int cardIndex)</td></tr>
+<tr class="separator:aa8464e8cabc1bd720994a2a369b432db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95cd958f4ef05d7e82d4807e9dfb107e" id="r_a95cd958f4ef05d7e82d4807e9dfb107e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a95cd958f4ef05d7e82d4807e9dfb107e">OnMarbleClicked</a> (wxMouseEvent &amp;event)</td></tr>
+<tr class="separator:a95cd958f4ef05d7e82d4807e9dfb107e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d8d3f942b038d8ed90dfdbd3e82fba0" id="r_a9d8d3f942b038d8ed90dfdbd3e82fba0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0">UpdateGamestate</a> ()</td></tr>
 <tr class="separator:a9d8d3f942b038d8ed90dfdbd3e82fba0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab15f080ab97494eb0f7a584bff74992a" id="r_ab15f080ab97494eb0f7a584bff74992a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a">UpdatePositions</a> ()</td></tr>
 <tr class="separator:ab15f080ab97494eb0f7a584bff74992a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad818c4ae240344f78589f1c471b89f29" id="r_ad818c4ae240344f78589f1c471b89f29"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29">isPlayerTurn</a> () const</td></tr>
+<tr class="separator:ad818c4ae240344f78589f1c471b89f29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1a41bbc0fd6986e766b34c1573d8df3" id="r_aa1a41bbc0fd6986e766b34c1573d8df3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aa1a41bbc0fd6986e766b34c1573d8df3">warnPlayerTurnOrder</a> ()</td></tr>
+<tr class="separator:aa1a41bbc0fd6986e766b34c1573d8df3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:a8ca202232c41ffa04d4c6359f3a01b78" id="r_a8ca202232c41ffa04d4c6359f3a01b78"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a8ca202232c41ffa04d4c6359f3a01b78">boardMinX</a></td></tr>
+<tr class="separator:a8ca202232c41ffa04d4c6359f3a01b78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fe4aaf2b9e2bb5ffa76e551ca87153c" id="r_a7fe4aaf2b9e2bb5ffa76e551ca87153c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a7fe4aaf2b9e2bb5ffa76e551ca87153c">boardMinY</a></td></tr>
+<tr class="separator:a7fe4aaf2b9e2bb5ffa76e551ca87153c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22816b2ce78fbfc536d66938cd1c7c58" id="r_a22816b2ce78fbfc536d66938cd1c7c58"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a22816b2ce78fbfc536d66938cd1c7c58">boardMaxX</a></td></tr>
+<tr class="separator:a22816b2ce78fbfc536d66938cd1c7c58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f5950cdbb9ef1cc368bc349502aba2b" id="r_a6f5950cdbb9ef1cc368bc349502aba2b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a6f5950cdbb9ef1cc368bc349502aba2b">boardMaxY</a></td></tr>
+<tr class="separator:a6f5950cdbb9ef1cc368bc349502aba2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b437af58d73a7c75eef126bf856f4d5" id="r_a8b437af58d73a7c75eef126bf856f4d5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a8b437af58d73a7c75eef126bf856f4d5">boardWidth</a></td></tr>
+<tr class="separator:a8b437af58d73a7c75eef126bf856f4d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea2be0f1eb090885cc9f1b0320585dbd" id="r_aea2be0f1eb090885cc9f1b0320585dbd"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aea2be0f1eb090885cc9f1b0320585dbd">boardHeight</a></td></tr>
+<tr class="separator:aea2be0f1eb090885cc9f1b0320585dbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dc324889de23c549643660394baf0c1" id="r_a3dc324889de23c549643660394baf0c1"><td class="memItemLeft" align="right" valign="top">double&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a3dc324889de23c549643660394baf0c1">boardScaleFactor</a></td></tr>
+<tr class="separator:a3dc324889de23c549643660394baf0c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41f0bd142a1bd737be84ac1f6380fdee" id="r_a41f0bd142a1bd737be84ac1f6380fdee"><td class="memItemLeft" align="right" valign="top">wxBitmap&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a41f0bd142a1bd737be84ac1f6380fdee">yellowUserBitmap</a></td></tr>
+<tr class="separator:a41f0bd142a1bd737be84ac1f6380fdee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac680ec0e7079caf73eb9462b94cedbec" id="r_ac680ec0e7079caf73eb9462b94cedbec"><td class="memItemLeft" align="right" valign="top">wxBitmap&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ac680ec0e7079caf73eb9462b94cedbec">redUserBitmap</a></td></tr>
+<tr class="separator:ac680ec0e7079caf73eb9462b94cedbec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac11e57b8fad5692604d1bebafdcf6cf7" id="r_ac11e57b8fad5692604d1bebafdcf6cf7"><td class="memItemLeft" align="right" valign="top">wxBitmap&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ac11e57b8fad5692604d1bebafdcf6cf7">blueUserBitmap</a></td></tr>
+<tr class="separator:ac11e57b8fad5692604d1bebafdcf6cf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a954a95db98dcc4338d7fce14a1070c87" id="r_a954a95db98dcc4338d7fce14a1070c87"><td class="memItemLeft" align="right" valign="top">wxBitmap&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a954a95db98dcc4338d7fce14a1070c87">greenUserBitmap</a></td></tr>
+<tr class="separator:a954a95db98dcc4338d7fce14a1070c87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0a6c2b71c08b30494b4823c0cc80955" id="r_af0a6c2b71c08b30494b4823c0cc80955"><td class="memItemLeft" align="right" valign="top">wxStaticText *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#af0a6c2b71c08b30494b4823c0cc80955">playerNameLabels</a> [4] = {nullptr}</td></tr>
+<tr class="separator:af0a6c2b71c08b30494b4823c0cc80955"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2edf8deaf38d318eb214334ab8bd85a0" id="r_a2edf8deaf38d318eb214334ab8bd85a0"><td class="memItemLeft" align="right" valign="top">wxPoint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a2edf8deaf38d318eb214334ab8bd85a0">userIconPositions</a> [4]</td></tr>
+<tr class="separator:a2edf8deaf38d318eb214334ab8bd85a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab4d48495975579ec1d96b25b6af250ae" id="r_ab4d48495975579ec1d96b25b6af250ae"><td class="memItemLeft" align="right" valign="top">std::vector&lt; wxStaticBitmap * &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ab4d48495975579ec1d96b25b6af250ae">playerHandCards</a></td></tr>
+<tr class="separator:ab4d48495975579ec1d96b25b6af250ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af00e7ece8d92c30e52338c5377e8b5b3" id="r_af00e7ece8d92c30e52338c5377e8b5b3"><td class="memItemLeft" align="right" valign="top">wxPanel *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#af00e7ece8d92c30e52338c5377e8b5b3">panel</a></td></tr>
 <tr class="separator:af00e7ece8d92c30e52338c5377e8b5b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8fdee5d7e60866bcdeda2b822a70a0ac" id="r_a8fdee5d7e60866bcdeda2b822a70a0ac"><td class="memItemLeft" align="right" valign="top">wxStaticText *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac">statusText</a></td></tr>
@@ -159,13 +219,19 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a663abe2c68642a7a9744aca5a9913c4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a65e114ed0debca265ed01ad128e2054d" id="r_a65e114ed0debca265ed01ad128e2054d"><td class="memItemLeft" align="right" valign="top">unsigned int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a65e114ed0debca265ed01ad128e2054d">numPlayers</a></td></tr>
 <tr class="separator:a65e114ed0debca265ed01ad128e2054d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abe25b26045fe34ad08733b8b0279fe48" id="r_abe25b26045fe34ad08733b8b0279fe48"><td class="memItemLeft" align="right" valign="top">std::vector&lt; wxPoint &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#abe25b26045fe34ad08733b8b0279fe48">boardSpots</a></td></tr>
+<tr class="separator:abe25b26045fe34ad08733b8b0279fe48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8175ccdf3188eb959fe4c91218ced4d0" id="r_a8175ccdf3188eb959fe4c91218ced4d0"><td class="memItemLeft" align="right" valign="top">std::map&lt; std::string, std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a8175ccdf3188eb959fe4c91218ced4d0">spotGroups</a></td></tr>
+<tr class="separator:a8175ccdf3188eb959fe4c91218ced4d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a881bf6eb63cc145a8263d2f40f75ca7e" id="r_a881bf6eb63cc145a8263d2f40f75ca7e"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::vector&lt; int &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a881bf6eb63cc145a8263d2f40f75ca7e">playerMarbles</a></td></tr>
+<tr class="separator:a881bf6eb63cc145a8263d2f40f75ca7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00008">8</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00012">12</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a40259d41a223ab453f893c3a6c869159" name="a40259d41a223ab453f893c3a6c869159"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a40259d41a223ab453f893c3a6c869159">&#9670;&#160;</a></span>MainGameFrame()</h2>
+<a id="ac8f57d0ece8daafec1ecfb2ef3666b5e" name="ac8f57d0ece8daafec1ecfb2ef3666b5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8f57d0ece8daafec1ecfb2ef3666b5e">&#9670;&#160;</a></span>MainGameFrame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -186,7 +252,7 @@ Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">unsigned int&#160;</td>
-          <td class="paramname"><em>numPlayers</em>&#160;</td>
+          <td class="paramname"><em>num_Players</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -196,11 +262,315 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00011">11</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00013">13</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7016651a4d49e1c1e092a624044c5cca" name="a7016651a4d49e1c1e092a624044c5cca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7016651a4d49e1c1e092a624044c5cca">&#9670;&#160;</a></span>CalculateUserIconPositions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::CalculateUserIconPositions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00273">273</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abbcae2d10394e88dac9ab9de155f26d8" name="abbcae2d10394e88dac9ab9de155f26d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbcae2d10394e88dac9ab9de155f26d8">&#9670;&#160;</a></span>DrawBoard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::DrawBoard </td>
+          <td>(</td>
+          <td class="paramtype">wxDC &amp;&#160;</td>
+          <td class="paramname"><em>dc</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00428">428</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="acd8f8498834056a77094a1969fe72bc8" name="acd8f8498834056a77094a1969fe72bc8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd8f8498834056a77094a1969fe72bc8">&#9670;&#160;</a></span>DrawMarbles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::DrawMarbles </td>
+          <td>(</td>
+          <td class="paramtype">wxDC &amp;&#160;</td>
+          <td class="paramname"><em>dc</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00550">550</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a3e481a0cd848f06fa184c352666d14bb" name="a3e481a0cd848f06fa184c352666d14bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e481a0cd848f06fa184c352666d14bb">&#9670;&#160;</a></span>GetBoardRect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxRect MainGameFrame::GetBoardRect </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00095">95</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a99364e8c756c8fcb5bf7c24b12c0f686" name="a99364e8c756c8fcb5bf7c24b12c0f686"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99364e8c756c8fcb5bf7c24b12c0f686">&#9670;&#160;</a></span>getPlayerDisplayName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string MainGameFrame::getPlayerDisplayName </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>i</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00538">538</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8de0d28ab73dcb4415579b1f637d4414" name="a8de0d28ab73dcb4415579b1f637d4414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8de0d28ab73dcb4415579b1f637d4414">&#9670;&#160;</a></span>getSlotForPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::getSlotForPlayer </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>playerIndex</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00512">512</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa88802ec648e9b6bb0e974f52bbcc8db" name="aa88802ec648e9b6bb0e974f52bbcc8db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa88802ec648e9b6bb0e974f52bbcc8db">&#9670;&#160;</a></span>InitializeBoardData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::InitializeBoardData </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00106">106</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad818c4ae240344f78589f1c471b89f29" name="ad818c4ae240344f78589f1c471b89f29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad818c4ae240344f78589f1c471b89f29">&#9670;&#160;</a></span>isPlayerTurn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MainGameFrame::isPlayerTurn </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00759">759</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa8464e8cabc1bd720994a2a369b432db" name="aa8464e8cabc1bd720994a2a369b432db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8464e8cabc1bd720994a2a369b432db">&#9670;&#160;</a></span>OnCardSelected()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::OnCardSelected </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>cardIndex</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00769">769</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a95cd958f4ef05d7e82d4807e9dfb107e" name="a95cd958f4ef05d7e82d4807e9dfb107e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95cd958f4ef05d7e82d4807e9dfb107e">&#9670;&#160;</a></span>OnMarbleClicked()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::OnMarbleClicked </td>
+          <td>(</td>
+          <td class="paramtype">wxMouseEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00627">627</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aabb14c00b1e05702e3f378bf56d17684" name="aabb14c00b1e05702e3f378bf56d17684"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabb14c00b1e05702e3f378bf56d17684">&#9670;&#160;</a></span>OnPaint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::OnPaint </td>
+          <td>(</td>
+          <td class="paramtype">wxPaintEvent &amp;&#160;</td>
+          <td class="paramname"><em>event</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00422">422</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
 <a id="ac3defa9f86941b4e9a420e48b86fcda1" name="ac3defa9f86941b4e9a420e48b86fcda1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac3defa9f86941b4e9a420e48b86fcda1">&#9670;&#160;</a></span>OnResize()</h2>
 
@@ -225,7 +595,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00127">127</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00749">749</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -253,7 +623,90 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00055">55</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00653">653</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a54b72e609e271b0f03683ce6c61df2d2" name="a54b72e609e271b0f03683ce6c61df2d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54b72e609e271b0f03683ce6c61df2d2">&#9670;&#160;</a></span>PlaceIconAlongLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::PlaceIconAlongLine </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>playerIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerX</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>centerY</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const wxPoint &amp;&#160;</td>
+          <td class="paramname"><em>targetPoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iconSize</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00324">324</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a08d41c5b02275f36928aab0070c8ea2d" name="a08d41c5b02275f36928aab0070c8ea2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08d41c5b02275f36928aab0070c8ea2d">&#9670;&#160;</a></span>testing_DebugUserIconPositions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::testing_DebugUserIconPositions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00386">386</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -280,7 +733,62 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00090">90</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00691">691</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9bf96bd1291e921c42a36e5b2742d0a6" name="a9bf96bd1291e921c42a36e5b2742d0a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9bf96bd1291e921c42a36e5b2742d0a6">&#9670;&#160;</a></span>UpdatePlayerHand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::UpdatePlayerHand </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00559">559</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a75e1584f4ff251a7f360054bfd5e9ac8" name="a75e1584f4ff251a7f360054bfd5e9ac8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75e1584f4ff251a7f360054bfd5e9ac8">&#9670;&#160;</a></span>UpdatePlayerNameLabelsPositions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::UpdatePlayerNameLabelsPositions </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>iconSize</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00394">394</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -307,11 +815,254 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00105">105</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00734">734</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa1a41bbc0fd6986e766b34c1573d8df3" name="aa1a41bbc0fd6986e766b34c1573d8df3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1a41bbc0fd6986e766b34c1573d8df3">&#9670;&#160;</a></span>warnPlayerTurnOrder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::warnPlayerTurnOrder </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00764">764</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="ac11e57b8fad5692604d1bebafdcf6cf7" name="ac11e57b8fad5692604d1bebafdcf6cf7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac11e57b8fad5692604d1bebafdcf6cf7">&#9670;&#160;</a></span>blueUserBitmap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxBitmap MainGameFrame::blueUserBitmap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00032">32</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="aea2be0f1eb090885cc9f1b0320585dbd" name="aea2be0f1eb090885cc9f1b0320585dbd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea2be0f1eb090885cc9f1b0320585dbd">&#9670;&#160;</a></span>boardHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::boardHeight</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00027">27</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a22816b2ce78fbfc536d66938cd1c7c58" name="a22816b2ce78fbfc536d66938cd1c7c58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22816b2ce78fbfc536d66938cd1c7c58">&#9670;&#160;</a></span>boardMaxX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::boardMaxX</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00026">26</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a6f5950cdbb9ef1cc368bc349502aba2b" name="a6f5950cdbb9ef1cc368bc349502aba2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f5950cdbb9ef1cc368bc349502aba2b">&#9670;&#160;</a></span>boardMaxY</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::boardMaxY</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00026">26</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8ca202232c41ffa04d4c6359f3a01b78" name="a8ca202232c41ffa04d4c6359f3a01b78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ca202232c41ffa04d4c6359f3a01b78">&#9670;&#160;</a></span>boardMinX</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::boardMinX</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00026">26</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a7fe4aaf2b9e2bb5ffa76e551ca87153c" name="a7fe4aaf2b9e2bb5ffa76e551ca87153c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7fe4aaf2b9e2bb5ffa76e551ca87153c">&#9670;&#160;</a></span>boardMinY</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::boardMinY</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00026">26</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a3dc324889de23c549643660394baf0c1" name="a3dc324889de23c549643660394baf0c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dc324889de23c549643660394baf0c1">&#9670;&#160;</a></span>boardScaleFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">double MainGameFrame::boardScaleFactor</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00028">28</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="abe25b26045fe34ad08733b8b0279fe48" name="abe25b26045fe34ad08733b8b0279fe48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe25b26045fe34ad08733b8b0279fe48">&#9670;&#160;</a></span>boardSpots</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;wxPoint&gt; MainGameFrame::boardSpots</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00064">64</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8b437af58d73a7c75eef126bf856f4d5" name="a8b437af58d73a7c75eef126bf856f4d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b437af58d73a7c75eef126bf856f4d5">&#9670;&#160;</a></span>boardWidth</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int MainGameFrame::boardWidth</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00027">27</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a663abe2c68642a7a9744aca5a9913c4f" name="a663abe2c68642a7a9744aca5a9913c4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a663abe2c68642a7a9744aca5a9913c4f">&#9670;&#160;</a></span>client</h2>
 
@@ -332,7 +1083,31 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00020">20</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00058">58</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a954a95db98dcc4338d7fce14a1070c87" name="a954a95db98dcc4338d7fce14a1070c87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a954a95db98dcc4338d7fce14a1070c87">&#9670;&#160;</a></span>greenUserBitmap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxBitmap MainGameFrame::greenUserBitmap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00033">33</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -356,7 +1131,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00023">23</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00061">61</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -380,7 +1155,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00014">14</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00052">52</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -404,7 +1179,31 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00017">17</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00055">55</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ab4d48495975579ec1d96b25b6af250ae" name="ab4d48495975579ec1d96b25b6af250ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4d48495975579ec1d96b25b6af250ae">&#9670;&#160;</a></span>playerHandCards</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;wxStaticBitmap *&gt; MainGameFrame::playerHandCards</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00047">47</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -428,7 +1227,103 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00016">16</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00054">54</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a881bf6eb63cc145a8263d2f40f75ca7e" name="a881bf6eb63cc145a8263d2f40f75ca7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a881bf6eb63cc145a8263d2f40f75ca7e">&#9670;&#160;</a></span>playerMarbles</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;std::vector&lt;int&gt; &gt; MainGameFrame::playerMarbles</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00066">66</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af0a6c2b71c08b30494b4823c0cc80955" name="af0a6c2b71c08b30494b4823c0cc80955"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0a6c2b71c08b30494b4823c0cc80955">&#9670;&#160;</a></span>playerNameLabels</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxStaticText* MainGameFrame::playerNameLabels[4] = {nullptr}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00036">36</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="ac680ec0e7079caf73eb9462b94cedbec" name="ac680ec0e7079caf73eb9462b94cedbec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac680ec0e7079caf73eb9462b94cedbec">&#9670;&#160;</a></span>redUserBitmap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxBitmap MainGameFrame::redUserBitmap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00031">31</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a8175ccdf3188eb959fe4c91218ced4d0" name="a8175ccdf3188eb959fe4c91218ced4d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8175ccdf3188eb959fe4c91218ced4d0">&#9670;&#160;</a></span>spotGroups</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt;std::string, std::vector&lt;int&gt; &gt; MainGameFrame::spotGroups</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00065">65</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -452,7 +1347,55 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00015">15</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00053">53</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a2edf8deaf38d318eb214334ab8bd85a0" name="a2edf8deaf38d318eb214334ab8bd85a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2edf8deaf38d318eb214334ab8bd85a0">&#9670;&#160;</a></span>userIconPositions</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxPoint MainGameFrame::userIconPositions[4]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00039">39</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a41f0bd142a1bd737be84ac1f6380fdee" name="a41f0bd142a1bd737be84ac1f6380fdee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41f0bd142a1bd737be84ac1f6380fdee">&#9670;&#160;</a></span>yellowUserBitmap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">wxBitmap MainGameFrame::yellowUserBitmap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00030">30</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>

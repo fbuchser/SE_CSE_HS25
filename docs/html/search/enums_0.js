@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['boardlocation_0',['BoardLocation',['../namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23',1,'BraendiDog']]]
+  ['messagetype_0',['MessageType',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013',1,'messages.hpp']]]
 ];

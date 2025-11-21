@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['heartbeatmessage_0',['HeartbeatMessage',['../classHeartbeatMessage.html',1,'']]]
+  ['lobbyframe_0',['LobbyFrame',['../classLobbyFrame.html',1,'']]]
 ];

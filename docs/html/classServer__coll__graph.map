@@ -1,5 +1,7 @@
 <map id="Server" name="Server">
-<area shape="rect" id="Node000001" title="Handles the game server, including client connections and invoking game logic." alt="" coords="63,93,127,119"/>
-<area shape="rect" id="Node000002" href="$classBraendiDog_1_1GameState.html" title="GameState implementation." alt="" coords="5,5,184,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,45,97,93,92,93,92,45"/>
+<area shape="rect" id="Node000001" title="Handles the game server, including player connections and game logic." alt="" coords="21,181,85,207"/>
+<area shape="rect" id="Node000002" href="$classGame.html" title="Minimal Game class &#45; placeholder for Brändi Dog implementation." alt="" coords="22,93,83,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,133,55,181,50,181,50,133"/>
+<area shape="rect" id="Node000003" href="$structGameState.html" title="Minimal GameState representation. TODO: Replace with full Brändi Dog game state from SDS." alt="" coords="5,5,100,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="55,45,55,93,50,93,50,45"/>
 </map>

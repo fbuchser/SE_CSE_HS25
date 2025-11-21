@@ -107,25 +107,25 @@ $(document).ready(function(){initNavTree('guiHelpers_8hpp_source.html',''); init
 <div class="foldopen" id="foldopen00006" data-start="{" data-end="};">
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno"><a class="line" href="classInputField.html">    6</a></span><span class="keyword">class </span><a class="code hl_class" href="classInputField.html">InputField</a> : <span class="keyword">public</span> wxPanel {</div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <a class="code hl_class" href="classInputField.html">InputField</a>(wxWindow* parent, <span class="keyword">const</span> wxString&amp; <a class="code hl_variable" href="classInputField.html#a8106dac796d586a3b934223ab3b51b52">label</a>, <span class="keywordtype">int</span> labelWidth,</div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>             <span class="keyword">const</span> wxString&amp; fieldValue, <span class="keywordtype">int</span> fieldWidth);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <a class="code hl_class" href="classInputField.html">InputField</a>(wxWindow *parent, <span class="keyword">const</span> wxString &amp;<a class="code hl_variable" href="classInputField.html#a8106dac796d586a3b934223ab3b51b52">label</a>, <span class="keywordtype">int</span> labelWidth,</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>             <span class="keyword">const</span> wxString &amp;fieldValue, <span class="keywordtype">int</span> fieldWidth);</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  wxString <a class="code hl_function" href="classInputField.html#abf8772b4331e10f7d8f236556f24948d">getValue</a>();</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> <span class="keyword">private</span>:</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classInputField.html#a8106dac796d586a3b934223ab3b51b52">   26</a></span>  wxStaticText* <a class="code hl_variable" href="classInputField.html#a8106dac796d586a3b934223ab3b51b52">label</a>;   </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classInputField.html#a55b10c4115bd37e0c42fd55d2f0d47b9">   27</a></span>  wxTextCtrl* <a class="code hl_variable" href="classInputField.html#a55b10c4115bd37e0c42fd55d2f0d47b9">textCtrl</a>;  </div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno"><a class="line" href="classInputField.html#a8106dac796d586a3b934223ab3b51b52">   26</a></span>  wxStaticText *<a class="code hl_variable" href="classInputField.html#a8106dac796d586a3b934223ab3b51b52">label</a>;   </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="classInputField.html#a55b10c4115bd37e0c42fd55d2f0d47b9">   27</a></span>  wxTextCtrl *<a class="code hl_variable" href="classInputField.html#a55b10c4115bd37e0c42fd55d2f0d47b9">textCtrl</a>;  </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>};</div>
 </div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span> </div>
 <div class="foldopen" id="foldopen00035" data-start="{" data-end="};">
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="classImagePanel.html">   35</a></span><span class="keyword">class </span><a class="code hl_class" href="classImagePanel.html">ImagePanel</a> : <span class="keyword">public</span> wxPanel {</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <a class="code hl_class" href="classImagePanel.html">ImagePanel</a>(wxWindow* parent, wxString <span class="keyword">const</span>&amp; file, wxBitmapType format,</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <a class="code hl_class" href="classImagePanel.html">ImagePanel</a>(wxWindow *parent, wxString <span class="keyword">const</span> &amp;file, wxBitmapType format,</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>             wxPoint position, wxSize size, <span class="keywordtype">double</span> rotation = 0.0);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a3038249eebb45db8164cf757d21b61c6">paintEvent</a>(wxPaintEvent&amp; event);</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a7431e66f7110a5890e69789047e1b935">onSize</a>(wxSizeEvent&amp; event);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a3038249eebb45db8164cf757d21b61c6">paintEvent</a>(wxPaintEvent &amp;event);</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a7431e66f7110a5890e69789047e1b935">onSize</a>(wxSizeEvent &amp;event);</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span> </div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> <span class="keyword">private</span>:</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classImagePanel.html#aaa97864da2a6eba255e4e3621a7f21b5">   76</a></span>  wxImage <a class="code hl_variable" href="classImagePanel.html#aaa97864da2a6eba255e4e3621a7f21b5">_image</a>;    </div>

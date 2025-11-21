@@ -1,7 +1,0 @@
-<map id="PlayerFinishedMessage" name="PlayerFinishedMessage">
-<area shape="rect" id="Node000001" title="Broadcast notifying that a player has finished. TODO: Implement according to spec section 4...." alt="" coords="5,152,180,177"/>
-<area shape="rect" id="Node000002" href="$classBroadcastMessage.html" title="Abstract base class for all server&#45;to&#45;all&#45;clients broadcast messages (BRDC_*). Used for updates that ..." alt="" coords="20,79,165,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,118,95,152,90,152,90,118"/>
-<area shape="rect" id="Node000003" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="53,5,133,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="95,44,95,79,90,79,90,44"/>
-</map>
