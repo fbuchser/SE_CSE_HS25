@@ -98,9 +98,9 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     }
     case MessageType::BRDC_GAME_START: {
       auto* startMessage =
-          static_cast<GameStartNotificationMessage*>(message.get());
-      unsigned numPlayers = std::stoi(startMessage->num_Players);
-
+          static_cast<GameStartMessage*>(message.get());
+      unsigned numPlayers = startMessage->numPlayers;
+      
       // Transition to the MainGameFrame
       auto mainGameFrame =
           new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);

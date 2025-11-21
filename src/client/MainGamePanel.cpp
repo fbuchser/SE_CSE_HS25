@@ -9,10 +9,10 @@
 
 // MainGameFrame - Minimal placeholder version
 MainGameFrame::MainGameFrame(const wxString& title, Client* client,
-                             const unsigned int num_Players)
+                             const unsigned int numPlayers)
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1000, 700)),
       client(client),
-      numPlayers(num_Players) {
+      numPlayers(numPlayers) {
   // Create main panel with white background
   panel = new wxPanel(this, wxID_ANY);
   panel->SetBackgroundColour(*wxWHITE);
