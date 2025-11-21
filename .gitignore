@@ -4,6 +4,7 @@ docs/
 
 .idea/*
 
+*.Identifier
 assets/*.Identifier 
 
 *.zip
