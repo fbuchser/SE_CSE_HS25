@@ -1,0 +1,7 @@
+<map id="DisconnectRequestMessage" name="DisconnectRequestMessage">
+<area shape="rect" id="Node000001" title="Client request to disconnect from the game." alt="" coords="5,152,211,177"/>
+<area shape="rect" id="Node000002" href="$classClientRequest.html" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME,..." alt="" coords="51,79,165,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,118,111,152,105,152,105,118"/>
+<area shape="rect" id="Node000003" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="68,5,148,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,44,111,79,105,79,105,44"/>
+</map>

@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['set_5fname_0',['SET_NAME',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2',1,'messages.hpp']]],
-  ['start_5fgame_1',['START_GAME',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec',1,'messages.hpp']]]
+  ['finish_0',['FINISH',['../namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795',1,'BraendiDog']]],
+  ['five_1',['FIVE',['../namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75',1,'BraendiDog']]],
+  ['four_2',['FOUR',['../namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9',1,'BraendiDog']]]
 ];

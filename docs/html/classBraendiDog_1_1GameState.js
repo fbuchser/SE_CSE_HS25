@@ -1,0 +1,27 @@
+var classBraendiDog_1_1GameState =
+[
+    [ "GameState", "classBraendiDog_1_1GameState.html#a35f5e04ff76a8d3d18d55030e7fd793e", null ],
+    [ "GameState", "classBraendiDog_1_1GameState.html#a914bfb153c3868f7cf70a13b000739e5", null ],
+    [ "addLeaderBoardDisconnected", "classBraendiDog_1_1GameState.html#a44f1d3f39b1a3c31fd35deca5a327fe4", null ],
+    [ "addLeaderBoardFinished", "classBraendiDog_1_1GameState.html#a49580c9b9ea09db9d94dc36e16a145e5", null ],
+    [ "getCurrentPlayer", "classBraendiDog_1_1GameState.html#a77e11cbe0dd4f1d313ab9edd6953f5e3", null ],
+    [ "getDeck", "classBraendiDog_1_1GameState.html#a008e594d97ec8de173a9d92febbd97d2", null ],
+    [ "getLastPlayedCard", "classBraendiDog_1_1GameState.html#a1acfdb7cb9a03d472ef935a7f6a795f8", null ],
+    [ "getLeaderBoard", "classBraendiDog_1_1GameState.html#a8680b4f414ebccc55379c9a5cd4cb5b7", null ],
+    [ "getPlayers", "classBraendiDog_1_1GameState.html#af9e46b1cfbedb0021259802b84637b48", null ],
+    [ "getRoundCardCount", "classBraendiDog_1_1GameState.html#a013cfc3a65cf7bcafc4c12e3af01a0e9", null ],
+    [ "getRoundStartPlayer", "classBraendiDog_1_1GameState.html#a3052b619219f7476a20069e595e6e7bb", null ],
+    [ "setCurrentPlayer", "classBraendiDog_1_1GameState.html#ad56a7ba2d3de80065192f3fcf211fd4a", null ],
+    [ "setLastPlayedCard", "classBraendiDog_1_1GameState.html#a6e7fc7a70dc8bc241640e45ed3e6af3d", null ],
+    [ "updateRoundCardCount", "classBraendiDog_1_1GameState.html#aa7c2b8d01254cc4904cc384a3d49f740", null ],
+    [ "updateRoundStartPlayer", "classBraendiDog_1_1GameState.html#acabfcdc83b8096de9e0dc6da18d693ce", null ],
+    [ "from_json", "classBraendiDog_1_1GameState.html#addc5c629d05ad8d30f4084b3d42b87b4", null ],
+    [ "to_json", "classBraendiDog_1_1GameState.html#a335dd7f528c4b4ac0450a5801fe59dcb", null ],
+    [ "currentPlayer", "classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f", null ],
+    [ "deck", "classBraendiDog_1_1GameState.html#a376bf4808f96ade53662b862619862d8", null ],
+    [ "lastPlayedCard", "classBraendiDog_1_1GameState.html#a8c281ab80ed06ec89acbca19c001d754", null ],
+    [ "leaderBoard", "classBraendiDog_1_1GameState.html#a3bc01778bdd08c4f26f860bb6f52e1dc", null ],
+    [ "players", "classBraendiDog_1_1GameState.html#a79a1818ac2b04358e9673ddc4672a945", null ],
+    [ "roundCardCount", "classBraendiDog_1_1GameState.html#a83bfbdfa800fb70a58dbf59499d9d89b", null ],
+    [ "roundStartPlayer", "classBraendiDog_1_1GameState.html#af4e3ab6313f4a55e0695d09ce981d6c6", null ]
+];

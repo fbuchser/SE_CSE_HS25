@@ -1,0 +1,7 @@
+<map id="PlayerDisconnectedMessage" name="PlayerDisconnectedMessage">
+<area shape="rect" id="Node000001" title="Broadcast notifying that a player disconnected." alt="" coords="5,152,215,177"/>
+<area shape="rect" id="Node000002" href="$classBroadcastMessage.html" title="Abstract base class for all server&#45;to&#45;all&#45;clients broadcast messages (BRDC_*). Used for updates that ..." alt="" coords="37,79,183,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,118,113,152,107,152,107,118"/>
+<area shape="rect" id="Node000003" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="70,5,150,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,44,113,79,107,79,107,44"/>
+</map>

@@ -1,9 +1,11 @@
 var searchData=
 [
-  ['paintevent_0',['paintEvent',['../classImagePanel.html#a3038249eebb45db8164cf757d21b61c6',1,'ImagePanel']]],
-  ['placeiconalongline_1',['PlaceIconAlongLine',['../classMainGameFrame.html#a54b72e609e271b0f03683ce6c61df2d2',1,'MainGameFrame']]],
-  ['playcardmessage_2',['playcardmessage',['../classPlayCardMessage.html#acf6dad9070149701aa962d89c1c00f89',1,'PlayCardMessage::PlayCardMessage(int cardVal)'],['../classPlayCardMessage.html#a77ad2bbe1f49c25981f50ba58941b5c0',1,'PlayCardMessage::PlayCardMessage()=default']]],
-  ['playerlistupdatemessage_3',['playerlistupdatemessage',['../classPlayerListUpdateMessage.html#a5188e3a1e55b6b92fbcdb1f6759450c9',1,'PlayerListUpdateMessage::PlayerListUpdateMessage(const std::vector&lt; PlayerInfo &gt; &amp;playerList)'],['../classPlayerListUpdateMessage.html#a62eb35960b363afbc2b9513de18140cb',1,'PlayerListUpdateMessage::PlayerListUpdateMessage()=default']]],
-  ['printusage_4',['printUsage',['../main_8cpp.html#afab1557244eb6ab3cb446f0e7cad8905',1,'main.cpp']]],
-  ['processplayeractions_5',['processPlayerActions',['../classServer.html#a36d29144bbee3d9f9ffef18091057f5d',1,'Server']]]
+  ['onconnectbuttonclicked_0',['OnConnectButtonClicked',['../classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105',1,'ConnectionFrame']]],
+  ['oninit_1',['OnInit',['../classBraendiDogGame.html#a0ea69efd1150afe35ab0da460d143d4c',1,'BraendiDogGame']]],
+  ['onreadybuttonclicked_2',['OnReadyButtonClicked',['../classLobbyFrame.html#a13229f4dceddee57a98402cd8c2f2108',1,'LobbyFrame']]],
+  ['onresize_3',['OnResize',['../classMainGameFrame.html#ac3defa9f86941b4e9a420e48b86fcda1',1,'MainGameFrame']]],
+  ['onserverupdate_4',['onserverupdate',['../classLobbyFrame.html#a2100366cd64e7cfc169ed9fc012d1540',1,'LobbyFrame::OnServerUpdate()'],['../classMainGameFrame.html#aa8ed462cd0e9589b20f7815306b5dcd9',1,'MainGameFrame::OnServerUpdate()']]],
+  ['onsize_5',['onSize',['../classImagePanel.html#a7431e66f7110a5890e69789047e1b935',1,'ImagePanel']]],
+  ['onstartgamebuttonclicked_6',['OnStartGameButtonClicked',['../classLobbyFrame.html#ae872486b9e40554c5acef79775bfd190',1,'LobbyFrame']]],
+  ['onsuccessfulconnection_7',['onSuccessfulConnection',['../classServer.html#a87247b8c3575afbe67885dd71afbb9d9',1,'Server']]]
 ];

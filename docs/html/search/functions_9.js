@@ -1,7 +1,7 @@
 var searchData=
 [
-  ['main_0',['main',['../main_8cpp.html#a0ddf1224851353fc92bfbff6f499fa97',1,'main.cpp']]],
-  ['maingameframe_1',['MainGameFrame',['../classMainGameFrame.html#ac8f57d0ece8daafec1ecfb2ef3666b5e',1,'MainGameFrame']]],
-  ['markplayerready_2',['markPlayerReady',['../classServer.html#a7b5afa76e5435d4561598bda90f7d853',1,'Server']]],
-  ['messagetypetostring_3',['messageTypeToString',['../messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a',1,'messages.hpp']]]
+  ['lobbyframe_0',['LobbyFrame',['../classLobbyFrame.html#aec6121d68e999eedfc3cd0119b4050fd',1,'LobbyFrame']]],
+  ['log_1',['log',['../classServer.html#a115fc4fdd3440d8d280748881418935c',1,'Server']]],
+  ['logerror_2',['logError',['../classServer.html#adb6629910717e06f62d3d75b69038e02',1,'Server']]],
+  ['logplayeraction_3',['logPlayerAction',['../classServer.html#aafd3628280d4a40848ae0bf4b3f1d131',1,'Server']]]
 ];

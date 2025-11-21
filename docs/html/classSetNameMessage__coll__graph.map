@@ -1,5 +1,0 @@
-<map id="SetNameMessage" name="SetNameMessage">
-<area shape="rect" id="Node000001" title="Message to set the player&#39;s name." alt="" coords="5,79,145,104"/>
-<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="35,5,115,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,44,78,79,73,79,73,44"/>
-</map>
