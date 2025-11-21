@@ -1,23 +1,21 @@
 #include "client/client.hpp"
 
 #include <sockpp/tcp_connector.h>
-#include <nlohmann/json.hpp>
 
 #include <functional>
 #include <iostream>
 #include <map>
+#include <nlohmann/json.hpp>
 #include <stdexcept>
 #include <thread>
 
-#include "shared/messages.hpp"
 #include "shared/game_types.hpp"
+#include "shared/messages.hpp"
 
 // Constructor: Establishes a connection to the server
-Client::Client(const std::string& serverAddress,
-               const int port,
+Client::Client(const std::string& serverAddress, const int port,
                const std::string playerName) {
-  
-  // Attempt to connect to the server -> establish TCP connection 
+  // Attempt to connect to the server -> establish TCP connection
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
   if (!connection) {
@@ -31,15 +29,15 @@ Client::Client(const std::string& serverAddress,
   if (connection.write(connReqJson) != connReqJson.size()) {
     throw std::runtime_error("Failed to send connection request to server");
   }
-  
+
   // Buffer to receive initial data from server
   char buf[1024];
   // Read the response from the server
   ssize_t n = connection.read(buf, sizeof(buf));
-    if (n <= 0) {
+  if (n <= 0) {
     throw std::runtime_error("Failed to receive connection response");
   }
-  // Extract message (RESP_CONNECT) and handle newline 
+  // Extract message (RESP_CONNECT) and handle newline
   std::string responseStr(buf, n);
   size_t pos = responseStr.find('\n');
   std::string firstMessage = responseStr.substr(0, pos);
@@ -47,7 +45,8 @@ Client::Client(const std::string& serverAddress,
   // Pars
   nlohmann::json responseJson = nlohmann::json::parse(firstMessage);
   auto responseMessage = Message::fromJson(responseJson);
-  auto* connResponse = static_cast<ConnectionResponseMessage*>(responseMessage.get());
+  auto* connResponse =
+      static_cast<ConnectionResponseMessage*>(responseMessage.get());
 
   // Check success of connection
   if (!connResponse->getSuccess()) {
@@ -58,7 +57,8 @@ Client::Client(const std::string& serverAddress,
   std::cout << "Got Player Index: " << playerIndex << std::endl;
 
   // Handle remaining messages from server (e.g., initial player list)
-  std::string remainder = responseStr.substr(pos + 1);  // everything after first \n
+  std::string remainder =
+      responseStr.substr(pos + 1);  // everything after first \n
   if (!remainder.empty()) {
     // Store remainder for listener thread to process first
     initialBuffer_ = remainder;
@@ -85,7 +85,7 @@ void Client::ServerListener() {
   if (!initialBuffer_.empty()) {
     buffer += initialBuffer_;
     initialBuffer_.clear();
-  }  
+  }
 
   char buf[4096];
   while (running) {  // Ensure the thread respects the running flag
@@ -194,7 +194,7 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         std::cerr << "Received ERROR message from server." << std::endl;
         notifyUpdate(message.dump());
         break;
-      }      
+      }
       case MessageType::HEARTBEAT: {
         // Optionally handle heartbeat messages if needed
         break;
@@ -206,7 +206,8 @@ void Client::handleServerMessage(const nlohmann::json& message) {
       case MessageType::REQ_PLAY_CARD:
       case MessageType::REQ_SKIP_TURN:
       case MessageType::REQ_DISCONNECT:
-      case MessageType::RESP_CONNECT: // Should not be received here only in constructor
+      case MessageType::RESP_CONNECT:  // Should not be received here only in
+                                       // constructor
         std::cerr << "Unexpected message type from server: "
                   << static_cast<int>(messageType) << std::endl;
         break;
@@ -304,7 +305,7 @@ void Client::sendDisconnect() {
 
 // Send hearbeat to server
 void Client::sendHeartbeat() {
-  size_t timestamp = -1; // <- TODO: Get current timestamp;
+  size_t timestamp = -1;  // <- TODO: Get current timestamp;
   HeartbeatMessage message(playerIndex, timestamp);
   nlohmann::json actionJson = message.toJson();
   sendAction(actionJson);

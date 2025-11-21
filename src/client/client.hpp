@@ -1,9 +1,9 @@
 #pragma once
 
 #include <sockpp/tcp_connector.h>
-#include <nlohmann/json.hpp>
 
 #include <functional>
+#include <nlohmann/json.hpp>
 #include <string>
 #include <thread>
 
@@ -40,7 +40,6 @@ class Client {
    */
   ~Client();
 
-
   /**
    * @brief Sends an action to the server.
    * @param actionJson JSON object representing the action.
@@ -52,8 +51,6 @@ class Client {
    * @param callback Function to call when new data is received.
    */
   void setUpdateCallback(std::function<void(const std::string&)> callback);
-
-
 
   //// Client Action Methods ////
 
@@ -84,10 +81,11 @@ class Client {
   void sendDisconnect();
 
   /**
-   * @brief Sends a heartbeat message to the server to keep the connection alive.
+   * @brief Sends a heartbeat message to the server to keep the connection
+   * alive.
    */
   void sendHeartbeat();
-  
+
   //// Getters ////
 
   /**
@@ -111,8 +109,8 @@ class Client {
  private:
   sockpp::tcp_connector connection;  ///< TCP connection to the server.
   std::string initialBuffer_;  // Store any messages received during connection
-  std::thread listenerThread;        ///< Thread to listen for server messages.
-  int playerIndex = -1;  ///< Player's assigned index from the server.
+  std::thread listenerThread;  ///< Thread to listen for server messages.
+  int playerIndex = -1;        ///< Player's assigned index from the server.
   std::function<void(const std::string&)>
       updateCallback;  ///< Callback function for received messages.
   std::string

@@ -14,8 +14,8 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
 
   // // Computer Player Count Controls
   // aiCountField = new wxSpinCtrl(
-  //     this, 1, "Number of Computer Players", wxDefaultPosition, wxSize(150, -1),
-  //     wxSP_ARROW_KEYS, 0, 6, 0);  // Change to SpinCtrl
+  //     this, 1, "Number of Computer Players", wxDefaultPosition, wxSize(150,
+  //     -1), wxSP_ARROW_KEYS, 0, 6, 0);  // Change to SpinCtrl
   // auto setAIButton = new wxButton(this, wxID_ANY, "Set Computer Players");
   // setAIButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnSetAIButtonClicked, this);
 
@@ -97,10 +97,9 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       break;
     }
     case MessageType::BRDC_GAME_START: {
-      auto* startMessage =
-          static_cast<GameStartMessage*>(message.get());
+      auto* startMessage = static_cast<GameStartMessage*>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
-      
+
       // Transition to the MainGameFrame
       auto mainGameFrame =
           new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
@@ -128,7 +127,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::BRDC_GAMESTATE_UPDATE:
     case MessageType::BRDC_PLAYER_FINISHED:
     case MessageType::BRDC_RESULTS:
-    case MessageType::BRDC_PLAYER_DISCONNECTED: // Currently not made for lobby level disconnects
+    case MessageType::BRDC_PLAYER_DISCONNECTED:  // Currently not made for lobby
+                                                 // level disconnects
     case MessageType::PRIV_CARDS_DEALT:
     case MessageType::RESP_START_GAME:
     case MessageType::RESP_PLAY_CARD:

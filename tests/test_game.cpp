@@ -3,16 +3,15 @@
 #include <nlohmann/json.hpp>
 
 #include "shared/game.hpp"
-#include "shared/game_types.hpp"
 #include "shared/game_objects.hpp"
+#include "shared/game_types.hpp"
 
-using namespace BraendiDog; 
+using namespace BraendiDog;
 
 // Test Position creation and equality
 TEST(Dummy, DummyTest) {
-    EXPECT_EQ(1, 1);   // Same position
+  EXPECT_EQ(1, 1);  // Same position
 }
-
 
 // // Test Game Initialization
 // TEST(GameTest, Initialization) {
@@ -21,7 +20,8 @@ TEST(Dummy, DummyTest) {
 //   EXPECT_EQ(game.getPlayerSize(), 3);
 //   for (size_t i = 0; i < game.getPlayerSize(); ++i) {
 //     EXPECT_EQ(game.getPlayerHandCardSize(i),
-//               6);                           // Each player starts with 6 cards
+//               6);                           // Each player starts with 6
+//               cards
 //     EXPECT_FALSE(game.hasPlayerFolded(i));  // No player should have folded
 //   }
 //   EXPECT_GT(game.getTopCard(), 0);  // The top card should be initialized
@@ -35,8 +35,8 @@ TEST(Dummy, DummyTest) {
 //   game.drawCard(0);
 
 //   EXPECT_EQ(game.getPlayerHandCardSize(0), 7);  // Player 0 now has 7 cards
-//   EXPECT_TRUE(game.isDrawable());               // Deck should still have cards
-//   EXPECT_GT(game.getPlayerHandCardValue(0, 6),
+//   EXPECT_TRUE(game.isDrawable());               // Deck should still have
+//   cards EXPECT_GT(game.getPlayerHandCardValue(0, 6),
 //             0);  // Ensure the new card is valid
 // }
 
@@ -74,8 +74,9 @@ TEST(Dummy, DummyTest) {
 //   EXPECT_EQ(newGame.getPlayerSize(), game.getPlayerSize());
 //   EXPECT_EQ(newGame.getTopCard(), game.getTopCard());
 //   for (size_t i = 0; i < newGame.getPlayerSize(); ++i) {
-//     EXPECT_EQ(newGame.getPlayerHandCardSize(i), game.getPlayerHandCardSize(i));
-//     EXPECT_EQ(newGame.hasPlayerFolded(i), game.hasPlayerFolded(i));
+//     EXPECT_EQ(newGame.getPlayerHandCardSize(i),
+//     game.getPlayerHandCardSize(i)); EXPECT_EQ(newGame.hasPlayerFolded(i),
+//     game.hasPlayerFolded(i));
 //   }
 // }
 

@@ -68,8 +68,8 @@ void Server::stop() {
 
 // Main game loop
 void Server::run() {
-  // game_ = Game(numPlayers_);  // TODO: update after Game package is implemented
-  // game_.startGame();
+  // game_ = Game(numPlayers_);  // TODO: update after Game package is
+  // implemented game_.startGame();
 
   // log("Game started with " + std::to_string(numPlayers_) + " players");
   // game_.logGameState();

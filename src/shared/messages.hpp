@@ -7,8 +7,8 @@
 #include <string>
 #include <vector>
 
-#include "game_types.hpp"
 #include "game.hpp"
+#include "game_types.hpp"
 
 /**
  * @brief Enumeration of all message types in the client-server communication.
@@ -670,8 +670,9 @@ class HeartbeatMessage : public MetaMessage {
 
 /**
  * @brief Client request to play a card and execute a move.
- * 
- * NOTE: Passes Move object (defined in game_types.hpp) to specify the move details.
+ *
+ * NOTE: Passes Move object (defined in game_types.hpp) to specify the move
+ * details.
  */
 class PlayCardRequestMessage : public ClientRequest {
  public:
@@ -680,7 +681,7 @@ class PlayCardRequestMessage : public ClientRequest {
   PlayCardRequestMessage(size_t playerId, BraendiDog::Move move)
       : ClientRequest(MessageType::REQ_PLAY_CARD, playerId), move(move) {}
   PlayCardRequestMessage() = default;
-  
+
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardRequestMessage, playerId_, move)
 };
@@ -747,7 +748,8 @@ class GameStateUpdateMessage : public BroadcastMessage {
   GameStateUpdateMessage() = default;
 
   GameStateUpdateMessage(BraendiDog::GameState gameState)
-      : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE), gameState(gameState) {}
+      : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE),
+        gameState(gameState) {}
 
   MessageType getMessageType() const override {
     return MessageType::BRDC_GAMESTATE_UPDATE;
@@ -810,4 +812,3 @@ class CardsDealtMessage : public PrivateMessage {
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerId_, cards)
 };
-
