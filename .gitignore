@@ -3,3 +3,7 @@ cmake-build-debug/*
 docs/
 
 .idea/*
+
+assets/*.Identifier 
+
+*.zip
