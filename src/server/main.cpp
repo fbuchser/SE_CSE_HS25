@@ -25,13 +25,13 @@ int main(int argc, char* argv[]) {
     int port = std::stoi(argv[2]);
 
     // Validate input values to ensure they are reasonable
-    if (port <= 0) {
+    if (port < 1024 || port > 65535) {
       throw std::invalid_argument(
-          "Invalid port number. Port must be a positive integer.");
+          "Invalid port number. Port must be between 1024 and 65535.");
     }
 
     // Create a server instance with the given parameters
-    Server server(serverAddress, port);
+    Server server(serverAddress, port, 30);
     server.start();  // Start the server
   } catch (const std::exception& e) {
     // Catch and display any errors that occur

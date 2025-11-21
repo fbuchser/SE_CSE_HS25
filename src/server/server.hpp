@@ -8,22 +8,23 @@
 #include <unordered_map>
 
 #include "shared/game.hpp"
+#include "shared/messages.hpp"
 
 /**
  * @class Server
- * @brief Handles the game server, including player connections and game logic.
- *
- * This is a minimal version that handles connection/lobby infrastructure.
- * Game logic should be implemented according to Brändi Dog SDS.
+ * @brief Handles the game server, including client connections and invoking
+ * game logic.
  */
 class Server {
  public:
   /**
    * @brief Constructs a Server object.
    * @param serverAddress The address of the server.
-   * @param port The port number to listen on.
+   * @param port The port number the server listens on.
+   * @param connectionTimeout The number of seconds to wait until a connection
+   * is considered inactive.
    */
-  Server(std::string serverAddress, int port);
+  Server(std::string serverAddress, int port, int connectionTimeout);
 
   /**
    * @brief Destructs a Server object.
@@ -42,21 +43,21 @@ class Server {
   void stop();
 
   /**
-   * @brief Waits for human players to connect.
-   * @throws std::runtime_error if connection issues occur.
-   */
-  void waitForPlayers();
-
-  /**
-   * @brief Runs the game loop (placeholder - needs Brändi Dog implementation).
+   * @brief Runs the game loop
    */
   void run();
+
+  /**
+   * @brief Checks the number of players that are connected to the server.
+   * @return Number of currently connected players
+   */
+  int getNumPlayers() const;
 
   /**
    * @brief Marks a player as ready.
    * @param playerId The ID of the player
    */
-  void markPlayerReady(int playerId);
+  void setPlayerReady(int playerId);
 
   /**
    * @brief Checks if all players are ready to start the game.
@@ -65,45 +66,64 @@ class Server {
   bool areAllPlayersReady() const;
 
  private:
-  std::unordered_map<int, bool>
-      playerReadyStatus_;          ///< Tracks readiness of players
-  int port_;                       ///< Port number for the server.
-  std::string serverAddress_;      ///< Address of the server.
-  int numberOfPlayers_;            ///< Number of human players.
+  /** @brief Player-specific data slot. */
+  struct ClientInfo {
+    int id = -1;  ///< ID of the player
+    std::unique_ptr<sockpp::tcp_socket>
+        socket;             ///< Connection socket of the client
+    std::string name;       ///< Player name.
+    bool isActive = false;  ///< Whether the player is connected.
+    bool isReady = false;   ///< Whether the player is ready to start.
+    std::chrono::steady_clock::time_point
+        lastHeartbeat;  ///< Last heartbeat timestamp.
+  };
+
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.
-  std::unordered_map<int, std::unique_ptr<sockpp::tcp_socket>>
-      clients_;                           ///< Connected clients.
-  Game game_;                             ///< Game instance.
-  bool running_ = false;                  ///< Flag to control server status
-  std::vector<std::string> playerNames_;  ///< Names of players
+
+  std::string serverAddress_;  ///< Address of the server.
+  int port_;                   ///< Port number for the server.
+
+  int numPlayers_ = 0;  ///< Number of players.
+  std::array<ClientInfo, 4>
+      players_;  ///< Fixed slots for up to 4 players in the game (IDs 0–3).
+
+  static const std::vector<int> idAssignmentOrder;
+
+  BraendiDog::GameState game_;            ///< Game instance.
+  bool running_ = true;  ///< Flag to control server status
+
+  std::chrono::seconds
+      connectionTimeout_;  ///< Seconds until an unresponsive client is
+                           ///< considered disconnected.
 
   /**
-   * @brief Logs a player's action.
-   * @param playerIndex The index of the player.
-   * @param actionJson The JSON representation of the action.
+   * @brief Waits for human players to connect.
+   * @throws std::runtime_error if connection issues occur.
    */
-  void logPlayerAction(int playerIndex, const nlohmann::json& actionJson);
+  void waitForPlayers();
 
   /**
    * @brief Handles when a new player joins the server.
    * @param sock The connection to the user provided by Sockpp.
-   * @param playerCounter The index of the players (will be incremented by one
-   * for the newly connected player).
-   * @return Returns the new index for the newly connected player.
+   * @return Returns the ID of the newly connected player.
    */
-  int handleNewConnection(sockpp::tcp_socket sock, int& playerCounter);
-
-  /**
-   * @brief Processes actions from a connected player.
-   * @param playerIndex The index of the player.
-   */
-  void processPlayerActions(int playerIndex);
+  int handleNewConnection(sockpp::tcp_socket sock);
 
   /**
    * @brief Handles post-connection workflow (broadcasts player list).
-   * @param playerIndex The index of the newly connected player.
    */
-  void handlePostConnection(int playerIndex);
+  void onSuccessfulConnection();
+
+  /**
+   * @brief Sends a broadcast of the current player list to all active clients.
+   */
+  void broadcastPlayerList() const;
+
+  /**
+   * @brief Checks the connection status of all clients, and updates any
+   * disconnected players.
+   */
+  void checkConnections();
 
   /**
    * @brief Starts the game when all players are ready.
@@ -111,16 +131,42 @@ class Server {
   void startGame();
 
   /**
+   * @brief Processes actions from a connected player.
+   * @param playerId The ID of the player.
+   */
+  void handleNewMessage(int playerId);
+
+  /**
    * @brief Broadcasts the game state to all connected players.
    */
-  void broadcastGameState();
+  void broadcastGameState() const;
 
-  // TODO: Add Brändi Dog game methods:
-  // - void handleMoveRequest(int playerId, const Move& move);
-  // - void validateMove(const Move& move);
-  // - void executeMove(const Move& move);
-  // - void checkWinConditions();
-  // - void handleCardDeal();
+  /**
+   * @brief Sends a message to a specific player.
+   */
+  void messagePlayer(int playerId, const nlohmann::json& message) const;
+
+  /**
+   * @brief Broadcasts a message to all active players.
+   */
+  void broadcastMessage(const nlohmann::json& message) const;
+
+  /**
+   * @brief Logs general server information or state.
+   */
+  void log(const std::string& message) const;
+
+  /**
+   * @brief Logs error messages to CERR.
+   */
+  void logError(const std::string& message) const;
+
+  /**
+   * @brief Logs a player's action.
+   * @param playerId The ID of the player.
+   * @param actionJson The JSON representation of the action.
+   */
+  void logPlayerAction(int playerId, const nlohmann::json& actionJson) const;
 };
 
 #endif  // SERVER_HPP

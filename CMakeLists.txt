@@ -116,12 +116,12 @@ else()
     set(GAME_WX_LIBS wx::core wx::base)
 endif()
 
-# # GoogleTest
-# CPMAddPackage(
-#     NAME googletest
-#     GITHUB_REPOSITORY google/googletest
-#     VERSION 1.15.2
-# )
+# GoogleTest
+CPMAddPackage(
+    NAME googletest
+    GITHUB_REPOSITORY google/googletest
+    VERSION 1.15.2
+)
 
 # --- Clang-Format Integration ---
 # Locate the clang-format executable on the system.
@@ -131,7 +131,7 @@ if(CLANG_FORMAT)
         format
         COMMAND ${CLANG_FORMAT} -i -style=google
                 ${CMAKE_SOURCE_DIR}/src/*/*.cpp
-                # ${CMAKE_SOURCE_DIR}/tests/*/*.cpp
+                ${CMAKE_SOURCE_DIR}/tests/*/*.cpp
     )
 endif()
 
@@ -139,24 +139,34 @@ endif()
 # Executables
 # ================================
 
+# Create a shared library for common code
+add_library(BraendiDogShared STATIC
+    src/shared/game.cpp
+    src/shared/game_types.cpp
+    src/shared/game_objects.cpp
+    src/shared/messages.cpp
+)
+
+target_include_directories(BraendiDogShared PUBLIC
+    ${CMAKE_SOURCE_DIR}/src
+)
+
+target_link_libraries(BraendiDogShared PUBLIC
+    nlohmann_json::nlohmann_json
+)
+
 # Client
 add_executable(Client
     src/client/MainGamePanel.cpp
     src/client/client.cpp
-    src/shared/game.cpp
-    src/shared/messages.cpp
     src/client/guiHelpers.cpp
     src/client/ConnectionFrame.cpp
     src/client/LobbyFrame.cpp
 )
 
-target_include_directories(Client PRIVATE
-    ${CMAKE_SOURCE_DIR}/src
-)
-
 target_link_libraries(Client PRIVATE
+    BraendiDogShared
     ${GAME_WX_LIBS}
-    nlohmann_json::nlohmann_json
     sockpp
 )
 
@@ -164,68 +174,74 @@ target_link_libraries(Client PRIVATE
 add_executable(Server
     src/server/main.cpp
     src/server/server.cpp
-    src/shared/game.cpp
-    src/shared/messages.cpp
-)
-
-target_include_directories(Server PRIVATE
-    ${CMAKE_SOURCE_DIR}/src
 )
 
 target_link_libraries(Server PRIVATE
-    nlohmann_json::nlohmann_json
+    BraendiDogShared
     sockpp
 )
 
-# # Tests
-# add_executable(test_game
-#     tests/test_game.cpp
-    #     tests/test_messages.cpp
-#     src/shared/game.cpp
-#     src/shared/messages.cpp
-# )
+# Tests
+## Test Game (Logic)
+add_executable(test_game
+    tests/test_game.cpp
+)
 
-# target_include_directories(test_game PRIVATE
-#     ${CMAKE_SOURCE_DIR}/src
-#     ${CMAKE_SOURCE_DIR}/tests
-#     ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
-# )
+target_include_directories(test_game PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/tests
+    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+)
 
-# target_link_libraries(test_game PRIVATE
-#     gtest gtest_main
-#     nlohmann_json::nlohmann_json
-# )
+target_link_libraries(test_game PRIVATE
+    BraendiDogShared
+    gtest gtest_main
+)
 
-# add_executable(test_broken
-#     tests/test_broken.cpp
-#     src/shared/game.cpp
-#     )
+## Test Game Components
+add_executable(test_game_components
+    tests/test_game_components.cpp
+)
 
-# target_include_directories(test_broken PRIVATE
-#     ${CMAKE_SOURCE_DIR}/src
-#     ${CMAKE_SOURCE_DIR}/tests
-#     ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
-# )
+target_include_directories(test_game_components PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/tests
+    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+)
 
-# target_link_libraries(test_broken PRIVATE
-#     gtest gtest_main
-#     nlohmann_json::nlohmann_json
-# )
+target_link_libraries(test_game_components PRIVATE
+    BraendiDogShared
+    gtest gtest_main
+)
+
+## Test Messages
+add_executable(test_messages
+    tests/test_messages.cpp
+)
+
+target_include_directories(test_messages PRIVATE
+    ${CMAKE_SOURCE_DIR}/src
+    ${CMAKE_SOURCE_DIR}/tests
+    ${wxWidgets_INCLUDE_DIRS}   # adds wx headers on macOS
+)
+
+target_link_libraries(test_messages PRIVATE
+    BraendiDogShared
+    gtest gtest_main
+)
 
 # ================================
 
 enable_coverage_for(Client)
 enable_coverage_for(Server)
-# enable_coverage_for(test_game)
+enable_coverage_for(test_game)
+enable_coverage_for(test_game_components)
+# enable_coverage_for(test_messages)
 
 # ================================
 # CTest / GoogleTest discovery
 # ================================
 # include(GoogleTest)
-# gtest_discover_tests(test_game
-#     EXTRA_ARGS "127.0.0.1" "12345"
-# )
+# gtest_discover_tests(test_game)
 
 # enable_testing()
-
-# add_test(NAME test_game COMMAND test_game)

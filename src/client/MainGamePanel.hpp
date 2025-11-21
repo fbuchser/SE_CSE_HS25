@@ -8,7 +8,7 @@ class Client;
 class MainGameFrame : public wxFrame {
  public:
   MainGameFrame(const wxString& title, Client* client,
-                unsigned int num_Players);
+                unsigned int numPlayers);
 
  private:
   // UI Components
