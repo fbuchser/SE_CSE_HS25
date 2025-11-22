@@ -55,11 +55,6 @@ void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent &event) {
   client->sendStartGame();
 }
 
-// void LobbyFrame::OnSetAIButtonClicked(wxCommandEvent& event) {
-//   unsigned int aiCount = aiCountField->GetValue();
-//   client->sendSetAIPlayer(aiCount);
-// }
-
 void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
   // Process high-level directives passed by `Client`
   nlohmann::json messageJson =
@@ -70,13 +65,13 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
   MessageType messageType = message->getMessageType();
 
   switch (messageType) {
-    case MessageType::PLAYER_LIST_UPDATE: {
-      playerList->Clear();
-
-  switch (messageType) {
     case MessageType::BRDC_PLAYER_JOINED: {
       playerList->Clear();
 
+      int localIdx = wxNOT_FOUND;
+      int myIndexFromClient = client->getPlayerIndex();
+      int idx = 0;
+      
       for (const auto &player : client->getPlayerList()) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
@@ -144,9 +139,10 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
     case MessageType::REQ_PLAY_CARD:
     case MessageType::REQ_SKIP_TURN:
     case MessageType::REQ_DISCONNECT:
-    case MessageType::RESP_CONNECT:
+    case MessageType::RESP_CONNECT: {
       std::cerr << "Invalid client-to-server message received in lobby: "
                 << static_cast<int>(messageType) << std::endl;
       break;
+    }
   }
 }
