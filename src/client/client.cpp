@@ -213,12 +213,8 @@ void Client::handleServerMessage(const nlohmann::json &message) {
         break;
     }
 
-    } catch (const std::exception &ex) {
-        std::cerr << "Error handling server message: " << ex.what() << std::endl;
-    }
-
   } catch (const std::exception &ex) {
-    std::cerr << "Error handling server message: " << ex.what() << std::endl;
+        std::cerr << "Error handling server message: " << ex.what() << std::endl;
   }
 }
 

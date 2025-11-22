@@ -70,23 +70,6 @@ class MainGameFrame : public wxFrame {
   void DrawMarbles(wxDC& dc);
   void InitializeBoardData();
 
-  // Client reference
-  Client *client;
-
-  // Game parameters
-  unsigned int numPlayers;
-
-  // Board data
-  std::vector<wxPoint> boardSpots;
-  std::map<std::string, std::vector<int>> spotGroups;
-  std::vector<std::vector<int>> playerMarbles;
-
-  // Plot a function
-  void OnPaint(wxPaintEvent &event);
-  void DrawBoard(wxDC &dc);
-  void DrawMarbles(wxDC &dc);
-  void InitializeBoardData();
-
   // Event handlers
   void OnServerUpdate(wxThreadEvent &event);
   void OnResize(wxSizeEvent &event);
