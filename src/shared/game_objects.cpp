@@ -85,6 +85,7 @@ Player::Player(size_t playerID, const std::string& playerName)
       startField(16 * playerID),
       startBlocked(std::nullopt),
       activeInRound(true),
+      activeInGame(true),
       marbles{
           Position(BoardLocation::HOME, 0, playerID),
           Position(BoardLocation::HOME, 1, playerID),
@@ -109,6 +110,9 @@ bool Player::isStartBlocked() const { return startBlocked.has_value(); }
 
 // Check if Player is Active in Round
 bool Player::isActiveInRound() const { return activeInRound; }
+
+// Check if Player is Active in Game
+bool Player::isActiveInGame() const { return activeInGame; }
 
 // Get Player Marbles
 const std::array<Position, 4>& Player::getMarbles() const { return marbles; }

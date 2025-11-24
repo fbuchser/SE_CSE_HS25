@@ -75,7 +75,7 @@ class Player {
   // Status attributes
   std::optional<size_t> startBlocked;  // is starting field blocked
   bool activeInRound;                  // is player active in the current round
-  // bool activeInGame; // TODO: Implement if needed
+  bool activeInGame;                   // is player active in the current game
 
   // Game attributes
   std::array<Position, 4> marbles;  // player's marbles
@@ -93,6 +93,7 @@ class Player {
   std::optional<size_t> getStartBlocked() const;
   bool isStartBlocked() const;
   bool isActiveInRound() const;
+  bool isActiveInGame() const;
   const std::array<Position, 4>& getMarbles() const;
   const Position& getMarblePosition(size_t marbleIndex) const;
   std::optional<size_t> getMarbleIndexByPos(const Position& pos) const;
