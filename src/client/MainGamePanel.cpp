@@ -9,8 +9,8 @@
 #include "client/client.hpp"
 #include "shared/messages.hpp"
 
-// MainGameFrame 
-MainGameFrame::MainGameFrame(const wxString& title, Client* client,
+// MainGameFrame
+MainGameFrame::MainGameFrame(const wxString &title, Client *client,
                              const unsigned int numPlayers)
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1000, 700)),
       client(client),
@@ -30,11 +30,11 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
       wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
 
   InitializeBoardData();
-  
-  // 
+
+  //
   playerMarbles.resize(numPlayers);
   for (unsigned int i = 0; i < numPlayers; i++) {
-    playerMarbles[i].resize(4, -1); 
+    playerMarbles[i].resize(4, -1);
   }
 
   // Status text at the top
@@ -682,7 +682,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
       // - Highlight valid moves if player's turn
 
       UpdateGamestate();
-      
+
       statusText->SetLabel("Game in progress");
     }
 

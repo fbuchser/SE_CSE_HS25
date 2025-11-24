@@ -21,8 +21,8 @@ class LobbyFrame : public wxFrame {
   LobbyFrame(wxWindow *parent, Client *client);
 
  private:
-  Client* client;         ///< Client handling network communication.
-  wxListBox* playerList;  ///< List of Players that are connected to the server
+  Client *client;         ///< Client handling network communication.
+  wxListBox *playerList;  ///< List of Players that are connected to the server
   ///< instance.
   wxButton *startGameButton;  ///< The button for starting the game.
 

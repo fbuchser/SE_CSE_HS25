@@ -32,9 +32,7 @@ class Card {
   bool operator==(const Card& other) const {
     return rank == other.rank && suit == other.suit;
   }
-  bool operator!=(const Card& other) const {
-    return !(*this == other);
-  }
+  bool operator!=(const Card& other) const { return !(*this == other); }
 
   // Friend declaration for JSON serialization
   friend void to_json(nlohmann::json& j, const Card& card);

@@ -45,8 +45,8 @@ Client::Client(const std::string &serverAddress, const int port,
   // Pars
   nlohmann::json responseJson = nlohmann::json::parse(firstMessage);
   auto responseMessage = Message::fromJson(responseJson);
-  auto* connResponse =
-      static_cast<ConnectionResponseMessage*>(responseMessage.get());
+  auto *connResponse =
+      static_cast<ConnectionResponseMessage *>(responseMessage.get());
 
   // Check success of connection
   if (!connResponse->getSuccess()) {
@@ -130,13 +130,13 @@ void Client::handleServerMessage(const nlohmann::json &message) {
     switch (messageType) {
       // BRDC_* messages from server
       case MessageType::BRDC_PLAYER_JOINED: {
-        auto* playerListMessage =
-            static_cast<PlayerJoinedMessage*>(parsedMessage.get());
+        auto *playerListMessage =
+            static_cast<PlayerJoinedMessage *>(parsedMessage.get());
 
         // Clear the current list
         playerList_.clear();
 
-        for (const auto& playerInfo : playerListMessage->playersList) {
+        for (const auto &playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
@@ -214,7 +214,7 @@ void Client::handleServerMessage(const nlohmann::json &message) {
     }
 
   } catch (const std::exception &ex) {
-        std::cerr << "Error handling server message: " << ex.what() << std::endl;
+    std::cerr << "Error handling server message: " << ex.what() << std::endl;
   }
 }
 
@@ -229,7 +229,7 @@ void Client::notifyUpdate(const std::string &message) {
 }
 
 // Sends a JSON action to the server
-void Client::sendAction(nlohmann::json& actionJson) {
+void Client::sendAction(nlohmann::json &actionJson) {
   std::string message = actionJson.dump() + "\n";
   if (connection.write(message) != message.size()) {
     throw std::runtime_error("Failed to send action to server");
@@ -258,7 +258,7 @@ std::vector<PlayerStatus> Client::getPlayerList() const { return playerList_; }
 
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
-  for (const auto& player : playerList_) {
+  for (const auto &player : playerList_) {
     if (!player.isReady) {
       return false;
     }

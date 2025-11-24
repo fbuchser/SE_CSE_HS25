@@ -11,7 +11,7 @@ class Client;
 
 class MainGameFrame : public wxFrame {
  public:
-  MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
+  MainGameFrame(const wxString &title, Client *client, unsigned int numPlayers);
 
  private:
   void PlaceIconAlongLine(int playerIndex, int centerX, int centerY,
@@ -54,20 +54,20 @@ class MainGameFrame : public wxFrame {
   wxStaticText *placeholderText;
 
   // Client reference
-  Client* client;
-  
+  Client *client;
+
   // Game parameters
   unsigned int numPlayers;
-  
+
   // Board data
   std::vector<wxPoint> boardSpots;
-  std::map<std::string, std::vector<int>> spotGroups; 
+  std::map<std::string, std::vector<int>> spotGroups;
   std::vector<std::vector<int>> playerMarbles;
-  
+
   // Plot a function
-  void OnPaint(wxPaintEvent& event);
-  void DrawBoard(wxDC& dc);
-  void DrawMarbles(wxDC& dc);
+  void OnPaint(wxPaintEvent &event);
+  void DrawBoard(wxDC &dc);
+  void DrawMarbles(wxDC &dc);
   void InitializeBoardData();
 
   // Event handlers
