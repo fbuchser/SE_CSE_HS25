@@ -10,8 +10,60 @@ namespace BraendiDog {
 // Card Methods
 
 // Card Constructor
-Card::Card(Rank r, Suit s, std::vector<std::pair<MoveType, int>> rules)
-    : rank(r), suit(s), moveRules(rules) {}
+Card::Card(Rank r, Suit s)
+    : rank(r), suit(s) {
+
+      switch (r) {
+        case Rank::ACE:
+          moveRules.emplace_back(MoveType::SIMPLE, 1);
+          moveRules.emplace_back(MoveType::SIMPLE, 11);
+          moveRules.emplace_back(MoveType::START, 0);
+          break;
+        case Rank::TWO:
+          moveRules.emplace_back(MoveType::SIMPLE, 2);
+          break;
+        case Rank::THREE:
+          moveRules.emplace_back(MoveType::SIMPLE, 3);
+          break;
+        case Rank::FOUR:
+          moveRules.emplace_back(MoveType::SIMPLE, 4);
+          moveRules.emplace_back(MoveType::SIMPLE, -4);
+          break;
+        case Rank::FIVE:
+          moveRules.emplace_back(MoveType::SIMPLE, 5);
+          break;
+        case Rank::SIX:
+          moveRules.emplace_back(MoveType::SIMPLE, 6);
+          break;
+        case Rank::SEVEN:
+          moveRules.emplace_back(MoveType::SEVEN, 7);
+          break;
+        case Rank::EIGHT:
+          moveRules.emplace_back(MoveType::SIMPLE, 8);
+          break;
+        case Rank::NINE:
+          moveRules.emplace_back(MoveType::SIMPLE, 9);
+          break;
+        case Rank::TEN:
+          moveRules.emplace_back(MoveType::SIMPLE, 10);
+          break;
+        case Rank::JACK:
+          moveRules.emplace_back(MoveType::SWAP, 0);
+          break;
+        case Rank::QUEEN:
+          moveRules.emplace_back(MoveType::SIMPLE, 12);
+          break;
+        case Rank::KING:
+          moveRules.emplace_back(MoveType::SIMPLE, 13);
+          moveRules.emplace_back(MoveType::START, 0);
+          break;
+        case Rank::JOKER:
+          moveRules.emplace_back(MoveType::JOKER, 0);
+          break;
+        default:
+          throw std::invalid_argument("Invalid card rank");
+      }
+    }
 
 // Get Card Rank
 Rank Card::getRank() const { return rank; }

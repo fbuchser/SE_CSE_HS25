@@ -135,14 +135,12 @@ TEST(MoveTest, InvalidCreationThrows) {
 TEST(CardTest, CreateAndGetters) {
   Rank rank = Rank::ACE;
   Suit suit = Suit::HEARTS;
-  std::vector<std::pair<MoveType, int>> moveRules = {
-      {MoveType::SIMPLE, 1}, {MoveType::SIMPLE, 11}, {MoveType::START, 0}};
 
-  Card card(rank, suit, moveRules);
+  Card card(rank, suit);
 
   EXPECT_EQ(card.getRank(), rank);
   EXPECT_EQ(card.getSuit(), suit);
-  EXPECT_EQ(card.getMoveRules().size(), moveRules.size());
+  EXPECT_EQ(card.getMoveRules().size(), 3);
   EXPECT_EQ(card.getMoveRules()[0].first, MoveType::SIMPLE);
   EXPECT_EQ(card.getMoveRules()[0].second, 1);
   EXPECT_EQ(card.getMoveRules()[1].first, MoveType::SIMPLE);
@@ -155,10 +153,8 @@ TEST(CardTest, CreateAndGetters) {
 TEST(CardTest, JsonSerialization) {
   Rank rank = Rank::KING;
   Suit suit = Suit::SPADES;
-  std::vector<std::pair<MoveType, int>> moveRules = {{MoveType::SIMPLE, 13},
-                                                     {MoveType::START, 0}};
 
-  Card originalCard(rank, suit, moveRules);
+  Card originalCard(rank, suit);
 
   // Serialize to JSON
   nlohmann::json json = originalCard;

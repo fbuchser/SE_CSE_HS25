@@ -24,8 +24,7 @@ namespace BraendiDog {
  */
 class GameState {
  private:
-  std::array<Card, 52> deck;  ///< Full deck of cards. //TODO: Adjust deck size
-                              ///< for Implementation
+  std::array<Card, 54> deck;        ///< Full deck of cards.
   std::array<std::optional<Player>, 4>
       players;           ///< List of players in the game.
   size_t currentPlayer;  ///< Index of the current player.
@@ -47,8 +46,7 @@ class GameState {
   friend void from_json(const nlohmann::json& j, GameState& gs);
 
   // Getters
-  const std::array<Card, 52>& getDeck()
-      const;  // TODO: Adjust deck size for Implementation
+  const std::array<Card, 54>& getDeck() const;
   const std::array<std::optional<Player>, 4>& getPlayers() const;
   size_t getCurrentPlayer() const;
   size_t getRoundStartPlayer() const;
@@ -65,8 +63,11 @@ class GameState {
   void addLeaderBoardDisconnected(size_t playerID);
 
   // Methods
+  std::map<size_t, std::vector<size_t>> dealCards() const;
 
   // TODO: Implement game logic methods
+
+  
 };
 
 // Inline Serialization of GameState to JSON.
@@ -82,7 +83,7 @@ inline void to_json(nlohmann::json& j, const GameState& gs) {
 
 // Inline Deserialization of GameState from JSON.
 inline void from_json(const nlohmann::json& j, GameState& gs) {
-  gs.deck = j.at("deck").get<std::array<Card, 52>>();
+  gs.deck = j.at("deck").get<std::array<Card, 54>>();
   gs.players = j.at("players").get<std::array<std::optional<Player>, 4>>();
   gs.currentPlayer = j.at("currentPlayer").get<size_t>();
   gs.roundStartPlayer = j.at("roundStartPlayer").get<size_t>();
