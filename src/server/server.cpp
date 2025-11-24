@@ -296,13 +296,21 @@ void Server::setPlayerReady(int playerId) {
 
 bool Server::areAllPlayersReady() const {
   log("areAllPlayersReady Function called.");
+
+  int numReady = 0;
+
   for (const auto& player : players_) {
     if (player.isActive && !player.isReady) {
       log("Player " + std::to_string(player.id) + " is not ready");
       return false;  // If any player is not ready, return false
     }
+    numReady++;
   }
-  return true;  // All players are ready
+
+  if (numReady >= 2) {
+    return true; // At least 2 players are ready
+  }
+  return false ;
 }
 
 void Server::checkConnections() {
