@@ -21,7 +21,7 @@ class Card {
  public:
   // Constructors and Methods
   Card() = default;
-  Card(Rank r, Suit s, std::vector<std::pair<MoveType, int>> rules);
+  Card(Rank r, Suit s);
 
   // Getters
   Rank getRank() const;

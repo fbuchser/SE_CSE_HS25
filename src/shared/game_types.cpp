@@ -50,8 +50,7 @@ MarbleIdentifier::MarbleIdentifier(size_t pID, size_t mIdx)
 Move::Move(size_t cID, size_t hIndex,
            std::vector<std::pair<MarbleIdentifier, Position>> moves)
     : cardID(cID), handIndex(hIndex), movements(moves) {
-  if (cID > 52) {  // TODO: adjust decksize here // Currently assuming a
-                   // standard deck size
+  if (cID > 54) {
     throw std::out_of_range("Invalid card index");
   }
 }

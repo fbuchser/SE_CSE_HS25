@@ -16,25 +16,25 @@ enum class Rank {
   // Reduced deck ranks JACK, SEVEN, JOKER are omitted for first version
   // TODO: Add them back later
   ACE,
-  KING,
-  QUEEN,
-  TEN,
-  NINE,
-  EIGHT,
-  SIX,
-  FIVE,
-  FOUR,
+  TWO,
   THREE,
-  TWO
-  // Full deck ranks
-  // ACE, KING, QUEEN, JACK, TEN, NINE, EIGHT, SEVEN, SIX, FIVE, FOUR, THREE,
-  // TWO, JOKER
+  FOUR,
+  FIVE,
+  SIX,
+  SEVEN,
+  EIGHT,
+  NINE,
+  TEN,
+  JACK,
+  QUEEN,
+  KING,
+  JOKER
 };
 
 /**
  * @brief Card suits for Brändi Dog.
  */
-enum class Suit { HEARTS, DIAMONDS, CLUBS, SPADES };
+enum class Suit { CLUBS, DIAMONDS, HEARTS, SPADES, JOKER };
 
 /**
  * @brief Possible board locations for a marble.
@@ -44,7 +44,7 @@ enum class BoardLocation { HOME, TRACK, FINISH };
 /**
  * @brief Different types of moves in Brändi Dog.
  */
-enum class MoveType { SIMPLE, SWAP, SEVEN, JOKER, START };
+enum class MoveType { SIMPLE, SEVEN, SWAP, JOKER, START };
 
 /**
  * @brief Represents the position on the Brändi Dog board.
