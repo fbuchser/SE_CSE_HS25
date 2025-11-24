@@ -1,0 +1,15 @@
+<map id="ClientRequest" name="ClientRequest">
+<area shape="rect" id="Node000001" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME,..." alt="" coords="133,104,247,129"/>
+<area shape="rect" id="Node000003" href="$classDisconnectRequestMessage.html" title="Client request to disconnect from the game." alt="" coords="295,5,500,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="214,92,250,65,294,40,325,28,327,33,296,44,253,69,218,97"/>
+<area shape="rect" id="Node000004" href="$classPlayCardRequestMessage.html" title="Client request to play a card and execute a move." alt="" coords="302,55,493,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="255,98,294,89,341,77,342,83,295,94,257,103"/>
+<area shape="rect" id="Node000005" href="$classReadyMessage.html" title="Client request to mark player as ready." alt="" coords="337,104,458,129"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="260,114,337,114,337,119,260,119"/>
+<area shape="rect" id="Node000006" href="$classSkipTurnRequestMessage.html" title="Client request to skip a turn." alt="" coords="303,153,491,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="257,130,295,139,342,151,341,156,294,145,255,135"/>
+<area shape="rect" id="Node000007" href="$classStartGameRequestMessage.html" title="Client request to start a new game." alt="" coords="296,203,499,228"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="218,137,253,164,296,189,327,200,325,205,294,194,250,169,214,141"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="5,104,85,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,114,133,114,133,119,99,119"/>
+</map>

@@ -1,6 +1,6 @@
 var classMainGameFrame =
 [
-    [ "MainGameFrame", "classMainGameFrame.html#ac8f57d0ece8daafec1ecfb2ef3666b5e", null ],
+    [ "MainGameFrame", "classMainGameFrame.html#a40259d41a223ab453f893c3a6c869159", null ],
     [ "CalculateUserIconPositions", "classMainGameFrame.html#a7016651a4d49e1c1e092a624044c5cca", null ],
     [ "DrawBoard", "classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8", null ],
     [ "DrawMarbles", "classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8", null ],

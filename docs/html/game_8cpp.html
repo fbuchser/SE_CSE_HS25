@@ -96,33 +96,73 @@ $(document).ready(function(){initNavTree('game_8cpp.html',''); initResizable(); 
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a>  </div>
   <div class="headertitle"><div class="title">game.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &quot;<a class="el" href="game_8hpp_source.html">shared/game.hpp</a>&quot;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cstdlib&gt;</code><br />
 <code>#include &lt;iostream&gt;</code><br />
 <code>#include &lt;nlohmann/json.hpp&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;random&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for game.cpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="game_8cpp__incl.png" border="0" usemap="#asrc_2shared_2game_8cpp" alt=""/></div>
 <map name="asrc_2shared_2game_8cpp" id="asrc_2shared_2game_8cpp">
-<area shape="rect" title=" " alt="" coords="121,5,279,31"/>
-<area shape="rect" href="game_8hpp.html" title=" " alt="" coords="133,79,267,104"/>
-<area shape="poly" title=" " alt="" coords="203,31,203,65,197,65,197,31"/>
-<area shape="rect" title=" " alt="" coords="5,152,152,177"/>
-<area shape="poly" title=" " alt="" coords="181,33,151,53,122,80,103,110,89,140,84,138,98,108,118,77,148,49,178,29"/>
-<area shape="rect" title=" " alt="" coords="292,79,372,104"/>
-<area shape="poly" title=" " alt="" coords="222,28,300,70,297,74,220,33"/>
-<area shape="poly" title=" " alt="" coords="182,106,111,147,109,143,179,102"/>
-<area shape="rect" title=" " alt="" coords="176,152,235,177"/>
-<area shape="poly" title=" " alt="" coords="204,104,206,138,201,139,198,105"/>
-<area shape="rect" title=" " alt="" coords="259,152,322,177"/>
-<area shape="poly" title=" " alt="" coords="216,102,267,141,263,145,213,106"/>
+<area shape="rect" title=" " alt="" coords="675,5,832,31"/>
+<area shape="rect" href="game_8hpp.html" title=" " alt="" coords="265,79,399,104"/>
+<area shape="poly" title=" " alt="" coords="686,33,413,79,413,74,685,28"/>
+<area shape="rect" title=" " alt="" coords="432,299,579,324"/>
+<area shape="poly" title=" " alt="" coords="693,33,644,51,621,64,601,80,577,118,553,174,515,286,510,285,548,172,572,115,597,77,618,60,642,46,691,28"/>
+<area shape="rect" title=" " alt="" coords="611,79,696,104"/>
+<area shape="poly" title=" " alt="" coords="739,33,682,73,679,68,736,29"/>
+<area shape="rect" title=" " alt="" coords="721,79,786,104"/>
+<area shape="poly" title=" " alt="" coords="756,31,756,65,751,65,751,31"/>
+<area shape="rect" title=" " alt="" coords="811,79,891,104"/>
+<area shape="poly" title=" " alt="" coords="771,29,825,68,822,72,768,33"/>
+<area shape="rect" title=" " alt="" coords="915,79,989,104"/>
+<area shape="poly" title=" " alt="" coords="786,28,908,71,906,76,785,33"/>
+<area shape="rect" title=" " alt="" coords="1013,79,1085,104"/>
+<area shape="poly" title=" " alt="" coords="802,28,1001,76,999,81,800,33"/>
+<area shape="rect" title=" " alt="" coords="32,152,88,177"/>
+<area shape="poly" title=" " alt="" coords="289,107,102,155,101,150,288,101"/>
+<area shape="rect" title=" " alt="" coords="21,299,91,324"/>
+<area shape="poly" title=" " alt="" coords="265,98,196,104,123,115,60,131,37,142,22,154,13,169,9,185,13,221,26,256,43,286,38,289,21,259,7,222,4,185,8,167,18,150,35,137,59,126,122,109,196,99,264,93"/>
+<area shape="poly" title=" " alt="" coords="389,102,433,120,454,133,472,150,491,183,502,220,508,255,509,285,504,285,502,256,497,221,486,185,467,154,450,137,430,124,387,107"/>
+<area shape="rect" title=" " alt="" coords="376,152,435,177"/>
+<area shape="poly" title=" " alt="" coords="346,102,385,140,382,144,342,106"/>
+<area shape="rect" title=" " alt="" coords="329,299,391,324"/>
+<area shape="poly" title=" " alt="" coords="380,102,418,120,435,134,449,151,457,170,457,190,452,210,443,229,416,264,388,291,384,288,412,260,438,226,447,208,452,189,451,171,445,153,432,137,415,124,378,107"/>
+<area shape="rect" href="game__objects_8hpp.html" title=" " alt="" coords="163,152,352,177"/>
+<area shape="poly" title=" " alt="" coords="322,106,281,144,278,141,318,102"/>
+<area shape="rect" href="game__types_8hpp.html" title=" " alt="" coords="93,225,272,251"/>
+<area shape="poly" title=" " alt="" coords="265,99,234,105,204,115,175,131,153,153,148,167,149,183,166,213,161,215,144,184,142,167,149,151,172,127,201,110,233,100,264,93"/>
+<area shape="poly" title=" " alt="" coords="175,180,126,197,103,211,84,227,67,255,60,286,55,285,62,253,79,224,100,206,123,193,173,175"/>
+<area shape="poly" title=" " alt="" coords="279,175,475,289,472,294,276,180"/>
+<area shape="poly" title=" " alt="" coords="269,176,305,224,347,286,343,289,301,227,265,179"/>
+<area shape="rect" title=" " alt="" coords="245,299,305,324"/>
+<area shape="poly" title=" " alt="" coords="267,177,278,198,287,225,289,256,284,286,279,285,283,256,282,226,273,200,262,179"/>
+<area shape="poly" title=" " alt="" coords="247,179,207,218,203,214,244,175"/>
+<area shape="poly" title=" " alt="" coords="164,253,90,294,88,289,161,248"/>
+<area shape="poly" title=" " alt="" coords="235,248,441,293,439,298,234,253"/>
+<area shape="poly" title=" " alt="" coords="212,248,320,291,318,296,210,253"/>
+<area shape="poly" title=" " alt="" coords="199,249,251,288,247,292,196,253"/>
+<area shape="rect" title=" " alt="" coords="145,299,220,324"/>
+<area shape="poly" title=" " alt="" coords="185,251,185,285,180,285,180,251"/>
 </map>
 </div>
 </div>
 <p><a href="game_8cpp_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespaceBraendiDog" id="r_namespaceBraendiDog"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html">BraendiDog</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

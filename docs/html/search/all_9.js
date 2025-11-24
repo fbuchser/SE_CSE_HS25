@@ -1,10 +1,20 @@
 var searchData=
 [
-  ['label_0',['label',['../classInputField.html#a8106dac796d586a3b934223ab3b51b52',1,'InputField']]],
-  ['listenerthread_1',['listenerThread',['../classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7',1,'Client']]],
-  ['lobbyframe_2',['lobbyframe',['../classLobbyFrame.html',1,'LobbyFrame'],['../classLobbyFrame.html#aec6121d68e999eedfc3cd0119b4050fd',1,'LobbyFrame::LobbyFrame()']]],
-  ['lobbyframe_2ecpp_3',['LobbyFrame.cpp',['../LobbyFrame_8cpp.html',1,'']]],
-  ['lobbyframe_2ehpp_4',['LobbyFrame.hpp',['../LobbyFrame_8hpp.html',1,'']]],
-  ['loggamestate_5',['logGameState',['../classGame.html#aeea0f4a75f25162ec143a520605bde87',1,'Game']]],
-  ['logplayeraction_6',['logPlayerAction',['../classServer.html#a62d274f3d4b6b43afc57d6da040eb623',1,'Server']]]
+  ['id_0',['id',['../structServer_1_1ClientInfo.html#a35e0bb59de265fd8fdfc1e46d78c3d3d',1,'Server::ClientInfo::id'],['../classBraendiDog_1_1Player.html#ad526c524839861329f487bcb784fd103',1,'BraendiDog::Player::id']]],
+  ['idassignmentorder_1',['idAssignmentOrder',['../classServer.html#a95e419c22b1bbfe9e96580b2c16987a4',1,'Server']]],
+  ['imagepanel_2',['imagepanel',['../classImagePanel.html',1,'ImagePanel'],['../classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15',1,'ImagePanel::ImagePanel()']]],
+  ['implement_5fempty_5fmessage_5ftojson_3',['IMPLEMENT_EMPTY_MESSAGE_TOJSON',['../messages_8hpp.html#a6187b3a1b101367f57900df630748fb0',1,'messages.hpp']]],
+  ['implement_5fmessage_5ftojson_4',['IMPLEMENT_MESSAGE_TOJSON',['../messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a',1,'messages.hpp']]],
+  ['index_5',['index',['../structBraendiDog_1_1Position.html#a0ac88f9b6d31cd391438708fffe90235',1,'BraendiDog::Position']]],
+  ['initialbuffer_5f_6',['initialBuffer_',['../classClient.html#ac9c40fcee274a09e6a0d80aec7b427f6',1,'Client']]],
+  ['initializeboarddata_7',['InitializeBoardData',['../classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db',1,'MainGameFrame']]],
+  ['inputfield_8',['inputfield',['../classInputField.html',1,'InputField'],['../classInputField.html#aabb46b3affd27bee3f7e04923411dae1',1,'InputField::InputField()']]],
+  ['isactive_9',['isActive',['../structServer_1_1ClientInfo.html#a6bdf78c7d5c478747fd6be4ecb4e2057',1,'Server::ClientInfo']]],
+  ['isactiveingame_10',['isActiveInGame',['../classBraendiDog_1_1Player.html#a90c14d1b69e8fbcdbab6c74a4a833e11',1,'BraendiDog::Player']]],
+  ['isactiveinround_11',['isActiveInRound',['../classBraendiDog_1_1Player.html#a7ef419311f164f1dae4e993cdc45311d',1,'BraendiDog::Player']]],
+  ['isinfinish_12',['isInFinish',['../structBraendiDog_1_1Position.html#adfc17626621eda7d86d41421282e6dab',1,'BraendiDog::Position']]],
+  ['isinhome_13',['isInHome',['../structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700',1,'BraendiDog::Position']]],
+  ['isplayerturn_14',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
+  ['isready_15',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]],
+  ['isstartblocked_16',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]]
 ];

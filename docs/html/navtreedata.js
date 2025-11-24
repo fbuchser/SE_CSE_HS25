@@ -25,13 +25,21 @@
 var NAVTREE =
 [
   [ "Lama Game", "index.html", [
+    [ "Namespaces", "namespaces.html", [
+      [ "Namespace List", "namespaces.html", "namespaces_dup" ],
+      [ "Namespace Members", "namespacemembers.html", [
+        [ "All", "namespacemembers.html", null ],
+        [ "Functions", "namespacemembers_func.html", null ],
+        [ "Enumerations", "namespacemembers_enum.html", null ]
+      ] ]
+    ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
       [ "Class Hierarchy", "hierarchy.html", "hierarchy" ],
       [ "Class Members", "functions.html", [
-        [ "All", "functions.html", null ],
-        [ "Functions", "functions_func.html", null ],
+        [ "All", "functions.html", "functions_dup" ],
+        [ "Functions", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", null ],
         [ "Related Symbols", "functions_rela.html", null ]
       ] ]
@@ -51,7 +59,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ConnectionFrame_8cpp.html",
-"messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a"
+"classGameStateUpdateMessage.html#a2db00eba061c859d4abf84c4893808ac",
+"game__types_8hpp.html#a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

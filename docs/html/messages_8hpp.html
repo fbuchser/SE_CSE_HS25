@@ -105,32 +105,57 @@ $(document).ready(function(){initNavTree('messages_8hpp.html',''); initResizable
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;iostream&gt;</code><br />
+<code>#include &lt;map&gt;</code><br />
 <code>#include &lt;memory&gt;</code><br />
 <code>#include &lt;nlohmann/json.hpp&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;vector&gt;</code><br />
 <code>#include &quot;<a class="el" href="game_8hpp_source.html">game.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for messages.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="messages_8hpp__incl.png" border="0" usemap="#asrc_2shared_2messages_8hpp" alt=""/></div>
 <map name="asrc_2shared_2messages_8hpp" id="asrc_2shared_2messages_8hpp">
-<area shape="rect" title=" " alt="" coords="171,5,357,31"/>
+<area shape="rect" title=" " alt="" coords="239,5,425,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,85,104"/>
-<area shape="poly" title=" " alt="" coords="230,33,95,77,93,72,228,28"/>
-<area shape="rect" title=" " alt="" coords="109,79,187,104"/>
-<area shape="poly" title=" " alt="" coords="247,33,180,74,177,69,244,28"/>
-<area shape="rect" title=" " alt="" coords="151,152,297,177"/>
-<area shape="poly" title=" " alt="" coords="263,32,233,139,228,138,258,30"/>
-<area shape="rect" title=" " alt="" coords="321,152,380,177"/>
-<area shape="poly" title=" " alt="" coords="301,28,335,47,351,61,364,77,369,93,370,109,364,139,359,138,365,109,364,94,359,80,347,64,332,52,298,33"/>
-<area shape="rect" title=" " alt="" coords="405,152,467,177"/>
-<area shape="poly" title=" " alt="" coords="299,28,342,48,384,77,410,107,427,138,423,140,405,110,381,81,339,52,297,33"/>
-<area shape="rect" href="game_8hpp.html" title=" " alt="" coords="262,79,349,104"/>
-<area shape="poly" title=" " alt="" coords="273,30,294,65,289,68,269,32"/>
-<area shape="poly" title=" " alt="" coords="294,106,249,145,246,141,291,102"/>
-<area shape="poly" title=" " alt="" coords="315,103,338,139,334,142,311,106"/>
-<area shape="poly" title=" " alt="" coords="328,102,404,143,402,148,325,106"/>
+<area shape="poly" title=" " alt="" coords="287,33,99,79,98,74,285,28"/>
+<area shape="rect" title=" " alt="" coords="109,79,160,104"/>
+<area shape="poly" title=" " alt="" coords="301,33,174,79,172,74,299,28"/>
+<area shape="rect" title=" " alt="" coords="184,79,261,104"/>
+<area shape="poly" title=" " alt="" coords="316,33,254,73,251,69,313,28"/>
+<area shape="rect" title=" " alt="" coords="440,299,587,324"/>
+<area shape="poly" title=" " alt="" coords="329,32,319,59,310,96,308,137,311,157,318,176,348,216,387,248,428,273,468,291,465,296,426,278,384,253,344,220,314,179,306,159,302,138,304,96,314,58,324,30"/>
+<area shape="rect" title=" " alt="" coords="328,152,387,177"/>
+<area shape="poly" title=" " alt="" coords="337,31,356,138,350,139,331,32"/>
+<area shape="rect" title=" " alt="" coords="954,299,1017,324"/>
+<area shape="poly" title=" " alt="" coords="426,22,567,39,645,55,721,76,807,101,877,122,908,137,937,157,964,186,990,224,996,239,999,255,995,286,990,285,993,255,991,240,986,227,960,189,933,161,905,141,875,127,806,106,719,81,644,60,566,44,425,27"/>
+<area shape="rect" href="game_8hpp.html" title=" " alt="" coords="486,79,573,104"/>
+<area shape="poly" title=" " alt="" coords="365,28,485,71,483,76,363,33"/>
+<area shape="rect" href="game__types_8hpp.html" title=" " alt="" coords="744,225,923,251"/>
+<area shape="poly" title=" " alt="" coords="420,28,529,46,651,72,708,89,758,107,799,128,826,150,834,165,839,181,840,211,835,212,834,181,830,167,822,154,796,132,756,112,706,94,649,78,528,51,419,33"/>
+<area shape="poly" title=" " alt="" coords="531,105,518,285,513,284,526,104"/>
+<area shape="poly" title=" " alt="" coords="503,106,399,149,397,144,501,102"/>
+<area shape="poly" title=" " alt="" coords="573,95,688,113,757,129,825,149,904,174,935,192,966,224,981,254,987,284,982,285,976,255,962,227,931,196,901,179,823,155,756,134,687,119,572,100"/>
+<area shape="rect" title=" " alt="" coords="411,152,467,177"/>
+<area shape="poly" title=" " alt="" coords="516,106,466,145,463,141,513,102"/>
+<area shape="rect" title=" " alt="" coords="618,299,689,324"/>
+<area shape="poly" title=" " alt="" coords="538,103,642,285,637,288,534,106"/>
+<area shape="rect" href="game__objects_8hpp.html" title=" " alt="" coords="596,152,785,177"/>
+<area shape="poly" title=" " alt="" coords="556,102,653,144,651,149,554,106"/>
+<area shape="poly" title=" " alt="" coords="573,95,698,115,758,130,799,150,811,163,821,179,832,211,827,213,816,181,807,167,796,154,757,135,697,120,573,100"/>
+<area shape="poly" title=" " alt="" coords="678,180,540,292,536,288,674,176"/>
+<area shape="poly" title=" " alt="" coords="786,169,863,187,901,202,936,223,963,252,979,284,974,287,958,255,933,227,899,207,861,192,785,174"/>
+<area shape="poly" title=" " alt="" coords="690,178,662,286,657,285,685,177"/>
+<area shape="rect" title=" " alt="" coords="713,299,773,324"/>
+<area shape="poly" title=" " alt="" coords="697,177,736,285,731,287,692,179"/>
+<area shape="poly" title=" " alt="" coords="715,175,799,217,797,221,712,180"/>
+<area shape="poly" title=" " alt="" coords="782,253,579,298,578,293,781,248"/>
+<area shape="poly" title=" " alt="" coords="859,248,949,290,947,295,857,253"/>
+<area shape="poly" title=" " alt="" coords="805,253,696,296,694,291,803,248"/>
+<area shape="poly" title=" " alt="" coords="820,253,770,292,767,288,817,249"/>
+<area shape="rect" title=" " alt="" coords="797,299,872,324"/>
+<area shape="poly" title=" " alt="" coords="836,251,837,285,832,285,831,251"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">
@@ -138,17 +163,22 @@ This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
 <div class="center"><img src="messages_8hpp__dep__incl.png" border="0" usemap="#asrc_2shared_2messages_8hppdep" alt=""/></div>
 <map name="asrc_2shared_2messages_8hppdep" id="asrc_2shared_2messages_8hppdep">
-<area shape="rect" title=" " alt="" coords="445,5,632,31"/>
+<area shape="rect" title=" " alt="" coords="501,5,688,31"/>
 <area shape="rect" href="LobbyFrame_8cpp.html" title=" " alt="" coords="5,79,197,104"/>
-<area shape="poly" title=" " alt="" coords="456,35,172,81,171,76,455,30"/>
+<area shape="poly" title=" " alt="" coords="502,35,181,81,180,76,502,30"/>
 <area shape="rect" href="MainGamePanel_8cpp.html" title=" " alt="" coords="221,79,440,104"/>
-<area shape="poly" title=" " alt="" coords="493,38,365,81,363,76,491,33"/>
+<area shape="poly" title=" " alt="" coords="540,37,374,81,373,76,538,32"/>
 <area shape="rect" href="client_8cpp.html" title=" " alt="" coords="465,79,613,104"/>
-<area shape="poly" title=" " alt="" coords="541,44,541,79,536,79,536,44"/>
-<area shape="rect" href="server_8cpp.html" title=" " alt="" coords="637,79,795,104"/>
-<area shape="poly" title=" " alt="" coords="581,33,688,76,686,81,579,38"/>
-<area shape="rect" href="messages_8cpp.html" title=" " alt="" coords="819,79,1005,104"/>
-<area shape="poly" title=" " alt="" coords="613,31,852,76,851,81,612,36"/>
+<area shape="poly" title=" " alt="" coords="579,43,550,80,546,77,575,40"/>
+<area shape="rect" href="server_8cpp.html" title=" " alt="" coords="572,152,729,177"/>
+<area shape="poly" title=" " alt="" coords="610,42,626,78,650,151,645,152,622,80,605,44"/>
+<area shape="rect" href="server_8hpp.html" title=" " alt="" coords="689,79,847,104"/>
+<area shape="poly" title=" " alt="" coords="636,33,741,76,739,81,634,38"/>
+<area shape="rect" href="messages_8cpp.html" title=" " alt="" coords="872,79,1059,104"/>
+<area shape="poly" title=" " alt="" coords="668,31,906,76,905,81,667,36"/>
+<area shape="poly" title=" " alt="" coords="739,113,671,154,668,149,736,109"/>
+<area shape="rect" href="main_8cpp.html" title=" " alt="" coords="754,152,905,177"/>
+<area shape="poly" title=" " alt="" coords="789,113,821,150,817,154,785,116"/>
 </map>
 </div>
 </div>
@@ -159,38 +189,83 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html">Message</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Base class for all messages in the client-server communication.  <a href="classMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSetNameMessage.html">SetNameMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to set the player's name.  <a href="classSetNameMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClientRequest.html">ClientRequest</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base class for client-to-server request messages that include a player ID (REQ_START_GAME, REQ_DISCONNECT).  <a href="classClientRequest.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServerResponse.html">ServerResponse</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base class for all server-to-client response messages (RESP_*). Responses include success or failure of client requests.  <a href="classServerResponse.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBroadcastMessage.html">BroadcastMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base class for all server-to-all-clients broadcast messages (BRDC_*). Used for updates that all players should receive.  <a href="classBroadcastMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPrivateMessage.html">PrivateMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base class for all server-to-specific-client messages (PRIV_*). Used for messages that only one player should receive (e.g., dealt cards).  <a href="classPrivateMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMetaMessage.html">MetaMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Abstract base class for meta/utility messages (e.g., ERROR, HEARTBEAT). Used for connection monitoring and error reporting.  <a href="classMetaMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionRequestMessage.html">ConnectionRequestMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to connect to the server.  <a href="classConnectionRequestMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classReadyMessage.html">ReadyMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> indicating the player is ready.  <a href="classReadyMessage.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to mark player as ready.  <a href="classReadyMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStartGameMessage.html">StartGameMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to start the game.  <a href="classStartGameMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStartGameRequestMessage.html">StartGameRequestMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to start a new game.  <a href="classStartGameRequestMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayCardMessage.html">PlayCardMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to play a card.  <a href="classPlayCardMessage.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDrawCardMessage.html">DrawCardMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to draw a card.  <a href="classDrawCardMessage.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFoldMessage.html">FoldMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to fold from the current round.  <a href="classFoldMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDisconnectRequestMessage.html">DisconnectRequestMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to disconnect from the game.  <a href="classDisconnectRequestMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structPlayerInfo.html">PlayerInfo</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structPlayer.html" title="Minimal Player representation for Brändi Dog. TODO: Replace with full Brändi Dog player structure fro...">Player</a> status information for player list updates.  <a href="structPlayerInfo.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structPlayer.html" title="Represents a player in the game, including their name, and readiness (not game logic)">Player</a> status information for player list updates.  <a href="structPlayerInfo.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerListUpdateMessage.html">PlayerListUpdateMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to update the player list.  <a href="classPlayerListUpdateMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classConnectionResponseMessage.html">ConnectionResponseMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> response acknowledging a connection attempt.  <a href="classConnectionResponseMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartNotificationMessage.html">GameStartNotificationMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to notify that the game is starting.  <a href="classGameStartNotificationMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classStartGameResponseMessage.html">StartGameResponseMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> response confirming the start of a game.  <a href="classStartGameResponseMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDisconnectResponseMessage.html">DisconnectResponseMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> response confirming disconnection.  <a href="classDisconnectResponseMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerJoinedMessage.html">PlayerJoinedMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast message updating the player list when a player joins.  <a href="classPlayerJoinedMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartMessage.html">GameStartMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast announcing game start.  <a href="classGameStartMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerDisconnectedMessage.html">PlayerDisconnectedMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast notifying that a player disconnected.  <a href="classPlayerDisconnectedMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classErrorMessage.html">ErrorMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Meta message for error reporting.  <a href="classErrorMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classHeartbeatMessage.html">HeartbeatMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Heartbeat message for connection health monitoring. TODO: Implement according to spec section 4.1.18.  <a href="classHeartbeatMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayCardRequestMessage.html">PlayCardRequestMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to play a card and execute a move.  <a href="classPlayCardRequestMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSkipTurnRequestMessage.html">SkipTurnRequestMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to skip a turn.  <a href="classSkipTurnRequestMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayCardResponseMessage.html">PlayCardResponseMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> response to a card play action.  <a href="classPlayCardResponseMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classSkipTurnResponseMessage.html">SkipTurnResponseMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> response to a skip turn request.  <a href="classSkipTurnResponseMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStateUpdateMessage.html">GameStateUpdateMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classMessage.html" title="Base class for all messages in the client-server communication.">Message</a> to update the game state.  <a href="classGameStateUpdateMessage.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast containing updated game state.  <a href="classGameStateUpdateMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classWelcomeMessage.html">WelcomeMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Welcome message sent to new connections.  <a href="classWelcomeMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerFinishedMessage.html">PlayerFinishedMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast notifying that a player has finished. TODO: Implement according to spec section 4.1.13.  <a href="classPlayerFinishedMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameResultsMessage.html">GameResultsMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast with final game results. TODO: Implement according to spec section 4.1.17.  <a href="classGameResultsMessage.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classCardsDealtMessage.html">CardsDealtMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Private message delivering cards to a specific player.  <a href="classCardsDealtMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
@@ -205,18 +280,30 @@ Macros</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
 <tr class="memitem:ac6606ebe91c8ac66a2c314c79f5ab013" id="r_ac6606ebe91c8ac66a2c314c79f5ab013"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> { <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f">WELCOME</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2">PLAYER_LIST_UPDATE</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2d55fb7b97f02ce75a47d8d369bd8f32">GAME_START_NOTIFICATION</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2">GAME_STATE_UPDATE</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a48efe68e1df776e140222eacf40236db">RESP_CONNECT</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64">RESP_START_GAME</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af6c99b8e3daa8b3ce3e593df8bb4a57b">RESP_PLAY_CARD</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1">RESP_SKIP_TURN</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2">SET_NAME</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489">READY</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec">START_GAME</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8e949deced5d7f34e9e0e198adf7b58e">PLAY_CARD</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8">RESP_DISCONNECT</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b">BRDC_PLAYER_JOINED</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8ead6d409fd23106729448aca0730d4a">BRDC_GAME_START</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af72eb69c87389f0048d741352d70e2f5">BRDC_GAMESTATE_UPDATE</a>
 , <br />
-&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a580e3e603b6815ac29f25bdfe418887a">DRAW_CARD</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a18ecfd9398171a94e13ac6019ef27903">FOLD</a>
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013aadd935bc66fbebf14de2d5fd9be2884b">BRDC_PLAYER_DISCONNECTED</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a0ccbd7e9c5ce4d43f702a8968298fd96">BRDC_PLAYER_FINISHED</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a13ae33186fb117b0e6026457e493160e">BRDC_RESULTS</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013acf5eef187ac534afe86f01f4073b075c">PRIV_CARDS_DEALT</a>
+, <br />
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2055787f9904504cc7eae1eb0ac135ef">REQ_CONNECT</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac9005eccb7daff7955c678830fc0710b">REQ_READY</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ab516aecd9e0591cfc42727326c15afb9">REQ_START_GAME</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ab043f2870fc05de45697b027b283bca9">REQ_PLAY_CARD</a>
+, <br />
+&#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a23d00bc4177da9cf853effa387a47510">REQ_SKIP_TURN</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a08f3d94ceb12937de268c465b103aacc">REQ_DISCONNECT</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5">ERROR</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a0d895a0a05a7cce9b2c0c8bb252f78cc">HEARTBEAT</a>
 <br />
  }</td></tr>
 <tr class="memdesc:ac6606ebe91c8ac66a2c314c79f5ab013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration of all message types in the client-server communication.  <a href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">More...</a><br /></td></tr>
@@ -227,9 +314,9 @@ Functions</h2></td></tr>
 <tr class="memitem:aa9bdc92b890a85e05bcf64c3e5e7222a" id="r_aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a">messageTypeToString</a> (<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> type)</td></tr>
 <tr class="memdesc:aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts MessageType enum to string for JSON serialization.  <br /></td></tr>
 <tr class="separator:aa9bdc92b890a85e05bcf64c3e5e7222a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a996ecfe2babea256a4649aadbf0661be" id="r_a996ecfe2babea256a4649aadbf0661be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a996ecfe2babea256a4649aadbf0661be">stringToMessageType</a> (const std::string &amp;typeStr)</td></tr>
-<tr class="memdesc:a996ecfe2babea256a4649aadbf0661be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts string to MessageType enum for JSON deserialization.  <br /></td></tr>
-<tr class="separator:a996ecfe2babea256a4649aadbf0661be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a938b9f13040ed28987a99796b437041b" id="r_a938b9f13040ed28987a99796b437041b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="messages_8hpp.html#a938b9f13040ed28987a99796b437041b">stringToMessageType</a> (const std::string &amp;s)</td></tr>
+<tr class="memdesc:a938b9f13040ed28987a99796b437041b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts string to MessageType enum for JSON deserialization.  <br /></td></tr>
+<tr class="separator:a938b9f13040ed28987a99796b437041b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a6187b3a1b101367f57900df630748fb0" name="a6187b3a1b101367f57900df630748fb0"></a>
@@ -254,7 +341,7 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 <p>Macro to implement standard toJson() method for messages without fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00172">172</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00260">260</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -282,7 +369,7 @@ Functions</h2></td></tr>
 </div><!-- fragment -->
 <p>Macro to implement standard toJson() method for messages with fields. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00159">159</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00247">247</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -309,19 +396,29 @@ Functions</h2></td></tr>
 
 <p>Enumeration of all message types in the client-server communication. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f" name="ac6606ebe91c8ac66a2c314c79f5ab013af851256dff2a8825ad4af615111b6a4f"></a>WELCOME&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2" name="ac6606ebe91c8ac66a2c314c79f5ab013acd5d7c9a5d8decb859516fcb2e8f03d2"></a>PLAYER_LIST_UPDATE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a2d55fb7b97f02ce75a47d8d369bd8f32" name="ac6606ebe91c8ac66a2c314c79f5ab013a2d55fb7b97f02ce75a47d8d369bd8f32"></a>GAME_START_NOTIFICATION&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2" name="ac6606ebe91c8ac66a2c314c79f5ab013ac3611892a55274e9c08b1780830964f2"></a>GAME_STATE_UPDATE&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2" name="ac6606ebe91c8ac66a2c314c79f5ab013a58690dd582745f3d8773a077de344cb2"></a>SET_NAME&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489" name="ac6606ebe91c8ac66a2c314c79f5ab013a2baa69eafc7204f3bd8648eba580c489"></a>READY&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec" name="ac6606ebe91c8ac66a2c314c79f5ab013ac2062c3b54b5826abf3e88338853b5ec"></a>START_GAME&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a8e949deced5d7f34e9e0e198adf7b58e" name="ac6606ebe91c8ac66a2c314c79f5ab013a8e949deced5d7f34e9e0e198adf7b58e"></a>PLAY_CARD&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a580e3e603b6815ac29f25bdfe418887a" name="ac6606ebe91c8ac66a2c314c79f5ab013a580e3e603b6815ac29f25bdfe418887a"></a>DRAW_CARD&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a18ecfd9398171a94e13ac6019ef27903" name="ac6606ebe91c8ac66a2c314c79f5ab013a18ecfd9398171a94e13ac6019ef27903"></a>FOLD&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a48efe68e1df776e140222eacf40236db" name="ac6606ebe91c8ac66a2c314c79f5ab013a48efe68e1df776e140222eacf40236db"></a>RESP_CONNECT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64" name="ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64"></a>RESP_START_GAME&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013af6c99b8e3daa8b3ce3e593df8bb4a57b" name="ac6606ebe91c8ac66a2c314c79f5ab013af6c99b8e3daa8b3ce3e593df8bb4a57b"></a>RESP_PLAY_CARD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1" name="ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1"></a>RESP_SKIP_TURN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8" name="ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8"></a>RESP_DISCONNECT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b" name="ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b"></a>BRDC_PLAYER_JOINED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a8ead6d409fd23106729448aca0730d4a" name="ac6606ebe91c8ac66a2c314c79f5ab013a8ead6d409fd23106729448aca0730d4a"></a>BRDC_GAME_START&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013af72eb69c87389f0048d741352d70e2f5" name="ac6606ebe91c8ac66a2c314c79f5ab013af72eb69c87389f0048d741352d70e2f5"></a>BRDC_GAMESTATE_UPDATE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013aadd935bc66fbebf14de2d5fd9be2884b" name="ac6606ebe91c8ac66a2c314c79f5ab013aadd935bc66fbebf14de2d5fd9be2884b"></a>BRDC_PLAYER_DISCONNECTED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a0ccbd7e9c5ce4d43f702a8968298fd96" name="ac6606ebe91c8ac66a2c314c79f5ab013a0ccbd7e9c5ce4d43f702a8968298fd96"></a>BRDC_PLAYER_FINISHED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a13ae33186fb117b0e6026457e493160e" name="ac6606ebe91c8ac66a2c314c79f5ab013a13ae33186fb117b0e6026457e493160e"></a>BRDC_RESULTS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013acf5eef187ac534afe86f01f4073b075c" name="ac6606ebe91c8ac66a2c314c79f5ab013acf5eef187ac534afe86f01f4073b075c"></a>PRIV_CARDS_DEALT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a2055787f9904504cc7eae1eb0ac135ef" name="ac6606ebe91c8ac66a2c314c79f5ab013a2055787f9904504cc7eae1eb0ac135ef"></a>REQ_CONNECT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac9005eccb7daff7955c678830fc0710b" name="ac6606ebe91c8ac66a2c314c79f5ab013ac9005eccb7daff7955c678830fc0710b"></a>REQ_READY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ab516aecd9e0591cfc42727326c15afb9" name="ac6606ebe91c8ac66a2c314c79f5ab013ab516aecd9e0591cfc42727326c15afb9"></a>REQ_START_GAME&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ab043f2870fc05de45697b027b283bca9" name="ac6606ebe91c8ac66a2c314c79f5ab013ab043f2870fc05de45697b027b283bca9"></a>REQ_PLAY_CARD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a23d00bc4177da9cf853effa387a47510" name="ac6606ebe91c8ac66a2c314c79f5ab013a23d00bc4177da9cf853effa387a47510"></a>REQ_SKIP_TURN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a08f3d94ceb12937de268c465b103aacc" name="ac6606ebe91c8ac66a2c314c79f5ab013a08f3d94ceb12937de268c465b103aacc"></a>REQ_DISCONNECT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5" name="ac6606ebe91c8ac66a2c314c79f5ab013abb1ca97ec761fc37101737ba0aa2e7c5"></a>ERROR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a0d895a0a05a7cce9b2c0c8bb252f78cc" name="ac6606ebe91c8ac66a2c314c79f5ab013a0d895a0a05a7cce9b2c0c8bb252f78cc"></a>HEARTBEAT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00015">15</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00016">16</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -359,12 +456,12 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>String representation of the message type. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00036">36</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00053">53</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a996ecfe2babea256a4649aadbf0661be" name="a996ecfe2babea256a4649aadbf0661be"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a996ecfe2babea256a4649aadbf0661be">&#9670;&#160;</a></span>stringToMessageType()</h2>
+<a id="a938b9f13040ed28987a99796b437041b" name="a938b9f13040ed28987a99796b437041b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a938b9f13040ed28987a99796b437041b">&#9670;&#160;</a></span>stringToMessageType()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -376,7 +473,7 @@ Functions</h2></td></tr>
           <td class="memname"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> stringToMessageType </td>
           <td>(</td>
           <td class="paramtype">const std::string &amp;&#160;</td>
-          <td class="paramname"><em>typeStr</em></td><td>)</td>
+          <td class="paramname"><em>s</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -390,14 +487,14 @@ Functions</h2></td></tr>
 <p>Converts string to MessageType enum for JSON deserialization. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">typeStr</td><td>The string to convert. </td></tr>
+    <tr><td class="paramname">s</td><td>The string to convert. </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>MessageType enum value. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>This function will crash if given an unknown string - all valid message types must be handled. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00073">73</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00111">111</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>

@@ -1,6 +1,29 @@
 var searchData=
 [
-  ['testing_5fdebugusericonpositions_0',['testing_DebugUserIconPositions',['../classMainGameFrame.html#a08d41c5b02275f36928aab0070c8ea2d',1,'MainGameFrame']]],
-  ['to_5fjson_1',['to_json',['../game_8hpp.html#a7b50262a819612163929e8c3966f187a',1,'to_json(nlohmann::json &amp;j, const Player &amp;player):&#160;game.hpp'],['../game_8hpp.html#aa9d6d2efc6542fae7622f30e7c3efb28',1,'to_json(nlohmann::json &amp;j, const GameState &amp;gameState):&#160;game.hpp']]],
-  ['tojson_2',['toJson',['../classMessage.html#af9c0a9c00b65407324b1542a0ab35498',1,'Message']]]
+  ['sendaction_0',['sendAction',['../classClient.html#aa212e5ed6feef81f285b99b72bf7ab6a',1,'Client']]],
+  ['senddisconnect_1',['sendDisconnect',['../classClient.html#afaa34422c8360a0d224b71d2ece7d1c0',1,'Client']]],
+  ['sendheartbeat_2',['sendHeartbeat',['../classClient.html#a32506121a462085e258b73ef982fb423',1,'Client']]],
+  ['sendplaycard_3',['sendPlayCard',['../classClient.html#ad385d2b980abf37d9e3392d795e6f108',1,'Client']]],
+  ['sendready_4',['sendReady',['../classClient.html#a8dc1be0a70c52424c98892d9d52421c9',1,'Client']]],
+  ['sendskipturn_5',['sendSkipTurn',['../classClient.html#a0bd3810825b650706daae863859880b5',1,'Client']]],
+  ['sendstartgame_6',['sendStartGame',['../classClient.html#a413a49ec5f73926885b4615eae6c8df6',1,'Client']]],
+  ['server_7',['Server',['../classServer.html#acb2282d5c615b2a952d262ba0c6bfdc0',1,'Server']]],
+  ['serverlistener_8',['ServerListener',['../classClient.html#a179dc7b2f6cd5450d6f08d497fef33e7',1,'Client']]],
+  ['serverresponse_9',['serverresponse',['../classServerResponse.html#a8c3d8002ae9ab0cc02484e985d0b6de2',1,'ServerResponse::ServerResponse(MessageType t, bool success, std::string errorMsg=&quot;&quot;)'],['../classServerResponse.html#a39974badec8265001393be08ac14ea85',1,'ServerResponse::ServerResponse()=default']]],
+  ['setactiveinround_10',['setActiveInRound',['../classBraendiDog_1_1Player.html#a511a843d95a3c0b3f679796c43d60e30',1,'BraendiDog::Player']]],
+  ['setcurrentplayer_11',['setCurrentPlayer',['../classBraendiDog_1_1GameState.html#ad56a7ba2d3de80065192f3fcf211fd4a',1,'BraendiDog::GameState']]],
+  ['sethand_12',['setHand',['../classBraendiDog_1_1Player.html#a4190e7614d30ef4292d6ead5c54887aa',1,'BraendiDog::Player']]],
+  ['setlastplayedcard_13',['setLastPlayedCard',['../classBraendiDog_1_1GameState.html#a6e7fc7a70dc8bc241640e45ed3e6af3d',1,'BraendiDog::GameState']]],
+  ['setmarbleposition_14',['setMarblePosition',['../classBraendiDog_1_1Player.html#a0bf8f0da5b65e11039201e00b682b5c3',1,'BraendiDog::Player']]],
+  ['setplayerready_15',['setPlayerReady',['../classServer.html#ad58c4fff2ce0ae3c2634464c4f9b0f5a',1,'Server']]],
+  ['setstartblocked_16',['setStartBlocked',['../classBraendiDog_1_1Player.html#a903d8dad4713cd3e6ea13d6cba5fa3fb',1,'BraendiDog::Player']]],
+  ['setupdatecallback_17',['setUpdateCallback',['../classClient.html#a7f73e02bcf5e128fe7d645a32a73a441',1,'Client']]],
+  ['skipturnrequestmessage_18',['skipturnrequestmessage',['../classSkipTurnRequestMessage.html#ad0e0d97ed252d518a26d36bfb2506db7',1,'SkipTurnRequestMessage::SkipTurnRequestMessage(size_t id)'],['../classSkipTurnRequestMessage.html#abac521b7cb6654d8b347b4b7eb4c8fcf',1,'SkipTurnRequestMessage::SkipTurnRequestMessage()=default']]],
+  ['skipturnresponsemessage_19',['skipturnresponsemessage',['../classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341',1,'SkipTurnResponseMessage::SkipTurnResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classSkipTurnResponseMessage.html#ae0770207d03c4393f4c508f3184240e8',1,'SkipTurnResponseMessage::SkipTurnResponseMessage()=default']]],
+  ['start_20',['start',['../classServer.html#a7eac07d2582fa01c2671362efa955b31',1,'Server']]],
+  ['startgame_21',['startGame',['../classServer.html#aa1574f3bedbb825909ce77fe986c87a8',1,'Server']]],
+  ['startgamerequestmessage_22',['startgamerequestmessage',['../classStartGameRequestMessage.html#a529462d98ac63c38d278699771aabbcf',1,'StartGameRequestMessage::StartGameRequestMessage(size_t id)'],['../classStartGameRequestMessage.html#a0e33e4d4714f77d2ba035fbf64bdeae9',1,'StartGameRequestMessage::StartGameRequestMessage()=default']]],
+  ['startgameresponsemessage_23',['startgameresponsemessage',['../classStartGameResponseMessage.html#a711934d3b3bf321c020f21711215ff3c',1,'StartGameResponseMessage::StartGameResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classStartGameResponseMessage.html#a29d6e5032f9a79a342ac6e4ac1eb6040',1,'StartGameResponseMessage::StartGameResponseMessage()=default']]],
+  ['stop_24',['stop',['../classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4',1,'Server']]],
+  ['stringtomessagetype_25',['stringToMessageType',['../messages_8hpp.html#a938b9f13040ed28987a99796b437041b',1,'messages.hpp']]]
 ];

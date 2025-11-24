@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['waitforplayers_0',['waitForPlayers',['../classServer.html#a51e70a4e47fd22661b0cda716d617de7',1,'Server']]],
-  ['warnplayerturnorder_1',['warnPlayerTurnOrder',['../classMainGameFrame.html#aa1a41bbc0fd6986e766b34c1573d8df3',1,'MainGameFrame']]],
-  ['welcomemessage_2',['welcomemessage',['../classWelcomeMessage.html#a39420c22ebbad921f9cb1580d4e54a44',1,'WelcomeMessage::WelcomeMessage(int index)'],['../classWelcomeMessage.html#aca496054b44fb357e3f0c703c3a47b86',1,'WelcomeMessage::WelcomeMessage()=default']]],
-  ['whohaswon_3',['whoHasWon',['../classGame.html#abcfaf9480b4446c5e091e64009784d46',1,'Game']]],
-  ['wximplement_5fapp_4',['wxIMPLEMENT_APP',['../ConnectionFrame_8cpp.html#a2e7d33c999618e0afbb9a982835a408a',1,'ConnectionFrame.cpp']]]
+  ['updategamestate_0',['UpdateGamestate',['../classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0',1,'MainGameFrame']]],
+  ['updateplayerhand_1',['UpdatePlayerHand',['../classMainGameFrame.html#a9bf96bd1291e921c42a36e5b2742d0a6',1,'MainGameFrame']]],
+  ['updateplayernamelabelspositions_2',['UpdatePlayerNameLabelsPositions',['../classMainGameFrame.html#a75e1584f4ff251a7f360054bfd5e9ac8',1,'MainGameFrame']]],
+  ['updatepositions_3',['UpdatePositions',['../classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a',1,'MainGameFrame']]],
+  ['updateroundcardcount_4',['updateRoundCardCount',['../classBraendiDog_1_1GameState.html#aa7c2b8d01254cc4904cc384a3d49f740',1,'BraendiDog::GameState']]],
+  ['updateroundstartplayer_5',['updateRoundStartPlayer',['../classBraendiDog_1_1GameState.html#acabfcdc83b8096de9e0dc6da18d693ce',1,'BraendiDog::GameState']]]
 ];

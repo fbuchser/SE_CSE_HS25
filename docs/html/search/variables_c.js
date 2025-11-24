@@ -1,5 +1,22 @@
 var searchData=
 [
-  ['updatecallback_0',['updateCallback',['../classClient.html#a5fc755bb86b0a21800550bd0d9dae821',1,'Client']]],
-  ['usericonpositions_1',['userIconPositions',['../classMainGameFrame.html#a2edf8deaf38d318eb214334ab8bd85a0',1,'MainGameFrame']]]
+  ['panel_0',['panel',['../classMainGameFrame.html#af00e7ece8d92c30e52338c5377e8b5b3',1,'MainGameFrame::panel'],['../classConnectionFrame.html#abb1c33cf62f39d8775682ba2737552c3',1,'ConnectionFrame::panel']]],
+  ['pendingmessage_1',['pendingMessage',['../classClient.html#a01ccca9b7ee80dc295837600199ad452',1,'Client']]],
+  ['placeholder_2',['placeholder',['../classPlayerFinishedMessage.html#a1574f1ea077d36d1acbcc3f8310f7a3d',1,'PlayerFinishedMessage::placeholder'],['../classGameResultsMessage.html#a743b4f7ef08d78500c45f1765fbf6350',1,'GameResultsMessage::placeholder']]],
+  ['placeholdertext_3',['placeholderText',['../classMainGameFrame.html#aa22a5fb3aed9c51c5441547253aa1652',1,'MainGameFrame']]],
+  ['playerhandcards_4',['playerHandCards',['../classMainGameFrame.html#ab4d48495975579ec1d96b25b6af250ae',1,'MainGameFrame']]],
+  ['playerid_5',['playerid',['../structBraendiDog_1_1Position.html#a9ce9b528f6bb0f96aa4f97c5c306df68',1,'BraendiDog::Position::playerID'],['../structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3',1,'BraendiDog::MarbleIdentifier::playerID'],['../classConnectionResponseMessage.html#a01f2930152508219eda2dce7c048bf18',1,'ConnectionResponseMessage::playerId'],['../classPlayerDisconnectedMessage.html#a90a1809e1cc8dd6cc22ccf4aff21c063',1,'PlayerDisconnectedMessage::playerId'],['../classHeartbeatMessage.html#af657b47d5f91f61c8b06e25ecea98161',1,'HeartbeatMessage::playerId']]],
+  ['playerid_5f_6',['playerid_',['../classPrivateMessage.html#a07eaf5c9cf59ca75bf8c0140b2701206',1,'PrivateMessage::playerId_'],['../classClientRequest.html#a84dfb79ff7439b228146fcfd100a6f34',1,'ClientRequest::playerId_']]],
+  ['playerindex_7',['playerIndex',['../classClient.html#aa4caba77e1efb29dfe0e2df4fb823dfe',1,'Client']]],
+  ['playerinfotext_8',['playerInfoText',['../classMainGameFrame.html#a18a5a1e45bec2b6b8ad3947dd04b657a',1,'MainGameFrame']]],
+  ['playerlist_9',['playerList',['../classLobbyFrame.html#acf203edca0ae19312a6b7ff4641a4daa',1,'LobbyFrame']]],
+  ['playerlist_5f_10',['playerList_',['../classClient.html#aa76397f1769fa9b0ddc97a60c33a02dd',1,'Client']]],
+  ['playermarbles_11',['playerMarbles',['../classMainGameFrame.html#a881bf6eb63cc145a8263d2f40f75ca7e',1,'MainGameFrame']]],
+  ['playernamefield_12',['playerNameField',['../classConnectionFrame.html#a6edbb02e7f1b53db3fa8d97b8077bfda',1,'ConnectionFrame']]],
+  ['playernamelabels_13',['playerNameLabels',['../classMainGameFrame.html#af0a6c2b71c08b30494b4823c0cc80955',1,'MainGameFrame']]],
+  ['players_14',['players',['../classBraendiDog_1_1GameState.html#a79a1818ac2b04358e9673ddc4672a945',1,'BraendiDog::GameState']]],
+  ['players_5f_15',['players_',['../classServer.html#a241e19f0695c54ea865163e4d1a5d675',1,'Server']]],
+  ['playerslist_16',['playersList',['../classPlayerJoinedMessage.html#ae2851b07cd8df60a753360e79ad51775',1,'PlayerJoinedMessage']]],
+  ['port_5f_17',['port_',['../classServer.html#afae16357ea27fbd44c37e63cc9481c13',1,'Server']]],
+  ['portfield_18',['portField',['../classConnectionFrame.html#a32f0b75636ef9caedb91a25ad4130bd0',1,'ConnectionFrame']]]
 ];

@@ -1,0 +1,9 @@
+<map id="MetaMessage" name="MetaMessage">
+<area shape="rect" id="Node000001" title="Abstract base class for meta/utility messages (e.g., ERROR, HEARTBEAT). Used for connection monitorin..." alt="" coords="80,79,193,104"/>
+<area shape="rect" id="Node000003" href="$classErrorMessage.html" title="Meta message for error reporting." alt="" coords="5,152,116,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,115,75,154,71,150,113,111"/>
+<area shape="rect" id="Node000004" href="$classHeartbeatMessage.html" title="Heartbeat message for connection health monitoring. TODO: Implement according to spec section 4...." alt="" coords="140,152,285,177"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,111,202,150,198,154,157,115"/>
+<area shape="rect" id="Node000002" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="97,5,177,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,44,139,79,134,79,134,44"/>
+</map>

@@ -1,9 +1,4 @@
 var searchData=
 [
-  ['updatecallback_0',['updateCallback',['../classClient.html#a5fc755bb86b0a21800550bd0d9dae821',1,'Client']]],
-  ['updategamestate_1',['UpdateGamestate',['../classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0',1,'MainGameFrame']]],
-  ['updateplayerhand_2',['UpdatePlayerHand',['../classMainGameFrame.html#a9bf96bd1291e921c42a36e5b2742d0a6',1,'MainGameFrame']]],
-  ['updateplayernamelabelspositions_3',['UpdatePlayerNameLabelsPositions',['../classMainGameFrame.html#a75e1584f4ff251a7f360054bfd5e9ac8',1,'MainGameFrame']]],
-  ['updatepositions_4',['UpdatePositions',['../classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a',1,'MainGameFrame']]],
-  ['usericonpositions_5',['userIconPositions',['../classMainGameFrame.html#a2edf8deaf38d318eb214334ab8bd85a0',1,'MainGameFrame']]]
+  ['queen_0',['QUEEN',['../namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e',1,'BraendiDog']]]
 ];
