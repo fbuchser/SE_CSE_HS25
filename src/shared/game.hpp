@@ -55,17 +55,58 @@ class GameState {
   const std::array<size_t, 4>& getLeaderBoard() const;
 
   // Setters
+  /**
+   * @brief Set the current player index.
+   * @param playerIndex Index of the player to set as current.
+   */
   void setCurrentPlayer(size_t playerIndex);
+  /**
+   * @brief Update the round start player to the next active (inGame) player.
+   */
   void updateRoundStartPlayer();
+  /**
+   * @brief Update the round card count according to game rules : 6, 5, 4, 3, 2, repeat
+   */
   void updateRoundCardCount();
+  /**
+   * @brief Set the last played card ID.
+   * @param cardID Optional ID of the last played card. Nullopt at round start.
+   */
   void setLastPlayedCard(std::optional<size_t> cardID);
+  /**
+   * @brief Add player to leaderboard as finished.
+   * @param playerID ID of the player to add.
+   */
   void addLeaderBoardFinished(size_t playerID);
+  /**
+   * @brief Add player to leaderboard as disconnected.
+   * @param playerID ID of the player to add.
+   * TODO: Possibly handle disconect after finish differently.
+   */
   void addLeaderBoardDisconnected(size_t playerID);
 
   // Methods
+  /**
+   * @brief Get count of active players in round.
+   */
+  size_t getActiveInRoundCount() const;
+  /**
+   * @brief Get count of active players in game.
+   */
+  size_t getActiveInGameCount() const;
+  /**
+   * @brief Get indices of active players in game.
+   * @return A vector of indices of active players.
+   */
+  std::vector<size_t> getActivePlayerIndices() const;
+
+  /** 
+   * @brief Deal cards to players.
+   * @return A map of active player IDs to a vector of their dealt card IDs.
+   */
   std::map<size_t, std::vector<size_t>> dealCards() const;
 
-  // TODO: Implement game logic methods
+  // TODO: Implement more game logic methods
 
   
 };
