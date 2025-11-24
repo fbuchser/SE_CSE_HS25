@@ -739,7 +739,6 @@ class SkipTurnResponseMessage : public ServerResponse {
 
 /**
  * @brief Broadcast containing updated game state.
- * TODO: Implement according to spec section 4.1.11
  */
 class GameStateUpdateMessage : public BroadcastMessage {
  public:
@@ -747,9 +746,9 @@ class GameStateUpdateMessage : public BroadcastMessage {
 
   GameStateUpdateMessage() = default;
 
-  GameStateUpdateMessage(BraendiDog::GameState gameState)
+  GameStateUpdateMessage(const BraendiDog::GameState& state)
       : BroadcastMessage(MessageType::BRDC_GAMESTATE_UPDATE),
-        gameState(gameState) {}
+        gameState(state) {}
 
   MessageType getMessageType() const override {
     return MessageType::BRDC_GAMESTATE_UPDATE;
@@ -798,7 +797,6 @@ class GameResultsMessage : public BroadcastMessage {
 
 /**
  * @brief Private message delivering cards to a specific player.
- * TODO: Implement according to spec section 4.1.12
  */
 class CardsDealtMessage : public PrivateMessage {
  public:
