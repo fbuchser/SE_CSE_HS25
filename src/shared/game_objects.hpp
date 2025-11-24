@@ -28,6 +28,14 @@ class Card {
   Suit getSuit() const;
   const std::vector<std::pair<MoveType, int>>& getMoveRules() const;
 
+  // Operator Overloads (Needed for testing)
+  bool operator==(const Card& other) const {
+    return rank == other.rank && suit == other.suit;
+  }
+  bool operator!=(const Card& other) const {
+    return !(*this == other);
+  }
+
   // Friend declaration for JSON serialization
   friend void to_json(nlohmann::json& j, const Card& card);
   friend void from_json(const nlohmann::json& j, Card& card);
@@ -127,6 +135,7 @@ inline void to_json(nlohmann::json& j, const Player& player) {
                           : nlohmann::json(nullptr);
   j["marbles"] = player.getMarbles();
   j["activeInRound"] = player.isActiveInRound();
+  j["activeInGame"] = player.isActiveInGame();
   j["hand"] = player.getHand();
 };
 
@@ -144,6 +153,7 @@ inline void from_json(const nlohmann::json& j, Player& player) {
   }
   player.marbles = j.at("marbles").get<std::array<Position, 4>>();
   player.activeInRound = j.at("activeInRound").get<bool>();
+  player.activeInGame = j.at("activeInGame").get<bool>();
   player.hand = j.at("hand").get<std::vector<size_t>>();
 };
 }  // namespace BraendiDog

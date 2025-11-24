@@ -33,8 +33,7 @@ GameState::GameState(
   // Ace, 2, ..., King (Clubs, Diamonds, Hearts, Spades) + 2 Jokers
   for (size_t s = 0; s < 4; ++s) {
     for (size_t r = 0; r < 13; ++r) {
-      cardIdx = r + (s*13);
-      deck[cardIdx] = Card(static_cast<Rank>(r), static_cast<Suit>(s));
+      deck[cardIdx++] = Card(static_cast<Rank>(r), static_cast<Suit>(s));
     }
   }
 
