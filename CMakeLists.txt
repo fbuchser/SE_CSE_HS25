@@ -241,7 +241,32 @@ enable_coverage_for(test_game_components)
 # ================================
 # CTest / GoogleTest discovery
 # ================================
-# include(GoogleTest)
-# gtest_discover_tests(test_game)
+include(GoogleTest)
+gtest_discover_tests(test_game)
+gtest_discover_tests(test_game_components)
+#gtest_discover_tests(test_messages)
 
-# enable_testing()
+#enable_testing()
+
+#add_test(NAME test_game COMMAND test_game)
+
+#!!!!!!!!!!!!!!!!!!!!!!!!!!
+#!!! Test binary for CI !!!
+#!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+#Put all executables directly under the build directory (so CI can run ./build/test_game)
+#set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
+
+#Minimal test binary so CI has something to run
+#add_executable(test_game tests/dummy_test.cpp)
+
+#Also copy it to the repo root, because CI later runs ./test_game from there
+#add_custom_command(TARGET test_game POST_BUILD
+#  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+#          $<TARGET_FILE:test_game>
+#          ${CMAKE_SOURCE_DIR}/test_game
+#)
+
+# (Optional) register with CTest so 'ctest' works locally
+#enable_testing()
+#add_test(NAME test_game COMMAND test_game)

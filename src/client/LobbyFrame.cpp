@@ -3,7 +3,7 @@
 #include "shared/messages.hpp"
 
 // Lobby Frame
-LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
+LobbyFrame::LobbyFrame(wxWindow *parent, Client *client)
     : wxFrame(nullptr, wxID_ANY, "Game Lobby", wxDefaultPosition,
               wxSize(700, 300)),
       client(client) {
@@ -37,8 +37,8 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   // Bind the GUI to the client's update callback
-  client->setUpdateCallback([this](const std::string& message) {
-    wxThreadEvent* evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
+  client->setUpdateCallback([this](const std::string &message) {
+    wxThreadEvent *evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
     evt->SetString(message);
     wxQueueEvent(this, evt);
   });
@@ -47,20 +47,15 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   this->SetSizer(mainSizer);
 }
 
-void LobbyFrame::OnReadyButtonClicked(wxCommandEvent& event) {
+void LobbyFrame::OnReadyButtonClicked(wxCommandEvent &event) {
   client->sendReady();
 }
 
-// void LobbyFrame::OnSetAIButtonClicked(wxCommandEvent& event) {
-//   unsigned int aiCount = aiCountField->GetValue();
-//   client->sendSetAIPlayer(aiCount);
-// }
-
-void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent& event) {
+void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent &event) {
   client->sendStartGame();
 }
 
-void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
+void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
   // Process high-level directives passed by `Client`
   nlohmann::json messageJson =
       nlohmann::json::parse(event.GetString().ToStdString());
@@ -76,8 +71,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       int localIdx = wxNOT_FOUND;
       int myIndexFromClient = client->getPlayerIndex();
       int idx = 0;
-
-      for (const auto& player : client->getPlayerList()) {
+      
+      for (const auto &player : client->getPlayerList()) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
 
@@ -144,9 +139,10 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::REQ_PLAY_CARD:
     case MessageType::REQ_SKIP_TURN:
     case MessageType::REQ_DISCONNECT:
-    case MessageType::RESP_CONNECT:
+    case MessageType::RESP_CONNECT: {
       std::cerr << "Invalid client-to-server message received in lobby: "
                 << static_cast<int>(messageType) << std::endl;
       break;
+    }
   }
 }

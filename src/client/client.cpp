@@ -13,9 +13,9 @@
 #include "shared/messages.hpp"
 
 // Constructor: Establishes a connection to the server
-Client::Client(const std::string& serverAddress, const int port,
+Client::Client(const std::string &serverAddress, const int port,
                const std::string playerName) {
-  // Attempt to connect to the server -> establish TCP connection
+  // Attempt to connect to the server
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
   if (!connection) {
@@ -111,7 +111,7 @@ void Client::ServerListener() {
         }
       }
 
-    } catch (const std::exception& ex) {
+    } catch (const std::exception &ex) {
       std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
       break;
     }
@@ -122,7 +122,7 @@ void Client::ServerListener() {
 }
 
 // Centralized server message handler
-void Client::handleServerMessage(const nlohmann::json& message) {
+void Client::handleServerMessage(const nlohmann::json &message) {
   try {
     auto parsedMessage = Message::fromJson(message);
     MessageType messageType = parsedMessage->getMessageType();
@@ -213,12 +213,12 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         break;
     }
 
-  } catch (const std::exception& ex) {
-    std::cerr << "Error handling server message: " << ex.what() << std::endl;
+  } catch (const std::exception &ex) {
+        std::cerr << "Error handling server message: " << ex.what() << std::endl;
   }
 }
 
-void Client::notifyUpdate(const std::string& message) {
+void Client::notifyUpdate(const std::string &message) {
   if (updateCallback) {
     // Check if there's a valid callback set
     updateCallback(message);
@@ -238,7 +238,7 @@ void Client::sendAction(nlohmann::json& actionJson) {
 
 // Sets a callback function for receiving updates from the server
 void Client::setUpdateCallback(
-    std::function<void(const std::string&)> callback) {
+    std::function<void(const std::string &)> callback) {
   updateCallback = callback;
 
   // If there was a pending message, send it now

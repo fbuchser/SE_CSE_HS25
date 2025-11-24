@@ -13,8 +13,8 @@ class InputField : public wxPanel {
    * @param fieldValue The default value of the input filed.
    * @param fieldWidth The width of the input field.
    */
-  InputField(wxWindow* parent, const wxString& label, int labelWidth,
-             const wxString& fieldValue, int fieldWidth);
+  InputField(wxWindow *parent, const wxString &label, int labelWidth,
+             const wxString &fieldValue, int fieldWidth);
 
   /**
    * @brief Return the values inside the input field.
@@ -23,8 +23,8 @@ class InputField : public wxPanel {
   wxString getValue();
 
  private:
-  wxStaticText* label;   ///< Label for the input field.
-  wxTextCtrl* textCtrl;  ///< Text control for user input.
+  wxStaticText *label;   ///< Label for the input field.
+  wxTextCtrl *textCtrl;  ///< Text control for user input.
 };
 
 /**
@@ -43,7 +43,7 @@ class ImagePanel : public wxPanel {
    * @param size The size of the panel.
    * @param rotation The rotation angle for the image.
    */
-  ImagePanel(wxWindow* parent, wxString const& file, wxBitmapType format,
+  ImagePanel(wxWindow *parent, wxString const &file, wxBitmapType format,
              wxPoint position, wxSize size, double rotation = 0.0);
 
   /**
@@ -57,7 +57,7 @@ class ImagePanel : public wxPanel {
    * @warning If the image has not been loaded correctly, an error message is
    * shown to the user and the paint operation is aborted.
    */
-  void paintEvent(wxPaintEvent& event);
+  void paintEvent(wxPaintEvent &event);
   /**
    * @brief Handles the resize event for the image panel.
    *
@@ -70,7 +70,7 @@ class ImagePanel : public wxPanel {
    * @note The function calls `Refresh()` to request a redraw of the panel and
    * then skips the default event handling by calling `event.Skip()`.
    */
-  void onSize(wxSizeEvent& event);
+  void onSize(wxSizeEvent &event);
 
  private:
   wxImage _image;    ///< Image to hold the original image.
