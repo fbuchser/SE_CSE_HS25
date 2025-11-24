@@ -241,12 +241,14 @@ enable_coverage_for(test_game_components)
 # ================================
 # CTest / GoogleTest discovery
 # ================================
-# include(GoogleTest)
-# gtest_discover_tests(test_game)
+include(GoogleTest)
+gtest_discover_tests(test_game)
+gtest_discover_tests(test_game_components)
+#gtest_discover_tests(test_messages)
 
-enable_testing()
+#enable_testing()
 
-add_test(NAME test_game COMMAND test_game)
+#add_test(NAME test_game COMMAND test_game)
 
 #!!!!!!!!!!!!!!!!!!!!!!!!!!
 #!!! Test binary for CI !!!
