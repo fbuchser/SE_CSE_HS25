@@ -1,12 +1,11 @@
 #include "shared/game.hpp"
 
-#include <iostream>
+#include <algorithm>  // for std::shuffle, std::sort
 #include <cstdlib>
+#include <iostream>
 #include <nlohmann/json.hpp>
-
-#include <random>      // for std::random_device, std::mt19937
-#include <numeric>     // for std::iota
-#include <algorithm>   // for std::shuffle, std::sort
+#include <numeric>  // for std::iota
+#include <random>   // for std::random_device, std::mt19937
 
 namespace BraendiDog {
 
@@ -45,10 +44,7 @@ GameState::GameState(
 //// Getters ////
 
 // Get deck
-const std::array<Card, 54>& GameState::getDeck()
-    const {
-  return deck;
-}
+const std::array<Card, 54>& GameState::getDeck() const { return deck; }
 
 // Get players
 const std::array<std::optional<Player>, 4>& GameState::getPlayers() const {
@@ -176,27 +172,27 @@ std::map<size_t, std::vector<size_t>> GameState::dealCards() const {
   // Deal first N cards
   size_t cardIdx = 0;
   for (size_t playerID : activePlayers) {
-    dealtCards[playerID] = std::vector<size_t>(
-      cardIndices.begin() + cardIdx,
-      cardIndices.begin() + cardIdx + roundCardCount);
+    dealtCards[playerID] =
+        std::vector<size_t>(cardIndices.begin() + cardIdx,
+                            cardIndices.begin() + cardIdx + roundCardCount);
     cardIdx += roundCardCount;
-  }   
+  }
 
   // After dealing cards to each player, sort their hand
   for (size_t playerID : activePlayers) {
-    std::sort(dealtCards[playerID].begin(), dealtCards[playerID].end(), 
-      [](size_t a, size_t b) {
-        // Jokers (52, 53) sort to the end
-        if (a >= 52 && b >= 52) return a < b;  // Both jokers, keep order
-        if (a >= 52) return false;  // a is joker, b comes first
-        if (b >= 52) return true;   // b is joker, a comes first
-        
-        // Regular cards: sort by rank (idx % 13)
-        int rankA = a % 13, rankB = b % 13;
-        if (rankA != rankB) return rankA < rankB;
-        return a < b;  // Same rank, sort by suit (a/13)
-      }
-    );
+    std::sort(dealtCards[playerID].begin(), dealtCards[playerID].end(),
+              [](size_t a, size_t b) {
+                // Jokers (52, 53) sort to the end
+                if (a >= 52 && b >= 52)
+                  return a < b;             // Both jokers, keep order
+                if (a >= 52) return false;  // a is joker, b comes first
+                if (b >= 52) return true;   // b is joker, a comes first
+
+                // Regular cards: sort by rank (idx % 13)
+                int rankA = a % 13, rankB = b % 13;
+                if (rankA != rankB) return rankA < rankB;
+                return a < b;  // Same rank, sort by suit (a/13)
+              });
   }
 
   return dealtCards;

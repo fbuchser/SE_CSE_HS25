@@ -307,7 +307,7 @@ bool Server::areAllPlayersReady() const {
     }
     numReady++;
   }
-  return (numReady >= 2); // At least 2 players are ready
+  return (numReady >= 2);  // At least 2 players are ready
 }
 
 void Server::checkConnections() {

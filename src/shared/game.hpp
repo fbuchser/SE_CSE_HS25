@@ -24,7 +24,7 @@ namespace BraendiDog {
  */
 class GameState {
  private:
-  std::array<Card, 54> deck;        ///< Full deck of cards.
+  std::array<Card, 54> deck;  ///< Full deck of cards.
   std::array<std::optional<Player>, 4>
       players;           ///< List of players in the game.
   size_t currentPlayer;  ///< Index of the current player.
@@ -65,7 +65,8 @@ class GameState {
    */
   void updateRoundStartPlayer();
   /**
-   * @brief Update the round card count according to game rules : 6, 5, 4, 3, 2, repeat
+   * @brief Update the round card count according to game rules : 6, 5, 4, 3, 2,
+   * repeat
    */
   void updateRoundCardCount();
   /**
@@ -100,15 +101,13 @@ class GameState {
    */
   std::vector<size_t> getActivePlayerIndices() const;
 
-  /** 
+  /**
    * @brief Deal cards to players.
    * @return A map of active player IDs to a vector of their dealt card IDs.
    */
   std::map<size_t, std::vector<size_t>> dealCards() const;
 
   // TODO: Implement more game logic methods
-
-  
 };
 
 // Inline Serialization of GameState to JSON.
