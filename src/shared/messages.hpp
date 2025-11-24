@@ -506,10 +506,11 @@ class DisconnectRequestMessage : public ClientRequest {
  * @brief Player status information for player list updates.
  */
 struct PlayerInfo {
+  size_t id;
   std::string name;
   bool ready = false;
 
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, id, name, ready)
 };
 
 /**
