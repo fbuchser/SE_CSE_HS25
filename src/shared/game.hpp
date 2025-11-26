@@ -1,3 +1,8 @@
+/**
+ * @file game.hpp
+ * @brief Core game logic for Brändi Dog and GameState management.
+ */
+
 #pragma once
 
 #include <array>
@@ -9,49 +14,104 @@
 #include "shared/game_objects.hpp"
 #include "shared/game_types.hpp"
 
+/**
+ * @namespace BraendiDog
+ * @brief Namespace for BraendiDog game objects and logic.
+ *
+ * Used throughout the full BraendiDog implementation. Encapsulates all game
+ * related classes, functions, and types.
+ */
 namespace BraendiDog {
 
 /**
- * @brief GameState implementation.
- * @param deck Full deck of cards.
- * @param players List of players in the game.
- * @param currentPlayer Index of the current player.
- * @param roundStartPlayer Index of the player who started the current round.
- * @param roundCardCount Number of cards dealt in the current round.
- * @param lastPlayedCard ID of the last played card.
- * @param leaderBoard Ordered list of player IDs based on their finishing
- * position.
+ * @brief GameState implementation holding the full state of a BraendiDog game.
+ *
+ * Clients and Server will own their own GameState instances.
+ * The GameState encapsulates all game objects and provides methods to
+ * manipulate and query the game state.
  */
 class GameState {
  private:
-  std::array<Card, 54> deck;  ///< Full deck of cards.
+  std::array<Card, 54> deck;  ///< Full deck of cards (52 typical BraendiDog
+                              ///< cards plus 2 jokers).
   std::array<std::optional<Player>, 4>
-      players;           ///< List of players in the game.
-  size_t currentPlayer;  ///< Index of the current player.
+      players;  ///< Array of all player slots holding optional present player
+                ///< instances.
+  size_t currentPlayer;  ///< Index of the current player (who's turn it is).
   size_t
       roundStartPlayer;  ///< Index of the player who started the current round.
   size_t roundCardCount;  ///< Number of cards dealt in the current round.
-  std::optional<size_t> lastPlayedCard;  ///< ID of the last played card.
-  std::array<size_t, 4> leaderBoard;     ///< Player IDs in finishing order.
+  std::optional<size_t>
+      lastPlayedCard;  ///< ID of the last played card for display.
+  std::array<size_t, 4> leaderBoard;  ///< Player IDs in finishing order.
 
  public:
   // Constructors
+  /**
+   * @brief Default constructor for GameState used during serialization.
+   */
   GameState() = default;
+  /**
+   * @brief Constructor for GameState initializing players.
+   * @param gamePlayers Array of optional player names for each of the 4 player
+   * slots.
+   * @note Present players need a name, absent players are represented by
+   * std::nullopt.
+   */
   GameState(const std::array<std::optional<std::string>, 4>&
                 gamePlayers);  // takes player names in array representing 4
                                // players and IDs as indices
 
   // Friend declaration for JSON serialization
+  /**
+   * @brief Friend declarations for JSON serialization and deserialization.
+   * @param j Reference to a JSON object.
+   * @param gs Constant reference to a GameState instance.
+   */
   friend void to_json(nlohmann::json& j, const GameState& gs);
+  /**
+   * @brief Friend declaration for JSON deserialization.
+   * @param j Constant reference to a JSON object.
+   * @param gs Reference to a GameState instance.
+   */
   friend void from_json(const nlohmann::json& j, GameState& gs);
 
   // Getters
+  /**
+   * @brief Get the full deck of cards.
+   * @return Constant reference to the array of cards representing the deck.
+   */
   const std::array<Card, 54>& getDeck() const;
+  /**
+   * @brief Get the array of players.
+   * @return Constant reference to the array of optional Player instances.
+   */
   const std::array<std::optional<Player>, 4>& getPlayers() const;
+  /**
+   * @brief Get the index of the current player.
+   * @return Index of the current player.
+   */
   size_t getCurrentPlayer() const;
+  /**
+   * @brief Get the index of the round start player.
+   * @return Index of the player who started the current round.
+   */
   size_t getRoundStartPlayer() const;
+  /**
+   * @brief Get the number of cards dealt in the current round.
+   * @return Number of cards dealt in the current round.
+   */
   size_t getRoundCardCount() const;
+  /**
+   * @brief Get the ID of the last played card.
+   * @return Optional ID of the last played card.
+   * @note Nullopt at round start.
+   */
   std::optional<size_t> getLastPlayedCard() const;
+  /**
+   * @brief Get the leaderboard of finished players.
+   * @return Constant reference to the array of player IDs in finishing order.
+   */
   const std::array<size_t, 4>& getLeaderBoard() const;
 
   // Setters
@@ -60,6 +120,10 @@ class GameState {
    * @param playerIndex Index of the player to set as current.
    */
   void setCurrentPlayer(size_t playerIndex);
+  /**
+   * @brief Update the current player to the next active (inRound) player.
+   */
+  void updateCurrentPlayer();
   /**
    * @brief Update the round start player to the next active (inGame) player.
    */
@@ -111,6 +175,11 @@ class GameState {
 };
 
 // Inline Serialization of GameState to JSON.
+/**
+ * @brief Inline Serialization of GameState to JSON.
+ * @param j Reference to a JSON object.
+ * @param gs Constant reference to a GameState instance.
+ */
 inline void to_json(nlohmann::json& j, const GameState& gs) {
   j["deck"] = gs.getDeck();
   j["players"] = gs.getPlayers();
@@ -122,6 +191,11 @@ inline void to_json(nlohmann::json& j, const GameState& gs) {
 };
 
 // Inline Deserialization of GameState from JSON.
+/**
+ * @brief Inline Deserialization of GameState from JSON.
+ * @param j Constant reference to a JSON object.
+ * @param gs Reference to a GameState instance.
+ */
 inline void from_json(const nlohmann::json& j, GameState& gs) {
   gs.deck = j.at("deck").get<std::array<Card, 54>>();
   gs.players = j.at("players").get<std::array<std::optional<Player>, 4>>();
