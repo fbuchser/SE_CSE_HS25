@@ -234,4 +234,291 @@ std::map<size_t, std::vector<size_t>> GameState::dealCards() const {
   return dealtCards;
 }
 
+//// Move Validation and Computation ////
+
+// Field occupied check helper
+std::optional<BraendiDog::MarbleIdentifier> GameState::isFieldOccupied(
+    const Position& pos) const {
+  // For each player
+  for (size_t pID = 0; pID < 4; ++pID) {
+    const auto& playerOpt = players[pID];
+    if (!playerOpt.has_value()) {
+      continue;  // Skip absent players
+    }
+    // For each marble of player
+    for (size_t mIdx = 0; mIdx < 4; ++mIdx) {
+      if (pos.equals(playerOpt->getMarblePosition(mIdx))) {
+        return MarbleIdentifier(pID, mIdx);
+      }
+    }
+  }
+
+  // No return reached -> not occupied
+  return std::nullopt;
+}
+
+// Check START
+std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+GameState::checkStartMove(const Position& marblePos) const {
+  return checkSimpleMove(
+      marblePos, 0);  // Start move indicated by int value 0 in SIMPLE move
+}
+
+// Check SIMPLE
+std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
+  // for current position check if potential end position is occupied
+  Position possibleEndPos;
+  if (moveValue == 0) {
+    possibleEndPos =
+        Position(BoardLocation::TRACK, players[currentPlayer]->getStartField(),
+                 currentPlayer);
+  } else {
+    possibleEndPos =
+        Position(BoardLocation::TRACK, (marblePos.index + moveValue) % 64,
+                 currentPlayer);
+  }
+  std::optional<MarbleIdentifier> occupyingMarble =
+      isFieldOccupied(possibleEndPos);
+
+  // End field unoccupied -> valid move
+  if (!occupyingMarble.has_value()) {
+    return std::vector<std::pair<MarbleIdentifier, Position>>{
+        {MarbleIdentifier(
+             currentPlayer,
+             players[currentPlayer]->getMarbleIndexByPos(marblePos).value()),
+         possibleEndPos}};
+  }
+  // End field occupied
+  else {
+    // End field occupied by own marble -> invalid move
+    if (occupyingMarble.value().playerID == currentPlayer) {
+      return std::nullopt;
+    }
+    // End field occupied by opponent marble -> valid move, send opponent home
+    else {
+      return std::vector<std::pair<MarbleIdentifier, Position>>{
+          {MarbleIdentifier(
+               currentPlayer,
+               players[currentPlayer]->getMarbleIndexByPos(marblePos).value()),
+           possibleEndPos},
+          {occupyingMarble.value(),
+           Position(BoardLocation::HOME,
+                    occupyingMarble.value()
+                        .marbleIdx,  // always send to own home pos Marble 0
+                                     // to 0, 1 to 1, ...
+                    occupyingMarble.value().playerID)}};
+    }
+  }
+}
+
+// Check SWAP
+std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+GameState::checkSwapMove(const Position& marblePos) const {
+  // Check all opponent marbles on track
+  std::pair<MarbleIdentifier, Position> movingMarble(
+      MarbleIdentifier(
+          currentPlayer,
+          players[currentPlayer]->getMarbleIndexByPos(marblePos).value()),
+      marblePos);
+
+  std::vector<std::pair<MarbleIdentifier, Position>> swapMoves;
+
+  for (size_t pID = 0; pID < 4; ++pID) {
+    if (pID == currentPlayer) {
+      continue;  // Skip own player
+    }
+    const auto& opponentOpt = players[pID];
+    if (!opponentOpt.has_value()) {
+      continue;  // Skip absent players
+    }
+    // For each marble of opponent
+    for (size_t mIdx = 0; mIdx < 4; ++mIdx) {
+      const Position& opponentMarblePos = opponentOpt->getMarblePosition(mIdx);
+      // Check if on TRACK and if not blocked on start
+      if (opponentMarblePos.boardLocation == BoardLocation::TRACK &&
+          opponentOpt->getStartBlocked() != mIdx) {
+        // Valid swap candidate
+        std::pair<MarbleIdentifier, Position> opponentMarble(
+            MarbleIdentifier(pID, mIdx), opponentMarblePos);
+        swapMoves.push_back(
+            {movingMarble.first, opponentMarble.second});  // moving marble
+        swapMoves.push_back(
+            {opponentMarble.first,
+             movingMarble.second});  // opponent marble to moving marble pos
+      }
+    }
+  }
+  // If no valid swap moves found -> invalid move
+  if (swapMoves.empty()) {
+    return std::nullopt;
+  }
+  // Return all possible swap moves
+  return swapMoves;
+}
+
+// Check SEVEN
+std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+GameState::checkSevenMove() const {
+  return std::nullopt;  // TODO: implement
+}
+
+// Check JOKER
+std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+GameState::checkJokerMove() const {
+  return std::nullopt;  // TODO: implement
+}
+
+// Validate Move
+std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+GameState::validateMove(const size_t pID, const Card& card,
+                        const Position& marblePos,
+                        const std::pair<MoveType, int>& moveRule) const {
+  MoveType moveType = moveRule.first;
+  int moveValue = moveRule.second;
+
+  // Switch statement for location
+  switch (marblePos.boardLocation) {
+    case BoardLocation::HOME:
+      switch (moveType) {
+        case MoveType::START:
+          return checkStartMove(marblePos);
+          break;
+        default:
+          return std::nullopt;  // Invalid move
+      }
+      break;
+    case BoardLocation::FINISH:
+      switch (moveType) {
+        case MoveType::SIMPLE:
+          return checkSimpleMove(marblePos,
+                                 moveValue);  // TODO: implement should return
+                                              // end position or nullopt
+          break;
+        case MoveType::SEVEN:
+          return checkSevenMove();  // TODO: implement should return end
+                                    // position or nullopt // currently only
+                                    // nullopt
+          break;
+        default:
+          return std::nullopt;  // Invalid move
+      }
+      break;
+    case BoardLocation::TRACK:
+      switch (moveType) {
+        case MoveType::SIMPLE:
+          return checkSimpleMove(marblePos,
+                                 moveValue);  // TODO: implement should return
+                                              // end position or nullopt
+          break;
+        case MoveType::SEVEN:
+          return checkSevenMove();  // TODO: implement should return end
+                                    // position or nullopt // currently only
+                                    // nullopt
+          break;
+        case MoveType::SWAP:
+          return checkSwapMove(
+              marblePos);  // TODO: implement should return end positions
+                           // of all (unblocked) opponents or nullopt //
+                           // currently only nullopt
+          break;
+        default:
+          return std::nullopt;  // Invalid move
+      }
+      break;
+    default:
+      std::cerr << "Invalid board location in validateMove" << std::endl;
+      return std::nullopt;  // Invalid location
+  }
+}
+
+// Compute all legal plays for the current player given their hand and marble
+// positions.
+std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
+  std::vector<BraendiDog::Move> legalMoves;
+
+  // Access current players hand and marbles
+  const Player& currentPlayerObj = players[currentPlayer].value();
+  const std::vector<size_t>& hand = currentPlayerObj.getHand();
+  const std::array<Position, 4>& marbles = currentPlayerObj.getMarbles();
+
+  // For each card in hand
+  for (size_t handIndex = 0; handIndex < hand.size(); ++handIndex) {
+    size_t cardID = hand[handIndex];
+    const Card& card = deck[cardID];
+
+    // For each move rule of the card
+    for (const auto& moveRule : card.getMoveRules()) {
+      // For each marble of the current player
+      for (size_t marbleIdx = 0; marbleIdx < marbles.size(); ++marbleIdx) {
+        const Position& marblePos = marbles[marbleIdx];
+
+        // validateMove
+        auto movedMarbles =
+            validateMove(currentPlayer, card, marblePos, moveRule);
+        // Add to legal moves if valid
+        if (movedMarbles.has_value()) {
+          // for START and SIMPLE only one movement option for
+          // card+cardRule+marble combination
+          if (moveRule.first == MoveType::START ||
+              moveRule.first == MoveType::SIMPLE) {
+            Move move(cardID, handIndex, movedMarbles.value());
+            legalMoves.push_back(move);
+          }
+          // for SWAP multiple movement options possible (depending on opponent
+          // marbles)
+          else if (moveRule.first == MoveType::SWAP) {
+            // one option will have 2 marbles moved (own current Player marble +
+            // opponent marble)
+            for (size_t i = 0; i < movedMarbles->size(); i += 2) {
+              std::vector<std::pair<MarbleIdentifier, Position>> swapMoveVec;
+              swapMoveVec.push_back(movedMarbles->at(
+                  i));  // moving marble (all playerID = currentPlayer)
+              swapMoveVec.push_back(movedMarbles->at(i + 1));  //
+              Move move(cardID, handIndex, swapMoveVec);
+              legalMoves.push_back(move);
+            }
+          }
+          // TODO: handle other MoveTypes appropriately
+
+          // For efficiency skip other marble validations if possible
+
+          // if MoveType == START and valid -> no need to check other marbles
+          // Start will always move the smallest indexed marble from home
+          if (moveRule.first == MoveType::START) {
+            break;
+          }
+          // if MoveType == SWAP and valid duplicate for other marbles (where
+          // loc/type comapatible)
+          if (moveRule.first == MoveType::SWAP) {
+            // duplicate moved Marbles with other marbles of same location
+            while (marbleIdx < marbles.size()) {
+              marbleIdx++;
+              if (players[currentPlayer]
+                      ->getMarblePosition(marbleIdx)
+                      .boardLocation != BraendiDog::BoardLocation::TRACK) {
+                continue;
+              }
+              for (size_t i = 0; i < movedMarbles->size(); i += 2) {
+                std::vector<std::pair<MarbleIdentifier, Position>> swapMoveVec;
+                auto currMovedMarbles = movedMarbles->at(i);
+                currMovedMarbles.first.marbleIdx = marbleIdx;
+                swapMoveVec.push_back(
+                    currMovedMarbles);  // moving marble (all playerID =
+                                        // currentPlayer)
+                swapMoveVec.push_back(
+                    movedMarbles->at(i + 1));  // swapped marble (opponent)
+                Move move(cardID, handIndex, swapMoveVec);
+                legalMoves.push_back(move);
+              }
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
+  // return all legal moves
+  return legalMoves;
+}
 }  // namespace BraendiDog
