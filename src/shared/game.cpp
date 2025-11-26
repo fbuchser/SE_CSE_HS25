@@ -47,7 +47,12 @@ GameState::GameState(
 const std::array<Card, 54>& GameState::getDeck() const { return deck; }
 
 // Get players
-const std::array<std::optional<Player>, 4>& GameState::getPlayers() const {
+const std::array<std::optional<BraendiDog::Player>, 4>& GameState::getPlayers()
+    const {
+  return players;
+}
+
+std::array<std::optional<BraendiDog::Player>, 4>& GameState::getPlayers() {
   return players;
 }
 
@@ -278,6 +283,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
         Position(BoardLocation::TRACK, (marblePos.index + moveValue) % 64,
                  currentPlayer);
   }
+
   std::optional<MarbleIdentifier> occupyingMarble =
       isFieldOccupied(possibleEndPos);
 
@@ -450,8 +456,8 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
     // For each move rule of the card
     for (const auto& moveRule : card.getMoveRules()) {
       // For each marble of the current player
-      for (size_t marbleIdx = 0; marbleIdx < marbles.size(); ++marbleIdx) {
-        const Position& marblePos = marbles[marbleIdx];
+      for (size_t mIdx = 0; mIdx < marbles.size(); ++mIdx) {
+        const Position& marblePos = marbles[mIdx];
 
         // validateMove
         auto movedMarbles =
@@ -492,31 +498,49 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
           // loc/type comapatible)
           if (moveRule.first == MoveType::SWAP) {
             // duplicate moved Marbles with other marbles of same location
-            while (marbleIdx < marbles.size()) {
-              marbleIdx++;
+            mIdx++;
+            while (mIdx < marbles.size()) {
               if (players[currentPlayer]
-                      ->getMarblePosition(marbleIdx)
+                      ->getMarblePosition(mIdx)
                       .boardLocation != BraendiDog::BoardLocation::TRACK) {
+                mIdx++;
                 continue;
               }
               for (size_t i = 0; i < movedMarbles->size(); i += 2) {
                 std::vector<std::pair<MarbleIdentifier, Position>> swapMoveVec;
                 auto currMovedMarbles = movedMarbles->at(i);
-                currMovedMarbles.first.marbleIdx = marbleIdx;
+                currMovedMarbles.first.marbleIdx = mIdx; // update marbleIdx
                 swapMoveVec.push_back(
                     currMovedMarbles);  // moving marble (all playerID =
                                         // currentPlayer)
+                auto opponentMovement = movedMarbles->at(i + 1);
+                opponentMovement.second = players[currentPlayer]->getMarblePosition(mIdx);
                 swapMoveVec.push_back(
-                    movedMarbles->at(i + 1));  // swapped marble (opponent)
+                    opponentMovement);  // swapped marble (opponent)
                 Move move(cardID, handIndex, swapMoveVec);
                 legalMoves.push_back(move);
               }
+              mIdx++;
             }
             break;
           }
         }
       }
     }
+  }
+  std::cout << "Computed " << legalMoves.size()
+            << " legal moves for player " << currentPlayer << std::endl;
+  // cout legal moves for debugging
+  for (const auto& move : legalMoves) {
+    std::cout << "Move: CardID " << move.getCardID()
+              << ", HandIndex " << move.getHandIndex() << ", Movements: ";
+    for (const auto& movement : move.getMovements()) {
+      std::cout << "[Player " << movement.first.playerID
+                << " Marble " << movement.first.marbleIdx << " -> ("
+                << static_cast<int>(movement.second.boardLocation) << ", "
+                << movement.second.index << ")] ";
+    }
+    std::cout << std::endl;
   }
   // return all legal moves
   return legalMoves;
