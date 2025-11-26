@@ -30,7 +30,7 @@ var searchData=
   ['getplayerindex_27',['getPlayerIndex',['../classClient.html#ae9952e856ad35db81062e7a1dd7508a3',1,'Client']]],
   ['getplayerlist_28',['getPlayerList',['../classClient.html#a33e3b78b55b473ef0436a11af86b3f48',1,'Client']]],
   ['getplayername_29',['getPlayerName',['../classConnectionFrame.html#acf4132b99b2ba29205103d92769979b8',1,'ConnectionFrame']]],
-  ['getplayers_30',['getPlayers',['../classBraendiDog_1_1GameState.html#af9e46b1cfbedb0021259802b84637b48',1,'BraendiDog::GameState']]],
+  ['getplayers_30',['getplayers',['../classBraendiDog_1_1GameState.html#ae1d56d1de1ceb23a3b600f0ea544be51',1,'BraendiDog::GameState::getPlayers() const'],['../classBraendiDog_1_1GameState.html#a763466426fdaf2950d1387ecd41d584f',1,'BraendiDog::GameState::getPlayers()']]],
   ['getport_31',['GetPort',['../classConnectionFrame.html#ac148789b99cdc62ed768659c34b11cf9',1,'ConnectionFrame']]],
   ['getrank_32',['getRank',['../classBraendiDog_1_1Card.html#ace0dd7b6c67bc2e3f7f8eddb685c1160',1,'BraendiDog::Card']]],
   ['getroundcardcount_33',['getRoundCardCount',['../classBraendiDog_1_1GameState.html#a013cfc3a65cf7bcafc4c12e3af01a0e9',1,'BraendiDog::GameState']]],
