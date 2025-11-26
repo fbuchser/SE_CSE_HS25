@@ -195,7 +195,9 @@ TEST(MoveComputation, validateStartMove) {
   BraendiDog::GameState gameState(playerNames);
 
   Position homePos(BoardLocation::HOME, 0, 0);
-  Position startFieldPos(BoardLocation::TRACK, gameState.getPlayers()[0]->getStartField(), 0);  // Player 0 start field
+  Position startFieldPos(BoardLocation::TRACK,
+                         gameState.getPlayers()[0]->getStartField(),
+                         0);  // Player 0 start field
 
   // Test moving from home to unoccupied start field
   auto moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
@@ -206,9 +208,11 @@ TEST(MoveComputation, validateStartMove) {
 
   // Test moving from home to occupied start field by own marble
   gameState.getPlayers()[0]->setMarblePosition(
-      1, startFieldPos);  // Occupy start field with own marble (Player 0, Marble 1)
-  moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
-                                      homePos, {MoveType::START, 0}); // Check move of Marble 0 to start field
+      1, startFieldPos);  // Occupy start field with own marble (Player 0,
+                          // Marble 1)
+  moveResult = gameState.validateMove(
+      0, Card(Rank::ACE, Suit::SPADES), homePos,
+      {MoveType::START, 0});  // Check move of Marble 0 to start field
   EXPECT_FALSE(moveResult.has_value());
 
   // Test moving from home to occupied start field by opponent marble
@@ -217,12 +221,13 @@ TEST(MoveComputation, validateStartMove) {
                   0));  // Move own marble back home (freeing start field)
   gameState.getPlayers()[1]->setMarblePosition(
       0, startFieldPos);  // Opponent occupies start field (Player 1, Marble 0)
-  moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
-                                      homePos, {MoveType::START, 0}); // Check move of Player 0 Marble 0 to start field
+  moveResult = gameState.validateMove(
+      0, Card(Rank::ACE, Suit::SPADES), homePos,
+      {MoveType::START, 0});  // Check move of Player 0 Marble 0 to start field
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->size(), 2);
   EXPECT_EQ(moveResult->at(0).second,
-            startFieldPos);                          // Moving marble new pos
+            startFieldPos);                        // Moving marble new pos
   EXPECT_EQ(moveResult->at(1).second,              // Opponent marble sent home
             Position(BoardLocation::HOME, 0, 1));  // marbleIdx=0
 }
@@ -236,10 +241,12 @@ TEST(MoveComputation, validateSwapMove) {
   Position player1Pos(BoardLocation::TRACK, 30, 1);
 
   // Set marble positions
-  gameState.getPlayers()[0]->setMarblePosition(0,
-                                               player0Pos);  // Player 0, Marble 0
-  gameState.getPlayers()[1]->setMarblePosition(0,
-                                               player1Pos);  // Player 1, Marble 0
+  gameState.getPlayers()[0]->setMarblePosition(
+      0,
+      player0Pos);  // Player 0, Marble 0
+  gameState.getPlayers()[1]->setMarblePosition(
+      0,
+      player1Pos);  // Player 1, Marble 0
 
   // Test valid swap move
   auto moveResult = gameState.validateMove(0, Card(Rank::JACK, Suit::DIAMONDS),
@@ -268,7 +275,8 @@ TEST(MoveComputation, computeLegalMoves) {
   // Setup Player 0
   auto& player0_0 = gameState.getPlayers()[0];
   player0_0->setMarblePosition(0, Position(BoardLocation::TRACK, 5, 0));
-  player0_0->setHand({0, 12, 11});  // ACE of CLUBS, KING of CLUBS, QUEEN of CLUBS
+  player0_0->setHand(
+      {0, 12, 11});  // ACE of CLUBS, KING of CLUBS, QUEEN of CLUBS
 
   // Compute legal moves for Player 0
   auto legalMoves = gameState.computeLegalMoves();
@@ -288,7 +296,7 @@ TEST(MoveComputation, computeLegalMoves) {
 
   // Recompute legal moves for Player 0 with Player 1 marble on track
   legalMoves = gameState.computeLegalMoves();
-  
+
   // Expecting the following moves:
   // - Move Marble 0 by ACE (1 step)
   // - Move Marble 0 by ACE (11 step)
@@ -298,7 +306,8 @@ TEST(MoveComputation, computeLegalMoves) {
   EXPECT_GE(legalMoves.size(), 4);
 
   // Setup Player 0
-  player0_1->setMarblePosition(1, Position(BoardLocation::TRACK, 40, 0));  // Move to track location
+  player0_1->setMarblePosition(
+      1, Position(BoardLocation::TRACK, 40, 0));  // Move to track location
   // Setup Player 1 Marble 0 on track to test invalid start move
   auto& player1_0 = gameState.getPlayers()[1];
   player1_0->setMarblePosition(0, Position(BoardLocation::TRACK, 20, 1));
@@ -308,7 +317,7 @@ TEST(MoveComputation, computeLegalMoves) {
 
   // Recompute legal moves for Player 0 with Player 1 marble on track
   legalMoves = gameState.computeLegalMoves();
-  
+
   // Expecting the following moves:
   // - Swap Marble 0 with Player 1 Marble 0
   // - Swap Marble 1 with Player 1 Marble 0

@@ -509,12 +509,13 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
               for (size_t i = 0; i < movedMarbles->size(); i += 2) {
                 std::vector<std::pair<MarbleIdentifier, Position>> swapMoveVec;
                 auto currMovedMarbles = movedMarbles->at(i);
-                currMovedMarbles.first.marbleIdx = mIdx; // update marbleIdx
+                currMovedMarbles.first.marbleIdx = mIdx;  // update marbleIdx
                 swapMoveVec.push_back(
                     currMovedMarbles);  // moving marble (all playerID =
                                         // currentPlayer)
                 auto opponentMovement = movedMarbles->at(i + 1);
-                opponentMovement.second = players[currentPlayer]->getMarblePosition(mIdx);
+                opponentMovement.second =
+                    players[currentPlayer]->getMarblePosition(mIdx);
                 swapMoveVec.push_back(
                     opponentMovement);  // swapped marble (opponent)
                 Move move(cardID, handIndex, swapMoveVec);
@@ -528,15 +529,15 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
       }
     }
   }
-  std::cout << "Computed " << legalMoves.size()
-            << " legal moves for player " << currentPlayer << std::endl;
+  std::cout << "Computed " << legalMoves.size() << " legal moves for player "
+            << currentPlayer << std::endl;
   // cout legal moves for debugging
   for (const auto& move : legalMoves) {
-    std::cout << "Move: CardID " << move.getCardID()
-              << ", HandIndex " << move.getHandIndex() << ", Movements: ";
+    std::cout << "Move: CardID " << move.getCardID() << ", HandIndex "
+              << move.getHandIndex() << ", Movements: ";
     for (const auto& movement : move.getMovements()) {
-      std::cout << "[Player " << movement.first.playerID
-                << " Marble " << movement.first.marbleIdx << " -> ("
+      std::cout << "[Player " << movement.first.playerID << " Marble "
+                << movement.first.marbleIdx << " -> ("
                 << static_cast<int>(movement.second.boardLocation) << ", "
                 << movement.second.index << ")] ";
     }
