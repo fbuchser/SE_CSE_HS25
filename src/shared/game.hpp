@@ -193,6 +193,65 @@ class GameState {
    */
   std::map<size_t, std::vector<size_t>> dealCards() const;
 
+  /// Move Validation and Computation ///
+
+  /**
+   * @brief Checks if specified field is occupied by any marble.
+   * @param pos Position to check.
+   * @return Optional MarbleIdentifier of occupying marble, nullopt if
+   * unoccupied.
+   */
+  std::optional<BraendiDog::MarbleIdentifier> isFieldOccupied(
+      const Position& pos) const;
+
+  /**
+   * @brief Check Start Move validity and end position.
+   */
+  std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+  checkStartMove(const Position& marblePos) const;
+
+  /**
+   * @brief Check Simple Move validity and end position.
+   */
+  std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+  checkSimpleMove(const Position& marblePos, int moveValue) const;
+
+  /**
+   * @brief Check Seven Move validity and end position(s).
+   */
+  std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+  checkSevenMove() const;
+
+  /**
+   * @brief Check Swap Move validity and end position(s).
+   */
+  std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+  checkSwapMove(const Position& marblePos) const;
+
+  /**
+   * @brief Check Joker Move validity and end position(s).
+   */
+  std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+  checkJokerMove() const;
+
+  /**
+   * @brief Validate a proposed move for a player.
+   * @param pID Player ID proposing the move.
+   * @param marblePos Current position of the marble to move.
+   * @param moveType Type of move being proposed.
+   * @param moveValue Value associated with the move (e.g., card value).
+   * @return Optional end position(s) if the move is valid, nullopt otherwise.
+   */
+  std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
+  validateMove(size_t pID, const Card& card, const Position& marblePos,
+               const std::pair<MoveType, int>& moveRule) const;
+
+  /**
+   * @brief Compute all legal plays for the current player given their hand and
+   * marble positions.
+   */
+  std::vector<BraendiDog::Move> computeLegalMoves() const;
+
   // TODO: Implement more game logic methods
 };
 
