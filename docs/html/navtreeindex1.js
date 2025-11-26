@@ -1,5 +1,7 @@
 var NAVTREEINDEX1 =
 {
+"classGameStartMessage.html#ada5a99d691a88b743004fda262b37c74":[1,0,14,2],
+"classGameStateUpdateMessage.html":[1,0,15],
 "classGameStateUpdateMessage.html#a2db00eba061c859d4abf84c4893808ac":[1,0,15,0],
 "classGameStateUpdateMessage.html#a7a44419fa98570a6746bf58543d67dd6":[1,0,15,1],
 "classGameStateUpdateMessage.html#ac4da496d84d67967e2916ed3af0ca979":[1,0,15,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "game__objects_8hpp.html#ae1e7e81a056266b420fc83cfbe64d823":[2,0,0,2,3,3],
 "game__objects_8hpp_source.html":[2,0,0,2,3],
 "game__types_8cpp.html":[2,0,0,2,4],
-"game__types_8cpp_source.html":[2,0,0,2,4],
-"game__types_8hpp.html":[2,0,0,2,5],
-"game__types_8hpp.html#a0918decf86a9d7bd47421a6d9ca71dce":[2,0,0,2,5,5]
+"game__types_8cpp_source.html":[2,0,0,2,4]
 };

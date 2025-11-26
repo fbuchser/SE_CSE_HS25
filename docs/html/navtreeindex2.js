@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"game__types_8hpp.html":[2,0,0,2,5],
+"game__types_8hpp.html#a0918decf86a9d7bd47421a6d9ca71dce":[2,0,0,2,5,5],
 "game__types_8hpp.html#a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8":[2,0,0,2,5,5,2],
 "game__types_8hpp.html#a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac":[2,0,0,2,5,5,4],
 "game__types_8hpp.html#a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c":[2,0,0,2,5,5,3],

@@ -30,7 +30,7 @@
 <area shape="poly" id="edge14_Node000009_Node000012" title=" " alt="" coords="500,177,417,199,380,213,356,227,346,240,340,255,333,286,327,284,334,253,342,237,352,223,377,208,415,194,499,172"/>
 <area shape="rect" id="Node000013" title=" " alt="" coords="366,225,430,251"/>
 <area shape="poly" id="edge16_Node000009_Node000013" title=" " alt="" coords="521,180,435,222,433,217,519,175"/>
-<area shape="rect" id="Node000014" href="$game__types_8hpp.html" title=" " alt="" coords="454,225,633,251"/>
+<area shape="rect" id="Node000014" href="$game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="454,225,633,251"/>
 <area shape="poly" id="edge17_Node000009_Node000014" title=" " alt="" coords="546,178,546,212,541,212,541,178"/>
 <area shape="poly" id="edge22_Node000014_Node000008" title=" " alt="" coords="576,248,700,292,698,297,575,253"/>
 <area shape="poly" id="edge19_Node000014_Node000012" title=" " alt="" coords="510,253,377,297,376,292,508,248"/>

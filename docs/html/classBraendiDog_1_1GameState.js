@@ -17,6 +17,7 @@ var classBraendiDog_1_1GameState =
     [ "getRoundStartPlayer", "classBraendiDog_1_1GameState.html#a3052b619219f7476a20069e595e6e7bb", null ],
     [ "setCurrentPlayer", "classBraendiDog_1_1GameState.html#ad56a7ba2d3de80065192f3fcf211fd4a", null ],
     [ "setLastPlayedCard", "classBraendiDog_1_1GameState.html#a6e7fc7a70dc8bc241640e45ed3e6af3d", null ],
+    [ "updateCurrentPlayer", "classBraendiDog_1_1GameState.html#ab7f85376e9ff470fee129fb396d1c474", null ],
     [ "updateRoundCardCount", "classBraendiDog_1_1GameState.html#aa7c2b8d01254cc4904cc384a3d49f740", null ],
     [ "updateRoundStartPlayer", "classBraendiDog_1_1GameState.html#acabfcdc83b8096de9e0dc6da18d693ce", null ],
     [ "from_json", "classBraendiDog_1_1GameState.html#addc5c629d05ad8d30f4084b3d42b87b4", null ],

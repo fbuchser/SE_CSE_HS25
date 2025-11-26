@@ -1,9 +1,10 @@
 var searchData=
 [
-  ['updategamestate_0',['UpdateGamestate',['../classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0',1,'MainGameFrame']]],
-  ['updateplayerhand_1',['UpdatePlayerHand',['../classMainGameFrame.html#a9bf96bd1291e921c42a36e5b2742d0a6',1,'MainGameFrame']]],
-  ['updateplayernamelabelspositions_2',['UpdatePlayerNameLabelsPositions',['../classMainGameFrame.html#a75e1584f4ff251a7f360054bfd5e9ac8',1,'MainGameFrame']]],
-  ['updatepositions_3',['UpdatePositions',['../classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a',1,'MainGameFrame']]],
-  ['updateroundcardcount_4',['updateRoundCardCount',['../classBraendiDog_1_1GameState.html#aa7c2b8d01254cc4904cc384a3d49f740',1,'BraendiDog::GameState']]],
-  ['updateroundstartplayer_5',['updateRoundStartPlayer',['../classBraendiDog_1_1GameState.html#acabfcdc83b8096de9e0dc6da18d693ce',1,'BraendiDog::GameState']]]
+  ['updatecurrentplayer_0',['updateCurrentPlayer',['../classBraendiDog_1_1GameState.html#ab7f85376e9ff470fee129fb396d1c474',1,'BraendiDog::GameState']]],
+  ['updategamestate_1',['UpdateGamestate',['../classMainGameFrame.html#a9d8d3f942b038d8ed90dfdbd3e82fba0',1,'MainGameFrame']]],
+  ['updateplayerhand_2',['UpdatePlayerHand',['../classMainGameFrame.html#a9bf96bd1291e921c42a36e5b2742d0a6',1,'MainGameFrame']]],
+  ['updateplayernamelabelspositions_3',['UpdatePlayerNameLabelsPositions',['../classMainGameFrame.html#a75e1584f4ff251a7f360054bfd5e9ac8',1,'MainGameFrame']]],
+  ['updatepositions_4',['UpdatePositions',['../classMainGameFrame.html#ab15f080ab97494eb0f7a584bff74992a',1,'MainGameFrame']]],
+  ['updateroundcardcount_5',['updateRoundCardCount',['../classBraendiDog_1_1GameState.html#aa7c2b8d01254cc4904cc384a3d49f740',1,'BraendiDog::GameState']]],
+  ['updateroundstartplayer_6',['updateRoundStartPlayer',['../classBraendiDog_1_1GameState.html#acabfcdc83b8096de9e0dc6da18d693ce',1,'BraendiDog::GameState']]]
 ];
