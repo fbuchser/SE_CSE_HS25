@@ -152,13 +152,35 @@ class GameState {
 
   // Methods
   /**
+   * @brief Check if it's the turn of the specified player. (Called by clients
+   * after game state update)
+   * @param playerIndex Index of the player to check.
+   * @return True if it's the player's turn, false otherwise.
+   */
+  bool isMyTurn(size_t playerIndex) const;
+
+  /**
    * @brief Get count of active players in round.
    */
   size_t getActiveInRoundCount() const;
+
   /**
    * @brief Get count of active players in game.
    */
   size_t getActiveInGameCount() const;
+
+  /**
+   * @brief Check if the current round has ended.
+   * @return True if the round has ended, false otherwise.
+   */
+  bool checkRoundEnd() const;
+
+  /**
+   * @brief Check if the game has ended.
+   * @return True if the game has ended, false otherwise.
+   */
+  bool checkGameEnd() const;
+
   /**
    * @brief Get indices of active players in game.
    * @return A vector of indices of active players.

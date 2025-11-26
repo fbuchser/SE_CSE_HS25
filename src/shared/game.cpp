@@ -77,11 +77,32 @@ void GameState::setCurrentPlayer(size_t playerIndex) {
   currentPlayer = playerIndex;
 }
 
+// Set current player index to next active in round
+void GameState::updateCurrentPlayer() {
+  // Go to next player in players array with activeInRound true
+  size_t nextPlayer = (currentPlayer + 1) % players.size();
+  while (true) {
+    if (players[nextPlayer].has_value() &&
+        players[nextPlayer]->isActiveInRound()) {
+      currentPlayer = nextPlayer;
+      break;
+    }
+    nextPlayer = (nextPlayer + 1) % players.size();
+  }
+}
+
 // Set round start player index
 void GameState::updateRoundStartPlayer() {
-  // Implementation: Set to next player in sequence
-  // with activeInGame implemented check player status and set to next non null,
-  // active player in array
+  // Go to next player in players array with activeInGame true
+  size_t nextPlayer = (roundStartPlayer + 1) % players.size();
+  while (true) {
+    if (players[nextPlayer].has_value() &&
+        players[nextPlayer]->isActiveInGame()) {
+      roundStartPlayer = nextPlayer;
+      break;
+    }
+    nextPlayer = (nextPlayer + 1) % players.size();
+  }
 }
 
 // Set round card count
@@ -121,6 +142,11 @@ void GameState::addLeaderBoardDisconnected(size_t playerID) {
 
 /// Methods ///
 
+// Is it the turn of the specified player
+bool GameState::isMyTurn(size_t playerIndex) const {
+  return currentPlayer == playerIndex;
+}
+
 // Get count of active players in round
 size_t GameState::getActiveInRoundCount() const {
   size_t count = 0;
@@ -143,6 +169,16 @@ size_t GameState::getActiveInGameCount() const {
   return count;
 }
 
+// Check if the current round has ended
+bool GameState::checkRoundEnd() const {
+  return getActiveInRoundCount() == 0;  // All players have played their cards
+}
+
+// Check if the game has ended
+bool GameState::checkGameEnd() const {
+  return getActiveInGameCount() <= 1;  // Only one or no active players left
+}
+
 // Get indices of active players in game
 std::vector<size_t> GameState::getActivePlayerIndices() const {
   std::vector<size_t> activeIndices = std::vector<size_t>();
@@ -162,7 +198,7 @@ std::map<size_t, std::vector<size_t>> GameState::dealCards() const {
 
   // Create random number generator
   static std::random_device rd;
-  static std::mt19937 gen(rd());  // ← Add this
+  static std::mt19937 gen(rd());
 
   // Create a shuffled deck of card indices
   std::vector<size_t> cardIndices(deck.size());
