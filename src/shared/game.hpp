@@ -87,6 +87,8 @@ class GameState {
    * @return Constant reference to the array of optional Player instances.
    */
   const std::array<std::optional<Player>, 4>& getPlayers() const;
+  std::array<std::optional<BraendiDog::Player>, 4>& getPlayers();
+
   /**
    * @brief Get the index of the current player.
    * @return Index of the current player.

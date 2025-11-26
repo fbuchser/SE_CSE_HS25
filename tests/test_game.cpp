@@ -117,3 +117,200 @@ TEST(GameStateTest, JsonSerialization) {
   EXPECT_EQ(restoredGameState.getActivePlayerIndices(),
             originalGameState.getActivePlayerIndices());
 }
+
+TEST(MoveComputation, isFieldOccupied) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position pos1(BoardLocation::TRACK, 5, 0);
+  Position pos2(BoardLocation::TRACK, 10, 1);
+
+  // Manually set some marble positions
+  gameState.getPlayers()[0]->setMarblePosition(0, pos1);  // Player 0, Marble 0
+  gameState.getPlayers()[1]->setMarblePosition(0, pos2);  // Player 1, Marble 0
+
+  // Check occupied positions
+  auto occupiedMarbleOpt = gameState.isFieldOccupied(pos1);
+  ASSERT_TRUE(occupiedMarbleOpt.has_value());
+  EXPECT_EQ(occupiedMarbleOpt->playerID, 0);
+  EXPECT_EQ(occupiedMarbleOpt->marbleIdx, 0);
+
+  occupiedMarbleOpt = gameState.isFieldOccupied(pos2);
+  ASSERT_TRUE(occupiedMarbleOpt.has_value());
+  EXPECT_EQ(occupiedMarbleOpt->playerID, 1);
+  EXPECT_EQ(occupiedMarbleOpt->marbleIdx, 0);
+
+  // Check unoccupied position
+  occupiedMarbleOpt =
+      gameState.isFieldOccupied(Position(BoardLocation::TRACK, 15, 2));
+  EXPECT_FALSE(occupiedMarbleOpt.has_value());
+}
+
+TEST(MoveComputation, validateSimpleMove) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position startPos(BoardLocation::TRACK, 5, 0);
+  gameState.getPlayers()[0]->setMarblePosition(0,
+                                               startPos);  // Player 0, Marble 0
+
+  // Test moving to unoccupied position
+  auto moveResult = gameState.validateMove(0, Card(Rank::FIVE, Suit::HEARTS),
+                                           startPos, {MoveType::SIMPLE, 5});
+  ASSERT_TRUE(moveResult.has_value());
+  EXPECT_EQ(moveResult->size(), 1);
+  EXPECT_EQ(moveResult->at(0).second, Position(BoardLocation::TRACK, 10, 0));
+
+  // Test moving to occupied position by own marble
+  gameState.getPlayers()[0]->setMarblePosition(
+      1,
+      Position(BoardLocation::TRACK, 10,
+               0));  // Occupy target pos with own marble (Player 0, Marble 1)
+  moveResult = gameState.validateMove(0, Card(Rank::FIVE, Suit::HEARTS),
+                                      startPos, {MoveType::SIMPLE, 5});
+  EXPECT_FALSE(moveResult.has_value());
+
+  // Test moving to occupied position by opponent marble
+  gameState.getPlayers()[0]->setMarblePosition(
+      1, Position(BoardLocation::HOME, 1,
+                  0));  // Move Marble 1 away from the board (back to home)
+  gameState.getPlayers()[1]->setMarblePosition(
+      0, Position(BoardLocation::TRACK, 10, 0));  // Opponent occupies target
+  moveResult = gameState.validateMove(0, Card(Rank::FIVE, Suit::HEARTS),
+                                      startPos, {MoveType::SIMPLE, 5});
+  ASSERT_TRUE(moveResult.has_value());
+  EXPECT_EQ(moveResult->size(), 2);
+  EXPECT_EQ(moveResult->at(0).second,
+            Position(BoardLocation::TRACK, 10, 0));  // Moving marble new pos
+  EXPECT_EQ(moveResult->at(1).second,
+            Position(BoardLocation::HOME, 0,
+                     1));  // Opponent marble sent home (marbleIdx=0)
+}
+
+TEST(MoveComputation, validateStartMove) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position homePos(BoardLocation::HOME, 0, 0);
+  Position startFieldPos(BoardLocation::TRACK, gameState.getPlayers()[0]->getStartField(), 0);  // Player 0 start field
+
+  // Test moving from home to unoccupied start field
+  auto moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
+                                           homePos, {MoveType::START, 0});
+  ASSERT_TRUE(moveResult.has_value());
+  EXPECT_EQ(moveResult->size(), 1);
+  EXPECT_EQ(moveResult->at(0).second, startFieldPos);
+
+  // Test moving from home to occupied start field by own marble
+  gameState.getPlayers()[0]->setMarblePosition(
+      1, startFieldPos);  // Occupy start field with own marble (Player 0, Marble 1)
+  moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
+                                      homePos, {MoveType::START, 0}); // Check move of Marble 0 to start field
+  EXPECT_FALSE(moveResult.has_value());
+
+  // Test moving from home to occupied start field by opponent marble
+  gameState.getPlayers()[0]->setMarblePosition(
+      1, Position(BoardLocation::HOME, 1,
+                  0));  // Move own marble back home (freeing start field)
+  gameState.getPlayers()[1]->setMarblePosition(
+      0, startFieldPos);  // Opponent occupies start field (Player 1, Marble 0)
+  moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
+                                      homePos, {MoveType::START, 0}); // Check move of Player 0 Marble 0 to start field
+  ASSERT_TRUE(moveResult.has_value());
+  EXPECT_EQ(moveResult->size(), 2);
+  EXPECT_EQ(moveResult->at(0).second,
+            startFieldPos);                          // Moving marble new pos
+  EXPECT_EQ(moveResult->at(1).second,              // Opponent marble sent home
+            Position(BoardLocation::HOME, 0, 1));  // marbleIdx=0
+}
+
+TEST(MoveComputation, validateSwapMove) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position player0Pos(BoardLocation::TRACK, 20, 0);
+  Position player1Pos(BoardLocation::TRACK, 30, 1);
+
+  // Set marble positions
+  gameState.getPlayers()[0]->setMarblePosition(0,
+                                               player0Pos);  // Player 0, Marble 0
+  gameState.getPlayers()[1]->setMarblePosition(0,
+                                               player1Pos);  // Player 1, Marble 0
+
+  // Test valid swap move
+  auto moveResult = gameState.validateMove(0, Card(Rank::JACK, Suit::DIAMONDS),
+                                           player0Pos, {MoveType::SWAP, 0});
+  ASSERT_TRUE(moveResult.has_value());
+  EXPECT_EQ(moveResult->size(), 2);
+  EXPECT_EQ(moveResult->at(0).second,
+            player1Pos);  // Player 0 marble moves to Player 1 position
+  EXPECT_EQ(moveResult->at(1).second,
+            player0Pos);  // Player 1 marble moves to Player 0 position
+
+  // Test invalid swap move (no opponent marbles on track)
+  gameState.getPlayers()[1]->setMarblePosition(
+      0, Position(BoardLocation::HOME, 0,
+                  1));  // Move opponent marble back home (no valid swap target)
+  moveResult = gameState.validateMove(0, Card(Rank::JACK, Suit::DIAMONDS),
+                                      player0Pos, {MoveType::SWAP, 0});
+  EXPECT_FALSE(moveResult.has_value());
+}
+
+TEST(MoveComputation, computeLegalMoves) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  // Setup Player 0
+  auto& player0_0 = gameState.getPlayers()[0];
+  player0_0->setMarblePosition(0, Position(BoardLocation::TRACK, 5, 0));
+  player0_0->setHand({0, 12, 11});  // ACE of CLUBS, KING of CLUBS, QUEEN of CLUBS
+
+  // Compute legal moves for Player 0
+  auto legalMoves = gameState.computeLegalMoves();
+
+  // Expecting the following moves:
+  // - Move Marble 0 by ACE (1 step)
+  // - Move Marble 0 by ACE (11 step)
+  // - Move Marble 0 by KING (13 steps)
+  // - Move Marble 0 by QUEEN (12 steps)
+  // - Move Marble 1 from HOME to start field (ACE)
+  // - Move Marble 1 from HOME to start field (KING)
+  EXPECT_GE(legalMoves.size(), 6);
+
+  // Setup Player 0 Marble 1 on track to test invalid start move
+  auto& player0_1 = gameState.getPlayers()[0];
+  player0_1->setMarblePosition(1, Position(BoardLocation::TRACK, 0, 0));
+
+  // Recompute legal moves for Player 0 with Player 1 marble on track
+  legalMoves = gameState.computeLegalMoves();
+  
+  // Expecting the following moves:
+  // - Move Marble 0 by ACE (1 step)
+  // - Move Marble 0 by ACE (11 step)
+  // - Move Marble 0 by KING (13 steps)
+  // - Move Marble 0 by QUEEN (12 steps)
+  // - Marble 2 from HOME can not move to start field (occupied by own marble)
+  EXPECT_GE(legalMoves.size(), 4);
+
+  // Setup Player 0
+  player0_1->setMarblePosition(1, Position(BoardLocation::TRACK, 40, 0));  // Move to track location
+  // Setup Player 1 Marble 0 on track to test invalid start move
+  auto& player1_0 = gameState.getPlayers()[1];
+  player1_0->setMarblePosition(0, Position(BoardLocation::TRACK, 20, 1));
+
+  // Setup Player 0 - different hand
+  player0_0->setHand({10});  // JACK of CLUBS
+
+  // Recompute legal moves for Player 0 with Player 1 marble on track
+  legalMoves = gameState.computeLegalMoves();
+  
+  // Expecting the following moves:
+  // - Swap Marble 0 with Player 1 Marble 0
+  // - Swap Marble 1 with Player 1 Marble 0
+  EXPECT_GE(legalMoves.size(), 2);
+}

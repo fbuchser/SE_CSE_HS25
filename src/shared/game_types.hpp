@@ -94,6 +94,20 @@ struct Position {
    * @param other The other Position to compare with.
    */
   bool equals(const Position& other) const;
+
+  /**
+   * @brief Equality operator overload for Position.
+   * @param other Constant reference to another Position instance.
+   */
+  bool operator==(const Position& other) const {
+    return equals(other);  // Reuse your existing equals method
+  }
+  /**
+   * @brief Inequality operator overload for Position.
+   * @param other Constant reference to another Position instance.
+   */
+  bool operator!=(const Position& other) const { return !equals(other); }
+
   /**
    * @brief Check if the position is in the home area.
    * @return True if in home area, false otherwise.
