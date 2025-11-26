@@ -283,7 +283,6 @@ inline void to_json(nlohmann::json& j, const Player& player) {
   j["marbles"] = player.getMarbles();
   j["activeInRound"] = player.isActiveInRound();
   j["activeInGame"] = player.isActiveInGame();
-  j["hand"] = player.getHand();
 };
 
 /**
@@ -303,7 +302,6 @@ inline void from_json(const nlohmann::json& j, Player& player) {
   player.marbles = j.at("marbles").get<std::array<Position, 4>>();
   player.activeInRound = j.at("activeInRound").get<bool>();
   player.activeInGame = j.at("activeInGame").get<bool>();
-  player.hand = j.at("hand").get<std::vector<size_t>>();
 };
 
 }  // namespace BraendiDog

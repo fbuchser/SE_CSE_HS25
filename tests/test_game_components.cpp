@@ -407,7 +407,6 @@ TEST(PlayerTest, JsonSerializationDefaultState) {
   EXPECT_EQ(restoredPlayer.getName(), originalPlayer.getName());
   EXPECT_EQ(restoredPlayer.getStartField(), originalPlayer.getStartField());
   EXPECT_EQ(restoredPlayer.isActiveInRound(), originalPlayer.isActiveInRound());
-  EXPECT_EQ(restoredPlayer.getHand().size(), originalPlayer.getHand().size());
   EXPECT_FALSE(restoredPlayer.isStartBlocked());
 
   // Check all marble positions
@@ -442,10 +441,6 @@ TEST(PlayerTest, JsonSerializationWithModifiedState) {
   EXPECT_EQ(restoredPlayer.getId(), originalPlayer.getId());
   EXPECT_EQ(restoredPlayer.getName(), originalPlayer.getName());
   EXPECT_EQ(restoredPlayer.isActiveInRound(), false);
-  EXPECT_EQ(restoredPlayer.getHand().size(), 3);
-  for (size_t i = 0; i < 3; ++i) {
-    EXPECT_EQ(restoredPlayer.getHand()[i], originalPlayer.getHand()[i]);
-  }
 
   // Check marble positions
   for (size_t i = 0; i < 4; ++i) {
