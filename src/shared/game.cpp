@@ -546,4 +546,77 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
   // return all legal moves
   return legalMoves;
 }
+
+/// Server Game State Manipulation Methods ///
+
+// Turn end check and procedures
+// Returns pair<bool,bool> indicating (roundEnded,gameEnded)
+std::pair<bool, bool> GameState::endTurn() {
+  bool gameEnded = checkGameEnd();
+  bool roundEnded = checkRoundEnd();
+
+  // Check if game has ended
+  if (gameEnded) {
+    // Add remaining active player to leaderboard
+    size_t remainingPlayer =
+        getActivePlayerIndices()[0];  // only one remaining player
+    addLeaderBoardFinished(remainingPlayer);
+  }
+  // If round ended but game not ended -> update for next round
+  else if (roundEnded) {
+    // Update round start player
+    updateRoundStartPlayer();
+    // Update round card count
+    updateRoundCardCount();
+    // Set current player to round start player
+    setCurrentPlayer(roundStartPlayer);
+  } else {
+    // Update current player to next active in round
+    updateCurrentPlayer();
+  }
+
+  return std::make_pair(gameEnded, roundEnded);
+}
+
+// Execute Fold
+void GameState::executeFold() {
+  // Remove all cards from player's hand
+  players[currentPlayer]->setHand(std::vector<size_t>());
+
+  // Check if players round ended
+  // Update player status accordingly
+  if (players[currentPlayer]->getHand().empty()) {
+    players[currentPlayer]->setActiveInRound(false);
+  }
+}
+
+// Execute Move
+void GameState::executeMove(BraendiDog::Move move) {
+  // Update marble positions
+  for (const auto& movement : move.getMovements()) {
+    size_t pID = movement.first.playerID;
+    size_t mIdx = movement.first.marbleIdx;
+    const Position& newPos = movement.second;
+    players[pID]->setMarblePosition(mIdx, newPos);
+  }
+
+  // Remove card from player's hand
+  // Update last played card
+  size_t handIndex = move.getHandIndex();
+  lastPlayedCard = players[currentPlayer]->popCardFromHand(handIndex);
+
+  // Check if players round ended
+  // Update player status accordingly
+  if (players[currentPlayer]->getHand().empty()) {
+    players[currentPlayer]->setActiveInRound(false);
+  }
+
+  // Check if player has finished
+  // Update status & leaderboard accordingly
+  if (players[currentPlayer]->checkFinished()) {
+    players[currentPlayer]->setActiveInGame(false);
+    addLeaderBoardFinished(currentPlayer);
+  }
+}
+
 }  // namespace BraendiDog

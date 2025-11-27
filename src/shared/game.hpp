@@ -254,6 +254,25 @@ class GameState {
    */
   std::vector<BraendiDog::Move> computeLegalMoves() const;
 
+  /**
+   * @brief Perform all Turn-Round-Game logic checks and GameState updates.
+   * @return Pair of booleans indicating (gameEnded, roundEnded).
+   */
+  std::pair<bool, bool> endTurn();
+
+  /**
+   * @brief Update  all CurrentPlayer related GameState attributes according to
+   * the given move.
+   */
+  void executeFold();
+
+  /**
+   * @brief Update all Move and CurrentPlayer related GameState attributes
+   * according to the given move.
+   * @param move Move to execute.
+   */
+  void executeMove(BraendiDog::Move move);
+
   // TODO: Implement more game logic methods
 };
 
