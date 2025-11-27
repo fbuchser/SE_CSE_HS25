@@ -157,7 +157,7 @@ TEST(MoveComputation, validateSimpleMove) {
                                                startPos);  // Player 0, Marble 0
 
   // Test moving to unoccupied position
-  auto moveResult = gameState.validateMove(0, Card(Rank::FIVE, Suit::HEARTS),
+  auto moveResult = gameState.validateMove(Card(Rank::FIVE, Suit::HEARTS),
                                            startPos, {MoveType::SIMPLE, 5});
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->size(), 1);
@@ -168,8 +168,8 @@ TEST(MoveComputation, validateSimpleMove) {
       1,
       Position(BoardLocation::TRACK, 10,
                0));  // Occupy target pos with own marble (Player 0, Marble 1)
-  moveResult = gameState.validateMove(0, Card(Rank::FIVE, Suit::HEARTS),
-                                      startPos, {MoveType::SIMPLE, 5});
+  moveResult = gameState.validateMove(Card(Rank::FIVE, Suit::HEARTS), startPos,
+                                      {MoveType::SIMPLE, 5});
   EXPECT_FALSE(moveResult.has_value());
 
   // Test moving to occupied position by opponent marble
@@ -178,8 +178,8 @@ TEST(MoveComputation, validateSimpleMove) {
                   0));  // Move Marble 1 away from the board (back to home)
   gameState.getPlayers()[1]->setMarblePosition(
       0, Position(BoardLocation::TRACK, 10, 0));  // Opponent occupies target
-  moveResult = gameState.validateMove(0, Card(Rank::FIVE, Suit::HEARTS),
-                                      startPos, {MoveType::SIMPLE, 5});
+  moveResult = gameState.validateMove(Card(Rank::FIVE, Suit::HEARTS), startPos,
+                                      {MoveType::SIMPLE, 5});
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->size(), 2);
   EXPECT_EQ(moveResult->at(0).second,
@@ -200,7 +200,7 @@ TEST(MoveComputation, validateStartMove) {
                          0);  // Player 0 start field
 
   // Test moving from home to unoccupied start field
-  auto moveResult = gameState.validateMove(0, Card(Rank::ACE, Suit::SPADES),
+  auto moveResult = gameState.validateMove(Card(Rank::ACE, Suit::SPADES),
                                            homePos, {MoveType::START, 0});
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->size(), 1);
@@ -211,7 +211,7 @@ TEST(MoveComputation, validateStartMove) {
       1, startFieldPos);  // Occupy start field with own marble (Player 0,
                           // Marble 1)
   moveResult = gameState.validateMove(
-      0, Card(Rank::ACE, Suit::SPADES), homePos,
+      Card(Rank::ACE, Suit::SPADES), homePos,
       {MoveType::START, 0});  // Check move of Marble 0 to start field
   EXPECT_FALSE(moveResult.has_value());
 
@@ -222,7 +222,7 @@ TEST(MoveComputation, validateStartMove) {
   gameState.getPlayers()[1]->setMarblePosition(
       0, startFieldPos);  // Opponent occupies start field (Player 1, Marble 0)
   moveResult = gameState.validateMove(
-      0, Card(Rank::ACE, Suit::SPADES), homePos,
+      Card(Rank::ACE, Suit::SPADES), homePos,
       {MoveType::START, 0});  // Check move of Player 0 Marble 0 to start field
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->size(), 2);
@@ -249,7 +249,7 @@ TEST(MoveComputation, validateSwapMove) {
       player1Pos);  // Player 1, Marble 0
 
   // Test valid swap move
-  auto moveResult = gameState.validateMove(0, Card(Rank::JACK, Suit::DIAMONDS),
+  auto moveResult = gameState.validateMove(Card(Rank::JACK, Suit::DIAMONDS),
                                            player0Pos, {MoveType::SWAP, 0});
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->size(), 2);
@@ -262,7 +262,7 @@ TEST(MoveComputation, validateSwapMove) {
   gameState.getPlayers()[1]->setMarblePosition(
       0, Position(BoardLocation::HOME, 0,
                   1));  // Move opponent marble back home (no valid swap target)
-  moveResult = gameState.validateMove(0, Card(Rank::JACK, Suit::DIAMONDS),
+  moveResult = gameState.validateMove(Card(Rank::JACK, Suit::DIAMONDS),
                                       player0Pos, {MoveType::SWAP, 0});
   EXPECT_FALSE(moveResult.has_value());
 }
@@ -322,4 +322,178 @@ TEST(MoveComputation, computeLegalMoves) {
   // - Swap Marble 0 with Player 1 Marble 0
   // - Swap Marble 1 with Player 1 Marble 0
   EXPECT_GE(legalMoves.size(), 2);
+}
+
+/// AUTO GENERATED TESTS FOR SERVER VALIDATE TURN ///
+
+TEST(ServerValidation, ValidFold) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  // Setup: Player 0 has no legal moves
+  auto& player0 = gameState.getPlayers()[0];
+  // All marbles in HOME, hand has only cards that can't be used
+  player0->setHand({4, 5});  // FIVE and SIX - can't start or move from HOME
+
+  // Validate empty move (fold)
+  EXPECT_TRUE(gameState.serverValidateTurn());
+}
+
+TEST(ServerValidation, InvalidFoldWithLegalMoves) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  // Setup: Player 0 has legal moves
+  auto& player0 = gameState.getPlayers()[0];
+  player0->setHand({0});  // ACE - can start from HOME
+
+  // Trying to fold when legal moves exist should be invalid
+  EXPECT_FALSE(gameState.serverValidateTurn());
+}
+
+TEST(ServerValidation, ValidSimpleMove) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  // Setup
+  Position startPos(BoardLocation::TRACK, 5, 0);
+  gameState.getPlayers()[0]->setMarblePosition(0, startPos);
+  gameState.getPlayers()[0]->setHand({4});  // FIVE card, cardID=4
+
+  // Create valid move
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 0}, Position(BoardLocation::TRACK, 10, 0)}};
+  Move validMove(4, 0, movements);  // cardID=4, handIndex=0
+
+  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+}
+
+TEST(ServerValidation, InvalidMoveWrongEndPosition) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  // Setup
+  Position startPos(BoardLocation::TRACK, 5, 0);
+  gameState.getPlayers()[0]->setMarblePosition(0, startPos);
+  gameState.getPlayers()[0]->setHand({4});  // FIVE card
+
+  // Create invalid move (wrong distance)
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 0}, Position(BoardLocation::TRACK, 12, 0)}  // Should be 10, not 12
+  };
+  Move invalidMove(4, 0, movements);
+
+  EXPECT_FALSE(gameState.serverValidateTurn(invalidMove));
+}
+
+TEST(ServerValidation, ValidStartMove) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position homePos(BoardLocation::HOME, 0, 0);
+  Position startFieldPos(BoardLocation::TRACK,
+                         gameState.getPlayers()[0]->getStartField(), 0);
+
+  gameState.getPlayers()[0]->setHand({0});  // ACE card, cardID=0
+
+  // Create valid start move
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 0}, startFieldPos}};
+  Move validMove(0, 0, movements);
+
+  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+}
+
+TEST(ServerValidation, ValidMoveWithKickout) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position player0Pos(BoardLocation::TRACK, 5, 0);
+  Position targetPos(BoardLocation::TRACK, 10, 0);
+  Position opponentHomePos(BoardLocation::HOME, 0, 1);
+
+  // Setup: Player 0 marble at pos 5, Player 1 marble at target pos 10
+  gameState.getPlayers()[0]->setMarblePosition(0, player0Pos);
+  gameState.getPlayers()[1]->setMarblePosition(0, targetPos);
+  gameState.getPlayers()[0]->setHand({4});  // FIVE card
+
+  // Create move with kickout (2 movements: active marble + kicked marble)
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 0}, targetPos},       // Player 0 marble moves to target
+      {{1, 0}, opponentHomePos}  // Player 1 marble sent home
+  };
+  Move validMove(4, 0, movements);
+
+  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+}
+
+TEST(ServerValidation, InvalidMoveWrongMarble) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position player0Marble0Pos(BoardLocation::TRACK, 5, 0);
+  Position player0Marble1Pos(BoardLocation::TRACK, 15, 0);
+
+  gameState.getPlayers()[0]->setMarblePosition(0, player0Marble0Pos);
+  gameState.getPlayers()[0]->setMarblePosition(1, player0Marble1Pos);
+  gameState.getPlayers()[0]->setHand({4});  // FIVE card
+
+  // Try to move marble 0 but claim marble 1 moved
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 1}, Position(BoardLocation::TRACK, 10, 0)}  // Wrong marble ID
+  };
+  Move invalidMove(4, 0, movements);
+
+  EXPECT_FALSE(gameState.serverValidateTurn(invalidMove));
+}
+
+TEST(ServerValidation, ValidSwapMove) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position player0Pos(BoardLocation::TRACK, 20, 0);
+  Position player1Pos(BoardLocation::TRACK, 30, 1);
+
+  gameState.getPlayers()[0]->setMarblePosition(0, player0Pos);
+  gameState.getPlayers()[1]->setMarblePosition(0, player1Pos);
+  gameState.getPlayers()[0]->setHand({10});  // JACK card, cardID=10
+
+  // Create valid swap move (both marbles move)
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 0}, player1Pos},  // Player 0 marble to player 1 position
+      {{1, 0}, player0Pos}   // Player 1 marble to player 0 position
+  };
+  Move validMove(10, 0, movements);
+
+  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+}
+
+TEST(ServerValidation, InvalidMoveMissingKickoutMovement) {
+  std::array<std::optional<std::string>, 4> playerNames = {
+      "ID0", "ID1", std::nullopt, std::nullopt};
+  BraendiDog::GameState gameState(playerNames);
+
+  Position player0Pos(BoardLocation::TRACK, 5, 0);
+  Position targetPos(BoardLocation::TRACK, 10, 0);
+
+  // Setup: Player 1 marble at target position (should be kicked)
+  gameState.getPlayers()[0]->setMarblePosition(0, player0Pos);
+  gameState.getPlayers()[1]->setMarblePosition(0, targetPos);
+  gameState.getPlayers()[0]->setHand({4});  // FIVE card
+
+  // Create move WITHOUT kickout movement (missing second movement)
+  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
+      {{0, 0}, targetPos}  // Only moving marble, not including kicked marble
+  };
+  Move invalidMove(4, 0, movements);
+
+  EXPECT_FALSE(gameState.serverValidateTurn(invalidMove));
 }

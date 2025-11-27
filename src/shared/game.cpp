@@ -377,8 +377,7 @@ GameState::checkJokerMove() const {
 
 // Validate Move
 std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
-GameState::validateMove(const size_t pID, const Card& card,
-                        const Position& marblePos,
+GameState::validateMove(const Card& card, const Position& marblePos,
                         const std::pair<MoveType, int>& moveRule) const {
   MoveType moveType = moveRule.first;
   int moveValue = moveRule.second;
@@ -460,8 +459,7 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
         const Position& marblePos = marbles[mIdx];
 
         // validateMove
-        auto movedMarbles =
-            validateMove(currentPlayer, card, marblePos, moveRule);
+        auto movedMarbles = validateMove(card, marblePos, moveRule);
         // Add to legal moves if valid
         if (movedMarbles.has_value()) {
           // for START and SIMPLE only one movement option for
@@ -548,6 +546,68 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
 }
 
 /// Server Game State Manipulation Methods ///
+
+// Server Validate Turn
+bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
+  // FOLD
+  // function called without passed move
+  if (move.getMovements().empty()) {
+    // check if player has no legal moves
+    auto legalMoves = computeLegalMoves();
+    return legalMoves.empty();
+  }
+
+  // MOVE
+  // function called with passed move
+
+  // translate passed move to arguments for validateMove
+  size_t cardID = move.getCardID();
+  size_t handIndex = move.getHandIndex();
+  const Card& card = deck[cardID];
+  const auto& movements = move.getMovements();
+
+  // actively moved marble is the first in movements
+  MarbleIdentifier activeMarbleID = movements[0].first;
+  Position activeMarblePos =
+      players[activeMarbleID.playerID]->getMarblePosition(
+          activeMarbleID.marbleIdx);
+
+  // check all moverules of the card for one valid match
+  for (const auto& moveRule : card.getMoveRules()) {
+    auto validatedMovements = validateMove(card, activeMarblePos, moveRule);
+
+    // if valid check if movements match
+    if (validatedMovements.has_value()) {
+      const auto& valMoves = validatedMovements.value();
+      // check if number of movements match
+      if (valMoves.size() != movements.size()) {
+        continue;  // try next moverule
+      }
+      // check if all movements match
+      bool allMatch = true;
+      for (const auto& valMove : valMoves) {
+        bool matchFound = false;
+        for (const auto& moveMovement : movements) {
+          if (valMove.first.playerID == moveMovement.first.playerID &&
+              valMove.first.marbleIdx == moveMovement.first.marbleIdx &&
+              valMove.second.boardLocation ==
+                  moveMovement.second.boardLocation &&
+              valMove.second.index == moveMovement.second.index) {
+            matchFound = true;
+            break;
+          }
+        }
+        if (!matchFound) {
+          allMatch = false;
+          break;
+        }
+      }
+      return allMatch;  // valid move found
+    }
+  }
+  // no valid moverule match found
+  return false;
+}
 
 // Turn end check and procedures
 // Returns pair<bool,bool> indicating (roundEnded,gameEnded)
