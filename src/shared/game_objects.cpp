@@ -148,6 +148,9 @@ void Player::setMarblePosition(size_t marbleIndex,
 // Set Player Active in Round
 void Player::setActiveInRound(bool isActive) { activeInRound = isActive; }
 
+// Set Player Active in Game
+void Player::setActiveInGame(bool isActive) { activeInGame = isActive; }
+
 // Set Player Start Blocked Status
 void Player::setStartBlocked(size_t blocked) { startBlocked = blocked; }
 
