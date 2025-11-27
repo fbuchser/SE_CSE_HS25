@@ -568,8 +568,13 @@ std::pair<bool, bool> GameState::endTurn() {
     updateRoundStartPlayer();
     // Update round card count
     updateRoundCardCount();
-    // Set current player to round start player
-    setCurrentPlayer(roundStartPlayer);
+
+    // Reset all players to active in round (if active in game)
+    for (auto& playerOpt : players) {
+      if (playerOpt.has_value() && playerOpt->isActiveInGame()) {
+        playerOpt->setActiveInRound(true);
+      }
+    }
   } else {
     // Update current player to next active in round
     updateCurrentPlayer();
