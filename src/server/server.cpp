@@ -6,6 +6,7 @@
 #include <thread>
 #include <vector>
 
+#include "shared/game.hpp"
 #include "shared/messages.hpp"
 
 // ID Assignment order for new connections
@@ -66,37 +67,145 @@ void Server::stop() {
   log("Server stopped.");
 }
 
+std::array<std::optional<std::string>, 4> Server::getPlayerNames() const {
+    std::array<std::optional<std::string>, 4> names;
+    for (int i = 0; i < 4; i++) {
+      if (players_[i].isActive) {
+        names[i] = players_[i].name;
+      }
+        
+    }
+    return names;
+}
+
+void Server::handlePlayCard(int playerId, const PlayCardRequestMessage& req) {
+  // 0. Check if game is running
+  if (!isGameRunning()) {
+    PlayCardResponseMessage resp(false, "No game is running");
+    return messagePlayer(playerId, resp.toJson());
+  }
+
+  // 1. Check if it's the current player's turn
+  if (!game_->isMyTurn(playerId)) {
+      PlayCardResponseMessage resp(false, "Not your turn");
+      return messagePlayer(playerId, resp.toJson());
+  }
+
+  // try {
+  // // 2. Validate move
+  // // TODO: Game should have a validate move function instead
+  // // auto legalMoves = game_->computeLegalMoves();
+  // // auto it = std::find_if(legalMoves.begin(), legalMoves.end(),
+  // //     [&](const BraendiDog::Move& m) { return m.matches(req); });
+
+  // // if (it == legalMoves.end()) {
+  // //     PlayCardResponseMessage resp(false, "Illegal move");
+  // //     return messagePlayer(playerId, resp.toJson());
+  // // }
+
+  // // 3. Apply
+  // // applyMoveToGame(*it);
+  // } catch (ERR) {
+
+  // }
+
+  // 4. Respond to client
+  PlayCardResponseMessage resp(true, "");
+  messagePlayer(playerId, resp.toJson());
+
+  // 5. Broadcast updated gamestate
+  broadcastGameState();
+}
+
+void Server::handleRoundEnd() {
+  log("Round ended (TODO: implement re-dealing and round logic).");
+  // TODO: Fill in logic
+}
+
+void Server::handleGameEnd() {
+  log("Game ended.");
+
+  // Build a simple results message from leaderBoard
+  const auto& leaderboard = game_->getLeaderBoard();
+
+  GameResultsMessage resultsMsg(leaderboard);  // assuming such a ctor
+  broadcastMessage(resultsMsg.toJson());
+
+  // gameRunning_ = false;
+  
+  // TODO: Implement post game logic
+  // For now, just stop server from running
+  stop();
+}
+
+void Server::applyMoveToGame(const BraendiDog::Move& move) {
+    // Remove card from player's hand
+    game_->getPlayers()[game_->getCurrentPlayer()]
+        ->removeCard(move.getHandIndex());
+
+    // Apply each marble movement
+    for (auto& [id, newPos] : move.getMovements()) {
+        game_->getPlayers()[id.playerID]
+            ->setMarblePosition(id.marbleIdx, newPos);
+    }
+
+    // If player finished:
+    if (game_->players[current].value().hasFinished()) {
+        game_->addLeaderBoardFinished(current);
+        PlayerFinishedMessage msg(current);
+        broadcastMessage(msg.toJson());
+    }
+
+    if (game_->checkGameEnd()) {
+      handleGameEnd();
+      return;
+    }
+
+    // Round/game end detection
+    if (game_->checkRoundEnd()) {
+      handleRoundEnd();
+      return;
+    }
+
+    // Update current player
+    game_->updateCurrentPlayer();
+}
+
 // Main game loop
-void Server::run() {
-  // game_ = Game(numPlayers_);  // TODO: update after Game package is
-  // implemented game_.startGame();
+// void Server::run() {
+//   // Initialize game
+//   game_ = std::makeBraendiDog::GameState(getPlayerNames());   // Implement buildGamePlayers()
 
-  // log("Game started with " + std::to_string(numPlayers_) + " players");
-  // game_.logGameState();
+//   log("Game started with " + std::to_string(numPlayers_) + " players");
 
-  // // Send initial game state to all clients
-  // broadcastGameState();
+//   // Send initial game state to all clients
+//   broadcastGameState();
 
-  // // TODO: Deal cards and send each player a CardsDealtMessage.
+//   // TODO: Deal cards and send each player a CardsDealtMessage.
+//   auto dealtCards = game_->dealCards();
+//   for (auto& [id, hand] : dealtCards) {
+//       CardsDealtMessage msg(id, hand);
+//       messagePlayer(id, msg.toJson());
+//   }
 
   // // For now, just keep server running
   // while (running_) {
-  //   // Heartbeat and connection checking
-  //   // If a player disconnects, broadcast PlayerDisconnectedMessage.
-  //   checkConnections();
-  //   std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    // Heartbeat and connection checking
+    // If a player disconnects, broadcast PlayerDisconnectedMessage.
+    // checkConnections();
+    // std::this_thread::sleep_for(std::chrono::milliseconds(500));
 
-  //   // TODO: Wait for a valid move or skip request from the current player
-  //   // thread. Validate the move If valid → update state and broadcast a new
-  //   // GameStateUpdateMessage. If invalid → respond with
-  //   // PlayCardResponseMessage(success=false, err="Invalid move").
+    // TODO: Wait for a valid move or skip request from the current player
+    // thread. Validate the move If valid → update state and broadcast a new
+    // GameStateUpdateMessage. If invalid → respond with
+    // PlayCardResponseMessage(success=false, err="Invalid move").
 
-  //   // Detect if a player has finished → send PlayerFinishedMessage.
-  //   // If game over → broadcast GameResultsMessage.
+    // Detect if a player has finished → send PlayerFinishedMessage.
+    // If game over → broadcast GameResultsMessage.
   // }
 
   // // TODO: Clean up
-}
+// }
 
 int Server::getNumPlayers() const { return numPlayers_; }
 
@@ -238,7 +347,7 @@ void Server::handleNewMessage(int playerId) {
           logError(
               "Start Game request denied: Only the first player can request to "
               "start game.");
-        } else if (areAllPlayersReady()) {
+        } else if (areAllPlayersReady() && numPlayers_ >= 2) {
           startGame();
         } else {
           logError("Start Game request denied: Not all players are ready");
@@ -247,6 +356,8 @@ void Server::handleNewMessage(int playerId) {
         log("Player " + std::to_string(playerId) +
             " requested to player a card");
 
+        auto* msg = static_cast<PlayCardRequestMessage*>(parsedMessage.get());
+        handlePlayCard(playerId, *msg);
       } else if (messageType == MessageType::REQ_SKIP_TURN) {
         log("Player " + std::to_string(playerId) +
             " requested to skip their turn");
@@ -301,7 +412,11 @@ bool Server::areAllPlayersReady() const {
   int numReady = 0;
 
   for (const auto& player : players_) {
-    if (player.isActive && !player.isReady) {
+    if (!player.isActive){
+      continue;
+    }
+
+    if (!player.isReady) {
       log("Player " + std::to_string(player.id) + " is not ready");
       return false;  // If any player is not ready, return false
     }
@@ -372,16 +487,47 @@ void Server::broadcastMessage(const nlohmann::json& message) const {
 void Server::broadcastGameState() const {
   log("Broadcasting game state");
 
-  // GameStateUpdateMessage msg(game_.gameState);
-  broadcastMessage(nlohmann::json());
+  GameStateUpdateMessage msg(*game_);
+  broadcastMessage(msg.toJson());
 }
 
 void Server::startGame() {
   log("All players ready, starting game...");
-  GameStartMessage msg(numPlayers_);
-  broadcastMessage(msg.toJson());
-  run();
+
+  // Build list of players for GameState
+  auto gamePlayers = getPlayerNames();
+
+  // Initialize Game
+  game_ = std::make_unique<BraendiDog::GameState>(gamePlayers);
+  running_ = true;
+
+  // Notify clients game is starting
+  GameStartMessage startMsg(numPlayers_);
+  broadcastMessage(startMsg.toJson());
+
+  // Deal cards and send to each active player
+  auto dealtCards = game_->dealCards();
+
+  for (const auto& [id, hand] : dealtCards) {
+    CardsDealtMessage cardsMsg(id, hand);
+    messagePlayer(static_cast<int>(id), cardsMsg.toJson());
+  }
+
+  // Broadcast initial game state
+  broadcastGameState();
+
+  // If you want, you can still keep run() but it’s not necessary for basic turn-based
+  // run();
 }
+
+// void Server::startGame() {
+//   log("All players ready, starting game...");
+
+//   GameStartMessage msg(numPlayers_);
+//   broadcastMessage(msg.toJson());
+
+//   run();
+// }
 
 void Server::log(const std::string& message) const {
   std::cout << "[Server] " << message << std::endl;
