@@ -239,6 +239,12 @@ class Player {
    * @param isActive True to set active, false to set inactive.
    */
   void setActiveInRound(bool isActive);
+  
+  /**
+   * @brief Set the active in game status of the player.
+   * @param isActive True to set active, false to set inactive.
+   */
+  void setActiveInGame(bool isActive);
 
   // Methods
   /**
