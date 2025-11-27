@@ -337,7 +337,7 @@ TEST(ServerValidation, ValidFold) {
   player0->setHand({4, 5});  // FIVE and SIX - can't start or move from HOME
 
   // Validate empty move (fold)
-  EXPECT_TRUE(gameState.serverValidateTurn());
+  EXPECT_TRUE(gameState.isValidTurn());
 }
 
 TEST(ServerValidation, InvalidFoldWithLegalMoves) {
@@ -350,7 +350,7 @@ TEST(ServerValidation, InvalidFoldWithLegalMoves) {
   player0->setHand({0});  // ACE - can start from HOME
 
   // Trying to fold when legal moves exist should be invalid
-  EXPECT_FALSE(gameState.serverValidateTurn());
+  EXPECT_FALSE(gameState.isValidTurn());
 }
 
 TEST(ServerValidation, ValidSimpleMove) {
@@ -368,7 +368,7 @@ TEST(ServerValidation, ValidSimpleMove) {
       {{0, 0}, Position(BoardLocation::TRACK, 10, 0)}};
   Move validMove(4, 0, movements);  // cardID=4, handIndex=0
 
-  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+  EXPECT_TRUE(gameState.isValidTurn(validMove));
 }
 
 TEST(ServerValidation, InvalidMoveWrongEndPosition) {
@@ -387,7 +387,7 @@ TEST(ServerValidation, InvalidMoveWrongEndPosition) {
   };
   Move invalidMove(4, 0, movements);
 
-  EXPECT_FALSE(gameState.serverValidateTurn(invalidMove));
+  EXPECT_FALSE(gameState.isValidTurn(invalidMove));
 }
 
 TEST(ServerValidation, ValidStartMove) {
@@ -406,7 +406,7 @@ TEST(ServerValidation, ValidStartMove) {
       {{0, 0}, startFieldPos}};
   Move validMove(0, 0, movements);
 
-  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+  EXPECT_TRUE(gameState.isValidTurn(validMove));
 }
 
 TEST(ServerValidation, ValidMoveWithKickout) {
@@ -430,7 +430,7 @@ TEST(ServerValidation, ValidMoveWithKickout) {
   };
   Move validMove(4, 0, movements);
 
-  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+  EXPECT_TRUE(gameState.isValidTurn(validMove));
 }
 
 TEST(ServerValidation, InvalidMoveWrongMarble) {
@@ -451,7 +451,7 @@ TEST(ServerValidation, InvalidMoveWrongMarble) {
   };
   Move invalidMove(4, 0, movements);
 
-  EXPECT_FALSE(gameState.serverValidateTurn(invalidMove));
+  EXPECT_FALSE(gameState.isValidTurn(invalidMove));
 }
 
 TEST(ServerValidation, ValidSwapMove) {
@@ -473,7 +473,7 @@ TEST(ServerValidation, ValidSwapMove) {
   };
   Move validMove(10, 0, movements);
 
-  EXPECT_TRUE(gameState.serverValidateTurn(validMove));
+  EXPECT_TRUE(gameState.isValidTurn(validMove));
 }
 
 TEST(ServerValidation, InvalidMoveMissingKickoutMovement) {
@@ -495,7 +495,7 @@ TEST(ServerValidation, InvalidMoveMissingKickoutMovement) {
   };
   Move invalidMove(4, 0, movements);
 
-  EXPECT_FALSE(gameState.serverValidateTurn(invalidMove));
+  EXPECT_FALSE(gameState.isValidTurn(invalidMove));
 }
 
 TEST(MoveLogic, StartFieldBlocking) {
@@ -513,7 +513,7 @@ TEST(MoveLogic, StartFieldBlocking) {
       {{0, 0}, startFieldPos}};
   Move startMove(0, 0, movements);
 
-  EXPECT_TRUE(gameState.serverValidateTurn(startMove));
+  EXPECT_TRUE(gameState.isValidTurn(startMove));
   gameState.executeMove(startMove);
 
   // Verify start field is now blocked for marble 0
