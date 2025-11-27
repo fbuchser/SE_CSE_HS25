@@ -287,7 +287,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
     size_t startFieldIdx = players[currentPlayer]->getStartField();
     // FINISH area move
     if (marblePos.boardLocation == BoardLocation::FINISH) {
-      if (marblePos.index + moveValue > 4) {
+      if (marblePos.index + moveValue > 3) {
         return std::nullopt;  // Invalid move, exceeds finish area
       }
       else {
@@ -634,18 +634,18 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
   // actively moved marble is the first in movements
   MarbleIdentifier activeMarbleID = movements[0].first;
 
-  // Current player validation
-  valid = activeMarbleID.playerID != currentPlayer;
-  if (!valid) {
+  // Current player validation - must be current player's turn
+  if (activeMarbleID.playerID != currentPlayer) {
     std::cerr << "Error: executeMove called for non-current player "
-              << move.getMovements()[0].first.playerID << std::endl;
-    return valid;
+              << activeMarbleID.playerID << " (current player is " 
+              << currentPlayer << ")" << std::endl;
+    return false;
   }
 
   Position activeMarblePos =
-      players[activeMarbleID.playerID]->getMarblePosition(
-          activeMarbleID.marbleIdx);
-
+    players[activeMarbleID.playerID]->getMarblePosition(
+        activeMarbleID.marbleIdx);
+  
   // check all moverules of the card for one valid match
   for (const auto& moveRule : card.getMoveRules()) {
     auto validatedMovements = validateMove(card, activeMarblePos, moveRule);
@@ -655,6 +655,9 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
       const auto& valMoves = validatedMovements.value();
       // check if number of movements match
       if (valMoves.size() != movements.size()) {
+        std::cerr << "Error: Movement count mismatch for player " 
+                  << currentPlayer << " - expected " << valMoves.size() 
+                  << " movements, got " << movements.size() << std::endl;
         continue;  // try next moverule
       }
       // check if all movements match
@@ -673,16 +676,24 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
         }
         if (!matchFound) {
           allMatch = false;
+          std::cerr << "Error: Movement mismatch for player " << currentPlayer 
+                    << " - marble " << valMove.first.marbleIdx 
+                    << " expected at position (" 
+                    << static_cast<int>(valMove.second.boardLocation) 
+                    << ", " << valMove.second.index << ")" << std::endl;
           break;
         }
       }
-      return allMatch;  // valid move found
+      if (allMatch) {
+        return true;  // valid move found
+      }
     }
   }
   // no valid moverule match found
-  std::cerr << "Error: executeMove called with invalid move for player"
-            << move.getMovements()[0].first.playerID << std::endl;
-  return valid;
+  std::cerr << "Error: executeMove called with invalid move for player "
+            << activeMarbleID.playerID << " - no matching move rule found" 
+            << std::endl;
+  return false;
 }
 
 // Turn end check and procedures
