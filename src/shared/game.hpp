@@ -258,7 +258,7 @@ class GameState {
   /**
 
    */
-  bool serverValidateTurn(const BraendiDog::Move& move = Move()) const;
+  bool isValidTurn(const BraendiDog::Move& move = Move()) const;
 
   /**
    * @brief Perform all Turn-Round-Game logic checks and GameState updates.
