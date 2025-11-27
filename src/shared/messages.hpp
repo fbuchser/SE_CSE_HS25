@@ -761,21 +761,20 @@ class GameStateUpdateMessage : public BroadcastMessage {
 
 /**
  * @brief Broadcast notifying that a player has finished.
- * TODO: Implement according to spec section 4.1.13
  */
 class PlayerFinishedMessage : public BroadcastMessage {
  public:
-  int placeholder;
+  size_t playerId;
   // TODO: Add fields: playerId, username, finishPosition, elapsedTime
-  PlayerFinishedMessage(int placeholder)
+  PlayerFinishedMessage(const size_t playerId)
       : BroadcastMessage(MessageType::BRDC_PLAYER_FINISHED),
-        placeholder(placeholder) {}
+        playerId(playerId) {}
   PlayerFinishedMessage() = default;
   MessageType getMessageType() const override {
     return MessageType::BRDC_PLAYER_FINISHED;
   }
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerFinishedMessage, placeholder)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerFinishedMessage, playerId)
 };
 
 /**
@@ -784,16 +783,17 @@ class PlayerFinishedMessage : public BroadcastMessage {
  */
 class GameResultsMessage : public BroadcastMessage {
  public:
-  int placeholder;
-  // TODO: Add fields: leaderboard (vector<LeaderboardEntry>), totalGameTime
-  GameResultsMessage(int placeholder)
-      : BroadcastMessage(MessageType::BRDC_RESULTS), placeholder(placeholder) {}
+  std::array<size_t, 4> rankings;
+  GameResultsMessage(const std::array<size_t, 4>& rankings)
+      : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(move(rankings)) {}
   GameResultsMessage() = default;
+  
   MessageType getMessageType() const override {
     return MessageType::BRDC_RESULTS;
   }
+
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameResultsMessage, placeholder)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(GameResultsMessage, rankings)
 };
 
 /**
