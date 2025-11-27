@@ -238,14 +238,13 @@ class GameState {
 
   /**
    * @brief Validate a proposed move for a player.
-   * @param pID Player ID proposing the move.
    * @param marblePos Current position of the marble to move.
    * @param moveType Type of move being proposed.
    * @param moveValue Value associated with the move (e.g., card value).
    * @return Optional end position(s) if the move is valid, nullopt otherwise.
    */
   std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
-  validateMove(size_t pID, const Card& card, const Position& marblePos,
+  validateMove(const Card& card, const Position& marblePos,
                const std::pair<MoveType, int>& moveRule) const;
 
   /**
@@ -253,6 +252,13 @@ class GameState {
    * marble positions.
    */
   std::vector<BraendiDog::Move> computeLegalMoves() const;
+
+  /// Server Game State Manipulation Methods ///
+
+  /**
+
+   */
+  bool serverValidateTurn(const BraendiDog::Move& move = Move()) const;
 
   /**
    * @brief Perform all Turn-Round-Game logic checks and GameState updates.
