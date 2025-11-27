@@ -16,6 +16,7 @@
 enum class MessageType {
   // Server-to-Client responses
   RESP_CONNECT,
+  RESP_READY,
   RESP_START_GAME,
   RESP_PLAY_CARD,
   RESP_SKIP_TURN,
@@ -54,6 +55,8 @@ inline std::string messageTypeToString(MessageType type) {
   switch (type) {
     case MessageType::RESP_CONNECT:
       return "RESP_CONNECT";
+    case MessageType::RESP_READY:
+      return "RESP_READY";
     case MessageType::RESP_START_GAME:
       return "RESP_START_GAME";
     case MessageType::RESP_PLAY_CARD:
@@ -111,8 +114,8 @@ inline std::string messageTypeToString(MessageType type) {
 inline MessageType stringToMessageType(const std::string& s) {
   if (s == "RESP_CONNECT")
     return MessageType::RESP_CONNECT;
-  else if (s == "REQ_READY")
-    return MessageType::REQ_READY;
+  else if (s == "RESP_READY")
+    return MessageType::RESP_READY;
   else if (s == "RESP_START_GAME")
     return MessageType::RESP_START_GAME;
   else if (s == "RESP_PLAY_CARD")
@@ -140,6 +143,8 @@ inline MessageType stringToMessageType(const std::string& s) {
 
   else if (s == "REQ_CONNECT")
     return MessageType::REQ_CONNECT;
+  else if (s == "REQ_READY")
+    return MessageType::REQ_READY;
   else if (s == "REQ_START_GAME")
     return MessageType::REQ_START_GAME;
   else if (s == "REQ_PLAY_CARD")
@@ -536,6 +541,23 @@ class ConnectionResponseMessage : public ServerResponse {
 /**
  * @brief Server response confirming the start of a game.
  */
+class ReadyResponseMessage : public ServerResponse {
+ public:
+  ReadyResponseMessage(bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_READY, success, std::move(err)) {}
+  ReadyResponseMessage() = default;
+
+  MessageType getMessageType() const override {
+    return MessageType::RESP_READY;
+  }
+
+  IMPLEMENT_MESSAGE_TOJSON()
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ReadyResponseMessage, success_, errorMsg_)
+};
+
+/**
+ * @brief Server response confirming the start of a game.
+ */
 class StartGameResponseMessage : public ServerResponse {
  public:
   StartGameResponseMessage(bool success, std::string err = "")
@@ -679,8 +701,8 @@ class PlayCardRequestMessage : public ClientRequest {
  public:
   BraendiDog::Move move;
 
-  PlayCardRequestMessage(size_t playerId, BraendiDog::Move move)
-      : ClientRequest(MessageType::REQ_PLAY_CARD, playerId), move(move) {}
+  PlayCardRequestMessage(size_t playerId, BraendiDog::Move& m)
+      : ClientRequest(MessageType::REQ_PLAY_CARD, playerId), move(m) {}
   PlayCardRequestMessage() = default;
 
   IMPLEMENT_MESSAGE_TOJSON()
