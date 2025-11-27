@@ -90,6 +90,7 @@ class Server {
   static const std::vector<int> idAssignmentOrder;
 
   std::unique_ptr<BraendiDog::GameState>game_;  ///< Game instance.
+  bool gameRunning_ = false;    ///< Flag to control game running status
   bool running_ = true;         ///< Flag to control server status
 
   std::chrono::seconds
@@ -171,7 +172,9 @@ class Server {
   std::array<std::optional<std::string>, 4> Server::getPlayerNames() const;
   void handlePlayCard(int playerId, const PlayCardRequestMessage& req);
   void applyMoveToGame(const BraendiDog::Move& move);
-  void handleRoundEnd();
+  void handleSkipTurn(int playerId);
+  void dealCards() const;
+  void newRound();
   void handleGameEnd();
 
 };
