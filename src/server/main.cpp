@@ -5,7 +5,7 @@
 #include "server/server.hpp"
 
 // Function to print usage instructions for running the server
-void printUsage(const char *programName) {
+void printUsage(const char* programName) {
   std::cout << "Usage: " << programName << " <ServerAddress> <port>"
             << std::endl;
   std::cout << "  <ServerAddress>: Default server host address." << std::endl;

@@ -6,6 +6,7 @@
 #include <thread>
 #include <vector>
 
+#include "shared/game.hpp"
 #include "shared/messages.hpp"
 
 // ID Assignment order for new connections
@@ -40,6 +41,8 @@ void Server::start() {
     throw std::runtime_error("Error starting server: acceptor not running.");
   }
 
+  running_ = true;
+
   log("Server listening on " + serverAddress_ + ":" + std::to_string(port_) +
       ", waiting for players...");
 
@@ -66,36 +69,15 @@ void Server::stop() {
   log("Server stopped.");
 }
 
-// Main game loop
-void Server::run() {
-  // game_ = Game(numPlayers_);  // TODO: update after Game package is
-  // implemented game_.startGame();
-
-  // log("Game started with " + std::to_string(numPlayers_) + " players");
-  // game_.logGameState();
-
-  // // Send initial game state to all clients
-  // broadcastGameState();
-
-  // // TODO: Deal cards and send each player a CardsDealtMessage.
-
-  // // For now, just keep server running
-  // while (running_) {
-  //   // Heartbeat and connection checking
-  //   // If a player disconnects, broadcast PlayerDisconnectedMessage.
-  //   checkConnections();
-  //   std::this_thread::sleep_for(std::chrono::milliseconds(500));
-
-  //   // TODO: Wait for a valid move or skip request from the current player
-  //   // thread. Validate the move If valid → update state and broadcast a new
-  //   // GameStateUpdateMessage. If invalid → respond with
-  //   // PlayCardResponseMessage(success=false, err="Invalid move").
-
-  //   // Detect if a player has finished → send PlayerFinishedMessage.
-  //   // If game over → broadcast GameResultsMessage.
-  // }
-
-  // // TODO: Clean up
+std::array<std::optional<std::string>, 4> Server::getPlayerNames() const {
+    std::array<std::optional<std::string>, 4> names;
+    for (int i = 0; i < 4; i++) {
+      if (players_[i].isActive) {
+        names[i] = players_[i].name;
+      }
+        
+    }
+    return names;
 }
 
 int Server::getNumPlayers() const { return numPlayers_; }
@@ -191,21 +173,106 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   return playerId;
 }
 
-void Server::broadcastPlayerList() const {
-  std::vector<PlayerInfo> playersInfo;
+void Server::handlePlayCard(int playerId, const PlayCardRequestMessage& req) {
+    if (!gameRunning_ || !game_) {
+        PlayCardResponseMessage resp(false, "No game is running");
+        return messagePlayer(playerId, resp.toJson());
+    }
 
-  for (const auto& p : players_) {
-    if (!p.isActive) continue;
+    auto& gs = *game_;
 
-    PlayerInfo info;
-    info.id = p.id;
-    info.name = p.name;
-    info.ready = p.isReady;
-    playersInfo.push_back(info);
+    // 1. Check if it's the current player's
+    if (!gs.isMyTurn(static_cast<size_t>(playerId))) {
+        PlayCardResponseMessage resp(false, "Not your turn");
+        return messagePlayer(playerId, resp.toJson());
+    }
+
+    try {
+        // 2. Convert PlayCardRequestMessage → Move
+        BraendiDog::Move target_move(
+            req.move
+        );
+
+        // 3. Validate move using GameState logic
+        if (!gs.isValidTurn(target_move)) {
+            PlayCardResponseMessage resp(false, "Invalid move");
+            return messagePlayer(playerId, resp.toJson());
+        }
+
+        // 4. Execute the move
+        gs.executeMove(target_move);
+        auto [gameEnded, roundEnded] = gs.endTurn();
+
+        // 6. Respond
+        PlayCardResponseMessage resp(true, "");
+        messagePlayer(playerId, resp.toJson());
+
+        // 7. Broadcast updated game state
+        broadcastGameState();
+
+        // 8. Broadcast game end if needed
+        if (gameEnded) {
+          handleGameEnd();
+        }
+        // 9. Deal cards again if round ended
+        else if (roundEnded) {
+          newRound();
+        }
+
+    } catch (const std::exception& e) {
+      logError("Could not make a move — " + std::string(e.what()));
+
+        PlayCardResponseMessage resp(false, e.what());
+        return messagePlayer(playerId, resp.toJson());
+    }
+}
+
+void Server::handleSkipTurn(int playerId) {
+  try {
+    game_->executeFold();
+    auto [gameEnded, roundEnded] = game_->endTurn();
+
+    if (gameEnded) {
+      handleGameEnd();
+    }
+    if (roundEnded) {
+      newRound();
+    }
+  } catch (const std::exception& e) {
+    logError("Could not skip turn — " + std::string(e.what()));
+    
+    SkipTurnResponseMessage resp(false, e.what());
+    return messagePlayer(playerId, resp.toJson());
   }
+  
+  // Update game state
+  broadcastGameState();
+}
 
-  PlayerJoinedMessage playerJoinedMessage(playersInfo);
-  broadcastMessage(playerJoinedMessage.toJson());
+void Server::newRound() {
+log("Starting new round.");
+  auto dealtCards = game_->dealCards();
+
+  for (const auto& [id, hand] : dealtCards) {
+    CardsDealtMessage cardsMsg(id, hand);
+    messagePlayer(static_cast<int>(id), cardsMsg.toJson());
+  }
+}
+
+void Server::handleGameEnd() {
+  log("Game ended, releaseing rankings.");
+
+  // Build a simple results message from leaderBoard
+  const auto& leaderboard = game_->getLeaderBoard();
+
+  GameResultsMessage resultsMsg(leaderboard);
+  broadcastMessage(resultsMsg.toJson());
+
+  gameRunning_ = false;
+  
+  // TODO: Implement post game logic
+  // For now, just stop server from running
+  stop();
 }
 
 void Server::handleNewMessage(int playerId) {
@@ -228,29 +295,46 @@ void Server::handleNewMessage(int playerId) {
           parsedMessage->toString());
 
       if (messageType == MessageType::REQ_READY) {
+        if (game_ && gameRunning_) {
+          std::string errorMsg = "Game is already in progress, cannot set player as ready";
+          logError(errorMsg);
+          ReadyResponseMessage resp = ReadyResponseMessage(false, errorMsg);
+        }
+
         setPlayerReady((playerId));
         broadcastPlayerList();
-
       } else if (messageType == MessageType::REQ_START_GAME) {
         log("Player " + std::to_string(playerId) + " requested to start game");
 
+        if (game_ && gameRunning_) {
+          std::string errorMsg = "Game is already in progress, cannot start a new game";
+          logError(errorMsg);
+          StartGameResponseMessage resp = StartGameResponseMessage(false, errorMsg);
+        }
+
         if (playerId != 0) {
-          logError(
-              "Start Game request denied: Only the first player can request to "
-              "start game.");
-        } else if (areAllPlayersReady()) {
+          std::string errorMsg = "Start Game request denied: Only the first player can request to "
+              "start game.";
+          logError(errorMsg);
+            
+          StartGameResponseMessage resp = StartGameResponseMessage(false, errorMsg);
+        } else if (areAllPlayersReady() && numPlayers_ >= 2) {
           startGame();
         } else {
-          logError("Start Game request denied: Not all players are ready");
+          std::string errorMsg = "Start Game request denied: Not all players are ready";
+          logError(errorMsg);
+          StartGameResponseMessage resp = StartGameResponseMessage(false, errorMsg);
         }
       } else if (messageType == MessageType::REQ_PLAY_CARD) {
         log("Player " + std::to_string(playerId) +
             " requested to player a card");
 
+        auto* msg = static_cast<PlayCardRequestMessage*>(parsedMessage.get());
+        handlePlayCard(playerId, *msg);
       } else if (messageType == MessageType::REQ_SKIP_TURN) {
         log("Player " + std::to_string(playerId) +
             " requested to skip their turn");
-
+        handleSkipTurn(playerId);
       } else if (messageType == MessageType::REQ_DISCONNECT) {
         log("Player " + std::to_string(playerId) + " requested to disconnect");
       }
@@ -261,24 +345,6 @@ void Server::handleNewMessage(int playerId) {
       break;
     }
   }
-}
-
-void Server::onSuccessfulConnection() {
-  broadcastPlayerList();
-  // // Build and broadcast updated player list.
-  // std::vector<PlayerInfo> playersInfo;
-
-  // for (const auto& p : players_) {
-  //   if (!p.isActive) continue;
-
-  //   PlayerInfo info;
-  //   info.name = p.name;
-  //   info.ready = p.isReady;
-  //   playersInfo.push_back(info);
-  // }
-
-  // PlayerJoinedMessage msg(playersInfo);
-  // broadcastMessage(msg.toJson());
 }
 
 void Server::setPlayerReady(int playerId) {
@@ -301,41 +367,38 @@ bool Server::areAllPlayersReady() const {
   int numReady = 0;
 
   for (const auto& player : players_) {
-    if (player.isActive && !player.isReady) {
+    if (!player.isActive){
+      continue;
+    }
+
+    if (!player.isReady) {
       log("Player " + std::to_string(player.id) + " is not ready");
       return false;  // If any player is not ready, return false
     }
     numReady++;
   }
-  return (numReady >= 2); // At least 2 players are ready
+  return (numReady >= 2);  // At least 2 players are ready
 }
 
-void Server::checkConnections() {
-  using namespace std::chrono;
+void Server::startGame() {
+  log("All players ready, starting game...");
 
-  const auto now = steady_clock::now();
+  // Build list of players for GameState
+  auto gamePlayers = getPlayerNames();
 
-  for (auto& player : players_) {
-    // Not connected, continue
-    if (!player.isActive || !player.socket) continue;
+  // Initialize Game
+  game_ = std::make_unique<BraendiDog::GameState>(gamePlayers);
+  gameRunning_ = true;
 
-    if (player.lastHeartbeat.time_since_epoch().count() == 0) continue;
+  // Notify clients game is starting
+  GameStartMessage startMsg(numPlayers_);
+  broadcastMessage(startMsg.toJson());
 
-    if (now - player.lastHeartbeat > connectionTimeout_) {
-      log("Player " + std::to_string(player.id) + " timed out.");
-      player.socket->shutdown();
-      player.socket->close();
-      player.isActive = false;
-      player.isReady = false;
+  // Deal cards and send to each active player
+  newRound();
 
-      if (numPlayers_ > 0) {
-        --numPlayers_;
-      }
-      // onSuccessfulConnection();
-
-      broadcastPlayerList();
-    }
-  }
+  // Broadcast initial game state
+  broadcastGameState();
 }
 
 void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
@@ -372,15 +435,24 @@ void Server::broadcastMessage(const nlohmann::json& message) const {
 void Server::broadcastGameState() const {
   log("Broadcasting game state");
 
-  // GameStateUpdateMessage msg(game_.gameState);
-  broadcastMessage(nlohmann::json());
+  GameStateUpdateMessage msg(*game_);
+  broadcastMessage(msg.toJson());
 }
 
-void Server::startGame() {
-  log("All players ready, starting game...");
-  GameStartMessage msg(numPlayers_);
-  broadcastMessage(msg.toJson());
-  run();
+void Server::broadcastPlayerList() const {
+  std::vector<PlayerInfo> playersInfo;
+
+  for (const auto& p : players_) {
+    if (!p.isActive) continue;
+
+    PlayerInfo info;
+    info.name = p.name;
+    info.ready = p.isReady;
+    playersInfo.push_back(info);
+  }
+
+  PlayerJoinedMessage playerJoinedMessage(playersInfo);
+  broadcastMessage(playerJoinedMessage.toJson());
 }
 
 void Server::log(const std::string& message) const {
@@ -398,4 +470,32 @@ void Server::logPlayerAction(int playerId,
                              const nlohmann::json& actionJson) const {
   std::cout << "[Action] Player " << playerId << ": " << actionJson.dump()
             << std::endl;
+}
+
+void Server::checkConnections() {
+  using namespace std::chrono;
+
+  const auto now = steady_clock::now();
+
+  for (auto& player : players_) {
+    // Not connected, continue
+    if (!player.isActive || !player.socket) continue;
+
+    if (player.lastHeartbeat.time_since_epoch().count() == 0) continue;
+
+    if (now - player.lastHeartbeat > connectionTimeout_) {
+      log("Player " + std::to_string(player.id) + " timed out.");
+      player.socket->shutdown();
+      player.socket->close();
+      player.isActive = false;
+      player.isReady = false;
+
+      if (numPlayers_ > 0) {
+        --numPlayers_;
+      }
+      // onSuccessfulConnection();
+
+      broadcastPlayerList();
+    }
+  }
 }

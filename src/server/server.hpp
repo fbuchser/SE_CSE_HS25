@@ -89,7 +89,8 @@ class Server {
 
   static const std::vector<int> idAssignmentOrder;
 
-  BraendiDog::GameState game_;  ///< Game instance.
+  std::unique_ptr<BraendiDog::GameState>game_;  ///< Game instance.
+  bool gameRunning_ = false;    ///< Flag to control game running status
   bool running_ = true;         ///< Flag to control server status
 
   std::chrono::seconds
@@ -167,6 +168,54 @@ class Server {
    * @param actionJson The JSON representation of the action.
    */
   void logPlayerAction(int playerId, const nlohmann::json& actionJson) const;
+  
+/**
+ * @brief Retrieves the names of all active players.
+ * @return Array of optional player names indexed by player ID.
+ */
+std::array<std::optional<std::string>, 4> getPlayerNames() const;
+
+
+/**
+ * @brief Handles a client's request to play a card.
+ *
+ * Validates the move contained in the PlayCardRequestMessage, checks turn
+ * order, executes the move if legal, updates the game state, and sends the
+ * appropriate response back to the client. If the round or game ends as a
+ * result of the move, this function triggers the required round- or game-end
+ * logic.
+ *
+ * @param playerId The ID of the player attempting to play a card.
+ * @param req The incoming PlayCardRequestMessage containing the move details.
+ */
+void handlePlayCard(int playerId, const PlayCardRequestMessage& req);
+
+/**
+ * @brief Handles a player's request to skip their turn.
+ * @param playerId The ID of the player requesting to skip their turn.
+ */
+void handleSkipTurn(int playerId);
+
+
+/**
+ * @brief Deals cards to all active players and transmits their hands.
+ */
+void dealCards() const;
+
+
+/**
+ * @brief Starts a new round of the game.
+ *
+ * Called when the previous round ends or a new game is started. Distributes a fresh set of cards,
+ * resets per-round player state, and broadcasts related updates.
+ */
+void newRound();
+
+
+/**
+ * @brief Broadcasts end-of-game results and performs necessary clean up.
+ */
+void handleGameEnd();
 };
 
 #endif  // SERVER_HPP
