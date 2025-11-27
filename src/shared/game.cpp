@@ -604,7 +604,7 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
 /// Server Game State Manipulation Methods ///
 
 // Server Validate Turn
-bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
+bool GameState::isValidTurn(const BraendiDog::Move& move) const {
   bool valid = false;
 
   // FOLD
