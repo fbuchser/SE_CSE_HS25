@@ -193,7 +193,7 @@ class Message {
    * @param json The JSON data to parse.
    * @return Unique pointer to the created message, or nullptr if parsing fails.
    */
-  static std::unique_ptr<Message> fromJson(const nlohmann::json &json);
+  static std::unique_ptr<Message> fromJson(const nlohmann::json& json);
 
   /**
    * @brief Template method to deserialize any message type from JSON.
@@ -201,12 +201,12 @@ class Message {
    * @return Unique pointer to the created message. Crashes if parsing fails.
    */
   template <typename T>
-  static std::unique_ptr<T> fromJsonImpl(const nlohmann::json &json) {
+  static std::unique_ptr<T> fromJsonImpl(const nlohmann::json& json) {
     try {
       auto msg = std::make_unique<T>();
       json.get_to(*msg);
       return msg;
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
       std::cerr << "FATAL ERROR in Message::fromJsonImpl(): Failed to "
                    "deserialize message of type "
                 << typeid(T).name() << " from JSON: " << json.dump()
@@ -506,11 +506,10 @@ class DisconnectRequestMessage : public ClientRequest {
  * @brief Player status information for player list updates.
  */
 struct PlayerInfo {
-  size_t id;
   std::string name;
   bool ready = false;
 
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, id, name, ready)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
 };
 
 /**
