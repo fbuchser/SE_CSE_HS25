@@ -510,10 +510,9 @@ TEST(MoveLogic, StartFieldBlocking) {
   // Move marble 0 from HOME to start field
   gameState.getPlayers()[0]->setHand({0});  // ACE card
   std::vector<std::pair<MarbleIdentifier, Position>> movements = {
-      {{0, 0}, startFieldPos}
-  };
+      {{0, 0}, startFieldPos}};
   Move startMove(0, 0, movements);
-  
+
   EXPECT_TRUE(gameState.serverValidateTurn(startMove));
   gameState.executeMove(startMove);
 
@@ -521,15 +520,16 @@ TEST(MoveLogic, StartFieldBlocking) {
   EXPECT_TRUE(gameState.getPlayers()[0]->isStartBlocked());
   EXPECT_EQ(gameState.getPlayers()[0]->getStartBlocked().value(), 0);
 
-  // Now try to move marble 0 forward - it should NOT be able to enter finish zone
+  // Now try to move marble 0 forward - it should NOT be able to enter finish
+  // zone
   size_t startField = gameState.getPlayers()[0]->getStartField();
   gameState.getPlayers()[0]->setHand({2});  // THREE card
-  
+
   // This move would normally enter finish (3 steps from start field)
   // But since start is blocked, it should wrap around track instead
   auto moveResult = gameState.validateMove(
       Card(Rank::THREE, Suit::HEARTS), startFieldPos, {MoveType::SIMPLE, 3});
-  
+
   ASSERT_TRUE(moveResult.has_value());
   // Should stay on TRACK, not enter FINISH
   EXPECT_EQ(moveResult->at(0).second.boardLocation, BoardLocation::TRACK);
@@ -543,21 +543,20 @@ TEST(MoveLogic, StartFieldUnblocking) {
 
   Position startFieldPos(BoardLocation::TRACK,
                          gameState.getPlayers()[0]->getStartField(), 0);
-  
+
   // Set up: marble at start field with start blocked
   gameState.getPlayers()[0]->setMarblePosition(0, startFieldPos);
   gameState.getPlayers()[0]->setStartBlocked(0);
-  
+
   EXPECT_TRUE(gameState.getPlayers()[0]->isStartBlocked());
 
   // Move the blocking marble away
   gameState.getPlayers()[0]->setHand({4});  // FIVE card
   Position newPos(BoardLocation::TRACK, startFieldPos.index + 5, 0);
   std::vector<std::pair<MarbleIdentifier, Position>> movements = {
-      {{0, 0}, newPos}
-  };
+      {{0, 0}, newPos}};
   Move unblockMove(4, 0, movements);
-  
+
   gameState.executeMove(unblockMove);
 
   // Verify start field is now unblocked
@@ -582,9 +581,9 @@ TEST(MoveLogic, CannotCrossBlockedStartField) {
   gameState.getPlayers()[0]->setMarblePosition(0, player0Pos);
   gameState.getPlayers()[0]->setHand({4});  // FIVE card (would cross)
 
-  auto moveResult = gameState.validateMove(
-      Card(Rank::FIVE, Suit::HEARTS), player0Pos, {MoveType::SIMPLE, 5});
-  
+  auto moveResult = gameState.validateMove(Card(Rank::FIVE, Suit::HEARTS),
+                                           player0Pos, {MoveType::SIMPLE, 5});
+
   EXPECT_FALSE(moveResult.has_value());  // Move should be blocked
 }
 
@@ -594,16 +593,17 @@ TEST(MoveLogic, EnteringFinishZone) {
   BraendiDog::GameState gameState(playerNames);
 
   size_t startField = gameState.getPlayers()[0]->getStartField();
-  
+
   // Position marble 2 steps before finish entry
-  Position beforeFinish(BoardLocation::TRACK, (startField - 2 + 64) % 64, 0);  // Fixed wraparound
+  Position beforeFinish(BoardLocation::TRACK, (startField - 2 + 64) % 64,
+                        0);  // Fixed wraparound
   gameState.getPlayers()[0]->setMarblePosition(0, beforeFinish);
   gameState.getPlayers()[0]->setHand({3});  // FOUR card
 
   // Move should enter finish zone
-  auto moveResult = gameState.validateMove(
-      Card(Rank::FOUR, Suit::CLUBS), beforeFinish, {MoveType::SIMPLE, 4});
-  
+  auto moveResult = gameState.validateMove(Card(Rank::FOUR, Suit::CLUBS),
+                                           beforeFinish, {MoveType::SIMPLE, 4});
+
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->at(0).second.boardLocation, BoardLocation::FINISH);
   EXPECT_EQ(moveResult->at(0).second.index, 2);  // 2 steps into finish
@@ -620,12 +620,13 @@ TEST(MoveLogic, MovingWithinFinishZone) {
   gameState.getPlayers()[0]->setHand({2});  // THREE card
 
   // Move within finish zone - 3 steps from position 0 = position 3
-  auto moveResult = gameState.validateMove(
-      Card(Rank::THREE, Suit::DIAMONDS), finishPos, {MoveType::SIMPLE, 3});
-  
+  auto moveResult = gameState.validateMove(Card(Rank::THREE, Suit::DIAMONDS),
+                                           finishPos, {MoveType::SIMPLE, 3});
+
   ASSERT_TRUE(moveResult.has_value());
   EXPECT_EQ(moveResult->at(0).second.boardLocation, BoardLocation::FINISH);
-  EXPECT_EQ(moveResult->at(0).second.index, 3);  // 0 + 3 = 3 (valid, max position!)
+  EXPECT_EQ(moveResult->at(0).second.index,
+            3);  // 0 + 3 = 3 (valid, max position!)
 }
 
 TEST(MoveLogic, CannotExceedFinishZone) {
@@ -639,9 +640,9 @@ TEST(MoveLogic, CannotExceedFinishZone) {
   gameState.getPlayers()[0]->setHand({2});  // THREE card (would exceed)
 
   // Try to move 3 steps (would go to position 6, which exceeds max 4)
-  auto moveResult = gameState.validateMove(
-      Card(Rank::THREE, Suit::DIAMONDS), finishPos, {MoveType::SIMPLE, 3});
-  
+  auto moveResult = gameState.validateMove(Card(Rank::THREE, Suit::DIAMONDS),
+                                           finishPos, {MoveType::SIMPLE, 3});
+
   EXPECT_FALSE(moveResult.has_value());  // Should be invalid
 }
 
@@ -651,7 +652,7 @@ TEST(MoveLogic, BlockedStartPreventesFinishEntry) {
   BraendiDog::GameState gameState(playerNames);
 
   size_t startField = gameState.getPlayers()[0]->getStartField();
-  
+
   // Marble on start field with start blocked
   Position startPos(BoardLocation::TRACK, startField, 0);
   gameState.getPlayers()[0]->setMarblePosition(0, startPos);
@@ -659,9 +660,9 @@ TEST(MoveLogic, BlockedStartPreventesFinishEntry) {
   gameState.getPlayers()[0]->setHand({2});  // THREE card
 
   // Try to move - should stay on track, not enter finish
-  auto moveResult = gameState.validateMove(
-      Card(Rank::THREE, Suit::HEARTS), startPos, {MoveType::SIMPLE, 3});
-  
+  auto moveResult = gameState.validateMove(Card(Rank::THREE, Suit::HEARTS),
+                                           startPos, {MoveType::SIMPLE, 3});
+
   ASSERT_TRUE(moveResult.has_value());
   // Should wrap around track, not enter finish
   EXPECT_EQ(moveResult->at(0).second.boardLocation, BoardLocation::TRACK);
@@ -675,15 +676,14 @@ TEST(ExecuteMove, MarblePositionUpdate) {
 
   Position startPos(BoardLocation::TRACK, 5, 0);
   Position endPos(BoardLocation::TRACK, 10, 0);
-  
+
   gameState.getPlayers()[0]->setMarblePosition(0, startPos);
   gameState.getPlayers()[0]->setHand({4});  // FIVE card
 
   std::vector<std::pair<MarbleIdentifier, Position>> movements = {
-      {{0, 0}, endPos}
-  };
+      {{0, 0}, endPos}};
   Move move(4, 0, movements);
-  
+
   gameState.executeMove(move);
 
   // Verify marble moved
@@ -697,15 +697,14 @@ TEST(ExecuteMove, CardRemovedFromHand) {
 
   Position startPos(BoardLocation::TRACK, 5, 0);
   Position endPos(BoardLocation::TRACK, 10, 0);
-  
+
   gameState.getPlayers()[0]->setMarblePosition(0, startPos);
   gameState.getPlayers()[0]->setHand({4, 5, 6});  // Three cards
 
   std::vector<std::pair<MarbleIdentifier, Position>> movements = {
-      {{0, 0}, endPos}
-  };
+      {{0, 0}, endPos}};
   Move move(4, 0, movements);  // Play first card (handIndex=0)
-  
+
   gameState.executeMove(move);
 
   // Verify card removed and hand size decreased
@@ -722,15 +721,14 @@ TEST(ExecuteMove, LastPlayedCardUpdated) {
 
   Position startPos(BoardLocation::TRACK, 5, 0);
   Position endPos(BoardLocation::TRACK, 10, 0);
-  
+
   gameState.getPlayers()[0]->setMarblePosition(0, startPos);
   gameState.getPlayers()[0]->setHand({4});
 
   std::vector<std::pair<MarbleIdentifier, Position>> movements = {
-      {{0, 0}, endPos}
-  };
+      {{0, 0}, endPos}};
   Move move(4, 0, movements);
-  
+
   gameState.executeMove(move);
 
   EXPECT_EQ(gameState.getLastPlayedCard().value(), 4);
@@ -742,11 +740,15 @@ TEST(ExecuteMove, PlayerFinishDetection) {
   BraendiDog::GameState gameState(playerNames);
 
   // Place all marbles in finish zone except one - use valid indices (0-3)
-  gameState.getPlayers()[0]->setMarblePosition(0, Position(BoardLocation::FINISH, 3, 0));  // Changed from 4 to 3
-  gameState.getPlayers()[0]->setMarblePosition(1, Position(BoardLocation::FINISH, 3, 0));  // Changed from 4 to 3
-  gameState.getPlayers()[0]->setMarblePosition(2, Position(BoardLocation::FINISH, 3, 0));  // Changed from 4 to 3
-  gameState.getPlayers()[0]->setMarblePosition(3, Position(BoardLocation::FINISH, 2, 0));  // Changed from 3 to 2
-  
+  gameState.getPlayers()[0]->setMarblePosition(
+      0, Position(BoardLocation::FINISH, 3, 0));  // Changed from 4 to 3
+  gameState.getPlayers()[0]->setMarblePosition(
+      1, Position(BoardLocation::FINISH, 3, 0));  // Changed from 4 to 3
+  gameState.getPlayers()[0]->setMarblePosition(
+      2, Position(BoardLocation::FINISH, 3, 0));  // Changed from 4 to 3
+  gameState.getPlayers()[0]->setMarblePosition(
+      3, Position(BoardLocation::FINISH, 2, 0));  // Changed from 3 to 2
+
   gameState.getPlayers()[0]->setHand({0});  // ACE card
 
   // Move last marble to finish
@@ -754,7 +756,7 @@ TEST(ExecuteMove, PlayerFinishDetection) {
       {{0, 3}, Position(BoardLocation::FINISH, 3, 0)}  // Changed from 4 to 3
   };
   Move move(0, 0, movements);
-  
+
   gameState.executeMove(move);
 
   // Verify player is marked as finished

@@ -289,8 +289,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
     if (marblePos.boardLocation == BoardLocation::FINISH) {
       if (marblePos.index + moveValue > 3) {
         return std::nullopt;  // Invalid move, exceeds finish area
-      }
-      else {
+      } else {
         possibleEndPos = Position(BoardLocation::FINISH,
                                   marblePos.index + moveValue, currentPlayer);
       }
@@ -302,14 +301,15 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
           (marblePos.index + moveValue) % 64;  // Wrap around the track
       // Check Start Blockage -> no move into finish area allowed
       // Only if current marble is moving from start field for the first time
-      if (players[currentPlayer]->isStartBlocked() && marblePos.index == startFieldIdx) {
-        possibleEndPos = Position(BoardLocation::TRACK,
-                                    endIndex,
-                                    currentPlayer);
+      if (players[currentPlayer]->isStartBlocked() &&
+          marblePos.index == startFieldIdx) {
+        possibleEndPos =
+            Position(BoardLocation::TRACK, endIndex, currentPlayer);
       }
       // Check if move would go over ANY blocked start field
       else {
-        // check all player start fields if they are blocked and if the move crosses them
+        // check all player start fields if they are blocked and if the move
+        // crosses them
         for (size_t pID = 0; pID < 4; ++pID) {
           const auto& playerOpt = players[pID];
           if (!playerOpt.has_value()) {
@@ -320,23 +320,20 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
           }
           size_t anyStartIdx = playerOpt->getStartField();
           // Check if crossing the start field
-          if ((marblePos.index < anyStartIdx &&
-               endIndex >= anyStartIdx) ||
-              (marblePos.index > anyStartIdx &&
-               endIndex <= marblePos.index)) {
+          if ((marblePos.index < anyStartIdx && endIndex >= anyStartIdx) ||
+              (marblePos.index > anyStartIdx && endIndex <= marblePos.index)) {
             return std::nullopt;  // Invalid move, blocked on start
           }
         }
-        if (endIndex >= startFieldIdx &&
-            endIndex < startFieldIdx + 4) {
+        if (endIndex >= startFieldIdx && endIndex < startFieldIdx + 4) {
           // Moving into finish area
           size_t finishIndex = endIndex - startFieldIdx;
           possibleEndPos =
               Position(BoardLocation::FINISH, finishIndex, currentPlayer);
         } else {
           // Regular track move
-        possibleEndPos =
-            Position(BoardLocation::TRACK, endIndex, currentPlayer);
+          possibleEndPos =
+              Position(BoardLocation::TRACK, endIndex, currentPlayer);
         }
       }
     }
@@ -617,8 +614,9 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
     auto legalMoves = computeLegalMoves();
     valid = legalMoves.empty();
     if (!valid) {
-      std::cerr << "Error: executeFold called when legal moves exist for player "
-                << currentPlayer << std::endl;
+      std::cerr
+          << "Error: executeFold called when legal moves exist for player "
+          << currentPlayer << std::endl;
     }
     return valid;
   }
@@ -637,15 +635,15 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
   // Current player validation - must be current player's turn
   if (activeMarbleID.playerID != currentPlayer) {
     std::cerr << "Error: executeMove called for non-current player "
-              << activeMarbleID.playerID << " (current player is " 
+              << activeMarbleID.playerID << " (current player is "
               << currentPlayer << ")" << std::endl;
     return false;
   }
 
   Position activeMarblePos =
-    players[activeMarbleID.playerID]->getMarblePosition(
-        activeMarbleID.marbleIdx);
-  
+      players[activeMarbleID.playerID]->getMarblePosition(
+          activeMarbleID.marbleIdx);
+
   // check all moverules of the card for one valid match
   for (const auto& moveRule : card.getMoveRules()) {
     auto validatedMovements = validateMove(card, activeMarblePos, moveRule);
@@ -655,8 +653,8 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
       const auto& valMoves = validatedMovements.value();
       // check if number of movements match
       if (valMoves.size() != movements.size()) {
-        std::cerr << "Error: Movement count mismatch for player " 
-                  << currentPlayer << " - expected " << valMoves.size() 
+        std::cerr << "Error: Movement count mismatch for player "
+                  << currentPlayer << " - expected " << valMoves.size()
                   << " movements, got " << movements.size() << std::endl;
         continue;  // try next moverule
       }
@@ -676,11 +674,11 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
         }
         if (!matchFound) {
           allMatch = false;
-          std::cerr << "Error: Movement mismatch for player " << currentPlayer 
-                    << " - marble " << valMove.first.marbleIdx 
-                    << " expected at position (" 
-                    << static_cast<int>(valMove.second.boardLocation) 
-                    << ", " << valMove.second.index << ")" << std::endl;
+          std::cerr << "Error: Movement mismatch for player " << currentPlayer
+                    << " - marble " << valMove.first.marbleIdx
+                    << " expected at position ("
+                    << static_cast<int>(valMove.second.boardLocation) << ", "
+                    << valMove.second.index << ")" << std::endl;
           break;
         }
       }
@@ -691,7 +689,7 @@ bool GameState::serverValidateTurn(const BraendiDog::Move& move) const {
   }
   // no valid moverule match found
   std::cerr << "Error: executeMove called with invalid move for player "
-            << activeMarbleID.playerID << " - no matching move rule found" 
+            << activeMarbleID.playerID << " - no matching move rule found"
             << std::endl;
   return false;
 }
@@ -759,14 +757,15 @@ void GameState::executeMove(BraendiDog::Move move) {
     // Check if current player marble moved from start field for the first time
     if (pID == currentPlayer) {
       // Unblock start blocking marble moved
-      std::optional<size_t> startBlocked = players[currentPlayer]->getStartBlocked();
+      std::optional<size_t> startBlocked =
+          players[currentPlayer]->getStartBlocked();
       if (startBlocked.has_value() && startBlocked.value() == mIdx) {
         players[currentPlayer]->resetStartBlocked();
       }
       // Block start field if marble moves to start field from home
       else if (moveFromHome) {
         players[currentPlayer]->setStartBlocked(mIdx);
-      } 
+      }
     }
   }
 
