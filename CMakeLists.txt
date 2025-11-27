@@ -162,6 +162,7 @@ add_executable(Client
     src/client/guiHelpers.cpp
     src/client/ConnectionFrame.cpp
     src/client/LobbyFrame.cpp
+    src/client/MovePhaseController.cpp
 )
 
 target_link_libraries(Client PRIVATE

@@ -30,6 +30,16 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
       wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
 
   InitializeBoardData();
+
+    // Initialize move controller and bind UI callbacks
+  moveController = std::make_unique<MovePhaseController>(client, static_cast<size_t>(client->getPlayerIndex()));
+  moveController->statusCallback = [this](const std::string& s) {
+    if (statusText) statusText->SetLabel(s);
+  };
+  moveController->selectionChangedCallback = [this]() {
+    // cause UI highlight/refresh when selection changes
+    if (panel) panel->Refresh();
+  };
   
   // 
   playerMarbles.resize(numPlayers);
@@ -560,13 +570,77 @@ std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
 }
 
 void MainGameFrame::DrawMarbles(wxDC &dc) {
-  // define colors for players
+  // define colors for players (index -> color)
   const wxColour playerMarbleColors[4] = {
-      wxColour(255, 0, 0),    // red
-      wxColour(0, 0, 255),    // blue
-      wxColour(255, 255, 0),  // yellow
-      wxColour(0, 180, 0)     // green
+      wxColour(255, 0, 0),    // red (player 0)
+      wxColour(0, 0, 255),    // blue (player 1)
+      wxColour(255, 255, 0),  // yellow (player 2)
+      wxColour(0, 180, 0)     // green (player 3)
   };
+
+  // Map: board spot index -> occupants (playerID, marbleIdx)
+  std::map<int, std::vector<std::pair<int,int>>> spotOccupants;
+  for (int p = 0; p < static_cast<int>(playerMarbles.size()); ++p) {
+    for (int m = 0; m < static_cast<int>(playerMarbles[p].size()); ++m) {
+      int spot = playerMarbles[p][m];
+      if (spot >= 0 && spot < static_cast<int>(boardSpots.size())) {
+        spotOccupants[spot].push_back({p, m});
+      }
+    }
+  }
+
+  // Ask controller if there's a currently selected marble (for highlight)
+  std::optional<BraendiDog::MarbleIdentifier> sel;
+  if (moveController) sel = moveController->getSelectedMarble();
+
+  // Marble drawing parameters
+  const int marbleRadius = 10;
+  const int gap = 4;
+
+  // Draw marbles for each occupied spot
+  for (const auto &entry : spotOccupants) {
+    int spotIdx = entry.first;
+    wxPoint center = boardSpots[spotIdx];
+
+    const auto &occupants = entry.second;
+    int count = static_cast<int>(occupants.size());
+
+    // Spread marbles horizontally around the spot's center
+    int totalWidth = count * (marbleRadius * 2 + gap) - gap;
+    int startX = center.x - (totalWidth / 2) + marbleRadius;
+    int y = center.y - marbleRadius; // center vertically
+
+    for (int i = 0; i < count; ++i) {
+      int player = occupants[i].first;
+      int midx = occupants[i].second;
+
+      
+
+      
+
+      // Draw marble (filled circle)
+      dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
+      dc.SetBrush(wxBrush(playerMarbleColors[player % 4]));
+      dc.DrawCircle(center, marbleRadius);
+      // Draw marble index inside circle
+      // dc.SetTextForeground(wxColour(0, 0, 0));
+      // dc.SetFont(wxFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
+      // dc.DrawText(std::to_string(midx + 1), dp.x - 5, dp.y - 6);
+
+      // If this marble is selected, draw a highlighted ring around it
+      // if (sel.has_value() && sel->playerID == static_cast<size_t>(player) &&
+      //     sel->marbleIdx == static_cast<size_t>(midx)) {
+      //   dc.SetPen(wxPen(wxColour(255, 255, 255), 3));
+      //   dc.SetBrush(*wxTRANSPARENT_BRUSH);
+      //   dc.DrawCircle(dp, marbleRadius + 3);
+      // }
+    }
+  }
+
+  // Optional: draw marbles that are in 'home' or 'finish' (not tracked via boardSpots)
+  // If you later store positions for home/finish in playerMarbles (e.g. specific indices
+  // or a separate mapping), you can expand this function to draw them near the
+  // appropriate spotGroups positions. For now we display only marbles that are on the track.
 }
 void MainGameFrame::UpdatePlayerHand() {
   for (auto card : playerHandCards) {
@@ -574,9 +648,21 @@ void MainGameFrame::UpdatePlayerHand() {
   }
   playerHandCards.clear();
 
-  // TODO
-  // std::vector<int> handCards = client->getPlayerHand();
-  std::vector<int> handCards = {1, 5, 32, 33, 45, 53};  // for testing //1118
+  // Replace the test vector with the last-known currentHand if available
+  std::vector<int> handCards;
+  if (!currentHand.empty()) {
+    for (auto v : currentHand) handCards.push_back(static_cast<int>(v));
+  } else {
+    // Fallback for testing while server integration is in progress:
+    handCards = {1, 5, 32, 33, 45, 53};
+    // also cache this as currentHand for consistency
+    currentHand.clear();
+    for (auto v : handCards) currentHand.push_back(static_cast<size_t>(v));
+  }
+
+  // also inform controller about the hand
+  if (moveController) moveController->setPlayerHand(currentHand);
+  
 
   wxSize size = panel->GetSize();
   int playerCardWidth = 80;
@@ -626,9 +712,9 @@ void MainGameFrame::UpdatePlayerHand() {
                            wxSize(playerCardWidth, playerCardHeight));
 
     // // bind click event
-    // image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
-    //     OnHandCardClicked(i);
-    // });
+    image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
+         OnHandCardClicked(i);
+    });
 
     playerHandCards.push_back(image);
   }
@@ -654,7 +740,12 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
       std::cout << "Spot clicked: " << i << std::endl;
 
       // TODO: Handle spot click based on game rules
-
+      if (moveController) {
+        moveController->onBoardSpotClicked(static_cast<int>(i));
+      } else {
+        // fallback behaviour (old logic or warn)
+        // TODO: existing logic...
+      }
       break;
     }
   }
@@ -673,17 +764,45 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
               << static_cast<int>(message->getMessageType()) << std::endl;
 
     if (message->getMessageType() == MessageType::BRDC_GAMESTATE_UPDATE) {
-      std::cout << "Game state update received" << std::endl;
+      auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
+      const BraendiDog::GameState& gs = gsMsg->gameState;
 
-      // TODO: When implementing Brändi Dog:
-      // - Deserialize game state
-      // - Update board display
-      // - Update marble positions
-      // - Highlight valid moves if player's turn
+      // update playerMarbles from game state
+      const auto& players = gs.getPlayers();
+      playerMarbles.clear();
+      playerMarbles.resize(players.size(), std::vector<int>(4, -1));
+
+      for (size_t p = 0; p < players.size(); ++p) {
+        if (!players[p].has_value()) continue;
+        const auto& pl = players[p].value();
+        for (size_t m = 0; m < 4; ++m) {
+          const auto& pos = pl.getMarbles()[m];
+          if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
+            playerMarbles[p][m] = static_cast<int>(pos.index);
+          } else {
+            playerMarbles[p][m] = -1;
+          }
+        }
+      }
+
+      // inform controller
+      if (moveController) {
+        moveController->setPlayerMarbles(playerMarbles);
+        bool myTurn = (gs.getCurrentPlayer() == static_cast<size_t>(client->getPlayerIndex()));
+        moveController->setMyTurn(myTurn);
+      }
 
       UpdateGamestate();
-      
-      statusText->SetLabel("Game in progress");
+      // status text will be set by controller via the callback
+    } else if (message->getMessageType() == MessageType::PRIV_CARDS_DEALT) {
+      auto* dealt = static_cast<CardsDealtMessage*>(message.get());
+      if (dealt->getPlayerId() == static_cast<size_t>(client->getPlayerIndex())) {
+        // store and update view
+        currentHand = dealt->cards;
+        if (moveController) moveController->setPlayerHand(currentHand);
+        UpdatePlayerHand();
+        if (statusText) statusText->SetLabel("Your hand received.");
+      }
     }
 
     // TODO: Handle other message types:
@@ -788,11 +907,10 @@ void MainGameFrame::OnCardSelected(int cardIndex) {
   std::cout << "Card selected: " << cardIndex << std::endl;
   // TODO: Handle card selection based on game rules
 }
-// void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
-//     if (!isPlayerTurn()) {
-//         warnPlayerTurnOrder();
-//         return;
-//     }
+void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
+  if (!moveController) return;
+  moveController->onCardClicked(static_cast<int>(cardIndex));
+}
 
 //     std::vector<int> handCards = client->getPlayerHand();
 //     if (cardIndex < handCards.size()) {

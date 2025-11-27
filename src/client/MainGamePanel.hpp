@@ -6,6 +6,9 @@
 #include <string>
 #include <vector>
 
+#include <memory>
+#include "client/MovePhaseController.hpp"
+
 // Forward declarations
 class Client;
 
@@ -14,6 +17,14 @@ class MainGameFrame : public wxFrame {
   MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
 
  private:
+    // last-known hand for this client (updated from server PRIV_CARDS_DEALT)
+  std::vector<size_t> currentHand;
+
+  // Move-phase controller (selection, validation + send)
+  std::unique_ptr<MovePhaseController> moveController;
+
+  // Click forwarding helper for hand card widgets
+  void OnHandCardClicked(size_t cardIndex);
   void PlaceIconAlongLine(int playerIndex, int centerX, int centerY,
                           const wxPoint &targetPoint, int iconSize);
 
