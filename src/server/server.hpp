@@ -89,9 +89,9 @@ class Server {
 
   static const std::vector<int> idAssignmentOrder;
 
-  std::unique_ptr<BraendiDog::GameState> game_;  ///< Game instance.
-  bool gameRunning_ = false;  ///< Flag to control game running status
-  bool running_ = true;       ///< Flag to control server status
+  std::unique_ptr<BraendiDog::GameState>game_;  ///< Game instance.
+  bool gameRunning_ = false;    ///< Flag to control game running status
+  bool running_ = true;         ///< Flag to control server status
 
   std::chrono::seconds
       connectionTimeout_;  ///< Seconds until an unresponsive client is
@@ -168,6 +168,14 @@ class Server {
    * @param actionJson The JSON representation of the action.
    */
   void logPlayerAction(int playerId, const nlohmann::json& actionJson) const;
+  
+  std::array<std::optional<std::string>, 4> Server::getPlayerNames() const;
+  void handlePlayCard(int playerId, const PlayCardRequestMessage& req);
+  void applyMoveToGame(const BraendiDog::Move& move);
+  void handleSkipTurn(int playerId);
+  void dealCards() const;
+  void newRound();
+  void handleGameEnd();
 
   /**
    * @brief Retrieves the names of all active players.
