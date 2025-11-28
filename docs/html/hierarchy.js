@@ -34,7 +34,6 @@ var hierarchy =
         [ "ConnectionResponseMessage", "classConnectionResponseMessage.html", null ],
         [ "DisconnectResponseMessage", "classDisconnectResponseMessage.html", null ],
         [ "PlayCardResponseMessage", "classPlayCardResponseMessage.html", null ],
-        [ "ReadyResponseMessage", "classReadyResponseMessage.html", null ],
         [ "SkipTurnResponseMessage", "classSkipTurnResponseMessage.html", null ],
         [ "StartGameResponseMessage", "classStartGameResponseMessage.html", null ]
       ] ]

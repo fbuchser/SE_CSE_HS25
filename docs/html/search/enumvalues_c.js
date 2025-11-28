@@ -9,7 +9,6 @@ var searchData=
   ['resp_5fconnect_6',['RESP_CONNECT',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a48efe68e1df776e140222eacf40236db',1,'messages.hpp']]],
   ['resp_5fdisconnect_7',['RESP_DISCONNECT',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8',1,'messages.hpp']]],
   ['resp_5fplay_5fcard_8',['RESP_PLAY_CARD',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af6c99b8e3daa8b3ce3e593df8bb4a57b',1,'messages.hpp']]],
-  ['resp_5fready_9',['RESP_READY',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a3f45be113a1e4ade78abff806ffa4b3e',1,'messages.hpp']]],
-  ['resp_5fskip_5fturn_10',['RESP_SKIP_TURN',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1',1,'messages.hpp']]],
-  ['resp_5fstart_5fgame_11',['RESP_START_GAME',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64',1,'messages.hpp']]]
+  ['resp_5fskip_5fturn_9',['RESP_SKIP_TURN',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1',1,'messages.hpp']]],
+  ['resp_5fstart_5fgame_10',['RESP_START_GAME',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64',1,'messages.hpp']]]
 ];

@@ -103,9 +103,6 @@ $(document).ready(function(){initNavTree('namespaceBraendiDog.html',''); initRes
   <div class="headertitle"><div class="title">BraendiDog Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Namespace for <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> game objects and logic.  
-<a href="namespaceBraendiDog.html#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -113,13 +110,13 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> objects.  <a href="classBraendiDog_1_1Card.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html">GameState</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> implementation holding the full state of a <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> game.  <a href="classBraendiDog_1_1GameState.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation.">GameState</a> implementation.  <a href="classBraendiDog_1_1GameState.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents a marble identifier for moves.  <a href="structBraendiDog_1_1MarbleIdentifier.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBraendiDog_1_1Move.html">Move</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents one game move and the card utilised for it.  <a href="structBraendiDog_1_1Move.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Represents one move including the card utilised, where said card lies in the player's hand, and what marbles get moved. (includes affected marbles in case of swaps or sending home and actively moved marbles)  <a href="structBraendiDog_1_1Move.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1Player.html">Player</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> object.  <a href="classBraendiDog_1_1Player.html#details">More...</a><br /></td></tr>
@@ -132,34 +129,26 @@ Classes</h2></td></tr>
 Enumerations</h2></td></tr>
 <tr class="memitem:a1b9f6a7592c50d77d632bec767258488" id="r_a1b9f6a7592c50d77d632bec767258488"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488">Rank</a> { <br />
 &#160;&#160;<a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a757f4749aebb1891ef5ac2a9b5439cea">ACE</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a0f82d86afa0f5dc965c5c15aca58dcfb">TWO</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a413af0de1f97a2155acf2b8b26ab36e2">THREE</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9">FOUR</a>
-, <br />
-&#160;&#160;<a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75">FIVE</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a48041ef8474caedcbcf2fe8996056b7f">SIX</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488aebcf71d9bbc715c43f24a10cce77dab4">SEVEN</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a960df6d77e65cd185ca4f3501db634eb">EIGHT</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a123b28961dd0f97d91bcb55d7a3b7c1c">KING</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e">QUEEN</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a25e822c5a6128d9e957062a9ec28a29d">TEN</a>
 , <br />
 &#160;&#160;<a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a73995fb90f0ebefe78b90731e67789cd">NINE</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a25e822c5a6128d9e957062a9ec28a29d">TEN</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488ab9b507acdaa100f6590fda3779d15e99">JACK</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e">QUEEN</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a960df6d77e65cd185ca4f3501db634eb">EIGHT</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a48041ef8474caedcbcf2fe8996056b7f">SIX</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75">FIVE</a>
 , <br />
-&#160;&#160;<a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a123b28961dd0f97d91bcb55d7a3b7c1c">KING</a>
-, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488ad87e694304035b0809656ca967f51c7c">JOKER</a>
+&#160;&#160;<a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9">FOUR</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a413af0de1f97a2155acf2b8b26ab36e2">THREE</a>
+, <a class="el" href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a0f82d86afa0f5dc965c5c15aca58dcfb">TWO</a>
 <br />
  }</td></tr>
-<tr class="memdesc:a1b9f6a7592c50d77d632bec767258488"><td class="mdescLeft">&#160;</td><td class="mdescRight">Card ranks for Brändi Dog.  <a href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488">More...</a><br /></td></tr>
+<tr class="memdesc:a1b9f6a7592c50d77d632bec767258488"><td class="mdescLeft">&#160;</td><td class="mdescRight">Card ranks for Brändi Dog. TODO: Modify to include full card deck (i.e. all ranks)  <a href="namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488">More...</a><br /></td></tr>
 <tr class="separator:a1b9f6a7592c50d77d632bec767258488"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a43e22cb3167e916bb8f59640fa230804" id="r_a43e22cb3167e916bb8f59640fa230804"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804">Suit</a> { <br />
-&#160;&#160;<a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307">CLUBS</a>
+<tr class="memitem:a43e22cb3167e916bb8f59640fa230804" id="r_a43e22cb3167e916bb8f59640fa230804"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804">Suit</a> { <a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804ad52d2d4c0b7218c48897d2e69e156ba4">HEARTS</a>
 , <a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804a6ada586d0768a1f9c8d67e819f9c70af">DIAMONDS</a>
-, <a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804ad52d2d4c0b7218c48897d2e69e156ba4">HEARTS</a>
+, <a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307">CLUBS</a>
 , <a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06">SPADES</a>
-, <br />
-&#160;&#160;<a class="el" href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804ad87e694304035b0809656ca967f51c7c">JOKER</a>
-<br />
  }</td></tr>
 <tr class="memdesc:a43e22cb3167e916bb8f59640fa230804"><td class="mdescLeft">&#160;</td><td class="mdescRight">Card suits for Brändi Dog.  <a href="namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804">More...</a><br /></td></tr>
 <tr class="separator:a43e22cb3167e916bb8f59640fa230804"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -171,8 +160,8 @@ Enumerations</h2></td></tr>
 <tr class="separator:acd533c9470d4fdc4cf2da2055c5e8c23"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0918decf86a9d7bd47421a6d9ca71dce" id="r_a0918decf86a9d7bd47421a6d9ca71dce"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dce">MoveType</a> { <br />
 &#160;&#160;<a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceae5564829e2f85f6a6873a9d5c4f26d09">SIMPLE</a>
-, <a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4">SEVEN</a>
 , <a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8">SWAP</a>
+, <a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4">SEVEN</a>
 , <a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c">JOKER</a>
 , <br />
 &#160;&#160;<a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac">START</a>
@@ -184,10 +173,8 @@ Enumerations</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a1395127f1bc3566fdfe4269dd28ed025" id="r_a1395127f1bc3566fdfe4269dd28ed025"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a1395127f1bc3566fdfe4269dd28ed025">to_json</a> (nlohmann::json &amp;j, const <a class="el" href="classBraendiDog_1_1GameState.html">GameState</a> &amp;gs)</td></tr>
-<tr class="memdesc:a1395127f1bc3566fdfe4269dd28ed025"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Serialization of <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> to JSON.  <br /></td></tr>
 <tr class="separator:a1395127f1bc3566fdfe4269dd28ed025"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a240404da7a6f34d37afd2620130a0e10" id="r_a240404da7a6f34d37afd2620130a0e10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a240404da7a6f34d37afd2620130a0e10">from_json</a> (const nlohmann::json &amp;j, <a class="el" href="classBraendiDog_1_1GameState.html">GameState</a> &amp;gs)</td></tr>
-<tr class="memdesc:a240404da7a6f34d37afd2620130a0e10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Deserialization of <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> from JSON.  <br /></td></tr>
 <tr class="separator:a240404da7a6f34d37afd2620130a0e10"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80fde07e1606dd22af8a3f4d9a59e3be" id="r_a80fde07e1606dd22af8a3f4d9a59e3be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a80fde07e1606dd22af8a3f4d9a59e3be">to_json</a> (nlohmann::json &amp;j, const <a class="el" href="classBraendiDog_1_1Card.html">Card</a> &amp;card)</td></tr>
 <tr class="memdesc:a80fde07e1606dd22af8a3f4d9a59e3be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Serialization of <a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> to JSON.  <br /></td></tr>
@@ -214,16 +201,13 @@ Functions</h2></td></tr>
 <tr class="memdesc:a73d0294b295d289868076e113c30e97b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Deserialization of <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> from JSON.  <br /></td></tr>
 <tr class="separator:a73d0294b295d289868076e113c30e97b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa23e07c7b629ac4232c25daf0810ec9b" id="r_aa23e07c7b629ac4232c25daf0810ec9b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#aa23e07c7b629ac4232c25daf0810ec9b">to_json</a> (nlohmann::json &amp;j, const <a class="el" href="structBraendiDog_1_1Move.html">Move</a> &amp;move)</td></tr>
-<tr class="memdesc:aa23e07c7b629ac4232c25daf0810ec9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Serialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> to JSON.  <br /></td></tr>
+<tr class="memdesc:aa23e07c7b629ac4232c25daf0810ec9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Serialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one move including the card utilised, where said card lies in the player&#39;s hand,...">Move</a> to JSON.  <br /></td></tr>
 <tr class="separator:aa23e07c7b629ac4232c25daf0810ec9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a663407891dab0fffd86f75a9d2176ad7" id="r_a663407891dab0fffd86f75a9d2176ad7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBraendiDog.html#a663407891dab0fffd86f75a9d2176ad7">from_json</a> (const nlohmann::json &amp;j, <a class="el" href="structBraendiDog_1_1Move.html">Move</a> &amp;move)</td></tr>
-<tr class="memdesc:a663407891dab0fffd86f75a9d2176ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Deserialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> from JSON.  <br /></td></tr>
+<tr class="memdesc:a663407891dab0fffd86f75a9d2176ad7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inline Deserialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one move including the card utilised, where said card lies in the player&#39;s hand,...">Move</a> from JSON.  <br /></td></tr>
 <tr class="separator:a663407891dab0fffd86f75a9d2176ad7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Namespace for <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> game objects and logic. </p>
-<p>Used throughout the full <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> implementation. Encapsulates all game related classes, functions, and types. </p>
-</div><h2 class="groupheader">Enumeration Type Documentation</h2>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="acd533c9470d4fdc4cf2da2055c5e8c23" name="acd533c9470d4fdc4cf2da2055c5e8c23"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acd533c9470d4fdc4cf2da2055c5e8c23">&#9670;&#160;</a></span>BoardLocation</h2>
 
@@ -245,17 +229,13 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Possible board locations for a marble. </p>
-<p>The three board areas impact move logic. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="acd533c9470d4fdc4cf2da2055c5e8c23a710533dd879dd1202e5c73b27705bf02" name="acd533c9470d4fdc4cf2da2055c5e8c23a710533dd879dd1202e5c73b27705bf02"></a>HOME&#160;</td><td class="fielddoc"><p>Home area. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="acd533c9470d4fdc4cf2da2055c5e8c23ab82057c0f8a7631cf533363631986a00" name="acd533c9470d4fdc4cf2da2055c5e8c23ab82057c0f8a7631cf533363631986a00"></a>TRACK&#160;</td><td class="fielddoc"><p>Track area. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795" name="acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795"></a>FINISH&#160;</td><td class="fielddoc"><p>Finish area. </p>
-</td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="acd533c9470d4fdc4cf2da2055c5e8c23a710533dd879dd1202e5c73b27705bf02" name="acd533c9470d4fdc4cf2da2055c5e8c23a710533dd879dd1202e5c73b27705bf02"></a>HOME&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="acd533c9470d4fdc4cf2da2055c5e8c23ab82057c0f8a7631cf533363631986a00" name="acd533c9470d4fdc4cf2da2055c5e8c23ab82057c0f8a7631cf533363631986a00"></a>TRACK&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795" name="acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795"></a>FINISH&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00053">53</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00042">42</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -281,19 +261,14 @@ Functions</h2></td></tr>
 
 <p>Different types of moves in Brändi Dog. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dceae5564829e2f85f6a6873a9d5c4f26d09" name="a0918decf86a9d7bd47421a6d9ca71dceae5564829e2f85f6a6873a9d5c4f26d09"></a>SIMPLE&#160;</td><td class="fielddoc"><p>Simple walking move (paired with a value) </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4" name="a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4"></a>SEVEN&#160;</td><td class="fielddoc"><p>Indicates a split move of 7. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8" name="a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8"></a>SWAP&#160;</td><td class="fielddoc"><p>Swap positions with another player's marble. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c" name="a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c"></a>JOKER&#160;</td><td class="fielddoc"><p>Triggers rank selection for joker card. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac" name="a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac"></a>START&#160;</td><td class="fielddoc"><p>Allows moving a marble from home to starting position on board. </p>
-</td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dceae5564829e2f85f6a6873a9d5c4f26d09" name="a0918decf86a9d7bd47421a6d9ca71dceae5564829e2f85f6a6873a9d5c4f26d09"></a>SIMPLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8" name="a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8"></a>SWAP&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4" name="a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4"></a>SEVEN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c" name="a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c"></a>JOKER&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac" name="a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac"></a>START&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00062">62</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00047">47</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -317,39 +292,22 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p><a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> ranks for Brändi Dog. </p>
+<p><a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> ranks for Brändi Dog. TODO: Modify to include full card deck (i.e. all ranks) </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a757f4749aebb1891ef5ac2a9b5439cea" name="a1b9f6a7592c50d77d632bec767258488a757f4749aebb1891ef5ac2a9b5439cea"></a>ACE&#160;</td><td class="fielddoc"><p>Ace rank. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a0f82d86afa0f5dc965c5c15aca58dcfb" name="a1b9f6a7592c50d77d632bec767258488a0f82d86afa0f5dc965c5c15aca58dcfb"></a>TWO&#160;</td><td class="fielddoc"><p>2 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a413af0de1f97a2155acf2b8b26ab36e2" name="a1b9f6a7592c50d77d632bec767258488a413af0de1f97a2155acf2b8b26ab36e2"></a>THREE&#160;</td><td class="fielddoc"><p>3 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9" name="a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9"></a>FOUR&#160;</td><td class="fielddoc"><p>4 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75" name="a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75"></a>FIVE&#160;</td><td class="fielddoc"><p>5 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a48041ef8474caedcbcf2fe8996056b7f" name="a1b9f6a7592c50d77d632bec767258488a48041ef8474caedcbcf2fe8996056b7f"></a>SIX&#160;</td><td class="fielddoc"><p>6 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488aebcf71d9bbc715c43f24a10cce77dab4" name="a1b9f6a7592c50d77d632bec767258488aebcf71d9bbc715c43f24a10cce77dab4"></a>SEVEN&#160;</td><td class="fielddoc"><p>7 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a960df6d77e65cd185ca4f3501db634eb" name="a1b9f6a7592c50d77d632bec767258488a960df6d77e65cd185ca4f3501db634eb"></a>EIGHT&#160;</td><td class="fielddoc"><p>8 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a73995fb90f0ebefe78b90731e67789cd" name="a1b9f6a7592c50d77d632bec767258488a73995fb90f0ebefe78b90731e67789cd"></a>NINE&#160;</td><td class="fielddoc"><p>9 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a25e822c5a6128d9e957062a9ec28a29d" name="a1b9f6a7592c50d77d632bec767258488a25e822c5a6128d9e957062a9ec28a29d"></a>TEN&#160;</td><td class="fielddoc"><p>10 rank </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488ab9b507acdaa100f6590fda3779d15e99" name="a1b9f6a7592c50d77d632bec767258488ab9b507acdaa100f6590fda3779d15e99"></a>JACK&#160;</td><td class="fielddoc"><p>Jack rank. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e" name="a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e"></a>QUEEN&#160;</td><td class="fielddoc"><p>Queen rank. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a123b28961dd0f97d91bcb55d7a3b7c1c" name="a1b9f6a7592c50d77d632bec767258488a123b28961dd0f97d91bcb55d7a3b7c1c"></a>KING&#160;</td><td class="fielddoc"><p>King rank. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488ad87e694304035b0809656ca967f51c7c" name="a1b9f6a7592c50d77d632bec767258488ad87e694304035b0809656ca967f51c7c"></a>JOKER&#160;</td><td class="fielddoc"><p>Joker rank. </p>
-</td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a757f4749aebb1891ef5ac2a9b5439cea" name="a1b9f6a7592c50d77d632bec767258488a757f4749aebb1891ef5ac2a9b5439cea"></a>ACE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a123b28961dd0f97d91bcb55d7a3b7c1c" name="a1b9f6a7592c50d77d632bec767258488a123b28961dd0f97d91bcb55d7a3b7c1c"></a>KING&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e" name="a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e"></a>QUEEN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a25e822c5a6128d9e957062a9ec28a29d" name="a1b9f6a7592c50d77d632bec767258488a25e822c5a6128d9e957062a9ec28a29d"></a>TEN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a73995fb90f0ebefe78b90731e67789cd" name="a1b9f6a7592c50d77d632bec767258488a73995fb90f0ebefe78b90731e67789cd"></a>NINE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a960df6d77e65cd185ca4f3501db634eb" name="a1b9f6a7592c50d77d632bec767258488a960df6d77e65cd185ca4f3501db634eb"></a>EIGHT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a48041ef8474caedcbcf2fe8996056b7f" name="a1b9f6a7592c50d77d632bec767258488a48041ef8474caedcbcf2fe8996056b7f"></a>SIX&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75" name="a1b9f6a7592c50d77d632bec767258488a180bb5e381e316e2246b88c92770ee75"></a>FIVE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9" name="a1b9f6a7592c50d77d632bec767258488a341fee9692a2ed8f09906d40d23fb1f9"></a>FOUR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a413af0de1f97a2155acf2b8b26ab36e2" name="a1b9f6a7592c50d77d632bec767258488a413af0de1f97a2155acf2b8b26ab36e2"></a>THREE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1b9f6a7592c50d77d632bec767258488a0f82d86afa0f5dc965c5c15aca58dcfb" name="a1b9f6a7592c50d77d632bec767258488a0f82d86afa0f5dc965c5c15aca58dcfb"></a>TWO&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00020">20</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00015">15</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -375,19 +333,13 @@ Functions</h2></td></tr>
 
 <p><a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> suits for Brändi Dog. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307" name="a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307"></a>CLUBS&#160;</td><td class="fielddoc"><p>Clubs suit. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804a6ada586d0768a1f9c8d67e819f9c70af" name="a43e22cb3167e916bb8f59640fa230804a6ada586d0768a1f9c8d67e819f9c70af"></a>DIAMONDS&#160;</td><td class="fielddoc"><p>Diamonds suit. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804ad52d2d4c0b7218c48897d2e69e156ba4" name="a43e22cb3167e916bb8f59640fa230804ad52d2d4c0b7218c48897d2e69e156ba4"></a>HEARTS&#160;</td><td class="fielddoc"><p>Hearts suit. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06" name="a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06"></a>SPADES&#160;</td><td class="fielddoc"><p>Spades suit. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804ad87e694304035b0809656ca967f51c7c" name="a43e22cb3167e916bb8f59640fa230804ad87e694304035b0809656ca967f51c7c"></a>JOKER&#160;</td><td class="fielddoc"><p>Joker suit (trivial) </p>
-</td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804ad52d2d4c0b7218c48897d2e69e156ba4" name="a43e22cb3167e916bb8f59640fa230804ad52d2d4c0b7218c48897d2e69e156ba4"></a>HEARTS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804a6ada586d0768a1f9c8d67e819f9c70af" name="a43e22cb3167e916bb8f59640fa230804a6ada586d0768a1f9c8d67e819f9c70af"></a>DIAMONDS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307" name="a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307"></a>CLUBS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06" name="a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06"></a>SPADES&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00040">40</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00037">37</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -427,16 +379,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Deserialization of <a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> from JSON. </p>
-<p>Friend declaration for JSON deserialization.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
-    <tr><td class="paramname">card</td><td>Reference to a <a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00112">112</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00054">54</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
 
 </div>
 </div>
@@ -474,17 +418,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Inline Deserialization of <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> from JSON. </p>
-<p>Friend declaration for JSON deserialization.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
-    <tr><td class="paramname">gs</td><td>Reference to a <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00307">307</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00084">84</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -523,15 +457,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Deserialization of <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> from JSON. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
-    <tr><td class="paramname">mid</td><td>Reference to a <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00183">183</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00109">109</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -569,16 +496,9 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Inline Deserialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> from JSON. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
-    <tr><td class="paramname">move</td><td>Reference to a <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Inline Deserialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one move including the card utilised, where said card lies in the player&#39;s hand,...">Move</a> from JSON. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00252">252</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00151">151</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -617,16 +537,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Deserialization of <a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> from JSON. </p>
-<p>Friend declaration for JSON deserialization.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
-    <tr><td class="paramname">player</td><td>Reference to a <a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00299">299</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00135">135</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
 
 </div>
 </div>
@@ -665,15 +577,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Deserialization of <a class="el" href="structBraendiDog_1_1Position.html" title="Represents the position on the Brändi Dog board.">Position</a> from JSON. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
-    <tr><td class="paramname">pos</td><td>Reference to a <a class="el" href="structBraendiDog_1_1Position.html" title="Represents the position on the Brändi Dog board.">Position</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00139">139</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00079">79</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -712,16 +617,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Serialization of <a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> to JSON. </p>
-<p>Friend declarations for JSON serialization and deserialization.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
-    <tr><td class="paramname">card</td><td>Constant reference to a <a class="el" href="classBraendiDog_1_1Card.html" title="Card objects.">Card</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00095">95</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00039">39</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
 
 </div>
 </div>
@@ -759,17 +656,7 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Inline Serialization of <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> to JSON. </p>
-<p>Friend declarations for JSON serialization and deserialization.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
-    <tr><td class="paramname">gs</td><td>Constant reference to a <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00291">291</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00073">73</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -808,15 +695,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Serialization of <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> to JSON. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
-    <tr><td class="paramname">mid</td><td>Constant reference to a <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00173">173</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00101">101</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -854,16 +734,9 @@ Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Inline Serialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> to JSON. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
-    <tr><td class="paramname">move</td><td>Constant reference to a <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Inline Serialization of <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one move including the card utilised, where said card lies in the player&#39;s hand,...">Move</a> to JSON. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00241">241</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00142">142</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -902,16 +775,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Serialization of <a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> to JSON. </p>
-<p>Friend declarations for JSON serialization and deserialization.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
-    <tr><td class="paramname">player</td><td>Constant reference to a <a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00282">282</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00120">120</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
 
 </div>
 </div>
@@ -950,15 +815,8 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inline Serialization of <a class="el" href="structBraendiDog_1_1Position.html" title="Represents the position on the Brändi Dog board.">Position</a> to JSON. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
-    <tr><td class="paramname">pos</td><td>Constant reference to a <a class="el" href="structBraendiDog_1_1Position.html" title="Represents the position on the Brändi Dog board.">Position</a> instance. </td></tr>
-  </table>
-  </dd>
-</dl>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00128">128</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00070">70</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>

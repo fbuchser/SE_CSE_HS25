@@ -12,9 +12,9 @@
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="337,31,356,138,350,139,331,32"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="954,299,1017,324"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="426,22,567,39,645,55,721,76,807,101,877,122,908,137,937,157,964,186,990,224,996,239,999,255,995,286,990,285,993,255,991,240,986,227,960,189,933,161,905,141,875,127,806,106,719,81,644,60,566,44,425,27"/>
-<area shape="rect" id="Node000008" href="$game_8hpp.html" title="Core game logic for Brändi Dog and GameState management." alt="" coords="486,79,573,104"/>
+<area shape="rect" id="Node000008" href="$game_8hpp.html" title=" " alt="" coords="486,79,573,104"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="365,28,485,71,483,76,363,33"/>
-<area shape="rect" id="Node000013" href="$game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="744,225,923,251"/>
+<area shape="rect" id="Node000013" href="$game__types_8hpp.html" title=" " alt="" coords="744,225,923,251"/>
 <area shape="poly" id="edge25_Node000001_Node000013" title=" " alt="" coords="420,28,529,46,651,72,708,89,758,107,799,128,826,150,834,165,839,181,840,211,835,212,834,181,830,167,822,154,796,132,756,112,706,94,649,78,528,51,419,33"/>
 <area shape="poly" id="edge10_Node000008_Node000005" title=" " alt="" coords="531,105,518,285,513,284,526,104"/>
 <area shape="poly" id="edge11_Node000008_Node000006" title=" " alt="" coords="503,106,399,149,397,144,501,102"/>
@@ -23,7 +23,7 @@
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="516,106,466,145,463,141,513,102"/>
 <area shape="rect" id="Node000010" title=" " alt="" coords="618,299,689,324"/>
 <area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="538,103,642,285,637,288,534,106"/>
-<area shape="rect" id="Node000011" href="$game__objects_8hpp.html" title="Core game objects for Brändi Dog. (&quot;Physical&quot; game entities like Cards and Players)" alt="" coords="596,152,785,177"/>
+<area shape="rect" id="Node000011" href="$game__objects_8hpp.html" title=" " alt="" coords="596,152,785,177"/>
 <area shape="poly" id="edge13_Node000008_Node000011" title=" " alt="" coords="556,102,653,144,651,149,554,106"/>
 <area shape="poly" id="edge24_Node000008_Node000013" title=" " alt="" coords="573,95,698,115,758,130,799,150,811,163,821,179,832,211,827,213,816,181,807,167,796,154,757,135,697,120,573,100"/>
 <area shape="poly" id="edge15_Node000011_Node000005" title=" " alt="" coords="678,180,540,292,536,288,674,176"/>
