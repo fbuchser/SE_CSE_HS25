@@ -134,13 +134,15 @@ void Client::handleServerMessage(const nlohmann::json &message) {
             static_cast<PlayerJoinedMessage*>(parsedMessage.get());
 
         // Clear the current list
-        playerList_.clear();
+        playerList_.fill(PlayerStatus{});  // fills all 4 slots of the array with a default-constructed PlayerStatus
+                                           // -> name: empty string, isReady: false
 
         for (const auto& playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
-          playerList_.push_back(player);
+
+          playerList_[playerInfo.id] = player;  // the list is in order of the players' IDs now
         }
         notifyUpdate(message.dump());
         break;
@@ -254,7 +256,7 @@ void Client::setUpdateCallback(
 int Client::getPlayerIndex() const { return playerIndex; }
 
 // Retrieves the current list of players and their statuses
-std::vector<PlayerStatus> Client::getPlayerList() const { return playerList_; }
+std::array<PlayerStatus, 4> Client::getPlayerList() const { return playerList_; }
 
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
