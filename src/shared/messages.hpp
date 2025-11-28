@@ -809,7 +809,7 @@ class GameResultsMessage : public BroadcastMessage {
   GameResultsMessage(const std::array<size_t, 4>& rankings)
       : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(move(rankings)) {}
   GameResultsMessage() = default;
-  
+
   MessageType getMessageType() const override {
     return MessageType::BRDC_RESULTS;
   }
