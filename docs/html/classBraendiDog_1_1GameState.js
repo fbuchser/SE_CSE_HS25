@@ -29,7 +29,7 @@ var classBraendiDog_1_1GameState =
     [ "getRoundStartPlayer", "classBraendiDog_1_1GameState.html#a3052b619219f7476a20069e595e6e7bb", null ],
     [ "isFieldOccupied", "classBraendiDog_1_1GameState.html#a48af29c1955dd79de95eaaf023d7ce1d", null ],
     [ "isMyTurn", "classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff", null ],
-    [ "serverValidateTurn", "classBraendiDog_1_1GameState.html#a9067de44d82675e8fc57fc0da6417f47", null ],
+    [ "isValidTurn", "classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c", null ],
     [ "setCurrentPlayer", "classBraendiDog_1_1GameState.html#ad56a7ba2d3de80065192f3fcf211fd4a", null ],
     [ "setLastPlayedCard", "classBraendiDog_1_1GameState.html#a6e7fc7a70dc8bc241640e45ed3e6af3d", null ],
     [ "updateCurrentPlayer", "classBraendiDog_1_1GameState.html#ab7f85376e9ff470fee129fb396d1c474", null ],

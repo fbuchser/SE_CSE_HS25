@@ -42,6 +42,7 @@ var annotated_dup =
     [ "PlayerStatus", "structPlayerStatus.html", "structPlayerStatus" ],
     [ "PrivateMessage", "classPrivateMessage.html", "classPrivateMessage" ],
     [ "ReadyMessage", "classReadyMessage.html", "classReadyMessage" ],
+    [ "ReadyResponseMessage", "classReadyResponseMessage.html", "classReadyResponseMessage" ],
     [ "Server", "classServer.html", "classServer" ],
     [ "ServerResponse", "classServerResponse.html", "classServerResponse" ],
     [ "SkipTurnRequestMessage", "classSkipTurnRequestMessage.html", "classSkipTurnRequestMessage" ],

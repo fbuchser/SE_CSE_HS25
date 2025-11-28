@@ -14,7 +14,7 @@ var searchData=
   ['checksimplemove_11',['checkSimpleMove',['../classBraendiDog_1_1GameState.html#abb47690195fbf1459a4e8291a4e55884',1,'BraendiDog::GameState']]],
   ['checkstartmove_12',['checkStartMove',['../classBraendiDog_1_1GameState.html#a2dd8e1c7547451230e028fcbba8232d7',1,'BraendiDog::GameState']]],
   ['checkswapmove_13',['checkSwapMove',['../classBraendiDog_1_1GameState.html#ab43c749d80d5a6fceaf84c624f667b37',1,'BraendiDog::GameState']]],
-  ['client_14',['client',['../classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f',1,'MainGameFrame::client'],['../classLobbyFrame.html#a18911c8035b8181fbb2ac38813701229',1,'LobbyFrame::client'],['../classClient.html',1,'Client'],['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client::Client()']]],
+  ['client_14',['client',['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client::Client()'],['../classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f',1,'MainGameFrame::client'],['../classClient.html',1,'Client'],['../classLobbyFrame.html#a18911c8035b8181fbb2ac38813701229',1,'LobbyFrame::client']]],
   ['client_2ecpp_15',['client.cpp',['../client_8cpp.html',1,'']]],
   ['client_2ehpp_16',['client.hpp',['../client_8hpp.html',1,'']]],
   ['clientinfo_17',['ClientInfo',['../structServer_1_1ClientInfo.html',1,'Server']]],

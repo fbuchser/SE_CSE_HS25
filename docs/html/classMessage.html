@@ -125,8 +125,8 @@ Inheritance diagram for Message:</div>
 <area shape="poly" title=" " alt="" coords="99,554,180,564,179,570,99,559"/>
 <area shape="rect" href="classPrivateMessage.html" title="Abstract base class for all server&#45;to&#45;specific&#45;client messages (PRIV_*). Used for messages that only ..." alt="" coords="173,623,300,648"/>
 <area shape="poly" title=" " alt="" coords="81,567,134,596,197,620,195,625,132,600,78,572"/>
-<area shape="rect" href="classServerResponse.html" title="Abstract base class for all server&#45;to&#45;client response messages (RESP_*). Responses include success or..." alt="" coords="173,769,300,795"/>
-<area shape="poly" title=" " alt="" coords="67,572,135,658,227,767,222,771,131,661,63,576"/>
+<area shape="rect" href="classServerResponse.html" title="Abstract base class for all server&#45;to&#45;client response messages (RESP_*). Responses include success or..." alt="" coords="173,795,300,820"/>
+<area shape="poly" title=" " alt="" coords="66,572,228,793,224,796,62,575"/>
 <area shape="rect" href="classGameResultsMessage.html" title="Broadcast with final game results. TODO: Implement according to spec section 4.1.17." alt="" coords="413,5,579,31"/>
 <area shape="poly" title=" " alt="" coords="257,141,312,90,348,63,387,40,416,28,418,33,389,44,351,67,315,94,260,145"/>
 <area shape="rect" href="classGameStartMessage.html" title="Broadcast announcing game start." alt="" coords="421,55,571,80"/>
@@ -135,7 +135,7 @@ Inheritance diagram for Message:</div>
 <area shape="poly" title=" " alt="" coords="317,148,428,127,429,132,318,153"/>
 <area shape="rect" href="classPlayerDisconnectedMessage.html" title="Broadcast notifying that a player disconnected." alt="" coords="391,153,601,179"/>
 <area shape="poly" title=" " alt="" coords="323,163,391,163,391,169,323,169"/>
-<area shape="rect" href="classPlayerFinishedMessage.html" title="Broadcast notifying that a player has finished. TODO: Implement according to spec section 4...." alt="" coords="409,203,583,228"/>
+<area shape="rect" href="classPlayerFinishedMessage.html" title="Broadcast notifying that a player has finished." alt="" coords="409,203,583,228"/>
 <area shape="poly" title=" " alt="" coords="318,179,429,200,428,205,317,184"/>
 <area shape="rect" href="classPlayerJoinedMessage.html" title="Broadcast message updating the player list when a player joins." alt="" coords="415,252,577,277"/>
 <area shape="poly" title=" " alt="" coords="273,183,327,210,389,237,432,249,430,254,387,242,325,215,271,188"/>
@@ -156,15 +156,17 @@ Inheritance diagram for Message:</div>
 <area shape="rect" href="classCardsDealtMessage.html" title="Private message delivering cards to a specific player." alt="" coords="420,647,572,672"/>
 <area shape="poly" title=" " alt="" coords="314,640,420,650,420,655,313,645"/>
 <area shape="rect" href="classConnectionResponseMessage.html" title="Server response acknowledging a connection attempt." alt="" coords="388,696,604,721"/>
-<area shape="poly" title=" " alt="" coords="285,762,387,730,433,719,434,724,389,735,287,767"/>
+<area shape="poly" title=" " alt="" coords="270,785,324,757,387,730,426,719,428,724,389,735,326,762,273,790"/>
 <area shape="rect" href="classDisconnectResponseMessage.html" title="Server response confirming disconnection." alt="" coords="389,745,603,771"/>
-<area shape="poly" title=" " alt="" coords="313,772,388,765,389,771,314,778"/>
+<area shape="poly" title=" " alt="" coords="313,790,428,768,429,773,314,795"/>
 <area shape="rect" href="classPlayCardResponseMessage.html" title="Server response to a card play action." alt="" coords="395,795,597,820"/>
-<area shape="poly" title=" " alt="" coords="314,787,395,795,395,800,313,792"/>
-<area shape="rect" href="classSkipTurnResponseMessage.html" title="Server response to a skip turn request." alt="" coords="397,844,595,869"/>
-<area shape="poly" title=" " alt="" coords="288,797,389,829,438,841,436,846,387,834,286,802"/>
-<area shape="rect" href="classStartGameResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="389,893,603,919"/>
-<area shape="poly" title=" " alt="" coords="266,801,321,841,389,878,426,891,424,896,387,883,318,845,263,806"/>
+<area shape="poly" title=" " alt="" coords="314,805,395,805,395,810,314,810"/>
+<area shape="rect" href="classReadyResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="404,844,588,869"/>
+<area shape="poly" title=" " alt="" coords="314,819,429,841,428,847,313,824"/>
+<area shape="rect" href="classSkipTurnResponseMessage.html" title="Server response to a skip turn request." alt="" coords="397,893,595,919"/>
+<area shape="poly" title=" " alt="" coords="273,824,327,852,389,878,432,891,430,896,387,883,325,857,271,829"/>
+<area shape="rect" href="classStartGameResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="389,943,603,968"/>
+<area shape="poly" title=" " alt="" coords="261,828,316,879,351,905,389,928,422,940,420,945,387,932,348,910,313,883,257,832"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -203,7 +205,7 @@ Static Protected Member Functions</h2></td></tr>
 <div class="textblock"><p>Base class for all messages in the client-server communication. </p>
 <p>Provides common functionality for message type identification and JSON serialization. All messages contain a discriminator field to identify the concrete message type. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00172">172</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00177">177</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a5a489bb5624b522457e07724510523ac" name="a5a489bb5624b522457e07724510523ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5a489bb5624b522457e07724510523ac">&#9670;&#160;</a></span>~Message()</h2>
@@ -276,7 +278,7 @@ Static Protected Member Functions</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00239">239</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00244">244</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -352,7 +354,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Unique pointer to the created message. Crashes if parsing fails. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00204">204</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00209">209</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -382,7 +384,7 @@ template&lt;typename T &gt; </div>
 <p>Gets the message type identifier. </p>
 <dl class="section return"><dt>Returns</dt><dd>MessageType enum identifying the specific message type. </dd></dl>
 
-<p>Implemented in <a class="el" href="classClientRequest.html#a2461a654da9b773f535f5ac81a84f65a">ClientRequest</a>, <a class="el" href="classServerResponse.html#a0089664aa1c3dbf3456b0e18e0b13ddd">ServerResponse</a>, <a class="el" href="classBroadcastMessage.html#a96f1f747ca384798181611f9ceac26dd">BroadcastMessage</a>, <a class="el" href="classPrivateMessage.html#a393e0b32be40e9d6acdfdf89021f2484">PrivateMessage</a>, <a class="el" href="classMetaMessage.html#a703c3c724060f5354d7dc9985a020221">MetaMessage</a>, <a class="el" href="classConnectionRequestMessage.html#a497777d13c37a89befc77c5fff570cc2">ConnectionRequestMessage</a>, <a class="el" href="classReadyMessage.html#a070bcdeb22adae2087af81177e300fa2">ReadyMessage</a>, <a class="el" href="classStartGameRequestMessage.html#a0826a48e2a907b92564d3f8acac713c2">StartGameRequestMessage</a>, <a class="el" href="classDisconnectRequestMessage.html#aa9419604d51f7753d717ffa9379d7e3b">DisconnectRequestMessage</a>, <a class="el" href="classConnectionResponseMessage.html#a1f78285aab7914b99fa2a5a00ee07680">ConnectionResponseMessage</a>, <a class="el" href="classStartGameResponseMessage.html#a8c2af0112c1b900c6db041b04c823b78">StartGameResponseMessage</a>, <a class="el" href="classDisconnectResponseMessage.html#a497ee8f380c563a581306071896f90e3">DisconnectResponseMessage</a>, <a class="el" href="classPlayerJoinedMessage.html#aaec9bd62b5a7364507271d436355ad78">PlayerJoinedMessage</a>, <a class="el" href="classGameStartMessage.html#ada5a99d691a88b743004fda262b37c74">GameStartMessage</a>, <a class="el" href="classPlayerDisconnectedMessage.html#a545855bf0ce53d923636fa0c6354b029">PlayerDisconnectedMessage</a>, <a class="el" href="classErrorMessage.html#a124024e5f6162ab351fea761a8063293">ErrorMessage</a>, <a class="el" href="classHeartbeatMessage.html#a172799b0f9432cfa404cf6604d24e364">HeartbeatMessage</a>, <a class="el" href="classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab">SkipTurnRequestMessage</a>, <a class="el" href="classPlayCardResponseMessage.html#af2ff98614abfb7053b3279124ce54860">PlayCardResponseMessage</a>, <a class="el" href="classSkipTurnResponseMessage.html#a74a58617ff6c8da8d57ce9a0da31495b">SkipTurnResponseMessage</a>, <a class="el" href="classGameStateUpdateMessage.html#ac4da496d84d67967e2916ed3af0ca979">GameStateUpdateMessage</a>, <a class="el" href="classPlayerFinishedMessage.html#a49c62ea48b3afab8e0bc315707f05147">PlayerFinishedMessage</a>, and <a class="el" href="classGameResultsMessage.html#a84d4ccd63fef483ffac566f92ccc20b8">GameResultsMessage</a>.</p>
+<p>Implemented in <a class="el" href="classClientRequest.html#a2461a654da9b773f535f5ac81a84f65a">ClientRequest</a>, <a class="el" href="classServerResponse.html#a0089664aa1c3dbf3456b0e18e0b13ddd">ServerResponse</a>, <a class="el" href="classBroadcastMessage.html#a96f1f747ca384798181611f9ceac26dd">BroadcastMessage</a>, <a class="el" href="classPrivateMessage.html#a393e0b32be40e9d6acdfdf89021f2484">PrivateMessage</a>, <a class="el" href="classMetaMessage.html#a703c3c724060f5354d7dc9985a020221">MetaMessage</a>, <a class="el" href="classConnectionRequestMessage.html#a497777d13c37a89befc77c5fff570cc2">ConnectionRequestMessage</a>, <a class="el" href="classReadyMessage.html#a070bcdeb22adae2087af81177e300fa2">ReadyMessage</a>, <a class="el" href="classStartGameRequestMessage.html#a0826a48e2a907b92564d3f8acac713c2">StartGameRequestMessage</a>, <a class="el" href="classDisconnectRequestMessage.html#aa9419604d51f7753d717ffa9379d7e3b">DisconnectRequestMessage</a>, <a class="el" href="classConnectionResponseMessage.html#a1f78285aab7914b99fa2a5a00ee07680">ConnectionResponseMessage</a>, <a class="el" href="classReadyResponseMessage.html#a78ff99827fd2516f7332669b32df043c">ReadyResponseMessage</a>, <a class="el" href="classStartGameResponseMessage.html#a8c2af0112c1b900c6db041b04c823b78">StartGameResponseMessage</a>, <a class="el" href="classDisconnectResponseMessage.html#a497ee8f380c563a581306071896f90e3">DisconnectResponseMessage</a>, <a class="el" href="classPlayerJoinedMessage.html#aaec9bd62b5a7364507271d436355ad78">PlayerJoinedMessage</a>, <a class="el" href="classGameStartMessage.html#ada5a99d691a88b743004fda262b37c74">GameStartMessage</a>, <a class="el" href="classPlayerDisconnectedMessage.html#a545855bf0ce53d923636fa0c6354b029">PlayerDisconnectedMessage</a>, <a class="el" href="classErrorMessage.html#a124024e5f6162ab351fea761a8063293">ErrorMessage</a>, <a class="el" href="classHeartbeatMessage.html#a172799b0f9432cfa404cf6604d24e364">HeartbeatMessage</a>, <a class="el" href="classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab">SkipTurnRequestMessage</a>, <a class="el" href="classPlayCardResponseMessage.html#af2ff98614abfb7053b3279124ce54860">PlayCardResponseMessage</a>, <a class="el" href="classSkipTurnResponseMessage.html#a74a58617ff6c8da8d57ce9a0da31495b">SkipTurnResponseMessage</a>, <a class="el" href="classGameStateUpdateMessage.html#ac4da496d84d67967e2916ed3af0ca979">GameStateUpdateMessage</a>, <a class="el" href="classPlayerFinishedMessage.html#a49c62ea48b3afab8e0bc315707f05147">PlayerFinishedMessage</a>, and <a class="el" href="classGameResultsMessage.html#a84d4ccd63fef483ffac566f92ccc20b8">GameResultsMessage</a>.</p>
 
 </div>
 </div>
@@ -447,7 +449,7 @@ template&lt;typename T &gt; </div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>A formatted JSON string of the message. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00223">223</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00228">228</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>

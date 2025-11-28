@@ -207,9 +207,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab06cd3575734c10826784dc818321782" id="r_ab06cd3575734c10826784dc818321782"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782">computeLegalMoves</a> () const</td></tr>
 <tr class="memdesc:ab06cd3575734c10826784dc818321782"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute all legal plays for the current player given their hand and marble positions.  <br /></td></tr>
 <tr class="separator:ab06cd3575734c10826784dc818321782"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9067de44d82675e8fc57fc0da6417f47" id="r_a9067de44d82675e8fc57fc0da6417f47"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a9067de44d82675e8fc57fc0da6417f47">serverValidateTurn</a> (const <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;move=<a class="el" href="structBraendiDog_1_1Move.html">Move</a>()) const</td></tr>
-<tr class="memdesc:a9067de44d82675e8fc57fc0da6417f47"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///.  <br /></td></tr>
-<tr class="separator:a9067de44d82675e8fc57fc0da6417f47"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a677979ba2e08104d7d7414d3d6f6867c" id="r_a677979ba2e08104d7d7414d3d6f6867c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c">isValidTurn</a> (const <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;move=<a class="el" href="structBraendiDog_1_1Move.html">Move</a>()) const</td></tr>
+<tr class="memdesc:a677979ba2e08104d7d7414d3d6f6867c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///.  <br /></td></tr>
+<tr class="separator:a677979ba2e08104d7d7414d3d6f6867c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad29d0c31f7d3d07737d2ccf348666f4b" id="r_ad29d0c31f7d3d07737d2ccf348666f4b"><td class="memItemLeft" align="right" valign="top">std::pair&lt; bool, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ad29d0c31f7d3d07737d2ccf348666f4b">endTurn</a> ()</td></tr>
 <tr class="memdesc:ad29d0c31f7d3d07737d2ccf348666f4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform all Turn-Round-Game logic checks and <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> updates.  <br /></td></tr>
 <tr class="separator:ad29d0c31f7d3d07737d2ccf348666f4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -945,14 +945,14 @@ Friends</h2></td></tr>
 
 </div>
 </div>
-<a id="a9067de44d82675e8fc57fc0da6417f47" name="a9067de44d82675e8fc57fc0da6417f47"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9067de44d82675e8fc57fc0da6417f47">&#9670;&#160;</a></span>serverValidateTurn()</h2>
+<a id="a677979ba2e08104d7d7414d3d6f6867c" name="a677979ba2e08104d7d7414d3d6f6867c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a677979ba2e08104d7d7414d3d6f6867c">&#9670;&#160;</a></span>isValidTurn()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool BraendiDog::GameState::serverValidateTurn </td>
+          <td class="memname">bool BraendiDog::GameState::isValidTurn </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;&#160;</td>
           <td class="paramname"><em>move</em> = <code><a class="el" href="structBraendiDog_1_1Move.html">Move</a>()</code></td><td>)</td>

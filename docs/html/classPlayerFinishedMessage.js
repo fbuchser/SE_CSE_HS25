@@ -1,7 +1,7 @@
 var classPlayerFinishedMessage =
 [
-    [ "PlayerFinishedMessage", "classPlayerFinishedMessage.html#ae8a930c38b2d0530bc27bf2409defc83", null ],
+    [ "PlayerFinishedMessage", "classPlayerFinishedMessage.html#a3b4d99ac97ea03d257b64d52708a5696", null ],
     [ "PlayerFinishedMessage", "classPlayerFinishedMessage.html#abba79f24cb0a8e030e9dae4153e20ea1", null ],
     [ "getMessageType", "classPlayerFinishedMessage.html#a49c62ea48b3afab8e0bc315707f05147", null ],
-    [ "placeholder", "classPlayerFinishedMessage.html#a1574f1ea077d36d1acbcc3f8310f7a3d", null ]
+    [ "playerId", "classPlayerFinishedMessage.html#a837413123c25cb03ecd19200a3cfa4ad", null ]
 ];
