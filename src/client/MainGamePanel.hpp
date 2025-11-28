@@ -11,10 +11,10 @@ class Client;
 
 class MainGameFrame : public wxFrame {
  public:
-  MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
+  MainGameFrame(const wxString &title, Client *client, unsigned int numPlayers);
 
  private:
-  void PlaceIconAlongLine(int playerIndex, int centerX, int centerY,
+  void PlaceIconAlongLine(int playerIndex, int slot, int centerX, int centerY,
                           const wxPoint &targetPoint, int iconSize);
 
   void UpdatePlayerNameLabelsPositions(int iconSize);
@@ -39,7 +39,6 @@ class MainGameFrame : public wxFrame {
 
   // Calculate user icon positions based on board size and panel dimensions
   void CalculateUserIconPositions();
-  int getSlotForPlayer(int playerIndex);
   std::string getPlayerDisplayName(size_t i) const;
 
   // Player hand cards
@@ -54,20 +53,20 @@ class MainGameFrame : public wxFrame {
   wxStaticText *placeholderText;
 
   // Client reference
-  Client* client;
-  
+  Client *client;
+
   // Game parameters
   unsigned int numPlayers;
-  
+
   // Board data
   std::vector<wxPoint> boardSpots;
-  std::map<std::string, std::vector<int>> spotGroups; 
+  std::map<std::string, std::vector<int>> spotGroups;
   std::vector<std::vector<int>> playerMarbles;
-  
+
   // Plot a function
-  void OnPaint(wxPaintEvent& event);
-  void DrawBoard(wxDC& dc);
-  void DrawMarbles(wxDC& dc);
+  void OnPaint(wxPaintEvent &event);
+  void DrawBoard(wxDC &dc);
+  void DrawMarbles(wxDC &dc);
   void InitializeBoardData();
 
   // Event handlers
@@ -77,6 +76,9 @@ class MainGameFrame : public wxFrame {
   void OnMarbleClicked(wxMouseEvent &event);
 
   // Helper methods
+  wxPoint getGroupCenter(const std::vector<int> &indices) const;
+  int determineSlotFromPosition(const wxPoint &center, const wxPoint &p) const;
+  int getRotatedSlotForPlayer(int playerIndex) const;
   void UpdateGamestate();
   void UpdatePositions();
   bool isPlayerTurn() const;

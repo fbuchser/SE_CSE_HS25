@@ -71,7 +71,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       int localIdx = wxNOT_FOUND;
       int myIndexFromClient = client->getPlayerIndex();
       int idx = 0;
-      
+
       for (const auto &player : client->getPlayerList()) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
@@ -92,7 +92,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       break;
     }
     case MessageType::BRDC_GAME_START: {
-      auto* startMessage = static_cast<GameStartMessage*>(message.get());
+      auto *startMessage = static_cast<GameStartMessage *>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
 
       // Transition to the MainGameFrame
@@ -109,7 +109,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       break;
     }
     case MessageType::ERROR: {
-      auto* errorMsg = static_cast<ErrorMessage*>(message.get());
+      auto *errorMsg = static_cast<ErrorMessage *>(message.get());
       std::cerr << "Error in lobby: " << errorMsg->errorMsg << std::endl;
       // Maybe show a dialog to the user
       break;
