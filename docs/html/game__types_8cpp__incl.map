@@ -1,6 +1,6 @@
 <map id="src/shared/game_types.cpp" name="src/shared/game_types.cpp">
 <area shape="rect" id="Node000001" title=" " alt="" coords="199,5,399,31"/>
-<area shape="rect" id="Node000002" href="$game__types_8hpp.html" title=" " alt="" coords="78,152,257,177"/>
+<area shape="rect" id="Node000002" href="$game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="78,152,257,177"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,33,228,52,210,65,195,80,180,109,172,139,167,137,175,107,191,77,207,61,225,47,263,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,225,76,251"/>
 <area shape="poly" id="edge7_Node000001_Node000003" title=" " alt="" coords="245,33,195,49,140,73,89,108,67,129,48,153,39,182,39,212,34,212,34,181,44,151,63,125,85,104,138,69,193,44,244,28"/>
@@ -8,7 +8,7 @@
 <area shape="poly" id="edge9_Node000001_Node000004" title=" " alt="" coords="336,28,374,47,393,61,408,77,427,110,439,147,447,211,442,212,433,148,422,112,404,80,389,65,371,52,334,33"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="483,79,563,104"/>
 <area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="336,28,475,72,473,77,335,33"/>
-<area shape="rect" id="Node000009" href="$game__objects_8hpp.html" title=" " alt="" coords="205,79,394,104"/>
+<area shape="rect" id="Node000009" href="$game__objects_8hpp.html" title="Core game objects for Brändi Dog. (&quot;Physical&quot; game entities like Cards and Players)" alt="" coords="205,79,394,104"/>
 <area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="302,31,302,65,297,65,297,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="148,180,75,221,72,216,146,175"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="213,175,387,219,386,224,211,180"/>

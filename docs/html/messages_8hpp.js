@@ -12,6 +12,7 @@ var messages_8hpp =
     [ "DisconnectRequestMessage", "classDisconnectRequestMessage.html", "classDisconnectRequestMessage" ],
     [ "PlayerInfo", "structPlayerInfo.html", "structPlayerInfo" ],
     [ "ConnectionResponseMessage", "classConnectionResponseMessage.html", "classConnectionResponseMessage" ],
+    [ "ReadyResponseMessage", "classReadyResponseMessage.html", "classReadyResponseMessage" ],
     [ "StartGameResponseMessage", "classStartGameResponseMessage.html", "classStartGameResponseMessage" ],
     [ "DisconnectResponseMessage", "classDisconnectResponseMessage.html", "classDisconnectResponseMessage" ],
     [ "PlayerJoinedMessage", "classPlayerJoinedMessage.html", "classPlayerJoinedMessage" ],
@@ -31,6 +32,7 @@ var messages_8hpp =
     [ "IMPLEMENT_MESSAGE_TOJSON", "messages_8hpp.html#a07aaf30de8e7eb872100264c9d574b6a", null ],
     [ "MessageType", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013", [
       [ "RESP_CONNECT", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a48efe68e1df776e140222eacf40236db", null ],
+      [ "RESP_READY", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a3f45be113a1e4ade78abff806ffa4b3e", null ],
       [ "RESP_START_GAME", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64", null ],
       [ "RESP_PLAY_CARD", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af6c99b8e3daa8b3ce3e593df8bb4a57b", null ],
       [ "RESP_SKIP_TURN", "messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1", null ],

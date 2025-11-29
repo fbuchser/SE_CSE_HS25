@@ -1,9 +1,9 @@
 <map id="GameStateUpdateMessage" name="GameStateUpdateMessage">
-<area shape="rect" id="Node000001" title="Broadcast containing updated game state. TODO: Implement according to spec section 4...." alt="" coords="71,168,271,193"/>
+<area shape="rect" id="Node000001" title="Broadcast containing updated game state." alt="" coords="71,168,271,193"/>
 <area shape="rect" id="Node000002" href="$classBroadcastMessage.html" title="Abstract base class for all server&#45;to&#45;all&#45;clients broadcast messages (BRDC_*). Used for updates that ..." alt="" coords="5,80,151,105"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,113,160,165,157,169,99,117"/>
 <area shape="rect" id="Node000003" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="38,5,118,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,45,81,80,75,80,75,45"/>
-<area shape="rect" id="Node000004" href="$classBraendiDog_1_1GameState.html" title="GameState implementation." alt="" coords="175,80,354,105"/>
+<area shape="rect" id="Node000004" href="$classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game." alt="" coords="175,80,354,105"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="244,117,186,169,183,165,240,113"/>
 </map>

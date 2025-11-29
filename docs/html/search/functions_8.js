@@ -3,9 +3,13 @@ var searchData=
   ['imagepanel_0',['ImagePanel',['../classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15',1,'ImagePanel']]],
   ['initializeboarddata_1',['InitializeBoardData',['../classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db',1,'MainGameFrame']]],
   ['inputfield_2',['InputField',['../classInputField.html#aabb46b3affd27bee3f7e04923411dae1',1,'InputField']]],
-  ['isactiveinround_3',['isActiveInRound',['../classBraendiDog_1_1Player.html#a7ef419311f164f1dae4e993cdc45311d',1,'BraendiDog::Player']]],
-  ['isinfinish_4',['isInFinish',['../structBraendiDog_1_1Position.html#adfc17626621eda7d86d41421282e6dab',1,'BraendiDog::Position']]],
-  ['isinhome_5',['isInHome',['../structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700',1,'BraendiDog::Position']]],
-  ['isplayerturn_6',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
-  ['isstartblocked_7',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]]
+  ['isactiveingame_3',['isActiveInGame',['../classBraendiDog_1_1Player.html#a90c14d1b69e8fbcdbab6c74a4a833e11',1,'BraendiDog::Player']]],
+  ['isactiveinround_4',['isActiveInRound',['../classBraendiDog_1_1Player.html#a7ef419311f164f1dae4e993cdc45311d',1,'BraendiDog::Player']]],
+  ['isfieldoccupied_5',['isFieldOccupied',['../classBraendiDog_1_1GameState.html#a48af29c1955dd79de95eaaf023d7ce1d',1,'BraendiDog::GameState']]],
+  ['isinfinish_6',['isInFinish',['../structBraendiDog_1_1Position.html#adfc17626621eda7d86d41421282e6dab',1,'BraendiDog::Position']]],
+  ['isinhome_7',['isInHome',['../structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700',1,'BraendiDog::Position']]],
+  ['ismyturn_8',['isMyTurn',['../classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff',1,'BraendiDog::GameState']]],
+  ['isplayerturn_9',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
+  ['isstartblocked_10',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]],
+  ['isvalidturn_11',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
 ];

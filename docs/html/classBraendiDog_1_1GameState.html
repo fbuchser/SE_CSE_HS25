@@ -105,7 +105,7 @@ $(document).ready(function(){initNavTree('classBraendiDog_1_1GameState.html','')
 </div><!--header-->
 <div class="contents">
 
-<p><a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation.">GameState</a> implementation.  
+<p><a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> implementation holding the full state of a <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> game.  
  <a href="classBraendiDog_1_1GameState.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="game_8hpp_source.html">game.hpp</a>&gt;</code></p>
@@ -113,45 +113,121 @@ $(document).ready(function(){initNavTree('classBraendiDog_1_1GameState.html','')
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a35f5e04ff76a8d3d18d55030e7fd793e" id="r_a35f5e04ff76a8d3d18d55030e7fd793e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a35f5e04ff76a8d3d18d55030e7fd793e">GameState</a> ()=default</td></tr>
+<tr class="memdesc:a35f5e04ff76a8d3d18d55030e7fd793e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor for <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> used during serialization.  <br /></td></tr>
 <tr class="separator:a35f5e04ff76a8d3d18d55030e7fd793e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a914bfb153c3868f7cf70a13b000739e5" id="r_a914bfb153c3868f7cf70a13b000739e5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a914bfb153c3868f7cf70a13b000739e5">GameState</a> (const std::array&lt; std::optional&lt; std::string &gt;, 4 &gt; &amp;gamePlayers)</td></tr>
+<tr class="memdesc:a914bfb153c3868f7cf70a13b000739e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> initializing players.  <br /></td></tr>
 <tr class="separator:a914bfb153c3868f7cf70a13b000739e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a008e594d97ec8de173a9d92febbd97d2" id="r_a008e594d97ec8de173a9d92febbd97d2"><td class="memItemLeft" align="right" valign="top">const std::array&lt; <a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 52 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a008e594d97ec8de173a9d92febbd97d2">getDeck</a> () const</td></tr>
-<tr class="separator:a008e594d97ec8de173a9d92febbd97d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9e46b1cfbedb0021259802b84637b48" id="r_af9e46b1cfbedb0021259802b84637b48"><td class="memItemLeft" align="right" valign="top">const std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">Player</a> &gt;, 4 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#af9e46b1cfbedb0021259802b84637b48">getPlayers</a> () const</td></tr>
-<tr class="separator:af9e46b1cfbedb0021259802b84637b48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a729a27bbe463b5aa96214a5973677ca4" id="r_a729a27bbe463b5aa96214a5973677ca4"><td class="memItemLeft" align="right" valign="top">const std::array&lt; <a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 54 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a729a27bbe463b5aa96214a5973677ca4">getDeck</a> () const</td></tr>
+<tr class="memdesc:a729a27bbe463b5aa96214a5973677ca4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the full deck of cards.  <br /></td></tr>
+<tr class="separator:a729a27bbe463b5aa96214a5973677ca4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1d56d1de1ceb23a3b600f0ea544be51" id="r_ae1d56d1de1ceb23a3b600f0ea544be51"><td class="memItemLeft" align="right" valign="top">const std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">Player</a> &gt;, 4 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ae1d56d1de1ceb23a3b600f0ea544be51">getPlayers</a> () const</td></tr>
+<tr class="memdesc:ae1d56d1de1ceb23a3b600f0ea544be51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the array of players.  <br /></td></tr>
+<tr class="separator:ae1d56d1de1ceb23a3b600f0ea544be51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a763466426fdaf2950d1387ecd41d584f" id="r_a763466426fdaf2950d1387ecd41d584f"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">BraendiDog::Player</a> &gt;, 4 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a763466426fdaf2950d1387ecd41d584f">getPlayers</a> ()</td></tr>
+<tr class="separator:a763466426fdaf2950d1387ecd41d584f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77e11cbe0dd4f1d313ab9edd6953f5e3" id="r_a77e11cbe0dd4f1d313ab9edd6953f5e3"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a77e11cbe0dd4f1d313ab9edd6953f5e3">getCurrentPlayer</a> () const</td></tr>
+<tr class="memdesc:a77e11cbe0dd4f1d313ab9edd6953f5e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the index of the current player.  <br /></td></tr>
 <tr class="separator:a77e11cbe0dd4f1d313ab9edd6953f5e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3052b619219f7476a20069e595e6e7bb" id="r_a3052b619219f7476a20069e595e6e7bb"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a3052b619219f7476a20069e595e6e7bb">getRoundStartPlayer</a> () const</td></tr>
+<tr class="memdesc:a3052b619219f7476a20069e595e6e7bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the index of the round start player.  <br /></td></tr>
 <tr class="separator:a3052b619219f7476a20069e595e6e7bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a013cfc3a65cf7bcafc4c12e3af01a0e9" id="r_a013cfc3a65cf7bcafc4c12e3af01a0e9"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a013cfc3a65cf7bcafc4c12e3af01a0e9">getRoundCardCount</a> () const</td></tr>
+<tr class="memdesc:a013cfc3a65cf7bcafc4c12e3af01a0e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the number of cards dealt in the current round.  <br /></td></tr>
 <tr class="separator:a013cfc3a65cf7bcafc4c12e3af01a0e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1acfdb7cb9a03d472ef935a7f6a795f8" id="r_a1acfdb7cb9a03d472ef935a7f6a795f8"><td class="memItemLeft" align="right" valign="top">std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a1acfdb7cb9a03d472ef935a7f6a795f8">getLastPlayedCard</a> () const</td></tr>
+<tr class="memdesc:a1acfdb7cb9a03d472ef935a7f6a795f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the ID of the last played card.  <br /></td></tr>
 <tr class="separator:a1acfdb7cb9a03d472ef935a7f6a795f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8680b4f414ebccc55379c9a5cd4cb5b7" id="r_a8680b4f414ebccc55379c9a5cd4cb5b7"><td class="memItemLeft" align="right" valign="top">const std::array&lt; size_t, 4 &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a8680b4f414ebccc55379c9a5cd4cb5b7">getLeaderBoard</a> () const</td></tr>
+<tr class="memdesc:a8680b4f414ebccc55379c9a5cd4cb5b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the leaderboard of finished players.  <br /></td></tr>
 <tr class="separator:a8680b4f414ebccc55379c9a5cd4cb5b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad56a7ba2d3de80065192f3fcf211fd4a" id="r_ad56a7ba2d3de80065192f3fcf211fd4a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ad56a7ba2d3de80065192f3fcf211fd4a">setCurrentPlayer</a> (size_t playerIndex)</td></tr>
+<tr class="memdesc:ad56a7ba2d3de80065192f3fcf211fd4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the current player index.  <br /></td></tr>
 <tr class="separator:ad56a7ba2d3de80065192f3fcf211fd4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7f85376e9ff470fee129fb396d1c474" id="r_ab7f85376e9ff470fee129fb396d1c474"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ab7f85376e9ff470fee129fb396d1c474">updateCurrentPlayer</a> ()</td></tr>
+<tr class="memdesc:ab7f85376e9ff470fee129fb396d1c474"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the current player to the next active (inRound) player.  <br /></td></tr>
+<tr class="separator:ab7f85376e9ff470fee129fb396d1c474"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acabfcdc83b8096de9e0dc6da18d693ce" id="r_acabfcdc83b8096de9e0dc6da18d693ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#acabfcdc83b8096de9e0dc6da18d693ce">updateRoundStartPlayer</a> ()</td></tr>
+<tr class="memdesc:acabfcdc83b8096de9e0dc6da18d693ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the round start player to the next active (inGame) player.  <br /></td></tr>
 <tr class="separator:acabfcdc83b8096de9e0dc6da18d693ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa7c2b8d01254cc4904cc384a3d49f740" id="r_aa7c2b8d01254cc4904cc384a3d49f740"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#aa7c2b8d01254cc4904cc384a3d49f740">updateRoundCardCount</a> ()</td></tr>
+<tr class="memdesc:aa7c2b8d01254cc4904cc384a3d49f740"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the round card count according to game rules : 6, 5, 4, 3, 2, repeat.  <br /></td></tr>
 <tr class="separator:aa7c2b8d01254cc4904cc384a3d49f740"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e7fc7a70dc8bc241640e45ed3e6af3d" id="r_a6e7fc7a70dc8bc241640e45ed3e6af3d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a6e7fc7a70dc8bc241640e45ed3e6af3d">setLastPlayedCard</a> (std::optional&lt; size_t &gt; cardID)</td></tr>
+<tr class="memdesc:a6e7fc7a70dc8bc241640e45ed3e6af3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the last played card ID.  <br /></td></tr>
 <tr class="separator:a6e7fc7a70dc8bc241640e45ed3e6af3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a49580c9b9ea09db9d94dc36e16a145e5" id="r_a49580c9b9ea09db9d94dc36e16a145e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a49580c9b9ea09db9d94dc36e16a145e5">addLeaderBoardFinished</a> (size_t playerID)</td></tr>
+<tr class="memdesc:a49580c9b9ea09db9d94dc36e16a145e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add player to leaderboard as finished.  <br /></td></tr>
 <tr class="separator:a49580c9b9ea09db9d94dc36e16a145e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a44f1d3f39b1a3c31fd35deca5a327fe4" id="r_a44f1d3f39b1a3c31fd35deca5a327fe4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a44f1d3f39b1a3c31fd35deca5a327fe4">addLeaderBoardDisconnected</a> (size_t playerID)</td></tr>
+<tr class="memdesc:a44f1d3f39b1a3c31fd35deca5a327fe4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add player to leaderboard as disconnected.  <br /></td></tr>
 <tr class="separator:a44f1d3f39b1a3c31fd35deca5a327fe4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a068cba4798c2004c5b29fa5b582555ff" id="r_a068cba4798c2004c5b29fa5b582555ff"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff">isMyTurn</a> (size_t playerIndex) const</td></tr>
+<tr class="memdesc:a068cba4798c2004c5b29fa5b582555ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if it's the turn of the specified player. (Called by clients after game state update)  <br /></td></tr>
+<tr class="separator:a068cba4798c2004c5b29fa5b582555ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7433167b4ac50760755ce1af9f1ec015" id="r_a7433167b4ac50760755ce1af9f1ec015"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a7433167b4ac50760755ce1af9f1ec015">getActiveInRoundCount</a> () const</td></tr>
+<tr class="memdesc:a7433167b4ac50760755ce1af9f1ec015"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get count of active players in round.  <br /></td></tr>
+<tr class="separator:a7433167b4ac50760755ce1af9f1ec015"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf64c5ea412ae9c1ec1ea589c1f86a30" id="r_aaf64c5ea412ae9c1ec1ea589c1f86a30"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#aaf64c5ea412ae9c1ec1ea589c1f86a30">getActiveInGameCount</a> () const</td></tr>
+<tr class="memdesc:aaf64c5ea412ae9c1ec1ea589c1f86a30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get count of active players in game.  <br /></td></tr>
+<tr class="separator:aaf64c5ea412ae9c1ec1ea589c1f86a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a787760f6198ac3534fa5951800b1a226" id="r_a787760f6198ac3534fa5951800b1a226"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a787760f6198ac3534fa5951800b1a226">checkRoundEnd</a> () const</td></tr>
+<tr class="memdesc:a787760f6198ac3534fa5951800b1a226"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the current round has ended.  <br /></td></tr>
+<tr class="separator:a787760f6198ac3534fa5951800b1a226"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace703911986baf046808e9df4e905b5b" id="r_ace703911986baf046808e9df4e905b5b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ace703911986baf046808e9df4e905b5b">checkGameEnd</a> () const</td></tr>
+<tr class="memdesc:ace703911986baf046808e9df4e905b5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the game has ended.  <br /></td></tr>
+<tr class="separator:ace703911986baf046808e9df4e905b5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a21aeed6a205c1d3eb93ccdb7eb6546a1" id="r_a21aeed6a205c1d3eb93ccdb7eb6546a1"><td class="memItemLeft" align="right" valign="top">std::vector&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a21aeed6a205c1d3eb93ccdb7eb6546a1">getActivePlayerIndices</a> () const</td></tr>
+<tr class="memdesc:a21aeed6a205c1d3eb93ccdb7eb6546a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get indices of active players in game.  <br /></td></tr>
+<tr class="separator:a21aeed6a205c1d3eb93ccdb7eb6546a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa2c037a39a59e9adeb47a2dcb8aa424" id="r_afa2c037a39a59e9adeb47a2dcb8aa424"><td class="memItemLeft" align="right" valign="top">std::map&lt; size_t, std::vector&lt; size_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#afa2c037a39a59e9adeb47a2dcb8aa424">dealCards</a> () const</td></tr>
+<tr class="memdesc:afa2c037a39a59e9adeb47a2dcb8aa424"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deal cards to players.  <br /></td></tr>
+<tr class="separator:afa2c037a39a59e9adeb47a2dcb8aa424"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48af29c1955dd79de95eaaf023d7ce1d" id="r_a48af29c1955dd79de95eaaf023d7ce1d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">BraendiDog::MarbleIdentifier</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a48af29c1955dd79de95eaaf023d7ce1d">isFieldOccupied</a> (const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;pos) const</td></tr>
+<tr class="memdesc:a48af29c1955dd79de95eaaf023d7ce1d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> Validation and Computation ///.  <br /></td></tr>
+<tr class="separator:a48af29c1955dd79de95eaaf023d7ce1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2dd8e1c7547451230e028fcbba8232d7" id="r_a2dd8e1c7547451230e028fcbba8232d7"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a2dd8e1c7547451230e028fcbba8232d7">checkStartMove</a> (const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;marblePos) const</td></tr>
+<tr class="memdesc:a2dd8e1c7547451230e028fcbba8232d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check Start <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position.  <br /></td></tr>
+<tr class="separator:a2dd8e1c7547451230e028fcbba8232d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb47690195fbf1459a4e8291a4e55884" id="r_abb47690195fbf1459a4e8291a4e55884"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#abb47690195fbf1459a4e8291a4e55884">checkSimpleMove</a> (const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;marblePos, int moveValue) const</td></tr>
+<tr class="memdesc:abb47690195fbf1459a4e8291a4e55884"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check Simple <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position.  <br /></td></tr>
+<tr class="separator:abb47690195fbf1459a4e8291a4e55884"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaae24e60bfa3e4b5f9d7caf52712e8c5" id="r_aaae24e60bfa3e4b5f9d7caf52712e8c5"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#aaae24e60bfa3e4b5f9d7caf52712e8c5">checkSevenMove</a> () const</td></tr>
+<tr class="memdesc:aaae24e60bfa3e4b5f9d7caf52712e8c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check Seven <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s).  <br /></td></tr>
+<tr class="separator:aaae24e60bfa3e4b5f9d7caf52712e8c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab43c749d80d5a6fceaf84c624f667b37" id="r_ab43c749d80d5a6fceaf84c624f667b37"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ab43c749d80d5a6fceaf84c624f667b37">checkSwapMove</a> (const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;marblePos) const</td></tr>
+<tr class="memdesc:ab43c749d80d5a6fceaf84c624f667b37"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check Swap <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s).  <br /></td></tr>
+<tr class="separator:ab43c749d80d5a6fceaf84c624f667b37"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9b9961e6ee20e091ce91fc97e1531e9" id="r_aa9b9961e6ee20e091ce91fc97e1531e9"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#aa9b9961e6ee20e091ce91fc97e1531e9">checkJokerMove</a> () const</td></tr>
+<tr class="memdesc:aa9b9961e6ee20e091ce91fc97e1531e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check Joker <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s).  <br /></td></tr>
+<tr class="separator:aa9b9961e6ee20e091ce91fc97e1531e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8771fd54dbb248fd0fc71d51399330e7" id="r_a8771fd54dbb248fd0fc71d51399330e7"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a8771fd54dbb248fd0fc71d51399330e7">validateMove</a> (const <a class="el" href="classBraendiDog_1_1Card.html">Card</a> &amp;card, const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;marblePos, const std::pair&lt; <a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dce">MoveType</a>, int &gt; &amp;moveRule) const</td></tr>
+<tr class="memdesc:a8771fd54dbb248fd0fc71d51399330e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate a proposed move for a player.  <br /></td></tr>
+<tr class="separator:a8771fd54dbb248fd0fc71d51399330e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab06cd3575734c10826784dc818321782" id="r_ab06cd3575734c10826784dc818321782"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782">computeLegalMoves</a> () const</td></tr>
+<tr class="memdesc:ab06cd3575734c10826784dc818321782"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute all legal plays for the current player given their hand and marble positions.  <br /></td></tr>
+<tr class="separator:ab06cd3575734c10826784dc818321782"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a677979ba2e08104d7d7414d3d6f6867c" id="r_a677979ba2e08104d7d7414d3d6f6867c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c">isValidTurn</a> (const <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;move=<a class="el" href="structBraendiDog_1_1Move.html">Move</a>()) const</td></tr>
+<tr class="memdesc:a677979ba2e08104d7d7414d3d6f6867c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///.  <br /></td></tr>
+<tr class="separator:a677979ba2e08104d7d7414d3d6f6867c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad29d0c31f7d3d07737d2ccf348666f4b" id="r_ad29d0c31f7d3d07737d2ccf348666f4b"><td class="memItemLeft" align="right" valign="top">std::pair&lt; bool, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ad29d0c31f7d3d07737d2ccf348666f4b">endTurn</a> ()</td></tr>
+<tr class="memdesc:ad29d0c31f7d3d07737d2ccf348666f4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Perform all Turn-Round-Game logic checks and <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> updates.  <br /></td></tr>
+<tr class="separator:ad29d0c31f7d3d07737d2ccf348666f4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a045e09bdef9fc7727be8f004465c001a" id="r_a045e09bdef9fc7727be8f004465c001a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a045e09bdef9fc7727be8f004465c001a">executeFold</a> ()</td></tr>
+<tr class="memdesc:a045e09bdef9fc7727be8f004465c001a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move.  <br /></td></tr>
+<tr class="separator:a045e09bdef9fc7727be8f004465c001a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a17ab1e300933e473bf28f84f9da5b8" id="r_a0a17ab1e300933e473bf28f84f9da5b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a0a17ab1e300933e473bf28f84f9da5b8">executeMove</a> (<a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> move)</td></tr>
+<tr class="memdesc:a0a17ab1e300933e473bf28f84f9da5b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> and CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move.  <br /></td></tr>
+<tr class="separator:a0a17ab1e300933e473bf28f84f9da5b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:a376bf4808f96ade53662b862619862d8" id="r_a376bf4808f96ade53662b862619862d8"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 52 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a376bf4808f96ade53662b862619862d8">deck</a></td></tr>
-<tr class="separator:a376bf4808f96ade53662b862619862d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae54293a250a2795487673cfcaec8f468" id="r_ae54293a250a2795487673cfcaec8f468"><td class="memItemLeft" align="right" valign="top">std::array&lt; <a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 54 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ae54293a250a2795487673cfcaec8f468">deck</a></td></tr>
+<tr class="separator:ae54293a250a2795487673cfcaec8f468"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79a1818ac2b04358e9673ddc4672a945" id="r_a79a1818ac2b04358e9673ddc4672a945"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">Player</a> &gt;, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a79a1818ac2b04358e9673ddc4672a945">players</a></td></tr>
-<tr class="memdesc:a79a1818ac2b04358e9673ddc4672a945"><td class="mdescLeft">&#160;</td><td class="mdescRight">List of players in the game.  <br /></td></tr>
 <tr class="separator:a79a1818ac2b04358e9673ddc4672a945"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24278e1037c05a7b809f0d258f97d29f" id="r_a24278e1037c05a7b809f0d258f97d29f"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f">currentPlayer</a></td></tr>
-<tr class="memdesc:a24278e1037c05a7b809f0d258f97d29f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the current player.  <br /></td></tr>
+<tr class="memdesc:a24278e1037c05a7b809f0d258f97d29f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the current player (who's turn it is).  <br /></td></tr>
 <tr class="separator:a24278e1037c05a7b809f0d258f97d29f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af4e3ab6313f4a55e0695d09ce981d6c6" id="r_af4e3ab6313f4a55e0695d09ce981d6c6"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#af4e3ab6313f4a55e0695d09ce981d6c6">roundStartPlayer</a></td></tr>
 <tr class="memdesc:af4e3ab6313f4a55e0695d09ce981d6c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the player who started the current round.  <br /></td></tr>
@@ -160,7 +236,7 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a83bfbdfa800fb70a58dbf59499d9d89b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of cards dealt in the current round.  <br /></td></tr>
 <tr class="separator:a83bfbdfa800fb70a58dbf59499d9d89b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8c281ab80ed06ec89acbca19c001d754" id="r_a8c281ab80ed06ec89acbca19c001d754"><td class="memItemLeft" align="right" valign="top">std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a8c281ab80ed06ec89acbca19c001d754">lastPlayedCard</a></td></tr>
-<tr class="memdesc:a8c281ab80ed06ec89acbca19c001d754"><td class="mdescLeft">&#160;</td><td class="mdescRight">ID of the last played card.  <br /></td></tr>
+<tr class="memdesc:a8c281ab80ed06ec89acbca19c001d754"><td class="mdescLeft">&#160;</td><td class="mdescRight">ID of the last played card for display.  <br /></td></tr>
 <tr class="separator:a8c281ab80ed06ec89acbca19c001d754"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3bc01778bdd08c4f26f860bb6f52e1dc" id="r_a3bc01778bdd08c4f26f860bb6f52e1dc"><td class="memItemLeft" align="right" valign="top">std::array&lt; size_t, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a3bc01778bdd08c4f26f860bb6f52e1dc">leaderBoard</a></td></tr>
 <tr class="memdesc:a3bc01778bdd08c4f26f860bb6f52e1dc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> IDs in finishing order.  <br /></td></tr>
@@ -169,26 +245,17 @@ Private Attributes</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:a335dd7f528c4b4ac0450a5801fe59dcb" id="r_a335dd7f528c4b4ac0450a5801fe59dcb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a335dd7f528c4b4ac0450a5801fe59dcb">to_json</a> (nlohmann::json &amp;j, const <a class="el" href="classBraendiDog_1_1GameState.html">GameState</a> &amp;gs)</td></tr>
+<tr class="memdesc:a335dd7f528c4b4ac0450a5801fe59dcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Friend declarations for JSON serialization and deserialization.  <br /></td></tr>
 <tr class="separator:a335dd7f528c4b4ac0450a5801fe59dcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:addc5c629d05ad8d30f4084b3d42b87b4" id="r_addc5c629d05ad8d30f4084b3d42b87b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#addc5c629d05ad8d30f4084b3d42b87b4">from_json</a> (const nlohmann::json &amp;j, <a class="el" href="classBraendiDog_1_1GameState.html">GameState</a> &amp;gs)</td></tr>
+<tr class="memdesc:addc5c629d05ad8d30f4084b3d42b87b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Friend declaration for JSON deserialization.  <br /></td></tr>
 <tr class="separator:addc5c629d05ad8d30f4084b3d42b87b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation.">GameState</a> implementation. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">deck</td><td>Full deck of cards. </td></tr>
-    <tr><td class="paramname">players</td><td>List of players in the game. </td></tr>
-    <tr><td class="paramname">currentPlayer</td><td>Index of the current player. </td></tr>
-    <tr><td class="paramname">roundStartPlayer</td><td>Index of the player who started the current round. </td></tr>
-    <tr><td class="paramname">roundCardCount</td><td>Number of cards dealt in the current round. </td></tr>
-    <tr><td class="paramname">lastPlayedCard</td><td>ID of the last played card. </td></tr>
-    <tr><td class="paramname">leaderBoard</td><td>Ordered list of player IDs based on their finishing position. </td></tr>
-  </table>
-  </dd>
-</dl>
+<div class="textblock"><p><a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> implementation holding the full state of a <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> game. </p>
+<p>Clients and <a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> will own their own <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> instances. The <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> encapsulates all game objects and provides methods to manipulate and query the game state. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00025">25</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00033">33</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a35f5e04ff76a8d3d18d55030e7fd793e" name="a35f5e04ff76a8d3d18d55030e7fd793e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a35f5e04ff76a8d3d18d55030e7fd793e">&#9670;&#160;</a></span>GameState() <span class="overload">[1/2]</span></h2>
@@ -213,6 +280,8 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Default constructor for <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> used during serialization. </p>
+
 </div>
 </div>
 <a id="a914bfb153c3868f7cf70a13b000739e5" name="a914bfb153c3868f7cf70a13b000739e5"></a>
@@ -231,7 +300,16 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00009">9</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Constructor for <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> initializing players. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gamePlayers</td><td>Array of optional player names for each of the 4 player slots. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Present players need a name, absent players are represented by std::nullopt. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00013">13</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -252,7 +330,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00101">101</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Add player to leaderboard as disconnected. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">playerID</td><td>ID of the player to add. TODO: Possibly handle disconect after finish differently. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00138">138</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -272,7 +358,357 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00091">91</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Add player to leaderboard as finished. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">playerID</td><td>ID of the player to add. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00128">128</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ace703911986baf046808e9df4e905b5b" name="ace703911986baf046808e9df4e905b5b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace703911986baf046808e9df4e905b5b">&#9670;&#160;</a></span>checkGameEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::checkGameEnd </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the game has ended. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if the game has ended, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00183">183</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa9b9961e6ee20e091ce91fc97e1531e9" name="aa9b9961e6ee20e091ce91fc97e1531e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9b9961e6ee20e091ce91fc97e1531e9">&#9670;&#160;</a></span>checkJokerMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt; BraendiDog::GameState::checkJokerMove </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check Joker <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s). </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00430">430</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a787760f6198ac3534fa5951800b1a226" name="a787760f6198ac3534fa5951800b1a226"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a787760f6198ac3534fa5951800b1a226">&#9670;&#160;</a></span>checkRoundEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::checkRoundEnd </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the current round has ended. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if the round has ended, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00178">178</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aaae24e60bfa3e4b5f9d7caf52712e8c5" name="aaae24e60bfa3e4b5f9d7caf52712e8c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaae24e60bfa3e4b5f9d7caf52712e8c5">&#9670;&#160;</a></span>checkSevenMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt; BraendiDog::GameState::checkSevenMove </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check Seven <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s). </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00424">424</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="abb47690195fbf1459a4e8291a4e55884" name="abb47690195fbf1459a4e8291a4e55884"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb47690195fbf1459a4e8291a4e55884">&#9670;&#160;</a></span>checkSimpleMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt; BraendiDog::GameState::checkSimpleMove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>marblePos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>moveValue</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check Simple <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position. </p>
+<p>(Potential) END POSITION CALCULATION ///</p>
+<p>OCCUPATION TEST (after potential end position computed) ///</p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00274">274</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a2dd8e1c7547451230e028fcbba8232d7" name="a2dd8e1c7547451230e028fcbba8232d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dd8e1c7547451230e028fcbba8232d7">&#9670;&#160;</a></span>checkStartMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt; BraendiDog::GameState::checkStartMove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>marblePos</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check Start <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00267">267</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab43c749d80d5a6fceaf84c624f667b37" name="ab43c749d80d5a6fceaf84c624f667b37"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab43c749d80d5a6fceaf84c624f667b37">&#9670;&#160;</a></span>checkSwapMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt; BraendiDog::GameState::checkSwapMove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>marblePos</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check Swap <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s). </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00379">379</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab06cd3575734c10826784dc818321782" name="ab06cd3575734c10826784dc818321782"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab06cd3575734c10826784dc818321782">&#9670;&#160;</a></span>computeLegalMoves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt; BraendiDog::GameState::computeLegalMoves </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute all legal plays for the current player given their hand and marble positions. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00498">498</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="afa2c037a39a59e9adeb47a2dcb8aa424" name="afa2c037a39a59e9adeb47a2dcb8aa424"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa2c037a39a59e9adeb47a2dcb8aa424">&#9670;&#160;</a></span>dealCards()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::map&lt; size_t, std::vector&lt; size_t &gt; &gt; BraendiDog::GameState::dealCards </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Deal cards to players. </p>
+<dl class="section return"><dt>Returns</dt><dd>A map of active player IDs to a vector of their dealt card IDs. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00199">199</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad29d0c31f7d3d07737d2ccf348666f4b" name="ad29d0c31f7d3d07737d2ccf348666f4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad29d0c31f7d3d07737d2ccf348666f4b">&#9670;&#160;</a></span>endTurn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::pair&lt; bool, bool &gt; BraendiDog::GameState::endTurn </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Perform all Turn-Round-Game logic checks and <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> updates. </p>
+<dl class="section return"><dt>Returns</dt><dd>Pair of booleans indicating (gameEnded, roundEnded). </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00699">699</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a045e09bdef9fc7727be8f004465c001a" name="a045e09bdef9fc7727be8f004465c001a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a045e09bdef9fc7727be8f004465c001a">&#9670;&#160;</a></span>executeFold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BraendiDog::GameState::executeFold </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update all CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00732">732</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a0a17ab1e300933e473bf28f84f9da5b8" name="a0a17ab1e300933e473bf28f84f9da5b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a17ab1e300933e473bf28f84f9da5b8">&#9670;&#160;</a></span>executeMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BraendiDog::GameState::executeMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a>&#160;</td>
+          <td class="paramname"><em>move</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update all <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> and CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">move</td><td><a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> to execute. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00744">744</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aaf64c5ea412ae9c1ec1ea589c1f86a30" name="aaf64c5ea412ae9c1ec1ea589c1f86a30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf64c5ea412ae9c1ec1ea589c1f86a30">&#9670;&#160;</a></span>getActiveInGameCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t BraendiDog::GameState::getActiveInGameCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get count of active players in game. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00167">167</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a7433167b4ac50760755ce1af9f1ec015" name="a7433167b4ac50760755ce1af9f1ec015"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7433167b4ac50760755ce1af9f1ec015">&#9670;&#160;</a></span>getActiveInRoundCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t BraendiDog::GameState::getActiveInRoundCount </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get count of active players in round. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00156">156</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a21aeed6a205c1d3eb93ccdb7eb6546a1" name="a21aeed6a205c1d3eb93ccdb7eb6546a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21aeed6a205c1d3eb93ccdb7eb6546a1">&#9670;&#160;</a></span>getActivePlayerIndices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; size_t &gt; BraendiDog::GameState::getActivePlayerIndices </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get indices of active players in game. </p>
+<dl class="section return"><dt>Returns</dt><dd>A vector of indices of active players. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00188">188</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -291,18 +727,21 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00044">44</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the index of the current player. </p>
+<dl class="section return"><dt>Returns</dt><dd>Index of the current player. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00060">60</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a008e594d97ec8de173a9d92febbd97d2" name="a008e594d97ec8de173a9d92febbd97d2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a008e594d97ec8de173a9d92febbd97d2">&#9670;&#160;</a></span>getDeck()</h2>
+<a id="a729a27bbe463b5aa96214a5973677ca4" name="a729a27bbe463b5aa96214a5973677ca4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a729a27bbe463b5aa96214a5973677ca4">&#9670;&#160;</a></span>getDeck()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const std::array&lt; <a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 52 &gt; &amp; BraendiDog::GameState::getDeck </td>
+          <td class="memname">const std::array&lt; <a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 54 &gt; &amp; BraendiDog::GameState::getDeck </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -310,7 +749,10 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00033">33</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the full deck of cards. </p>
+<dl class="section return"><dt>Returns</dt><dd>Constant reference to the array of cards representing the deck. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00047">47</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -329,7 +771,11 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00053">53</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the ID of the last played card. </p>
+<dl class="section return"><dt>Returns</dt><dd>Optional ID of the last played card. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Nullopt at round start. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00069">69</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -348,18 +794,40 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00058">58</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the leaderboard of finished players. </p>
+<dl class="section return"><dt>Returns</dt><dd>Constant reference to the array of player IDs in finishing order. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00074">74</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
-<a id="af9e46b1cfbedb0021259802b84637b48" name="af9e46b1cfbedb0021259802b84637b48"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9e46b1cfbedb0021259802b84637b48">&#9670;&#160;</a></span>getPlayers()</h2>
+<a id="a763466426fdaf2950d1387ecd41d584f" name="a763466426fdaf2950d1387ecd41d584f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a763466426fdaf2950d1387ecd41d584f">&#9670;&#160;</a></span>getPlayers() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">Player</a> &gt;, 4 &gt; &amp; BraendiDog::GameState::getPlayers </td>
+          <td class="memname">std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">BraendiDog::Player</a> &gt;, 4 &gt; &amp; BraendiDog::GameState::getPlayers </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00055">55</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae1d56d1de1ceb23a3b600f0ea544be51" name="ae1d56d1de1ceb23a3b600f0ea544be51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1d56d1de1ceb23a3b600f0ea544be51">&#9670;&#160;</a></span>getPlayers() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::array&lt; std::optional&lt; <a class="el" href="classBraendiDog_1_1Player.html">BraendiDog::Player</a> &gt;, 4 &gt; &amp; BraendiDog::GameState::getPlayers </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -367,7 +835,10 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00039">39</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the array of players. </p>
+<dl class="section return"><dt>Returns</dt><dd>Constant reference to the array of optional <a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> instances. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00050">50</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -386,7 +857,10 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00050">50</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the number of cards dealt in the current round. </p>
+<dl class="section return"><dt>Returns</dt><dd>Number of cards dealt in the current round. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00066">66</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -405,7 +879,91 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00047">47</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Get the index of the round start player. </p>
+<dl class="section return"><dt>Returns</dt><dd>Index of the player who started the current round. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00063">63</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a48af29c1955dd79de95eaaf023d7ce1d" name="a48af29c1955dd79de95eaaf023d7ce1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48af29c1955dd79de95eaaf023d7ce1d">&#9670;&#160;</a></span>isFieldOccupied()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">BraendiDog::MarbleIdentifier</a> &gt; BraendiDog::GameState::isFieldOccupied </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>pos</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> Validation and Computation ///. </p>
+<p>Checks if specified field is occupied by any marble. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pos</td><td><a class="el" href="structBraendiDog_1_1Position.html" title="Represents the position on the Brändi Dog board.">Position</a> to check. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Optional <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> of occupying marble, nullopt if unoccupied. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00245">245</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a068cba4798c2004c5b29fa5b582555ff" name="a068cba4798c2004c5b29fa5b582555ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a068cba4798c2004c5b29fa5b582555ff">&#9670;&#160;</a></span>isMyTurn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::isMyTurn </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>playerIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if it's the turn of the specified player. (Called by clients after game state update) </p>
+<p>Methods ///.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">playerIndex</td><td>Index of the player to check. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if it's the player's turn, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00151">151</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a677979ba2e08104d7d7414d3d6f6867c" name="a677979ba2e08104d7d7414d3d6f6867c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a677979ba2e08104d7d7414d3d6f6867c">&#9670;&#160;</a></span>isValidTurn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::isValidTurn </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;&#160;</td>
+          <td class="paramname"><em>move</em> = <code><a class="el" href="structBraendiDog_1_1Move.html">Move</a>()</code></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00607">607</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -425,7 +983,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00065">65</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Set the current player index. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">playerIndex</td><td>Index of the player to set as current. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00081">81</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -444,6 +1010,35 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Set the last played card ID. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">cardID</td><td>Optional ID of the last played card. Nullopt at round start. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00123">123</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab7f85376e9ff470fee129fb396d1c474" name="ab7f85376e9ff470fee129fb396d1c474"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7f85376e9ff470fee129fb396d1c474">&#9670;&#160;</a></span>updateCurrentPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BraendiDog::GameState::updateCurrentPlayer </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update the current player to the next active (inRound) player. </p>
 
 <p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00086">86</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
@@ -464,7 +1059,9 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00077">77</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Update the round card count according to game rules : 6, 5, 4, 3, 2, repeat. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00114">114</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -483,7 +1080,56 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00070">70</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p>Update the round start player to the next active (inGame) player. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00100">100</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8771fd54dbb248fd0fc71d51399330e7" name="a8771fd54dbb248fd0fc71d51399330e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8771fd54dbb248fd0fc71d51399330e7">&#9670;&#160;</a></span>validateMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::vector&lt; std::pair&lt; <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">MarbleIdentifier</a>, <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &gt; &gt; &gt; BraendiDog::GameState::validateMove </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classBraendiDog_1_1Card.html">Card</a> &amp;&#160;</td>
+          <td class="paramname"><em>card</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>marblePos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::pair&lt; <a class="el" href="namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dce">MoveType</a>, int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>moveRule</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Validate a proposed move for a player. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">marblePos</td><td>Current position of the marble to move. </td></tr>
+    <tr><td class="paramname">moveType</td><td>Type of move being proposed. </td></tr>
+    <tr><td class="paramname">moveValue</td><td>Value associated with the move (e.g., card value). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Optional end position(s) if the move is valid, nullopt otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00436">436</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -522,7 +1168,16 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00084">84</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p>Friend declaration for JSON deserialization. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td>Constant reference to a JSON object. </td></tr>
+    <tr><td class="paramname">gs</td><td>Reference to a <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00307">307</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -560,7 +1215,16 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00073">73</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p>Friend declarations for JSON serialization and deserialization. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">j</td><td>Reference to a JSON object. </td></tr>
+    <tr><td class="paramname">gs</td><td>Constant reference to a <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> instance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00291">291</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -585,14 +1249,14 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Index of the current player. </p>
+<p>Index of the current player (who's turn it is). </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00031">31</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00040">40</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
-<a id="a376bf4808f96ade53662b862619862d8" name="a376bf4808f96ade53662b862619862d8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a376bf4808f96ade53662b862619862d8">&#9670;&#160;</a></span>deck</h2>
+<a id="ae54293a250a2795487673cfcaec8f468" name="ae54293a250a2795487673cfcaec8f468"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae54293a250a2795487673cfcaec8f468">&#9670;&#160;</a></span>deck</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -601,7 +1265,7 @@ Friends</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">std::array&lt;<a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 52&gt; BraendiDog::GameState::deck</td>
+          <td class="memname">std::array&lt;<a class="el" href="classBraendiDog_1_1Card.html">Card</a>, 54&gt; BraendiDog::GameState::deck</td>
         </tr>
       </table>
   </td>
@@ -610,9 +1274,9 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Full deck of cards. //TODO: Adjust deck size for Implementation </p>
+<p>Full deck of cards (52 typical <a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> cards plus 2 jokers). </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00027">27</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00035">35</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -636,9 +1300,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>ID of the last played card. </p>
+<p>ID of the last played card for display. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00035">35</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00045">45</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -664,7 +1328,7 @@ Friends</h2></td></tr>
 
 <p><a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> IDs in finishing order. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00036">36</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00046">46</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -687,10 +1351,9 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<p>Array of all player slots holding optional present player instances. </p>
 
-<p>List of players in the game. </p>
-
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00030">30</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00038">38</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -716,7 +1379,7 @@ Friends</h2></td></tr>
 
 <p>Number of cards dealt in the current round. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00034">34</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00043">43</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -742,7 +1405,7 @@ Friends</h2></td></tr>
 
 <p>Index of the player who started the current round. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00033">33</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00042">42</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>

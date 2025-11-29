@@ -112,8 +112,10 @@ $(document).ready(function(){initNavTree('structBraendiDog_1_1MarbleIdentifier.h
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ad98f6fbd3a84d2c0df3bb9f174bd354b" id="r_ad98f6fbd3a84d2c0df3bb9f174bd354b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBraendiDog_1_1MarbleIdentifier.html#ad98f6fbd3a84d2c0df3bb9f174bd354b">MarbleIdentifier</a> ()=default</td></tr>
+<tr class="memdesc:ad98f6fbd3a84d2c0df3bb9f174bd354b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor for <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> used during serialization.  <br /></td></tr>
 <tr class="separator:ad98f6fbd3a84d2c0df3bb9f174bd354b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd3e2028a0779d0dae41cbb87a3f88c8" id="r_afd3e2028a0779d0dae41cbb87a3f88c8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBraendiDog_1_1MarbleIdentifier.html#afd3e2028a0779d0dae41cbb87a3f88c8">MarbleIdentifier</a> (size_t pID, size_t mIdx)</td></tr>
+<tr class="memdesc:afd3e2028a0779d0dae41cbb87a3f88c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> initializing all attributes.  <br /></td></tr>
 <tr class="separator:afd3e2028a0779d0dae41cbb87a3f88c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -121,12 +123,14 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a9fa1348194ceefac9d93ef45d0124dc3" id="r_a9fa1348194ceefac9d93ef45d0124dc3"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3">playerID</a></td></tr>
 <tr class="separator:a9fa1348194ceefac9d93ef45d0124dc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7f6164e91db3791fbc6a2c7ef050f0b2" id="r_a7f6164e91db3791fbc6a2c7ef050f0b2"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2">marbleIdx</a></td></tr>
+<tr class="memdesc:a7f6164e91db3791fbc6a2c7ef050f0b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the marble in the player's marbles array.  <br /></td></tr>
 <tr class="separator:a7f6164e91db3791fbc6a2c7ef050f0b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Represents a marble identifier for moves. </p>
+<dl class="section note"><dt>Note</dt><dd>Easily serializable and lookup of O(1). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00089">89</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00150">150</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ad98f6fbd3a84d2c0df3bb9f174bd354b" name="ad98f6fbd3a84d2c0df3bb9f174bd354b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad98f6fbd3a84d2c0df3bb9f174bd354b">&#9670;&#160;</a></span>MarbleIdentifier() <span class="overload">[1/2]</span></h2>
@@ -150,6 +154,8 @@ Public Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Default constructor for <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> used during serialization. </p>
 
 </div>
 </div>
@@ -179,6 +185,15 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Constructor for <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> initializing all attributes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pID</td><td><a class="el" href="classBraendiDog_1_1Player.html" title="Player object.">Player</a> ID owning the marble. </td></tr>
+    <tr><td class="paramname">mIdx</td><td>Index of the marble. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 <p class="definition">Definition at line <a class="el" href="game__types_8cpp_source.html#l00040">40</a> of file <a class="el" href="game__types_8cpp_source.html">game_types.cpp</a>.</p>
 
 </div>
@@ -196,7 +211,9 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00091">91</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p>Index of the marble in the player's marbles array. </p>
+
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00153">153</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>
@@ -211,8 +228,9 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>ID of the player owning the marble (index in players array of <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a>) </p>
 
-<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00090">90</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__types_8hpp_source.html#l00151">151</a> of file <a class="el" href="game__types_8hpp_source.html">game_types.hpp</a>.</p>
 
 </div>
 </div>

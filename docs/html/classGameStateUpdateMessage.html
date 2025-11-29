@@ -104,7 +104,7 @@ $(document).ready(function(){initNavTree('classGameStateUpdateMessage.html','');
 </div><!--header-->
 <div class="contents">
 
-<p>Broadcast containing updated game state. TODO: Implement according to spec section 4.1.11.  
+<p>Broadcast containing updated game state.  
  <a href="classGameStateUpdateMessage.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="messages_8hpp_source.html">messages.hpp</a>&gt;</code></p>
@@ -113,7 +113,7 @@ Inheritance diagram for GameStateUpdateMessage:</div>
 <div class="dyncontent">
 <div class="center"><img src="classGameStateUpdateMessage__inherit__graph.png" border="0" usemap="#aGameStateUpdateMessage_inherit__map" alt="Inheritance graph"/></div>
 <map name="aGameStateUpdateMessage_inherit__map" id="aGameStateUpdateMessage_inherit__map">
-<area shape="rect" title="Broadcast containing updated game state. TODO: Implement according to spec section 4...." alt="" coords="5,152,205,177"/>
+<area shape="rect" title="Broadcast containing updated game state." alt="" coords="5,152,205,177"/>
 <area shape="rect" href="classBroadcastMessage.html" title="Abstract base class for all server&#45;to&#45;all&#45;clients broadcast messages (BRDC_*). Used for updates that ..." alt="" coords="33,79,178,104"/>
 <area shape="poly" title=" " alt="" coords="108,118,108,152,103,152,103,118"/>
 <area shape="rect" href="classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="65,5,145,31"/>
@@ -125,12 +125,12 @@ Collaboration diagram for GameStateUpdateMessage:</div>
 <div class="dyncontent">
 <div class="center"><img src="classGameStateUpdateMessage__coll__graph.png" border="0" usemap="#aGameStateUpdateMessage_coll__map" alt="Collaboration graph"/></div>
 <map name="aGameStateUpdateMessage_coll__map" id="aGameStateUpdateMessage_coll__map">
-<area shape="rect" title="Broadcast containing updated game state. TODO: Implement according to spec section 4...." alt="" coords="71,168,271,193"/>
+<area shape="rect" title="Broadcast containing updated game state." alt="" coords="71,168,271,193"/>
 <area shape="rect" href="classBroadcastMessage.html" title="Abstract base class for all server&#45;to&#45;all&#45;clients broadcast messages (BRDC_*). Used for updates that ..." alt="" coords="5,80,151,105"/>
 <area shape="poly" title=" " alt="" coords="103,113,160,165,157,169,99,117"/>
 <area shape="rect" href="classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="38,5,118,31"/>
 <area shape="poly" title=" " alt="" coords="81,45,81,80,75,80,75,45"/>
-<area shape="rect" href="classBraendiDog_1_1GameState.html" title="GameState implementation." alt="" coords="175,80,354,105"/>
+<area shape="rect" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game." alt="" coords="175,80,354,105"/>
 <area shape="poly" title=" " alt="" coords="244,117,186,169,183,165,240,113"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
@@ -139,8 +139,8 @@ Collaboration diagram for GameStateUpdateMessage:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2db00eba061c859d4abf84c4893808ac" id="r_a2db00eba061c859d4abf84c4893808ac"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStateUpdateMessage.html#a2db00eba061c859d4abf84c4893808ac">GameStateUpdateMessage</a> ()=default</td></tr>
 <tr class="separator:a2db00eba061c859d4abf84c4893808ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a66b87de5e0e8c7b892e8f1ad56fe81bd" id="r_a66b87de5e0e8c7b892e8f1ad56fe81bd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStateUpdateMessage.html#a66b87de5e0e8c7b892e8f1ad56fe81bd">GameStateUpdateMessage</a> (<a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a> <a class="el" href="classGameStateUpdateMessage.html#adbe69abb218627a5780d46c6c41044fa">gameState</a>)</td></tr>
-<tr class="separator:a66b87de5e0e8c7b892e8f1ad56fe81bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a44419fa98570a6746bf58543d67dd6" id="r_a7a44419fa98570a6746bf58543d67dd6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStateUpdateMessage.html#a7a44419fa98570a6746bf58543d67dd6">GameStateUpdateMessage</a> (const <a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a> &amp;state)</td></tr>
+<tr class="separator:a7a44419fa98570a6746bf58543d67dd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac4da496d84d67967e2916ed3af0ca979" id="r_ac4da496d84d67967e2916ed3af0ca979"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStateUpdateMessage.html#ac4da496d84d67967e2916ed3af0ca979">getMessageType</a> () const override</td></tr>
 <tr class="memdesc:ac4da496d84d67967e2916ed3af0ca979"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the message type.  <br /></td></tr>
 <tr class="separator:ac4da496d84d67967e2916ed3af0ca979"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -185,9 +185,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="separator:a06674a5b09931b0cb5e658a5ba88aded inherit pro_attribs_classBroadcastMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Broadcast containing updated game state. TODO: Implement according to spec section 4.1.11. </p>
+<div class="textblock"><p>Broadcast containing updated game state. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00745">745</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00765">765</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a2db00eba061c859d4abf84c4893808ac" name="a2db00eba061c859d4abf84c4893808ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2db00eba061c859d4abf84c4893808ac">&#9670;&#160;</a></span>GameStateUpdateMessage() <span class="overload">[1/2]</span></h2>
@@ -214,8 +214,8 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
-<a id="a66b87de5e0e8c7b892e8f1ad56fe81bd" name="a66b87de5e0e8c7b892e8f1ad56fe81bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a66b87de5e0e8c7b892e8f1ad56fe81bd">&#9670;&#160;</a></span>GameStateUpdateMessage() <span class="overload">[2/2]</span></h2>
+<a id="a7a44419fa98570a6746bf58543d67dd6" name="a7a44419fa98570a6746bf58543d67dd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a44419fa98570a6746bf58543d67dd6">&#9670;&#160;</a></span>GameStateUpdateMessage() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -226,8 +226,8 @@ Additional Inherited Members</h2></td></tr>
         <tr>
           <td class="memname">GameStateUpdateMessage::GameStateUpdateMessage </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a>&#160;</td>
-          <td class="paramname"><em>gameState</em></td><td>)</td>
+          <td class="paramtype">const <a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a> &amp;&#160;</td>
+          <td class="paramname"><em>state</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -238,7 +238,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00751">751</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00771">771</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -271,7 +271,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Reimplemented from <a class="el" href="classBroadcastMessage.html#a96f1f747ca384798181611f9ceac26dd">BroadcastMessage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00755">755</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00775">775</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -288,7 +288,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00747">747</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00767">767</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
