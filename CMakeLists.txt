@@ -236,19 +236,29 @@ enable_coverage_for(Client)
 enable_coverage_for(Server)
 enable_coverage_for(test_game)
 enable_coverage_for(test_game_components)
-# enable_coverage_for(test_messages)
+enable_coverage_for(test_messages)
 
 # ================================
 # CTest / GoogleTest discovery
 # ================================
+enable_testing()
 include(GoogleTest)
-gtest_discover_tests(test_game)
-gtest_discover_tests(test_game_components)
-#gtest_discover_tests(test_messages)
 
-#enable_testing()
+# Discover individual test cases (for detailed CTest output)
+gtest_discover_tests(test_game
+    DISCOVERY_MODE PRE_TEST
+)
+gtest_discover_tests(test_game_components
+    DISCOVERY_MODE PRE_TEST
+)
+gtest_discover_tests(test_messages
+    DISCOVERY_MODE PRE_TEST
+)
 
-#add_test(NAME test_game COMMAND test_game)
+# Also add executable-level tests as fallback
+add_test(NAME test_game_suite COMMAND test_game)
+add_test(NAME test_game_components_suite COMMAND test_game_components)
+add_test(NAME test_messages_suite COMMAND test_messages)
 
 #!!!!!!!!!!!!!!!!!!!!!!!!!!
 #!!! Test binary for CI !!!
