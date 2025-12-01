@@ -89,9 +89,9 @@ class Server {
 
   static const std::vector<int> idAssignmentOrder;
 
-  std::unique_ptr<BraendiDog::GameState>game_;  ///< Game instance.
-  bool gameRunning_ = false;    ///< Flag to control game running status
-  bool running_ = true;         ///< Flag to control server status
+  std::unique_ptr<BraendiDog::GameState> game_;  ///< Game instance.
+  bool gameRunning_ = false;  ///< Flag to control game running status
+  bool running_ = true;       ///< Flag to control server status
 
   std::chrono::seconds
       connectionTimeout_;  ///< Seconds until an unresponsive client is

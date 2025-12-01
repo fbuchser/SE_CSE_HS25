@@ -10,7 +10,7 @@
 #include "shared/messages.hpp"
 
 // MainGameFrame
-MainGameFrame::MainGameFrame(const wxString &title, Client *client,
+MainGameFrame::MainGameFrame(const wxString& title, Client* client,
                              const unsigned int numPlayers)
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1200, 900)),
       client(client),
@@ -77,7 +77,7 @@ MainGameFrame::MainGameFrame(const wxString &title, Client *client,
   panel->Bind(wxEVT_LEFT_DOWN, &MainGameFrame::OnMarbleClicked, this);
 
   // Set up message callback for server updates
-  client->setUpdateCallback([this](const std::string &message) {
+  client->setUpdateCallback([this](const std::string& message) {
     auto evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
     evt->SetString(message);
     wxQueueEvent(this, evt);
@@ -95,7 +95,7 @@ MainGameFrame::MainGameFrame(const wxString &title, Client *client,
 
 wxRect MainGameFrame::GetBoardRect() const {
   int minX = INT_MAX, minY = INT_MAX, maxX = 0, maxY = 0;
-  for (const auto &point : boardSpots) {
+  for (const auto& point : boardSpots) {
     minX = std::min(minX, point.x);
     minY = std::min(minY, point.y);
     maxX = std::max(maxX, point.x);
@@ -160,7 +160,7 @@ void MainGameFrame::InitializeBoardData() {
 
   wxSize panelSize = panel->GetSize();
   boardMinX = 1000, boardMinY = 1000, boardMaxX = 0, boardMaxY = 0;
-  for (const wxPoint &p : points) {
+  for (const wxPoint& p : points) {
     boardMinX = std::min(boardMinX, p.x);
     boardMinY = std::min(boardMinY, p.y);
     boardMaxX = std::max(boardMaxX, p.x);
@@ -179,7 +179,7 @@ void MainGameFrame::InitializeBoardData() {
   }  // 1118
 
   // Scale points based on panel size
-  for (wxPoint &p : points) {
+  for (wxPoint& p : points) {
     p.x = static_cast<int>((p.x - boardMinX) * boardScaleFactor);
     p.y = static_cast<int>((p.y - boardMinY) * boardScaleFactor);
   }
@@ -187,7 +187,7 @@ void MainGameFrame::InitializeBoardData() {
   // Center the board on the panel
   int offsetX = (panelSize.GetWidth() - boardWidth * boardScaleFactor) / 2;
   int offsetY = (panelSize.GetHeight() - boardHeight * boardScaleFactor) / 4;
-  for (wxPoint &p : points) {
+  for (wxPoint& p : points) {
     p.x += offsetX;
     p.y += offsetY;
   }
@@ -206,7 +206,7 @@ void MainGameFrame::InitializeBoardData() {
     double cx = rect.GetX() + rect.GetWidth() / 2.0;
     double cy = rect.GetY() + rect.GetHeight() / 2.0;
 
-    for (wxPoint &p : boardSpots) {
+    for (wxPoint& p : boardSpots) {
       double dx = p.x - cx;
       double dy = p.y - cy;
       double rx = dx, ry = dy;
@@ -252,7 +252,7 @@ void MainGameFrame::InitializeBoardData() {
                          52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63};
 }
 
-wxPoint MainGameFrame::getGroupCenter(const std::vector<int> &indices) const {
+wxPoint MainGameFrame::getGroupCenter(const std::vector<int>& indices) const {
   double sumX = 0, sumY = 0;
   int count = 0;
 
@@ -269,8 +269,8 @@ wxPoint MainGameFrame::getGroupCenter(const std::vector<int> &indices) const {
   return wxPoint((int)(sumX / count), (int)(sumY / count));
 }
 
-int MainGameFrame::determineSlotFromPosition(const wxPoint &center,
-                                             const wxPoint &p) const {
+int MainGameFrame::determineSlotFromPosition(const wxPoint& center,
+                                             const wxPoint& p) const {
   int dx = p.x - center.x;
   int dy = p.y - center.y;
 
@@ -393,7 +393,7 @@ void MainGameFrame::CalculateUserIconPositions() {
 
 // place along line from center to target point
 void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
-                                       int centerY, const wxPoint &targetPoint,
+                                       int centerY, const wxPoint& targetPoint,
                                        int iconSize) {
   // center: center of the board
   // targetPoint: center of the player's home fields
@@ -484,7 +484,7 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
     if (!playerNameLabels[player]) continue;
 
     // iconPos: top-left of icon
-    const wxPoint &iconPos = userIconPositions[player];
+    const wxPoint& iconPos = userIconPositions[player];
 
     // Get the label size to center it under the icon
     wxSize labelSize = playerNameLabels[player]->GetSize();
@@ -507,13 +507,13 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
   }
 }  // 1113
 
-void MainGameFrame::OnPaint(wxPaintEvent &event) {
+void MainGameFrame::OnPaint(wxPaintEvent& event) {
   wxPaintDC dc(panel);
   DrawBoard(dc);
   DrawMarbles(dc);
 }
 
-void MainGameFrame::DrawBoard(wxDC &dc) {
+void MainGameFrame::DrawBoard(wxDC& dc) {
   // paint background
   dc.SetBrush(wxBrush(wxColour(240, 212, 175)));
   dc.SetPen(wxPen(wxColour(240, 212, 175), 0));
@@ -537,8 +537,8 @@ void MainGameFrame::DrawBoard(wxDC &dc) {
       {"track", wxColour(182, 153, 113)}};
 
   // draw spots
-  for (const auto &group : spotGroups) {
-    const std::string &name = group.first;
+  for (const auto& group : spotGroups) {
+    const std::string& name = group.first;
     const wxColour color = colorMap[name];
 
     const bool isFinish = name.find("finish") != std::string::npos;
@@ -590,7 +590,7 @@ void MainGameFrame::DrawBoard(wxDC &dc) {
   playerBitmaps[3] = wxBitmap(yellowImg);  // player 3
 
   for (int player = 0; player < (int)numPlayers && player < 4; ++player) {
-    const wxPoint &pos = userIconPositions[player];
+    const wxPoint& pos = userIconPositions[player];
     dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
   }
 
@@ -609,7 +609,7 @@ std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
   return "Player " + std::to_string(i + 1);
 }
 
-void MainGameFrame::DrawMarbles(wxDC &dc) {
+void MainGameFrame::DrawMarbles(wxDC& dc) {
   // define colors for players
   const wxColour playerMarbleColors[4] = {
       wxColour(255, 0, 0),    // red
@@ -686,7 +686,7 @@ void MainGameFrame::UpdatePlayerHand() {
   panel->Refresh();
 }  // 1118
 
-void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
+void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
   if (!isPlayerTurn()) {
     warnPlayerTurnOrder();
     return;
@@ -712,7 +712,7 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
   event.Skip();
 }
 
-void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
+void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
   try {
     nlohmann::json messageJson =
         nlohmann::json::parse(event.GetString().ToStdString());
@@ -744,7 +744,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
     // - BRDC_PLAYER_FINISHED: Show finish notification
     // - BRDC_RESULTS: Transition to results screen
 
-  } catch (const std::exception &e) {
+  } catch (const std::exception& e) {
     std::cerr << "Error processing server message: " << e.what() << std::endl;
     statusText->SetLabel("Error: " + std::string(e.what()));
   }
@@ -808,7 +808,7 @@ void MainGameFrame::UpdatePositions() {
   playerInfoText->SetPosition(wxPoint(10, newY));
 }
 
-void MainGameFrame::OnResize(wxSizeEvent &event) {
+void MainGameFrame::OnResize(wxSizeEvent& event) {
   InitializeBoardData();
   UpdatePositions();
   CalculateUserIconPositions();

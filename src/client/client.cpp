@@ -13,7 +13,7 @@
 #include "shared/messages.hpp"
 
 // Constructor: Establishes a connection to the server
-Client::Client(const std::string &serverAddress, const int port,
+Client::Client(const std::string& serverAddress, const int port,
                const std::string playerName) {
   // Attempt to connect to the server
   connection =
@@ -45,8 +45,8 @@ Client::Client(const std::string &serverAddress, const int port,
   // Pars
   nlohmann::json responseJson = nlohmann::json::parse(firstMessage);
   auto responseMessage = Message::fromJson(responseJson);
-  auto *connResponse =
-      static_cast<ConnectionResponseMessage *>(responseMessage.get());
+  auto* connResponse =
+      static_cast<ConnectionResponseMessage*>(responseMessage.get());
 
   // Check success of connection
   if (!connResponse->getSuccess()) {
@@ -111,7 +111,7 @@ void Client::ServerListener() {
         }
       }
 
-    } catch (const std::exception &ex) {
+    } catch (const std::exception& ex) {
       std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
       break;
     }
@@ -122,7 +122,7 @@ void Client::ServerListener() {
 }
 
 // Centralized server message handler
-void Client::handleServerMessage(const nlohmann::json &message) {
+void Client::handleServerMessage(const nlohmann::json& message) {
   try {
     auto parsedMessage = Message::fromJson(message);
     MessageType messageType = parsedMessage->getMessageType();
@@ -130,8 +130,8 @@ void Client::handleServerMessage(const nlohmann::json &message) {
     switch (messageType) {
       // BRDC_* messages from server
       case MessageType::BRDC_PLAYER_JOINED: {
-        auto *playerListMessage =
-            static_cast<PlayerJoinedMessage *>(parsedMessage.get());
+        auto* playerListMessage =
+            static_cast<PlayerJoinedMessage*>(parsedMessage.get());
 
         // Clear the current list
         playerList_.fill(
@@ -139,7 +139,7 @@ void Client::handleServerMessage(const nlohmann::json &message) {
                               // default-constructed PlayerStatus
                               // -> name: empty string, isReady: false
 
-        for (const auto &playerInfo : playerListMessage->playersList) {
+        for (const auto& playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
@@ -219,12 +219,12 @@ void Client::handleServerMessage(const nlohmann::json &message) {
         break;
     }
 
-  } catch (const std::exception &ex) {
+  } catch (const std::exception& ex) {
     std::cerr << "Error handling server message: " << ex.what() << std::endl;
   }
 }
 
-void Client::notifyUpdate(const std::string &message) {
+void Client::notifyUpdate(const std::string& message) {
   if (updateCallback) {
     // Check if there's a valid callback set
     updateCallback(message);
@@ -235,7 +235,7 @@ void Client::notifyUpdate(const std::string &message) {
 }
 
 // Sends a JSON action to the server
-void Client::sendAction(nlohmann::json &actionJson) {
+void Client::sendAction(nlohmann::json& actionJson) {
   std::string message = actionJson.dump() + "\n";
   if (connection.write(message) != message.size()) {
     throw std::runtime_error("Failed to send action to server");
@@ -244,7 +244,7 @@ void Client::sendAction(nlohmann::json &actionJson) {
 
 // Sets a callback function for receiving updates from the server
 void Client::setUpdateCallback(
-    std::function<void(const std::string &)> callback) {
+    std::function<void(const std::string&)> callback) {
   updateCallback = callback;
 
   // If there was a pending message, send it now
@@ -266,7 +266,7 @@ std::array<PlayerStatus, 4> Client::getPlayerList() const {
 
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
-  for (const auto &player : playerList_) {
+  for (const auto& player : playerList_) {
     if (!player.isReady) {
       return false;
     }

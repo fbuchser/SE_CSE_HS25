@@ -3,7 +3,7 @@
 #include "shared/messages.hpp"
 
 // Lobby Frame
-LobbyFrame::LobbyFrame(wxWindow *parent, Client *client)
+LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
     : wxFrame(nullptr, wxID_ANY, "Game Lobby", wxDefaultPosition,
               wxSize(700, 300)),
       client(client) {
@@ -37,8 +37,8 @@ LobbyFrame::LobbyFrame(wxWindow *parent, Client *client)
   mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   // Bind the GUI to the client's update callback
-  client->setUpdateCallback([this](const std::string &message) {
-    wxThreadEvent *evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
+  client->setUpdateCallback([this](const std::string& message) {
+    wxThreadEvent* evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
     evt->SetString(message);
     wxQueueEvent(this, evt);
   });
@@ -47,15 +47,15 @@ LobbyFrame::LobbyFrame(wxWindow *parent, Client *client)
   this->SetSizer(mainSizer);
 }
 
-void LobbyFrame::OnReadyButtonClicked(wxCommandEvent &event) {
+void LobbyFrame::OnReadyButtonClicked(wxCommandEvent& event) {
   client->sendReady();
 }
 
-void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent &event) {
+void LobbyFrame::OnStartGameButtonClicked(wxCommandEvent& event) {
   client->sendStartGame();
 }
 
-void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
+void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
   // Process high-level directives passed by `Client`
   nlohmann::json messageJson =
       nlohmann::json::parse(event.GetString().ToStdString());
@@ -72,7 +72,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       int myIndexFromClient = client->getPlayerIndex();
       int idx = 0;
 
-      for (const auto &player : client->getPlayerList()) {
+      for (const auto& player : client->getPlayerList()) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
 
@@ -92,7 +92,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       break;
     }
     case MessageType::BRDC_GAME_START: {
-      auto *startMessage = static_cast<GameStartMessage *>(message.get());
+      auto* startMessage = static_cast<GameStartMessage*>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
 
       // Transition to the MainGameFrame
@@ -109,7 +109,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       break;
     }
     case MessageType::ERROR: {
-      auto *errorMsg = static_cast<ErrorMessage *>(message.get());
+      auto* errorMsg = static_cast<ErrorMessage*>(message.get());
       std::cerr << "Error in lobby: " << errorMsg->errorMsg << std::endl;
       // Maybe show a dialog to the user
       break;
