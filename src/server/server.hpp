@@ -168,14 +168,6 @@ class Server {
    * @param actionJson The JSON representation of the action.
    */
   void logPlayerAction(int playerId, const nlohmann::json& actionJson) const;
-  
-  std::array<std::optional<std::string>, 4> Server::getPlayerNames() const;
-  void handlePlayCard(int playerId, const PlayCardRequestMessage& req);
-  void applyMoveToGame(const BraendiDog::Move& move);
-  void handleSkipTurn(int playerId);
-  void dealCards() const;
-  void newRound();
-  void handleGameEnd();
 
   /**
    * @brief Retrieves the names of all active players.
