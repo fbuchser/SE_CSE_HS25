@@ -476,6 +476,7 @@ void Server::broadcastPlayerList() const {
     if (!p.isActive) continue;
 
     PlayerInfo info;
+    info.id = p.id;
     info.name = p.name;
     info.ready = p.isReady;
     playersInfo.push_back(info);
