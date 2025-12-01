@@ -76,6 +76,7 @@ std::array<std::optional<std::string>, 4> Server::getPlayerNames() const {
       names[i] = players_[i].name;
     }
     return names;
+  } 
 }
 
 int Server::getNumPlayers() const { return numPlayers_; }
