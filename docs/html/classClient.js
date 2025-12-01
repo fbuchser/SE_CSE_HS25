@@ -4,7 +4,7 @@ var classClient =
     [ "~Client", "classClient.html#a840e519ca781888cbd54181572ebe3a7", null ],
     [ "areAllPlayersReady", "classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba", null ],
     [ "getPlayerIndex", "classClient.html#ae9952e856ad35db81062e7a1dd7508a3", null ],
-    [ "getPlayerList", "classClient.html#a659e4887ae5d1f525e6c59c16dfaeb98", null ],
+    [ "getPlayerList", "classClient.html#a33e3b78b55b473ef0436a11af86b3f48", null ],
     [ "handleServerMessage", "classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7", null ],
     [ "notifyUpdate", "classClient.html#a13fe800af42975242c07d6bee59bfdc9", null ],
     [ "sendAction", "classClient.html#aa212e5ed6feef81f285b99b72bf7ab6a", null ],
@@ -21,7 +21,7 @@ var classClient =
     [ "listenerThread", "classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7", null ],
     [ "pendingMessage", "classClient.html#a01ccca9b7ee80dc295837600199ad452", null ],
     [ "playerIndex", "classClient.html#aa4caba77e1efb29dfe0e2df4fb823dfe", null ],
-    [ "playerList_", "classClient.html#a1e37ab4c23b1e45a92aa502a2534e8b2", null ],
+    [ "playerList_", "classClient.html#aa76397f1769fa9b0ddc97a60c33a02dd", null ],
     [ "running", "classClient.html#adeacd725b6a8822d1a2174b74bda385a", null ],
     [ "updateCallback", "classClient.html#a5fc755bb86b0a21800550bd0d9dae821", null ]
 ];
