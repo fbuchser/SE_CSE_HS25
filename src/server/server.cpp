@@ -227,25 +227,53 @@ void Server::handlePlayCard(int playerId, const PlayCardRequestMessage& req) {
 }
 
 void Server::handleSkipTurn(int playerId) {
-  try {
-    game_->executeFold();
-    auto [gameEnded, roundEnded] = game_->endTurn();
+  if (!gameRunning_ || !game_) {
+    SkipTurnResponseMessage resp(false, "No game is running");
+    return messagePlayer(playerId, resp.toJson());
+  }
 
+  auto& gs = *game_;
+
+  // 1. Check if it's the current player's
+  if (!gs.isMyTurn(static_cast<size_t>(playerId))) {
+    SkipTurnResponseMessage resp(false, "Not your turn");
+    return messagePlayer(playerId, resp.toJson());
+  }
+
+  try {
+    // 2. Validate fold using GameState logic
+    if (!gs.isValidTurn()) {
+      SkipTurnResponseMessage resp(false, "Invalid fold - legal moves exist");
+      return messagePlayer(playerId, resp.toJson());
+    }
+
+    // 3. Execute the fold
+    gs.executeFold();
+    auto [gameEnded, roundEnded] = gs.endTurn();
+
+    // 4. Respond
+    SkipTurnResponseMessage resp(true, "");
+    messagePlayer(playerId, resp.toJson());
+
+    // 5. Broadcast updated game state
+    broadcastGameState();  // Player status has changed
+
+    // 6. Broadcast game end if needed
     if (gameEnded) {
       handleGameEnd();
     }
-    if (roundEnded) {
+
+    // 7. Deal cards again if round ended
+    else if (roundEnded) {
       newRound();
     }
+
   } catch (const std::exception& e) {
     logError("Could not skip turn — " + std::string(e.what()));
-    
+
     SkipTurnResponseMessage resp(false, e.what());
     return messagePlayer(playerId, resp.toJson());
   }
-  
-  // Update game state
-  broadcastGameState();
 }
 
 void Server::newRound() {
