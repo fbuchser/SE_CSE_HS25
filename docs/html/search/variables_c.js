@@ -9,7 +9,7 @@ var searchData=
   ['playerindex_6',['playerIndex',['../classClient.html#aa4caba77e1efb29dfe0e2df4fb823dfe',1,'Client']]],
   ['playerinfotext_7',['playerInfoText',['../classMainGameFrame.html#a18a5a1e45bec2b6b8ad3947dd04b657a',1,'MainGameFrame']]],
   ['playerlist_8',['playerList',['../classLobbyFrame.html#acf203edca0ae19312a6b7ff4641a4daa',1,'LobbyFrame']]],
-  ['playerlist_5f_9',['playerList_',['../classClient.html#aa76397f1769fa9b0ddc97a60c33a02dd',1,'Client']]],
+  ['playerlist_5f_9',['playerList_',['../classClient.html#a1e37ab4c23b1e45a92aa502a2534e8b2',1,'Client']]],
   ['playermarbles_10',['playerMarbles',['../classMainGameFrame.html#a881bf6eb63cc145a8263d2f40f75ca7e',1,'MainGameFrame']]],
   ['playernamefield_11',['playerNameField',['../classConnectionFrame.html#a6edbb02e7f1b53db3fa8d97b8077bfda',1,'ConnectionFrame']]],
   ['playernamelabels_12',['playerNameLabels',['../classMainGameFrame.html#af0a6c2b71c08b30494b4823c0cc80955',1,'MainGameFrame']]],

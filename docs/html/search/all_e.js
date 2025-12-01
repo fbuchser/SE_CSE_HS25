@@ -4,7 +4,8 @@ var searchData=
   ['newround_1',['newRound',['../classServer.html#a4c5e5b3195742ffccb798cf774b06d3b',1,'Server']]],
   ['nine_2',['NINE',['../namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a73995fb90f0ebefe78b90731e67789cd',1,'BraendiDog']]],
   ['nlohmann_3',['nlohmann',['../namespacenlohmann.html',1,'']]],
-  ['notifyupdate_4',['notifyUpdate',['../classClient.html#a13fe800af42975242c07d6bee59bfdc9',1,'Client']]],
-  ['numplayers_5',['numplayers',['../classMainGameFrame.html#a65e114ed0debca265ed01ad128e2054d',1,'MainGameFrame::numPlayers'],['../classGameStartMessage.html#a1be7c2975653cc91f8af61e07468bc8b',1,'GameStartMessage::numPlayers']]],
-  ['numplayers_5f_6',['numPlayers_',['../classServer.html#a8e5aa51e6c729d8f59c1ee3b07c7fe67',1,'Server']]]
+  ['nlohmann_5fdefine_5ftype_5fintrusive_4',['NLOHMANN_DEFINE_TYPE_INTRUSIVE',['../structPlayerInfo.html#a2c534d910511a6f4b87bf5f67b1a3554',1,'PlayerInfo']]],
+  ['notifyupdate_5',['notifyUpdate',['../classClient.html#a13fe800af42975242c07d6bee59bfdc9',1,'Client']]],
+  ['numplayers_6',['numplayers',['../classMainGameFrame.html#a65e114ed0debca265ed01ad128e2054d',1,'MainGameFrame::numPlayers'],['../classGameStartMessage.html#a1be7c2975653cc91f8af61e07468bc8b',1,'GameStartMessage::numPlayers']]],
+  ['numplayers_5f_7',['numPlayers_',['../classServer.html#a8e5aa51e6c729d8f59c1ee3b07c7fe67',1,'Server']]]
 ];
