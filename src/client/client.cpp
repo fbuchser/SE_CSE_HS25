@@ -207,6 +207,7 @@ void Client::handleServerMessage(const nlohmann::json &message) {
       // Unexpected message types from server (all REQ_*)
       case MessageType::REQ_CONNECT:
       case MessageType::REQ_READY:
+      case MessageType::RESP_READY:
       case MessageType::REQ_START_GAME:
       case MessageType::REQ_PLAY_CARD:
       case MessageType::REQ_SKIP_TURN:
