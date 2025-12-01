@@ -98,7 +98,7 @@ class Client {
    * @brief Gets the list of players and their readiness status.
    * @return Vector of player structs containing name and readiness status.
    */
-  std::vector<PlayerStatus> getPlayerList() const;
+  std::array<PlayerStatus, 4> getPlayerList() const;
 
   /**
    * @brief Checks if all players are ready to start the game.
@@ -111,14 +111,14 @@ class Client {
   std::string initialBuffer_;  // Store any messages received during connection
   std::thread listenerThread;  ///< Thread to listen for server messages.
   int playerIndex = -1;        ///< Player's assigned index from the server.
-  std::function<void(const std::string&)>
+  std::function<void(const std::string &)>
       updateCallback;  ///< Callback function for received messages.
   std::string
       pendingMessage;   ///< Stores pending message if callback is not yet set.
   bool running = true;  ///< Flag for controlling the listener thread loop.
 
-  std::vector<PlayerStatus> playerList_;  ///< Local representation of player
-                                          ///< list with readiness status.
+  std::array<PlayerStatus, 4> playerList_;  ///< Local representation of player
+                                            ///< list with readiness status.
 
   /**
    * @brief Continuously listens for messages from the server.
