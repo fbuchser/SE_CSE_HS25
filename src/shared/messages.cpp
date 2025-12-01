@@ -38,6 +38,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
       // Server-to-Client responses
       case MessageType::RESP_CONNECT:
         return Message::fromJsonImpl<ConnectionResponseMessage>(json);
+      case MessageType::RESP_READY:
+        return Message::fromJsonImpl<ReadyResponseMessage>(json);
       case MessageType::RESP_START_GAME:
         return Message::fromJsonImpl<StartGameResponseMessage>(json);
       case MessageType::RESP_PLAY_CARD:

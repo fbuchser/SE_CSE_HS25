@@ -807,7 +807,7 @@ class GameResultsMessage : public BroadcastMessage {
  public:
   std::array<size_t, 4> rankings;
   GameResultsMessage(const std::array<size_t, 4>& rankings)
-      : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(move(rankings)) {}
+      : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(rankings) {}
   GameResultsMessage() = default;
 
   MessageType getMessageType() const override {
@@ -830,6 +830,11 @@ class CardsDealtMessage : public PrivateMessage {
       : PrivateMessage(MessageType::PRIV_CARDS_DEALT, id),
         cards(std::move(cards)) {}
   CardsDealtMessage() = default;
+
+  MessageType getMessageType() const override {
+    return MessageType::PRIV_CARDS_DEALT;
+  }
+
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(CardsDealtMessage, playerId_, cards)
 };
