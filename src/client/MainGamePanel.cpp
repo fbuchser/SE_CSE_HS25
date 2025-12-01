@@ -9,8 +9,8 @@
 #include "client/client.hpp"
 #include "shared/messages.hpp"
 
-// MainGameFrame 
-MainGameFrame::MainGameFrame(const wxString& title, Client* client,
+// MainGameFrame
+MainGameFrame::MainGameFrame(const wxString &title, Client *client,
                              const unsigned int numPlayers)
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1000, 700)),
       client(client),
@@ -31,20 +31,21 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
 
   InitializeBoardData();
 
-    // Initialize move controller and bind UI callbacks
-  moveController = std::make_unique<MovePhaseController>(client, static_cast<size_t>(client->getPlayerIndex()));
-  moveController->statusCallback = [this](const std::string& s) {
+  // Initialize move controller and bind UI callbacks
+  moveController = std::make_unique<MovePhaseController>(
+      client, static_cast<size_t>(client->getPlayerIndex()));
+  moveController->statusCallback = [this](const std::string &s) {
     if (statusText) statusText->SetLabel(s);
   };
   moveController->selectionChangedCallback = [this]() {
     // cause UI highlight/refresh when selection changes
     if (panel) panel->Refresh();
   };
-  
-  // 
+
+  //
   playerMarbles.resize(numPlayers);
   for (unsigned int i = 0; i < numPlayers; i++) {
-    playerMarbles[i].resize(4, -1); 
+    playerMarbles[i].resize(4, -1);
   }
 
   // Status text at the top
@@ -579,7 +580,7 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
   };
 
   // Map: board spot index -> occupants (playerID, marbleIdx)
-  std::map<int, std::vector<std::pair<int,int>>> spotOccupants;
+  std::map<int, std::vector<std::pair<int, int>>> spotOccupants;
   for (int p = 0; p < static_cast<int>(playerMarbles.size()); ++p) {
     for (int m = 0; m < static_cast<int>(playerMarbles[p].size()); ++m) {
       int spot = playerMarbles[p][m];
@@ -608,15 +609,11 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
     // Spread marbles horizontally around the spot's center
     int totalWidth = count * (marbleRadius * 2 + gap) - gap;
     int startX = center.x - (totalWidth / 2) + marbleRadius;
-    int y = center.y - marbleRadius; // center vertically
+    int y = center.y - marbleRadius;  // center vertically
 
     for (int i = 0; i < count; ++i) {
       int player = occupants[i].first;
       int midx = occupants[i].second;
-
-      
-
-      
 
       // Draw marble (filled circle)
       dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
@@ -624,8 +621,9 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
       dc.DrawCircle(center, marbleRadius);
       // Draw marble index inside circle
       // dc.SetTextForeground(wxColour(0, 0, 0));
-      // dc.SetFont(wxFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
-      // dc.DrawText(std::to_string(midx + 1), dp.x - 5, dp.y - 6);
+      // dc.SetFont(wxFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
+      // wxFONTWEIGHT_BOLD)); dc.DrawText(std::to_string(midx + 1), dp.x - 5,
+      // dp.y - 6);
 
       // If this marble is selected, draw a highlighted ring around it
       // if (sel.has_value() && sel->playerID == static_cast<size_t>(player) &&
@@ -637,72 +635,125 @@ void MainGameFrame::DrawMarbles(wxDC &dc) {
     }
   }
 
-  // Optional: draw marbles that are in 'home' or 'finish' (not tracked via boardSpots)
-  // If you later store positions for home/finish in playerMarbles (e.g. specific indices
-  // or a separate mapping), you can expand this function to draw them near the
-  // appropriate spotGroups positions. For now we display only marbles that are on the track.
+  // Optional: draw marbles that are in 'home' or 'finish' (not tracked via
+  // boardSpots) If you later store positions for home/finish in playerMarbles
+  // (e.g. specific indices or a separate mapping), you can expand this function
+  // to draw them near the appropriate spotGroups positions. For now we display
+  // only marbles that are on the track.
 }
+// void MainGameFrame::UpdatePlayerHand() {
+//   for (auto card : playerHandCards) {
+//     card->Destroy();
+//   }
+//   playerHandCards.clear();
+
+//   // Replace the test vector with the last-known currentHand if available
+//   std::vector<int> handCards;
+//   if (!currentHand.empty()) {
+//     for (auto v : currentHand) handCards.push_back(static_cast<int>(v));
+//   } else {
+//     // Fallback for testing while server integration is in progress:
+//     handCards = {1, 5, 32, 33, 45, 53};
+//     // also cache this as currentHand for consistency
+//     currentHand.clear();
+//     for (auto v : handCards) currentHand.push_back(static_cast<size_t>(v));
+//   }
+
+//   // also inform controller about the hand
+//   if (moveController) moveController->setPlayerHand(currentHand);
+
+//   wxSize size = panel->GetSize();
+//   int playerCardWidth = 80;
+//   int playerCardHeight = 120;
+//   int numPlayerCards = handCards.size();
+//   int spacing = 20;
+
+//   int availableWidth = size.GetWidth();
+//   int totalPlayerWidth =
+//       numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
+
+//   // // in case of too many cards->overlap display
+//   // if (totalPlayerWidth > availableWidth) {
+//   //     spacing = -playerCardWidth / 2;
+//   // }
+
+//   int startX = (availableWidth - (numPlayerCards * playerCardWidth +
+//                                   (numPlayerCards - 1) * spacing)) /
+//                2;
+//   int bottomMargin = 40;
+
+//   // create card images
+//   for (size_t i = 0; i < handCards.size(); i++) {
+//     wxString imagePath =
+//         wxString::Format("../assets/cards/Poker_%d.png", handCards[i]);
+//     wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
+
+//     if (!bitmap.IsOk()) {
+//       std::cout << "Failed to load card image: " << imagePath << std::endl;
+//       continue;
+//     }
+//     int origWidth = bitmap.GetWidth();
+//     int origHeight = bitmap.GetHeight();
+
+//     // convert the image into desired size
+//     if (origWidth > 0 && origHeight > 0) {
+//       wxImage img = bitmap.ConvertToImage();
+//       img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
+//       bitmap = wxBitmap(img);
+//     }
+
+//     int xPos = startX + i * (playerCardWidth + spacing);
+//     int yPos = size.GetHeight() - playerCardHeight - bottomMargin;
+
+//     auto image =
+//         new wxStaticBitmap(panel, wxID_ANY, bitmap, wxPoint(xPos, yPos),
+//                            wxSize(playerCardWidth, playerCardHeight));
+
+//     // // bind click event
+//     image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
+//          OnHandCardClicked(i);
+//     });
+
+//     playerHandCards.push_back(image);
+//   }
+
+//   panel->Refresh();
+// }  // 1118
 void MainGameFrame::UpdatePlayerHand() {
+  // clear existing cards
   for (auto card : playerHandCards) {
     card->Destroy();
   }
   playerHandCards.clear();
 
-  // Replace the test vector with the last-known currentHand if available
-  std::vector<int> handCards;
-  if (!currentHand.empty()) {
-    for (auto v : currentHand) handCards.push_back(static_cast<int>(v));
-  } else {
-    // Fallback for testing while server integration is in progress:
-    handCards = {1, 5, 32, 33, 45, 53};
-    // also cache this as currentHand for consistency
-    currentHand.clear();
-    for (auto v : handCards) currentHand.push_back(static_cast<size_t>(v));
-  }
-
-  // also inform controller about the hand
-  if (moveController) moveController->setPlayerHand(currentHand);
-  
-
   wxSize size = panel->GetSize();
   int playerCardWidth = 80;
   int playerCardHeight = 120;
-  int numPlayerCards = handCards.size();
+  int numPlayerCards = currentHandIndices.size();
   int spacing = 20;
 
   int availableWidth = size.GetWidth();
   int totalPlayerWidth =
       numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
 
-  // // in case of too many cards->overlap display
-  // if (totalPlayerWidth > availableWidth) {
-  //     spacing = -playerCardWidth / 2;
-  // }
-
-  int startX = (availableWidth - (numPlayerCards * playerCardWidth +
-                                  (numPlayerCards - 1) * spacing)) /
-               2;
+  int startX = (availableWidth - totalPlayerWidth) / 2;
   int bottomMargin = 40;
 
   // create card images
-  for (size_t i = 0; i < handCards.size(); i++) {
+  for (size_t i = 0; i < currentHandIndices.size(); i++) {
+    size_t imageIndex = getCardImageIndex(currentHandIndices[i]);
     wxString imagePath =
-        wxString::Format("../assets/cards/Poker_%d.png", handCards[i]);
-    wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
+        wxString::Format("../assets/cards/Poker_%zu.png", imageIndex);
 
+    wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
     if (!bitmap.IsOk()) {
       std::cout << "Failed to load card image: " << imagePath << std::endl;
       continue;
     }
-    int origWidth = bitmap.GetWidth();
-    int origHeight = bitmap.GetHeight();
 
-    // convert the image into desired size
-    if (origWidth > 0 && origHeight > 0) {
-      wxImage img = bitmap.ConvertToImage();
-      img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
-      bitmap = wxBitmap(img);
-    }
+    wxImage img = bitmap.ConvertToImage();
+    img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
+    bitmap = wxBitmap(img);
 
     int xPos = startX + i * (playerCardWidth + spacing);
     int yPos = size.GetHeight() - playerCardHeight - bottomMargin;
@@ -711,16 +762,15 @@ void MainGameFrame::UpdatePlayerHand() {
         new wxStaticBitmap(panel, wxID_ANY, bitmap, wxPoint(xPos, yPos),
                            wxSize(playerCardWidth, playerCardHeight));
 
-    // // bind click event
-    image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
-         OnHandCardClicked(i);
-    });
+    // bind click event
+    image->Bind(wxEVT_LEFT_DOWN,
+                [this, i](wxMouseEvent &event) { OnHandCardClicked(i); });
 
     playerHandCards.push_back(image);
   }
 
   panel->Refresh();
-}  // 1118
+}
 
 void MainGameFrame::OnMarbleClicked(wxMouseEvent &event) {
   if (!isPlayerTurn()) {
@@ -764,19 +814,19 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
               << static_cast<int>(message->getMessageType()) << std::endl;
 
     if (message->getMessageType() == MessageType::BRDC_GAMESTATE_UPDATE) {
-      auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
-      const BraendiDog::GameState& gs = gsMsg->gameState;
+      auto *gsMsg = static_cast<GameStateUpdateMessage *>(message.get());
+      const BraendiDog::GameState &gs = gsMsg->gameState;
 
       // update playerMarbles from game state
-      const auto& players = gs.getPlayers();
+      const auto &players = gs.getPlayers();
       playerMarbles.clear();
       playerMarbles.resize(players.size(), std::vector<int>(4, -1));
 
       for (size_t p = 0; p < players.size(); ++p) {
         if (!players[p].has_value()) continue;
-        const auto& pl = players[p].value();
+        const auto &pl = players[p].value();
         for (size_t m = 0; m < 4; ++m) {
-          const auto& pos = pl.getMarbles()[m];
+          const auto &pos = pl.getMarbles()[m];
           if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
             playerMarbles[p][m] = static_cast<int>(pos.index);
           } else {
@@ -788,21 +838,32 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent &event) {
       // inform controller
       if (moveController) {
         moveController->setPlayerMarbles(playerMarbles);
-        bool myTurn = (gs.getCurrentPlayer() == static_cast<size_t>(client->getPlayerIndex()));
+        bool myTurn = (gs.getCurrentPlayer() ==
+                       static_cast<size_t>(client->getPlayerIndex()));
         moveController->setMyTurn(myTurn);
       }
 
       UpdateGamestate();
       // status text will be set by controller via the callback
     } else if (message->getMessageType() == MessageType::PRIV_CARDS_DEALT) {
-      auto* dealt = static_cast<CardsDealtMessage*>(message.get());
-      if (dealt->getPlayerId() == static_cast<size_t>(client->getPlayerIndex())) {
-        // store and update view
-        currentHand = dealt->cards;
-        if (moveController) moveController->setPlayerHand(currentHand);
+      auto *dealt = static_cast<CardsDealtMessage *>(message.get());
+      if (dealt->getPlayerId() ==
+          static_cast<size_t>(client->getPlayerIndex())) {
+        currentHandIndices = dealt->cards;
+
+        if (moveController) {
+          moveController->setPlayerHand(currentHandIndices);
+        }
+
         UpdatePlayerHand();
-        if (statusText) statusText->SetLabel("Your hand received.");
+
+        if (statusText) {
+          statusText->SetLabel("Your hand received.");
+        }
       }
+    } else {
+      std::cout << "Unhandled message type: "
+                << static_cast<int>(message->getMessageType()) << std::endl;
     }
 
     // TODO: Handle other message types:

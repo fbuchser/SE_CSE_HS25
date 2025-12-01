@@ -71,7 +71,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       int localIdx = wxNOT_FOUND;
       int myIndexFromClient = client->getPlayerIndex();
       int idx = 0;
-      
+
       for (const auto &player : client->getPlayerList()) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
@@ -92,24 +92,29 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
       break;
     }
     case MessageType::BRDC_GAME_START: {
-      auto* startMessage = static_cast<GameStartMessage*>(message.get());
+      auto *startMessage = static_cast<GameStartMessage *>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
 
-      // Transition to the MainGameFrame
+      // unbind lobby update callback before moving to game frame
+      this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
+
+      // clear client's lobby callback to avoid dangling references
+      client->setUpdateCallback(nullptr);
+      std::cout << "Cleared lobby callback" << std::endl;
+
+      // create and show main game frame
       auto mainGameFrame =
           new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
-
-      // Get the current position and open the MainGameFrame at the previous
-      // location
       wxPoint currentPos = this->GetPosition();
       mainGameFrame->SetPosition(currentPos);
       mainGameFrame->Show(true);
 
-      this->Close();
-      break;
+      this->Destroy();
+      std::cout << "Lobby destroyed" << std::endl;
+      return;
     }
     case MessageType::ERROR: {
-      auto* errorMsg = static_cast<ErrorMessage*>(message.get());
+      auto *errorMsg = static_cast<ErrorMessage *>(message.get());
       std::cerr << "Error in lobby: " << errorMsg->errorMsg << std::endl;
       // Maybe show a dialog to the user
       break;
@@ -130,7 +135,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent &event) {
     case MessageType::RESP_SKIP_TURN:
     case MessageType::RESP_DISCONNECT:
       std::cerr << "Unexpected game message in lobby: "
-                << static_cast<int>(messageType) << std::endl;
+                << static_cast<int>(messageType)
+                << messageTypeToString(messageType) << std::endl;
       break;
     // Client-to-server messages - should NEVER be received
     case MessageType::REQ_CONNECT:

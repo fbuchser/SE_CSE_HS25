@@ -106,5 +106,6 @@
         "complex": "cpp",
         "cwctype": "cpp",
         "string_view": "cpp"
-    }
+    },
+    "cmake.sourceDirectory": "/wsl.localhost/Ubuntu-24.04/home/kouluo/braendidog/the-hounds"
 }

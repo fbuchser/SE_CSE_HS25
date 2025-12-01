@@ -3,10 +3,10 @@
 #include <wx/wx.h>
 
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
-#include <memory>
 #include "client/MovePhaseController.hpp"
 
 // Forward declarations
@@ -14,12 +14,14 @@ class Client;
 
 class MainGameFrame : public wxFrame {
  public:
-  MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
+  MainGameFrame(const wxString &title, Client *client, unsigned int numPlayers);
 
  private:
-    // last-known hand for this client (updated from server PRIV_CARDS_DEALT)
-  std::vector<size_t> currentHand;
-
+  // last-known hand for this client (updated from server PRIV_CARDS_DEALT)
+  std::vector<size_t> currentHandIndices;
+  size_t getCardImageIndex(size_t cardIndex) const {
+    return cardIndex + 1;  // image starts from Poker_1
+  }
   // Move-phase controller (selection, validation + send)
   std::unique_ptr<MovePhaseController> moveController;
 
@@ -65,20 +67,20 @@ class MainGameFrame : public wxFrame {
   wxStaticText *placeholderText;
 
   // Client reference
-  Client* client;
-  
+  Client *client;
+
   // Game parameters
   unsigned int numPlayers;
-  
+
   // Board data
   std::vector<wxPoint> boardSpots;
-  std::map<std::string, std::vector<int>> spotGroups; 
+  std::map<std::string, std::vector<int>> spotGroups;
   std::vector<std::vector<int>> playerMarbles;
-  
+
   // Plot a function
-  void OnPaint(wxPaintEvent& event);
-  void DrawBoard(wxDC& dc);
-  void DrawMarbles(wxDC& dc);
+  void OnPaint(wxPaintEvent &event);
+  void DrawBoard(wxDC &dc);
+  void DrawMarbles(wxDC &dc);
   void InitializeBoardData();
 
   // Event handlers
