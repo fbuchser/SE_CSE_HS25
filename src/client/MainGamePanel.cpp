@@ -49,7 +49,8 @@ MainGameFrame::MainGameFrame(const wxString &title, Client *client,
   }
 
   // // Status text at the top
-  // statusText = new wxStaticText(panel, wxID_ANY, "Waiting for game to start...",
+  // statusText = new wxStaticText(panel, wxID_ANY, "Waiting for game to
+  // start...",
   //                               wxPoint(10, 10));
   // statusText->SetFont(wxFont(12, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
   //                            wxFONTWEIGHT_NORMAL));
@@ -271,7 +272,7 @@ void MainGameFrame::InitializeBoardData() {
                          39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51,
                          52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63};
 }
-  wxPoint MainGameFrame::getGroupCenter(const std::vector<int> &indices) const {
+wxPoint MainGameFrame::getGroupCenter(const std::vector<int> &indices) const {
   double sumX = 0, sumY = 0;
   int count = 0;
 

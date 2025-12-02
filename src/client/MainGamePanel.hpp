@@ -28,7 +28,7 @@ class MainGameFrame : public wxFrame {
   // Click forwarding helper for hand card widgets
   void OnHandCardClicked(size_t cardIndex);
   void PlaceIconAlongLine(int playerIndex, int slot, int centerX, int centerY,
-                           const wxPoint &targetPoint, int iconSize);
+                          const wxPoint &targetPoint, int iconSize);
 
   void UpdatePlayerNameLabelsPositions(int iconSize);
   void testing_DebugUserIconPositions();
@@ -38,7 +38,7 @@ class MainGameFrame : public wxFrame {
   wxPoint getGroupCenter(const std::vector<int> &indices) const;
   int determineSlotFromPosition(const wxPoint &center, const wxPoint &p) const;
   int getRotatedSlotForPlayer(int playerIndex) const;
-  
+
   int boardMinX, boardMinY, boardMaxX, boardMaxY;
   int boardWidth, boardHeight;
   double boardScaleFactor;
