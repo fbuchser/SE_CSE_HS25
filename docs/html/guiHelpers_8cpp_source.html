@@ -103,8 +103,8 @@ $(document).ready(function(){initNavTree('guiHelpers_8cpp_source.html',''); init
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment">// InputField</span></div>
 <div class="foldopen" id="foldopen00004" data-start="{" data-end="}">
-<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="classInputField.html#aabb46b3affd27bee3f7e04923411dae1">    4</a></span><a class="code hl_function" href="classInputField.html#aabb46b3affd27bee3f7e04923411dae1">InputField::InputField</a>(wxWindow *parent, <span class="keyword">const</span> wxString &amp;label, <span class="keywordtype">int</span> labelWidth,</div>
-<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>                       <span class="keyword">const</span> wxString &amp;fieldValue, <span class="keywordtype">int</span> fieldWidth)</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno"><a class="line" href="classInputField.html#aabb46b3affd27bee3f7e04923411dae1">    4</a></span><a class="code hl_function" href="classInputField.html#aabb46b3affd27bee3f7e04923411dae1">InputField::InputField</a>(wxWindow* parent, <span class="keyword">const</span> wxString&amp; label, <span class="keywordtype">int</span> labelWidth,</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span>                       <span class="keyword">const</span> wxString&amp; fieldValue, <span class="keywordtype">int</span> fieldWidth)</div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span>    : wxPanel(parent, wxID_ANY) {</div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span>  <span class="keyword">auto</span> horizontalLayout = <span class="keyword">new</span> wxBoxSizer(wxHORIZONTAL);</div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
@@ -124,7 +124,7 @@ $(document).ready(function(){initNavTree('guiHelpers_8cpp_source.html',''); init
 <div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
 <div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="comment">// ImagePanel</span></div>
 <div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15">   23</a></span><a class="code hl_function" href="classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15">ImagePanel::ImagePanel</a>(wxWindow *parent, wxString <span class="keyword">const</span> &amp;file,</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15">   23</a></span><a class="code hl_function" href="classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15">ImagePanel::ImagePanel</a>(wxWindow* parent, wxString <span class="keyword">const</span>&amp; file,</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>                       wxBitmapType format, wxPoint position, wxSize size,</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>                       <span class="keywordtype">double</span> rotation)</div>
 <div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    : wxPanel(parent, wxID_ANY, position, size) {</div>
@@ -148,7 +148,7 @@ $(document).ready(function(){initNavTree('guiHelpers_8cpp_source.html',''); init
 </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classImagePanel.html#a3038249eebb45db8164cf757d21b61c6">   45</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a3038249eebb45db8164cf757d21b61c6">ImagePanel::paintEvent</a>(wxPaintEvent &amp;event) {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classImagePanel.html#a3038249eebb45db8164cf757d21b61c6">   45</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a3038249eebb45db8164cf757d21b61c6">ImagePanel::paintEvent</a>(wxPaintEvent&amp; event) {</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  <span class="keywordflow">if</span> (!this-&gt;<a class="code hl_variable" href="classImagePanel.html#aaa97864da2a6eba255e4e3621a7f21b5">_image</a>.IsOk()) {</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    wxMessageBox(<span class="stringliteral">&quot;Image not loaded correctly.&quot;</span>, <span class="stringliteral">&quot;Error&quot;</span>, wxICON_ERROR);</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <span class="keywordflow">return</span>;</div>
@@ -186,7 +186,7 @@ $(document).ready(function(){initNavTree('guiHelpers_8cpp_source.html',''); init
 </div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span> </div>
 <div class="foldopen" id="foldopen00081" data-start="{" data-end="}">
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classImagePanel.html#a7431e66f7110a5890e69789047e1b935">   81</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a7431e66f7110a5890e69789047e1b935">ImagePanel::onSize</a>(wxSizeEvent &amp;event) {</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno"><a class="line" href="classImagePanel.html#a7431e66f7110a5890e69789047e1b935">   81</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classImagePanel.html#a7431e66f7110a5890e69789047e1b935">ImagePanel::onSize</a>(wxSizeEvent&amp; event) {</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>  <span class="comment">// when the panel is resized, we need to repaint it</span></div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>  this-&gt;Refresh();  <span class="comment">// Trigger a repaint</span></div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>  <span class="keyword">event</span>.Skip();     <span class="comment">// Allow the default handling of the size event</span></div>
