@@ -112,7 +112,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       mainGameFrame->SetPosition(currentPos);
       mainGameFrame->Show(true);
 
-      this->Close(); // feat/card-server-sync has "this->Destroy();" here
+      this->Close();  // feat/card-server-sync has "this->Destroy();" here
       std::cout << "Lobby destroyed" << std::endl;
       break;
     }

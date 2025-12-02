@@ -34,7 +34,7 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
   // Initialize move controller and bind UI callbacks
   moveController = std::make_unique<MovePhaseController>(
       client, static_cast<size_t>(client->getPlayerIndex()));
-  moveController->statusCallback = [this](const std::string &s) {
+  moveController->statusCallback = [this](const std::string& s) {
     if (statusText) statusText->SetLabel(s);
   };
   moveController->selectionChangedCallback = [this]() {
@@ -649,11 +649,11 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
   const int gap = 4;
 
   // Draw marbles for each occupied spot
-  for (const auto &entry : spotOccupants) {
+  for (const auto& entry : spotOccupants) {
     int spotIdx = entry.first;
     wxPoint center = boardSpots[spotIdx];
 
-    const auto &occupants = entry.second;
+    const auto& occupants = entry.second;
     int count = static_cast<int>(occupants.size());
 
     // Spread marbles horizontally around the spot's center
@@ -825,7 +825,7 @@ void MainGameFrame::UpdatePlayerHand() {
 
     // bind click event
     image->Bind(wxEVT_LEFT_DOWN,
-                [this, i](wxMouseEvent &event) { OnHandCardClicked(i); });
+                [this, i](wxMouseEvent& event) { OnHandCardClicked(i); });
 
     playerHandCards.push_back(image);
   }
@@ -875,19 +875,19 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               << static_cast<int>(message->getMessageType()) << std::endl;
 
     if (message->getMessageType() == MessageType::BRDC_GAMESTATE_UPDATE) {
-      auto *gsMsg = static_cast<GameStateUpdateMessage *>(message.get());
-      const BraendiDog::GameState &gs = gsMsg->gameState;
+      auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
+      const BraendiDog::GameState& gs = gsMsg->gameState;
 
       // update playerMarbles from game state
-      const auto &players = gs.getPlayers();
+      const auto& players = gs.getPlayers();
       playerMarbles.clear();
       playerMarbles.resize(players.size(), std::vector<int>(4, -1));
 
       for (size_t p = 0; p < players.size(); ++p) {
         if (!players[p].has_value()) continue;
-        const auto &pl = players[p].value();
+        const auto& pl = players[p].value();
         for (size_t m = 0; m < 4; ++m) {
-          const auto &pos = pl.getMarbles()[m];
+          const auto& pos = pl.getMarbles()[m];
           if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
             playerMarbles[p][m] = static_cast<int>(pos.index);
           } else {
@@ -907,7 +907,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
       UpdateGamestate();
       // status text will be set by controller via the callback
     } else if (message->getMessageType() == MessageType::PRIV_CARDS_DEALT) {
-      auto *dealt = static_cast<CardsDealtMessage *>(message.get());
+      auto* dealt = static_cast<CardsDealtMessage*>(message.get());
       if (dealt->getPlayerId() ==
           static_cast<size_t>(client->getPlayerIndex())) {
         currentHandIndices = dealt->cards;
@@ -935,7 +935,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
     // - BRDC_PLAYER_FINISHED: Show finish notification
     // - BRDC_RESULTS: Transition to results screen
 
-  } catch (const std::exception &e) {
+  } catch (const std::exception& e) {
     std::cerr << "Error processing server message: " << e.what() << std::endl;
     statusText->SetLabel("Error: " + std::string(e.what()));
   }

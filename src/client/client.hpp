@@ -111,7 +111,7 @@ class Client {
   std::string initialBuffer_;  // Store any messages received during connection
   std::thread listenerThread;  ///< Thread to listen for server messages.
   int playerIndex = -1;        ///< Player's assigned index from the server.
-  std::function<void(const std::string &)>
+  std::function<void(const std::string&)>
       updateCallback;  ///< Callback function for received messages.
   std::string
       pendingMessage;   ///< Stores pending message if callback is not yet set.

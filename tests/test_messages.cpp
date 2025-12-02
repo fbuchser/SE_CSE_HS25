@@ -467,7 +467,7 @@ TEST_F(MessageTest, DisconnectResponseMessage) {
 // -----------------------------------------------------------------------------
 
 TEST_F(MessageTest, PlayerJoinedMessage) {
-  std::vector<PlayerInfo> list = {{"Alice", true}, {"Bob", false}};
+  std::vector<PlayerInfo> list = {{0, "Alice", true}, {2, "Bob", false}};
   PlayerJoinedMessage msg(list);
   nlohmann::json j = msg.toJson();
   EXPECT_EQ(j["msgType"], "BRDC_PLAYER_JOINED");

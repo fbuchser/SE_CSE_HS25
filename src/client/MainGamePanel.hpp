@@ -35,8 +35,8 @@ class MainGameFrame : public wxFrame {
 
   wxRect GetBoardRect() const;
 
-  wxPoint getGroupCenter(const std::vector<int> &indices) const;
-  int determineSlotFromPosition(const wxPoint &center, const wxPoint &p) const;
+  wxPoint getGroupCenter(const std::vector<int>& indices) const;
+  int determineSlotFromPosition(const wxPoint& center, const wxPoint& p) const;
   int getRotatedSlotForPlayer(int playerIndex) const;
 
   int boardMinX, boardMinY, boardMaxX, boardMaxY;
