@@ -19,6 +19,6 @@ var searchData=
   ['brdc_5fplayer_5fjoined_16',['BRDC_PLAYER_JOINED',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b',1,'messages.hpp']]],
   ['brdc_5fresults_17',['BRDC_RESULTS',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a13ae33186fb117b0e6026457e493160e',1,'messages.hpp']]],
   ['broadcastgamestate_18',['broadcastGameState',['../classServer.html#a62bcb801e5bedf2437f3b99b82927539',1,'Server']]],
-  ['broadcastmessage_19',['broadcastmessage',['../classBroadcastMessage.html#aaf340d6c270d2003eaa084cbe77cc38e',1,'BroadcastMessage::BroadcastMessage()=default'],['../classBroadcastMessage.html#ad0d9cc84f9b68b658dfac26f295681e6',1,'BroadcastMessage::BroadcastMessage(MessageType t)'],['../classServer.html#aee0f4bc4cbca721f95aae42241cb4851',1,'Server::broadcastMessage()'],['../classBroadcastMessage.html',1,'BroadcastMessage']]],
+  ['broadcastmessage_19',['broadcastmessage',['../classServer.html#aee0f4bc4cbca721f95aae42241cb4851',1,'Server::broadcastMessage()'],['../classBroadcastMessage.html#aaf340d6c270d2003eaa084cbe77cc38e',1,'BroadcastMessage::BroadcastMessage()=default'],['../classBroadcastMessage.html#ad0d9cc84f9b68b658dfac26f295681e6',1,'BroadcastMessage::BroadcastMessage(MessageType t)'],['../classBroadcastMessage.html',1,'BroadcastMessage']]],
   ['broadcastplayerlist_20',['broadcastPlayerList',['../classServer.html#a4367956d09380e7bceb3802479b7a2da',1,'Server']]]
 ];

@@ -160,7 +160,7 @@ $(document).ready(function(){initNavTree('game__types_8cpp_source.html',''); ini
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36">   50</a></span><a class="code hl_function" href="structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898">Move::Move</a>(<span class="keywordtype">size_t</span> cID, <span class="keywordtype">size_t</span> hIndex,</div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>           std::vector&lt;std::pair&lt;MarbleIdentifier, Position&gt;&gt; moves)</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    : cardID(cID), handIndex(hIndex), movements(moves) {</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keywordflow">if</span> (cID &gt; 54) {</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>  <span class="keywordflow">if</span> (<a class="code hl_variable" href="structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9">cID</a> &gt; 54) {</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordflow">throw</span> std::out_of_range(<span class="stringliteral">&quot;Invalid card index&quot;</span>);</div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>  }</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>

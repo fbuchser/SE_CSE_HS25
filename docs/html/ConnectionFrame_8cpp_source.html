@@ -115,7 +115,7 @@ $(document).ready(function(){initNavTree('ConnectionFrame_8cpp_source.html','');
 </div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="comment">// Connection Frame</span></div>
 <div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178">   14</a></span><a class="code hl_function" href="classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178">ConnectionFrame::ConnectionFrame</a>(wxWindow* parent)</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178">   14</a></span><a class="code hl_function" href="classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178">ConnectionFrame::ConnectionFrame</a>(wxWindow *parent)</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>    : wxFrame(nullptr, wxID_ANY, <span class="stringliteral">&quot;Connect to Server&quot;</span>, wxDefaultPosition,</div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>              wxSize(500, 400)) {</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keyword">auto</span> verticalLayout = <span class="keyword">new</span> wxBoxSizer(wxVERTICAL);</div>
@@ -148,7 +148,7 @@ $(document).ready(function(){initNavTree('ConnectionFrame_8cpp_source.html','');
 </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
 <div class="foldopen" id="foldopen00045" data-start="{" data-end="}">
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105">   45</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105">ConnectionFrame::OnConnectButtonClicked</a>(wxCommandEvent&amp; event) {</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno"><a class="line" href="classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105">   45</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classConnectionFrame.html#ac3237d793fc5304c17a7e1727c7de105">ConnectionFrame::OnConnectButtonClicked</a>(wxCommandEvent &amp;event) {</div>
 <div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>  std::cout &lt;&lt; <span class="stringliteral">&quot;Connect Button Clicked\n&quot;</span> &lt;&lt; std::flush;</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  std::string serverAddress = <a class="code hl_variable" href="classConnectionFrame.html#a502f0b166709a2fde164544fcec63170">serverAddressField</a>-&gt;<a class="code hl_function" href="classInputField.html#abf8772b4331e10f7d8f236556f24948d">getValue</a>().ToStdString();</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  std::cout &lt;&lt; <span class="stringliteral">&quot;Server Address &quot;</span> &lt;&lt; serverAddress &lt;&lt; <span class="stringliteral">&quot;\n&quot;</span> &lt;&lt; std::flush;</div>
@@ -171,7 +171,7 @@ $(document).ready(function(){initNavTree('ConnectionFrame_8cpp_source.html','');
 <div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span> </div>
 <div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    this-&gt;Close();  <span class="comment">// Close the ConnectionFrame</span></div>
 <div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>    std::cout &lt;&lt; <span class="stringliteral">&quot;Closing Connection Frame&quot;</span> &lt;&lt; std::endl;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::runtime_error&amp; e) {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>  } <span class="keywordflow">catch</span> (<span class="keyword">const</span> std::runtime_error &amp;e) {</div>
 <div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    wxMessageBox(<span class="stringliteral">&quot;Failed to connect to server: &quot;</span> + std::string(e.what()),</div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                 <span class="stringliteral">&quot;Error&quot;</span>, wxOK | wxICON_ERROR);</div>
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>  }</div>
