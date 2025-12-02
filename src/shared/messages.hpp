@@ -511,10 +511,11 @@ class DisconnectRequestMessage : public ClientRequest {
  * @brief Player status information for player list updates.
  */
 struct PlayerInfo {
+  size_t id;
   std::string name;
   bool ready = false;
 
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, name, ready)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerInfo, id, name, ready)
 };
 
 /**
@@ -806,7 +807,7 @@ class GameResultsMessage : public BroadcastMessage {
  public:
   std::array<size_t, 4> rankings;
   GameResultsMessage(const std::array<size_t, 4>& rankings)
-      : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(move(rankings)) {}
+      : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(rankings) {}
   GameResultsMessage() = default;
 
   MessageType getMessageType() const override {

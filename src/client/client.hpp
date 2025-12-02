@@ -32,7 +32,7 @@ class Client {
    * @param playerName Name of the player.
    * @throws std::runtime_error if connection to the server fails.
    */
-  Client(const std::string &serverAddress, const int port,
+  Client(const std::string& serverAddress, const int port,
          const std::string playerName);
 
   /**
@@ -44,13 +44,13 @@ class Client {
    * @brief Sends an action to the server.
    * @param actionJson JSON object representing the action.
    */
-  void sendAction(nlohmann::json &actionJson);
+  void sendAction(nlohmann::json& actionJson);
 
   /**
    * @brief Sets a callback function to handle incoming server messages.
    * @param callback Function to call when new data is received.
    */
-  void setUpdateCallback(std::function<void(const std::string &)> callback);
+  void setUpdateCallback(std::function<void(const std::string&)> callback);
 
   //// Client Action Methods ////
 
@@ -98,7 +98,7 @@ class Client {
    * @brief Gets the list of players and their readiness status.
    * @return Vector of player structs containing name and readiness status.
    */
-  std::vector<PlayerStatus> getPlayerList() const;
+  std::array<PlayerStatus, 4> getPlayerList() const;
 
   /**
    * @brief Checks if all players are ready to start the game.
@@ -117,8 +117,8 @@ class Client {
       pendingMessage;   ///< Stores pending message if callback is not yet set.
   bool running = true;  ///< Flag for controlling the listener thread loop.
 
-  std::vector<PlayerStatus> playerList_;  ///< Local representation of player
-                                          ///< list with readiness status.
+  std::array<PlayerStatus, 4> playerList_;  ///< Local representation of player
+                                            ///< list with readiness status.
 
   /**
    * @brief Continuously listens for messages from the server.
@@ -129,11 +129,11 @@ class Client {
    * @brief Centralized handler for parsing and acting on server messages.
    * @param message The JSON message received from the server.
    */
-  void handleServerMessage(const nlohmann::json &message);
+  void handleServerMessage(const nlohmann::json& message);
 
   /**
    * @brief Updates the UI via the GUI callback.
    * @param message The raw message to send to the GUI.
    */
-  void notifyUpdate(const std::string &message);
+  void notifyUpdate(const std::string& message);
 };

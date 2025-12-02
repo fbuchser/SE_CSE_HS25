@@ -1,8 +1,8 @@
 #include "guiHelpers.hpp"
 
 // InputField
-InputField::InputField(wxWindow *parent, const wxString &label, int labelWidth,
-                       const wxString &fieldValue, int fieldWidth)
+InputField::InputField(wxWindow* parent, const wxString& label, int labelWidth,
+                       const wxString& fieldValue, int fieldWidth)
     : wxPanel(parent, wxID_ANY) {
   auto horizontalLayout = new wxBoxSizer(wxHORIZONTAL);
 
@@ -20,7 +20,7 @@ InputField::InputField(wxWindow *parent, const wxString &label, int labelWidth,
 wxString InputField::getValue() { return this->textCtrl->GetValue(); }
 
 // ImagePanel
-ImagePanel::ImagePanel(wxWindow *parent, wxString const &file,
+ImagePanel::ImagePanel(wxWindow* parent, wxString const& file,
                        wxBitmapType format, wxPoint position, wxSize size,
                        double rotation)
     : wxPanel(parent, wxID_ANY, position, size) {
@@ -42,7 +42,7 @@ ImagePanel::ImagePanel(wxWindow *parent, wxString const &file,
   this->Bind(wxEVT_SIZE, &ImagePanel::onSize, this);
 }
 
-void ImagePanel::paintEvent(wxPaintEvent &event) {
+void ImagePanel::paintEvent(wxPaintEvent& event) {
   if (!this->_image.IsOk()) {
     wxMessageBox("Image not loaded correctly.", "Error", wxICON_ERROR);
     return;
@@ -78,7 +78,7 @@ void ImagePanel::paintEvent(wxPaintEvent &event) {
   }
 }
 
-void ImagePanel::onSize(wxSizeEvent &event) {
+void ImagePanel::onSize(wxSizeEvent& event) {
   // when the panel is resized, we need to repaint it
   this->Refresh();  // Trigger a repaint
   event.Skip();     // Allow the default handling of the size event

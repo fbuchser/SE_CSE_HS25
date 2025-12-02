@@ -14,7 +14,7 @@ class Client;
 
 class MainGameFrame : public wxFrame {
  public:
-  MainGameFrame(const wxString &title, Client *client, unsigned int numPlayers);
+  MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
 
  private:
   // last-known hand for this client (updated from server PRIV_CARDS_DEALT)
@@ -28,7 +28,7 @@ class MainGameFrame : public wxFrame {
   // Click forwarding helper for hand card widgets
   void OnHandCardClicked(size_t cardIndex);
   void PlaceIconAlongLine(int playerIndex, int slot, int centerX, int centerY,
-                          const wxPoint &targetPoint, int iconSize);
+                          const wxPoint& targetPoint, int iconSize);
 
   void UpdatePlayerNameLabelsPositions(int iconSize);
   void testing_DebugUserIconPositions();
@@ -49,29 +49,28 @@ class MainGameFrame : public wxFrame {
   wxBitmap greenUserBitmap;
 
   // Player name labels
-  wxStaticText *playerNameLabels[4] = {nullptr};
+  wxStaticText* playerNameLabels[4] = {nullptr};
 
   // User icon positions
   wxPoint userIconPositions[4];
 
   // Calculate user icon positions based on board size and panel dimensions
   void CalculateUserIconPositions();
-  int getSlotForPlayer(int playerIndex);
   std::string getPlayerDisplayName(size_t i) const;
 
   // Player hand cards
-  std::vector<wxStaticBitmap *> playerHandCards;
+  std::vector<wxStaticBitmap*> playerHandCards;
   void UpdatePlayerHand();
   // void OnHandCardClicked(size_t cardIndex);//1118
 
   // UI Components
-  wxPanel *panel;
-  wxStaticText *statusText;
-  wxStaticText *playerInfoText;
-  wxStaticText *placeholderText;
+  wxPanel* panel;
+  wxStaticText* statusText;
+  wxStaticText* playerInfoText;
+  wxStaticText* placeholderText;
 
   // Client reference
-  Client *client;
+  Client* client;
 
   // Game parameters
   unsigned int numPlayers;
@@ -82,16 +81,16 @@ class MainGameFrame : public wxFrame {
   std::vector<std::vector<int>> playerMarbles;
 
   // Plot a function
-  void OnPaint(wxPaintEvent &event);
-  void DrawBoard(wxDC &dc);
-  void DrawMarbles(wxDC &dc);
+  void OnPaint(wxPaintEvent& event);
+  void DrawBoard(wxDC& dc);
+  void DrawMarbles(wxDC& dc);
   void InitializeBoardData();
 
   // Event handlers
-  void OnServerUpdate(wxThreadEvent &event);
-  void OnResize(wxSizeEvent &event);
+  void OnServerUpdate(wxThreadEvent& event);
+  void OnResize(wxSizeEvent& event);
   void OnCardSelected(int cardIndex);
-  void OnMarbleClicked(wxMouseEvent &event);
+  void OnMarbleClicked(wxMouseEvent& event);
 
   // Helper methods
   void UpdateGamestate();

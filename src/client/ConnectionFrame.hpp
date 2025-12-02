@@ -39,7 +39,7 @@ class ConnectionFrame : public wxFrame {
    * @note This constructor arranges the UI elements using a vertical box sizer
    * and adjusts the layout with `SetSizerAndFit`.
    */
-  explicit ConnectionFrame(wxWindow *parent);
+  explicit ConnectionFrame(wxWindow* parent);
 
   /**
    * @brief This function returns the server address of the InputField.
@@ -68,11 +68,11 @@ class ConnectionFrame : public wxFrame {
    */
   wxString randNameGenerator() const;
 
-  wxPanel *panel;                  ///< Panel for GUI elements.
-  InputField *serverAddressField;  ///< Input field for server address.
-  InputField *portField;           ///< Input field for port number.
-  InputField *playerNameField;     ///< Input field for player name.
-  wxButton *connectButton;         ///< Button to initiate connection.
+  wxPanel* panel;                  ///< Panel for GUI elements.
+  InputField* serverAddressField;  ///< Input field for server address.
+  InputField* portField;           ///< Input field for port number.
+  InputField* playerNameField;     ///< Input field for player name.
+  wxButton* connectButton;         ///< Button to initiate connection.
 
   /**
    * @brief Handles the click event for the "Connect" button.
@@ -87,7 +87,7 @@ class ConnectionFrame : public wxFrame {
    * connection details and transitions to the `LobbyFrame` if the connection is
    * established.
    */
-  void OnConnectButtonClicked(wxCommandEvent &event);
+  void OnConnectButtonClicked(wxCommandEvent& event);
 };
 
 #endif  // CONNECTIONFRAME_HPP

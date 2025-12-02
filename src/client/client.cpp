@@ -13,7 +13,7 @@
 #include "shared/messages.hpp"
 
 // Constructor: Establishes a connection to the server
-Client::Client(const std::string &serverAddress, const int port,
+Client::Client(const std::string& serverAddress, const int port,
                const std::string playerName) {
   // Attempt to connect to the server
   connection =
@@ -111,7 +111,7 @@ void Client::ServerListener() {
         }
       }
 
-    } catch (const std::exception &ex) {
+    } catch (const std::exception& ex) {
       std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
       break;
     }
@@ -122,7 +122,7 @@ void Client::ServerListener() {
 }
 
 // Centralized server message handler
-void Client::handleServerMessage(const nlohmann::json &message) {
+void Client::handleServerMessage(const nlohmann::json& message) {
   try {
     auto parsedMessage = Message::fromJson(message);
     MessageType messageType = parsedMessage->getMessageType();
@@ -134,13 +134,18 @@ void Client::handleServerMessage(const nlohmann::json &message) {
             static_cast<PlayerJoinedMessage *>(parsedMessage.get());
 
         // Clear the current list
-        playerList_.clear();
+        playerList_.fill(
+            PlayerStatus{});  // fills all 4 slots of the array with a
+                              // default-constructed PlayerStatus
+                              // -> name: empty string, isReady: false
 
         for (const auto &playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
-          playerList_.push_back(player);
+
+          playerList_[playerInfo.id] =
+              player;  // the list is in order of the players' IDs now
         }
         notifyUpdate(message.dump());
         break;
@@ -202,6 +207,7 @@ void Client::handleServerMessage(const nlohmann::json &message) {
       // Unexpected message types from server (all REQ_*)
       case MessageType::REQ_CONNECT:
       case MessageType::REQ_READY:
+      case MessageType::RESP_READY:
       case MessageType::REQ_START_GAME:
       case MessageType::REQ_PLAY_CARD:
       case MessageType::REQ_SKIP_TURN:
@@ -214,12 +220,12 @@ void Client::handleServerMessage(const nlohmann::json &message) {
         break;
     }
 
-  } catch (const std::exception &ex) {
+  } catch (const std::exception& ex) {
     std::cerr << "Error handling server message: " << ex.what() << std::endl;
   }
 }
 
-void Client::notifyUpdate(const std::string &message) {
+void Client::notifyUpdate(const std::string& message) {
   if (updateCallback) {
     // Check if there's a valid callback set
     updateCallback(message);
@@ -239,7 +245,7 @@ void Client::sendAction(nlohmann::json &actionJson) {
 
 // Sets a callback function for receiving updates from the server
 void Client::setUpdateCallback(
-    std::function<void(const std::string &)> callback) {
+    std::function<void(const std::string&)> callback) {
   updateCallback = callback;
 
   // If there was a pending message, send it now
@@ -255,7 +261,9 @@ void Client::setUpdateCallback(
 int Client::getPlayerIndex() const { return playerIndex; }
 
 // Retrieves the current list of players and their statuses
-std::vector<PlayerStatus> Client::getPlayerList() const { return playerList_; }
+std::array<PlayerStatus, 4> Client::getPlayerList() const {
+  return playerList_;
+}
 
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {

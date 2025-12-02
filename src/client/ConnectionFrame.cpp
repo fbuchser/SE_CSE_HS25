@@ -11,7 +11,7 @@ bool BraendiDogGame::OnInit() {
   return true;
 }
 // Connection Frame
-ConnectionFrame::ConnectionFrame(wxWindow *parent)
+ConnectionFrame::ConnectionFrame(wxWindow* parent)
     : wxFrame(nullptr, wxID_ANY, "Connect to Server", wxDefaultPosition,
               wxSize(500, 400)) {
   auto verticalLayout = new wxBoxSizer(wxVERTICAL);
@@ -42,7 +42,7 @@ ConnectionFrame::ConnectionFrame(wxWindow *parent)
   this->SetSizerAndFit(verticalLayout);
 }
 
-void ConnectionFrame::OnConnectButtonClicked(wxCommandEvent &event) {
+void ConnectionFrame::OnConnectButtonClicked(wxCommandEvent& event) {
   std::cout << "Connect Button Clicked\n" << std::flush;
   std::string serverAddress = serverAddressField->getValue().ToStdString();
   std::cout << "Server Address " << serverAddress << "\n" << std::flush;
@@ -65,7 +65,7 @@ void ConnectionFrame::OnConnectButtonClicked(wxCommandEvent &event) {
 
     this->Close();  // Close the ConnectionFrame
     std::cout << "Closing Connection Frame" << std::endl;
-  } catch (const std::runtime_error &e) {
+  } catch (const std::runtime_error& e) {
     wxMessageBox("Failed to connect to server: " + std::string(e.what()),
                  "Error", wxOK | wxICON_ERROR);
   }
