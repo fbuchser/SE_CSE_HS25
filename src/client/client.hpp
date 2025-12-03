@@ -6,7 +6,7 @@
 #include <nlohmann/json.hpp>
 #include <string>
 #include <thread>
-
+#include <queue>
 #include "shared/game_types.hpp"
 
 /**
@@ -46,6 +46,7 @@ class Client {
    */
   void sendAction(nlohmann::json& actionJson);
 
+  void setMainGameReady(bool ready);
   /**
    * @brief Sets a callback function to handle incoming server messages.
    * @param callback Function to call when new data is received.
@@ -107,6 +108,8 @@ class Client {
   bool areAllPlayersReady() const;
 
  private:
+  std::queue<std::string> gameMessageQueue;
+  bool isMainGameReady = false;
   sockpp::tcp_connector connection;  ///< TCP connection to the server.
   std::string initialBuffer_;  // Store any messages received during connection
   std::thread listenerThread;  ///< Thread to listen for server messages.

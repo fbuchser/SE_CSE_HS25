@@ -430,8 +430,8 @@ void Server::startGame() {
   // Notify clients game is starting
   GameStartMessage startMsg(numPlayers_);
   broadcastMessage(startMsg.toJson());
-  // Add a small delay to ensure clients are ready
-  std::this_thread::sleep_for(std::chrono::milliseconds(500));
+  // // Add a small delay to ensure clients are ready
+  // std::this_thread::sleep_for(std::chrono::milliseconds(500));
 
   // Deal cards and send to each active player
   newRound();

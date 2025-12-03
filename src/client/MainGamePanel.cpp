@@ -75,8 +75,9 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
       wxQueueEvent(this, evt);
       std::cout << "MainGameFrame queued message: " << message << std::endl;
     });
-
+    client->setMainGameReady(true);
     std::cout << "MainGameFrame initialization complete" << std::endl;
+
 
   } catch (const std::exception& e) {
     std::cerr << "Error during MainGameFrame initialization: " << e.what()
