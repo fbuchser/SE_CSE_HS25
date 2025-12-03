@@ -15,10 +15,9 @@ var searchData=
   ['isfieldoccupied_12',['isFieldOccupied',['../classBraendiDog_1_1GameState.html#a48af29c1955dd79de95eaaf023d7ce1d',1,'BraendiDog::GameState']]],
   ['isinfinish_13',['isInFinish',['../structBraendiDog_1_1Position.html#adfc17626621eda7d86d41421282e6dab',1,'BraendiDog::Position']]],
   ['isinhome_14',['isInHome',['../structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700',1,'BraendiDog::Position']]],
-  ['ismaingameready_15',['isMainGameReady',['../classClient.html#a37f450b6844015b6a4f4f21b1c3eaa50',1,'Client']]],
-  ['ismyturn_16',['isMyTurn',['../classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff',1,'BraendiDog::GameState']]],
-  ['isplayerturn_17',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
-  ['isready_18',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]],
-  ['isstartblocked_19',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]],
-  ['isvalidturn_20',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
+  ['ismyturn_15',['isMyTurn',['../classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff',1,'BraendiDog::GameState']]],
+  ['isplayerturn_16',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
+  ['isready_17',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]],
+  ['isstartblocked_18',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]],
+  ['isvalidturn_19',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
 ];

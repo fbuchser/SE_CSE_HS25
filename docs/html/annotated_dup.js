@@ -32,7 +32,6 @@ var annotated_dup =
     [ "MainGameFrame", "classMainGameFrame.html", "classMainGameFrame" ],
     [ "Message", "classMessage.html", "classMessage" ],
     [ "MetaMessage", "classMetaMessage.html", "classMetaMessage" ],
-    [ "MovePhaseController", "classMovePhaseController.html", "classMovePhaseController" ],
     [ "PlayCardRequestMessage", "classPlayCardRequestMessage.html", "classPlayCardRequestMessage" ],
     [ "PlayCardResponseMessage", "classPlayCardResponseMessage.html", "classPlayCardResponseMessage" ],
     [ "Player", "structPlayer.html", null ],
