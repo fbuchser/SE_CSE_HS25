@@ -2,6 +2,7 @@ var classMainGameFrame =
 [
     [ "MainGameFrame", "classMainGameFrame.html#a40259d41a223ab453f893c3a6c869159", null ],
     [ "CalculateUserIconPositions", "classMainGameFrame.html#a7016651a4d49e1c1e092a624044c5cca", null ],
+    [ "CreateUIComponents", "classMainGameFrame.html#add4ce35460821719bf8196ceb4f1d3f5", null ],
     [ "determineSlotFromPosition", "classMainGameFrame.html#a6e7bc3828dfe323bd97793a643fefbec", null ],
     [ "DrawBoard", "classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8", null ],
     [ "DrawMarbles", "classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8", null ],
@@ -12,6 +13,7 @@ var classMainGameFrame =
     [ "getRotatedSlotForPlayer", "classMainGameFrame.html#aa82ff889f50c9eaf3a7bb472cd77ea82", null ],
     [ "InitializeBoardData", "classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db", null ],
     [ "isPlayerTurn", "classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29", null ],
+    [ "LoadPlayerIcons", "classMainGameFrame.html#a9a3ae325d6d221e08601c37548b471e8", null ],
     [ "OnCardSelected", "classMainGameFrame.html#aa8464e8cabc1bd720994a2a369b432db", null ],
     [ "OnHandCardClicked", "classMainGameFrame.html#ab3c0a3b05d9494332bf1293f68137ef0", null ],
     [ "OnMarbleClicked", "classMainGameFrame.html#a95cd958f4ef05d7e82d4807e9dfb107e", null ],

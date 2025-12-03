@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"structBraendiDog_1_1Position.html#a6b62c8e132fec69358f08b92934ee6a6":[0,0,0,5,2],
+"structBraendiDog_1_1Position.html#a6b62c8e132fec69358f08b92934ee6a6":[1,0,0,5,2],
 "structBraendiDog_1_1Position.html#a78d540266d29ed97cd4a5732ea7e9a28":[0,0,0,5,6],
 "structBraendiDog_1_1Position.html#a78d540266d29ed97cd4a5732ea7e9a28":[1,0,0,5,6],
 "structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700":[1,0,0,5,4],
