@@ -25,6 +25,8 @@ class MainGameFrame : public wxFrame {
   // Move-phase controller (selection, validation + send)
   std::unique_ptr<MovePhaseController> moveController;
 
+  bool LoadPlayerIcons();
+  void CreateUIComponents();
   // Click forwarding helper for hand card widgets
   void OnHandCardClicked(size_t cardIndex);
   void PlaceIconAlongLine(int playerIndex, int slot, int centerX, int centerY,

@@ -1,5 +1,8 @@
 #include "LobbyFrame.hpp"
 
+#include <queue>
+#include <string>
+
 #include "shared/messages.hpp"
 
 // Lobby Frame
@@ -91,28 +94,93 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       startGameButton->Enable(client->areAllPlayersReady());
       break;
     }
+      //     case MessageType::BRDC_GAME_START: {
+      //     auto* startMessage = static_cast<GameStartMessage*>(message.get());
+      //     unsigned numPlayers = startMessage->numPlayers;
+      //     std::cout << "Received BRDC_GAME_START with " << numPlayers << "
+      //     players" << std::endl;
+
+      //     // Store messages that arrive during transition
+      //     std::queue<std::string> pendingMessages;
+
+      //     // Create temporary callback to store messages
+      //     client->setUpdateCallback([&pendingMessages](const std::string&
+      //     msg) {
+      //         std::cout << "Storing message during transition: " << msg <<
+      //         std::endl; pendingMessages.push(msg);
+      //     });
+
+      //     // Create and set up MainGameFrame
+      //     auto mainGameFrame = new MainGameFrame(L"BRÄNDI DOG Multiplayer
+      //     Game", client, numPlayers); wxPoint currentPos =
+      //     this->GetPosition(); mainGameFrame->SetPosition(currentPos);
+      //     mainGameFrame->Show(true);
+
+      //     // Process any messages that arrived during initialization
+      //     while (!pendingMessages.empty()) {
+      //         std::string msg = pendingMessages.front();
+      //         pendingMessages.pop();
+      //         std::cout << "Processing stored message: " << msg << std::endl;
+
+      //         auto evt = new wxThreadEvent(wxEVT_THREAD);
+      //         evt->SetString(msg);
+      //         mainGameFrame->GetEventHandler()->QueueEvent(evt);
+      //     }
+
+      //     // Clean up lobby
+      //     this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
+      //     std::cout << "Lobby callback cleared" << std::endl;
+
+      //     this->Destroy();
+      //     std::cout << "Lobby destroyed" << std::endl;
+      //     break;
+      // }
     case MessageType::BRDC_GAME_START: {
       auto* startMessage = static_cast<GameStartMessage*>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
+      std::cout << "Received BRDC_GAME_START with " << numPlayers << " players"
+                << std::endl;
 
-      // Unbind lobby update callback before moving to game frame
-      this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
+      // Store messages that arrive during transition
+      std::queue<std::string> pendingMessages;
 
-      // Clear client's lobby callback to avoid dangling references
-      client->setUpdateCallback(nullptr);
-      std::cout << "Cleared lobby callback" << std::endl;
+      // Create temporary callback to store messages
+      client->setUpdateCallback([&pendingMessages](const std::string& msg) {
+        std::cout << "Storing message during transition: " << msg << std::endl;
+        pendingMessages.push(msg);
+      });
 
-      // Transition to the MainGameFrame
+      // Create and set up MainGameFrame
       auto mainGameFrame =
           new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
-
-      // Get the current position and open the MainGameFrame at the previous
-      // location
       wxPoint currentPos = this->GetPosition();
       mainGameFrame->SetPosition(currentPos);
       mainGameFrame->Show(true);
 
-      this->Close();  // feat/card-server-sync has "this->Destroy();" here
+      // Set up MainGameFrame's permanent callback
+      client->setUpdateCallback([mainGameFrame](const std::string& msg) {
+        auto evt = new wxThreadEvent(wxEVT_THREAD);
+        evt->SetString(msg);
+        wxQueueEvent(mainGameFrame, evt);
+        std::cout << "MainGameFrame received message: " << msg << std::endl;
+      });
+
+      // Process any messages that arrived during initialization
+      while (!pendingMessages.empty()) {
+        std::string msg = pendingMessages.front();
+        pendingMessages.pop();
+        std::cout << "Processing stored message: " << msg << std::endl;
+
+        auto evt = new wxThreadEvent(wxEVT_THREAD);
+        evt->SetString(msg);
+        mainGameFrame->GetEventHandler()->QueueEvent(evt);
+      }
+
+      // Clean up lobby only after setting up MainGameFrame's callback
+      this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
+      std::cout << "Lobby callback cleared" << std::endl;
+
+      this->Destroy();
       std::cout << "Lobby destroyed" << std::endl;
       break;
     }

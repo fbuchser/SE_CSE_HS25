@@ -15,93 +15,121 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1200, 900)),
       client(client),
       numPlayers(numPlayers) {
-  // Create main panel with white background
-  panel = new wxPanel(this, wxID_ANY);
-  panel->SetBackgroundColour(*wxWHITE);
+  std::cout << "Starting MainGameFrame initialization..." << std::endl;
 
-  // Load player icons
-  yellowUserBitmap =
-      wxBitmap("../assets/user_icons/yellow_user.png", wxBITMAP_TYPE_PNG);
-  redUserBitmap =
-      wxBitmap("../assets/user_icons/red_user.png", wxBITMAP_TYPE_PNG);
-  blueUserBitmap =
-      wxBitmap("../assets/user_icons/blue_user.png", wxBITMAP_TYPE_PNG);
-  greenUserBitmap =
-      wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
+  try {
+    // 1. Create the main panel first (most critical UI element)
+    std::cout << "Creating main panel..." << std::endl;
+    panel = new wxPanel(this, wxID_ANY);
+    if (!panel) {
+      throw std::runtime_error("Failed to create main panel");
+    }
+    panel->SetBackgroundColour(*wxWHITE);
 
-  InitializeBoardData();
+    // 2. Set up event handlers
+    std::cout << "Setting up event handlers..." << std::endl;
+    this->Bind(wxEVT_THREAD, &MainGameFrame::OnServerUpdate, this);
+    this->Bind(wxEVT_SIZE, &MainGameFrame::OnResize, this);
+    panel->Bind(wxEVT_PAINT, &MainGameFrame::OnPaint, this);
+    panel->Bind(wxEVT_LEFT_DOWN, &MainGameFrame::OnMarbleClicked, this);
 
-  // Initialize move controller and bind UI callbacks
-  moveController = std::make_unique<MovePhaseController>(
-      client, static_cast<size_t>(client->getPlayerIndex()));
-  moveController->statusCallback = [this](const std::string& s) {
-    if (statusText) statusText->SetLabel(s);
-  };
-  moveController->selectionChangedCallback = [this]() {
-    // cause UI highlight/refresh when selection changes
-    if (panel) panel->Refresh();
-  };
+    // 3. Initialize game data
+    std::cout << "Initializing game data..." << std::endl;
+    InitializeBoardData();
+    playerMarbles.resize(numPlayers);
+    for (unsigned int i = 0; i < numPlayers; i++) {
+      playerMarbles[i].resize(4, -1);
+    }
 
-  // Initialize player marbles
-  playerMarbles.resize(numPlayers);
-  for (unsigned int i = 0; i < numPlayers; i++) {
-    playerMarbles[i].resize(4, -1);
+    // 4. Load resources
+    std::cout << "Loading resources..." << std::endl;
+    if (!LoadPlayerIcons()) {
+      throw std::runtime_error("Failed to load player icons");
+    }
+
+    // 5. Create UI components
+    std::cout << "Creating UI components..." << std::endl;
+    CreateUIComponents();
+
+    // 6. Set up move controller
+    std::cout << "Setting up move controller..." << std::endl;
+    moveController = std::make_unique<MovePhaseController>(
+        client, static_cast<size_t>(client->getPlayerIndex()));
+    moveController->statusCallback = [this](const std::string& s) {
+      if (statusText) statusText->SetLabel(s);
+    };
+    moveController->selectionChangedCallback = [this]() {
+      if (panel) panel->Refresh();
+    };
+
+    // 7. Final setup
+    std::cout << "Performing final setup..." << std::endl;
+    CalculateUserIconPositions();
+    UpdateGamestate();
+
+    // 8. Set up client callback last
+    std::cout << "Setting up client callback..." << std::endl;
+    client->setUpdateCallback([this](const std::string& message) {
+      auto evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
+      evt->SetString(message);
+      wxQueueEvent(this, evt);
+      std::cout << "MainGameFrame queued message: " << message << std::endl;
+    });
+
+    std::cout << "MainGameFrame initialization complete" << std::endl;
+
+  } catch (const std::exception& e) {
+    std::cerr << "Error during MainGameFrame initialization: " << e.what()
+              << std::endl;
+    throw;  // Re-throw to ensure proper error handling
   }
-
-  // Status text at the top
+}
+void MainGameFrame::CreateUIComponents() {
+  // Status text
   statusText = new wxStaticText(panel, wxID_ANY, "Waiting for game to start...",
                                 wxPoint(10, 10));
   statusText->SetFont(wxFont(12, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
                              wxFONTWEIGHT_NORMAL));
 
-  // Player info text at bottom
+  // Player info text
   playerInfoText =
       new wxStaticText(panel, wxID_ANY, "Player Info", wxPoint(10, 40));
 
-  // Create placeholder text (will be hidden when game board is drawn)
+  // Placeholder text
   placeholderText = new wxStaticText(
       panel, wxID_ANY, "Brändi Dog - Game Screen", wxPoint(300, 250));
   placeholderText->SetFont(
       wxFont(18, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
 
-  // Initialize player name labels (only for existing players)
+  // Player name labels
   for (int i = 0; i < (int)numPlayers && i < 4; i++) {
     std::string name = getPlayerDisplayName(i);
     wxString playerName = wxString::FromUTF8(name.c_str());
-
     if (i == client->getPlayerIndex()) {
       playerName += " (You)";
     }
-
     playerNameLabels[i] =
         new wxStaticText(panel, wxID_ANY, playerName, wxDefaultPosition);
-    playerNameLabels[i]->SetForegroundColour(wxColour(0, 0, 0));  // Black text
+    playerNameLabels[i]->SetForegroundColour(wxColour(0, 0, 0));
     playerNameLabels[i]->SetFont(wxFont(10, wxFONTFAMILY_DEFAULT,
                                         wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
   }
-
-  // Calculate initial positions for user icons
-  CalculateUserIconPositions();
-
-  // Event bindings
-  panel->Bind(wxEVT_PAINT, &MainGameFrame::OnPaint, this);
-  panel->Bind(wxEVT_LEFT_DOWN, &MainGameFrame::OnMarbleClicked, this);
-
-  // Set up message callback for server updates
-  client->setUpdateCallback([this](const std::string& message) {
-    auto evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
-    evt->SetString(message);
-    wxQueueEvent(this, evt);
-  });
-
-  // Bind event handlers
-  this->Bind(wxEVT_THREAD, &MainGameFrame::OnServerUpdate, this);
-  this->Bind(wxEVT_SIZE, &MainGameFrame::OnResize, this);
-
-  std::cout << "MainGameFrame initialized with " << numPlayers << " players"
-            << std::endl;
-
-  UpdateGamestate();
+}
+bool MainGameFrame::LoadPlayerIcons() {
+  try {
+    yellowUserBitmap =
+        wxBitmap("../assets/user_icons/yellow_user.png", wxBITMAP_TYPE_PNG);
+    redUserBitmap =
+        wxBitmap("../assets/user_icons/red_user.png", wxBITMAP_TYPE_PNG);
+    blueUserBitmap =
+        wxBitmap("../assets/user_icons/blue_user.png", wxBITMAP_TYPE_PNG);
+    greenUserBitmap =
+        wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
+    return true;
+  } catch (const std::exception& e) {
+    std::cerr << "Failed to load player icons: " << e.what() << std::endl;
+    return false;
+  }
 }
 
 wxRect MainGameFrame::GetBoardRect() const {
@@ -874,66 +902,66 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
     std::cout << "Received message type: "
               << static_cast<int>(message->getMessageType()) << std::endl;
 
-    if (message->getMessageType() == MessageType::BRDC_GAMESTATE_UPDATE) {
-      auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
-      const BraendiDog::GameState& gs = gsMsg->gameState;
+    switch (message->getMessageType()) {
+      case MessageType::BRDC_GAMESTATE_UPDATE: {
+        auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
+        const BraendiDog::GameState& gs = gsMsg->gameState;
 
-      // update playerMarbles from game state
-      const auto& players = gs.getPlayers();
-      playerMarbles.clear();
-      playerMarbles.resize(players.size(), std::vector<int>(4, -1));
+        // update playerMarbles from game state
+        const auto& players = gs.getPlayers();
+        playerMarbles.clear();
+        playerMarbles.resize(players.size(), std::vector<int>(4, -1));
 
-      for (size_t p = 0; p < players.size(); ++p) {
-        if (!players[p].has_value()) continue;
-        const auto& pl = players[p].value();
-        for (size_t m = 0; m < 4; ++m) {
-          const auto& pos = pl.getMarbles()[m];
-          if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
-            playerMarbles[p][m] = static_cast<int>(pos.index);
-          } else {
-            playerMarbles[p][m] = -1;
+        for (size_t p = 0; p < players.size(); ++p) {
+          if (!players[p].has_value()) continue;
+          const auto& pl = players[p].value();
+          for (size_t m = 0; m < 4; ++m) {
+            const auto& pos = pl.getMarbles()[m];
+            if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
+              playerMarbles[p][m] = static_cast<int>(pos.index);
+            } else {
+              playerMarbles[p][m] = -1;
+            }
           }
         }
-      }
 
-      // inform controller
-      if (moveController) {
-        moveController->setPlayerMarbles(playerMarbles);
-        bool myTurn = (gs.getCurrentPlayer() ==
-                       static_cast<size_t>(client->getPlayerIndex()));
-        moveController->setMyTurn(myTurn);
-      }
-
-      UpdateGamestate();
-      // status text will be set by controller via the callback
-    } else if (message->getMessageType() == MessageType::PRIV_CARDS_DEALT) {
-      auto* dealt = static_cast<CardsDealtMessage*>(message.get());
-      if (dealt->getPlayerId() ==
-          static_cast<size_t>(client->getPlayerIndex())) {
-        currentHandIndices = dealt->cards;
-
+        // inform controller
         if (moveController) {
-          moveController->setPlayerHand(currentHandIndices);
+          moveController->setPlayerMarbles(playerMarbles);
+          bool myTurn = (gs.getCurrentPlayer() ==
+                         static_cast<size_t>(client->getPlayerIndex()));
+          moveController->setMyTurn(myTurn);
         }
 
-        UpdatePlayerHand();
-
-        if (statusText) {
-          statusText->SetLabel("Your hand received.");
-        }
+        UpdateGamestate();
+        break;
       }
-    } else {
-      std::cout << "Unhandled message type: "
-                << static_cast<int>(message->getMessageType()) << std::endl;
-    }
 
-    // TODO: Handle other message types:
-    // - PRIV_CARDS_DEALT: Update player's hand display
-    /*else if (message->getMessageType() == MessageType::PRIV_CARDS_DEALT) {
-            UpdatePlayerHand();
-        }*///1118
-    // - BRDC_PLAYER_FINISHED: Show finish notification
-    // - BRDC_RESULTS: Transition to results screen
+      case MessageType::PRIV_CARDS_DEALT: {
+        auto* dealt = static_cast<CardsDealtMessage*>(message.get());
+        if (dealt->getPlayerId() ==
+            static_cast<size_t>(client->getPlayerIndex())) {
+          currentHandIndices = dealt->cards;
+
+          if (moveController) {
+            moveController->setPlayerHand(currentHandIndices);
+          }
+
+          UpdatePlayerHand();
+
+          if (statusText) {
+            statusText->SetLabel("Your hand received.");
+          }
+        }
+        break;
+      }
+
+      default: {
+        std::cout << "Unhandled message type: "
+                  << static_cast<int>(message->getMessageType()) << std::endl;
+        break;
+      }
+    }
 
   } catch (const std::exception& e) {
     std::cerr << "Error processing server message: " << e.what() << std::endl;
