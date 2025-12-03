@@ -649,154 +649,108 @@ std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
 }
 
 void MainGameFrame::DrawMarbles(wxDC& dc) {
-  // define colors for players (index -> color)
   const wxColour playerMarbleColors[4] = {
-      wxColour(255, 0, 0),    // red (player 0)
-      wxColour(0, 0, 255),    // blue (player 1)
-      wxColour(255, 255, 0),  // yellow (player 2)
-      wxColour(0, 180, 0)     // green (player 3)
+      wxColour(65, 86, 183),  // 蓝色 (player 0)
+      wxColour(26, 89, 32),   // 绿色 (player 1)
+      wxColour(204, 58, 49),  // 红色 (player 2)
+      wxColour(239, 189, 56)  // 黄色 (player 3)
   };
 
-  // Map: board spot index -> occupants (playerID, marbleIdx)
-  std::map<int, std::vector<std::pair<int, int>>> spotOccupants;
-  for (int p = 0; p < static_cast<int>(playerMarbles.size()); ++p) {
-    for (int m = 0; m < static_cast<int>(playerMarbles[p].size()); ++m) {
-      int spot = playerMarbles[p][m];
-      if (spot >= 0 && spot < static_cast<int>(boardSpots.size())) {
-        spotOccupants[spot].push_back({p, m});
-      }
-    }
-  }
-
-  // Ask controller if there's a currently selected marble (for highlight)
-  std::optional<BraendiDog::MarbleIdentifier> sel;
-  if (moveController) sel = moveController->getSelectedMarble();
-
-  // Marble drawing parameters
   const int marbleRadius = 10;
-  const int gap = 4;
 
-  // Draw marbles for each occupied spot
-  for (const auto& entry : spotOccupants) {
-    int spotIdx = entry.first;
-    wxPoint center = boardSpots[spotIdx];
+  for (size_t p = 0; p < playerMarbles.size(); ++p) {
+    for (size_t m = 0; m < playerMarbles[p].size(); ++m) {
+      int spotIdx = playerMarbles[p][m];
+      wxPoint center;
 
-    const auto& occupants = entry.second;
-    int count = static_cast<int>(occupants.size());
+      // 处理 TRACK 上的 marble
+      if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
+        center = boardSpots[spotIdx];
+      }
+      // 处理 HOME 的 marble (-1 到 -4)
+      else if (spotIdx >= -4 && spotIdx < 0) {
+        int homeIndex = -spotIdx - 1;  // 0, 1, 2, 3
+        std::string groupName;
+        switch (p) {
+          case 0:
+            groupName = "blue_home";
+            break;
+          case 1:
+            groupName = "green_home";
+            break;
+          case 2:
+            groupName = "red_home";
+            break;
+          case 3:
+            groupName = "yellow_home";
+            break;
+          default:
+            continue;
+        }
 
-    // Spread marbles horizontally around the spot's center
-    int totalWidth = count * (marbleRadius * 2 + gap) - gap;
-    int startX = center.x - (totalWidth / 2) + marbleRadius;
-    int y = center.y - marbleRadius;  // center vertically
+        if (spotGroups.find(groupName) != spotGroups.end() &&
+            homeIndex < static_cast<int>(spotGroups[groupName].size())) {
+          int homeSpotIdx = spotGroups[groupName][homeIndex];
+          if (homeSpotIdx >= 0 &&
+              homeSpotIdx < static_cast<int>(boardSpots.size())) {
+            center = boardSpots[homeSpotIdx];
+          } else {
+            continue;
+          }
+        } else {
+          continue;
+        }
+      } else if (spotIdx >= -14 && spotIdx < -10) {
+        int finishIndex = -spotIdx - 11;  // 0, 1, 2, 3
+        std::string groupName;
+        switch (p) {
+          case 0:
+            groupName = "blue_finish";
+            break;
+          case 1:
+            groupName = "green_finish";
+            break;
+          case 2:
+            groupName = "red_finish";
+            break;
+          case 3:
+            groupName = "yellow_finish";
+            break;
+          default:
+            continue;
+        }
 
-    for (int i = 0; i < count; ++i) {
-      int player = occupants[i].first;
-      int midx = occupants[i].second;
+        if (spotGroups.find(groupName) != spotGroups.end() &&
+            finishIndex < static_cast<int>(spotGroups[groupName].size())) {
+          int finishSpotIdx = spotGroups[groupName][finishIndex];
+          if (finishSpotIdx >= 0 &&
+              finishSpotIdx < static_cast<int>(boardSpots.size())) {
+            center = boardSpots[finishSpotIdx];
+          } else {
+            continue;
+          }
+        } else {
+          continue;
+        }
+      } else {
+        continue;
+      }
 
-      // Draw marble (filled circle)
-      dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
-      dc.SetBrush(wxBrush(playerMarbleColors[player % 4]));
+      // draw marble
+      dc.SetPen(wxPen(wxColour(30, 30, 30), 2));
+      dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
       dc.DrawCircle(center, marbleRadius);
-      // Draw marble index inside circle
-      // dc.SetTextForeground(wxColour(0, 0, 0));
-      // dc.SetFont(wxFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-      // wxFONTWEIGHT_BOLD)); dc.DrawText(std::to_string(midx + 1), dp.x - 5,
-      // dp.y - 6);
 
-      // If this marble is selected, draw a highlighted ring around it
-      // if (sel.has_value() && sel->playerID == static_cast<size_t>(player) &&
-      //     sel->marbleIdx == static_cast<size_t>(midx)) {
-      //   dc.SetPen(wxPen(wxColour(255, 255, 255), 3));
-      //   dc.SetBrush(*wxTRANSPARENT_BRUSH);
-      //   dc.DrawCircle(dp, marbleRadius + 3);
-      // }
+      // draw marble index
+      dc.SetTextForeground(wxColour(255, 255, 255));
+      dc.SetFont(wxFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
+                        wxFONTWEIGHT_BOLD));
+      std::string label = std::to_string(m);
+      dc.DrawText(label, center.x - 3, center.y - 5);
     }
   }
-
-  // Optional: draw marbles that are in 'home' or 'finish' (not tracked via
-  // boardSpots) If you later store positions for home/finish in playerMarbles
-  // (e.g. specific indices or a separate mapping), you can expand this function
-  // to draw them near the appropriate spotGroups positions. For now we display
-  // only marbles that are on the track.
 }
-// void MainGameFrame::UpdatePlayerHand() {
-//   for (auto card : playerHandCards) {
-//     card->Destroy();
-//   }
-//   playerHandCards.clear();
 
-//   // Replace the test vector with the last-known currentHand if available
-//   std::vector<int> handCards;
-//   if (!currentHand.empty()) {
-//     for (auto v : currentHand) handCards.push_back(static_cast<int>(v));
-//   } else {
-//     // Fallback for testing while server integration is in progress:
-//     handCards = {1, 5, 32, 33, 45, 53};
-//     // also cache this as currentHand for consistency
-//     currentHand.clear();
-//     for (auto v : handCards) currentHand.push_back(static_cast<size_t>(v));
-//   }
-
-//   // also inform controller about the hand
-//   if (moveController) moveController->setPlayerHand(currentHand);
-
-//   wxSize size = panel->GetSize();
-//   int playerCardWidth = 80;
-//   int playerCardHeight = 120;
-//   int numPlayerCards = handCards.size();
-//   int spacing = 20;
-
-//   int availableWidth = size.GetWidth();
-//   int totalPlayerWidth =
-//       numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
-
-//   // // in case of too many cards->overlap display
-//   // if (totalPlayerWidth > availableWidth) {
-//   //     spacing = -playerCardWidth / 2;
-//   // }
-
-//   int startX = (availableWidth - (numPlayerCards * playerCardWidth +
-//                                   (numPlayerCards - 1) * spacing)) /
-//                2;
-//   int bottomMargin = 40;
-
-//   // create card images
-//   for (size_t i = 0; i < handCards.size(); i++) {
-//     wxString imagePath =
-//         wxString::Format("../assets/cards/Poker_%d.png", handCards[i]);
-//     wxBitmap bitmap(imagePath, wxBITMAP_TYPE_ANY);
-
-//     if (!bitmap.IsOk()) {
-//       std::cout << "Failed to load card image: " << imagePath << std::endl;
-//       continue;
-//     }
-//     int origWidth = bitmap.GetWidth();
-//     int origHeight = bitmap.GetHeight();
-
-//     // convert the image into desired size
-//     if (origWidth > 0 && origHeight > 0) {
-//       wxImage img = bitmap.ConvertToImage();
-//       img.Rescale(playerCardWidth, playerCardHeight, wxIMAGE_QUALITY_HIGH);
-//       bitmap = wxBitmap(img);
-//     }
-
-//     int xPos = startX + i * (playerCardWidth + spacing);
-//     int yPos = size.GetHeight() - playerCardHeight - bottomMargin;
-
-//     auto image =
-//         new wxStaticBitmap(panel, wxID_ANY, bitmap, wxPoint(xPos, yPos),
-//                            wxSize(playerCardWidth, playerCardHeight));
-
-//     // // bind click event
-//     image->Bind(wxEVT_LEFT_DOWN, [this, i](wxMouseEvent& event) {
-//          OnHandCardClicked(i);
-//     });
-
-//     playerHandCards.push_back(image);
-//   }
-
-//   panel->Refresh();
-// }  // 1118
 void MainGameFrame::UpdatePlayerHand() {
   // clear existing cards
   for (auto card : playerHandCards) {
@@ -912,15 +866,30 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         playerMarbles.clear();
         playerMarbles.resize(players.size(), std::vector<int>(4, -1));
 
+        std::cout << "\n=== Received GameState Update ===" << std::endl;
         for (size_t p = 0; p < players.size(); ++p) {
           if (!players[p].has_value()) continue;
           const auto& pl = players[p].value();
+          std::cout << "Player " << p << ":" << std::endl;
+
           for (size_t m = 0; m < 4; ++m) {
             const auto& pos = pl.getMarbles()[m];
+            std::cout << "  Marble " << m << ": ";
+
             if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
               playerMarbles[p][m] = static_cast<int>(pos.index);
+              std::cout << "  Set Player " << p << " Marble " << m << " to "
+                        << pos.index << std::endl;
+            } else if (pos.boardLocation == BraendiDog::BoardLocation::HOME) {
+              // HOME
+              playerMarbles[p][m] = -(static_cast<int>(m) + 1);
+              std::cout << "  Set Player " << p << " Marble " << m << " to HOME"
+                        << std::endl;
             } else {
-              playerMarbles[p][m] = -1;
+              // FINISH
+              playerMarbles[p][m] = -(10 + static_cast<int>(m) + 1);
+              std::cout << "  Set Player " << p << " Marble " << m
+                        << " to FINISH" << std::endl;
             }
           }
         }
@@ -976,9 +945,9 @@ void MainGameFrame::UpdateGamestate() {
   }
 
   // For demonstration - place player 0's first marble at position 20
-  if (playerMarbles.size() > 0) {
-    playerMarbles[0][0] = 20;
-  }
+  // if (playerMarbles.size() > 0) {
+  //   playerMarbles[0][0] = 20;
+  // }
 
   // Update status text
   statusText->SetLabel("Game in progress - Brändi Dog Board");
