@@ -5,5 +5,6 @@ var searchData=
   ['index_2',['index',['../structBraendiDog_1_1Position.html#a0ac88f9b6d31cd391438708fffe90235',1,'BraendiDog::Position']]],
   ['initialbuffer_5f_3',['initialBuffer_',['../classClient.html#ac9c40fcee274a09e6a0d80aec7b427f6',1,'Client']]],
   ['isactive_4',['isActive',['../structServer_1_1ClientInfo.html#a6bdf78c7d5c478747fd6be4ecb4e2057',1,'Server::ClientInfo']]],
-  ['isready_5',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]]
+  ['ismaingameready_5',['isMainGameReady',['../classClient.html#a37f450b6844015b6a4f4f21b1c3eaa50',1,'Client']]],
+  ['isready_6',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]]
 ];

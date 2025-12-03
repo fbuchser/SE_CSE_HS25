@@ -104,6 +104,7 @@ $(document).ready(function(){initNavTree('client_8hpp.html',''); initResizable()
 <div class="textblock"><code>#include &lt;sockpp/tcp_connector.h&gt;</code><br />
 <code>#include &lt;functional&gt;</code><br />
 <code>#include &lt;nlohmann/json.hpp&gt;</code><br />
+<code>#include &lt;queue&gt;</code><br />
 <code>#include &lt;string&gt;</code><br />
 <code>#include &lt;thread&gt;</code><br />
 <code>#include &quot;<a class="el" href="game__types_8hpp_source.html">shared/game_types.hpp</a>&quot;</code><br />
@@ -112,28 +113,30 @@ Include dependency graph for client.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="client_8hpp__incl.png" border="0" usemap="#asrc_2client_2client_8hpp" alt=""/></div>
 <map name="asrc_2client_2client_8hpp" id="asrc_2client_2client_8hpp">
-<area shape="rect" title=" " alt="" coords="287,5,437,31"/>
+<area shape="rect" title=" " alt="" coords="323,5,473,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,180,104"/>
-<area shape="poly" title=" " alt="" coords="319,33,150,78,149,73,318,28"/>
+<area shape="poly" title=" " alt="" coords="350,33,156,78,155,73,348,28"/>
 <area shape="rect" title=" " alt="" coords="204,79,291,104"/>
-<area shape="poly" title=" " alt="" coords="345,33,279,74,276,69,342,28"/>
-<area shape="rect" title=" " alt="" coords="289,152,435,177"/>
-<area shape="poly" title=" " alt="" coords="363,31,357,79,360,138,355,138,351,79,357,31"/>
-<area shape="rect" title=" " alt="" coords="366,79,425,104"/>
-<area shape="poly" title=" " alt="" coords="370,30,387,65,382,67,365,32"/>
-<area shape="rect" title=" " alt="" coords="449,79,513,104"/>
-<area shape="poly" title=" " alt="" coords="382,28,451,69,448,74,380,33"/>
-<area shape="rect" href="game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="537,79,715,104"/>
-<area shape="poly" title=" " alt="" coords="405,28,571,72,569,78,404,33"/>
-<area shape="poly" title=" " alt="" coords="584,107,419,151,417,146,583,101"/>
-<area shape="rect" title=" " alt="" coords="476,152,547,177"/>
-<area shape="poly" title=" " alt="" coords="609,106,543,147,540,142,606,102"/>
-<area shape="rect" title=" " alt="" coords="571,152,646,177"/>
-<area shape="poly" title=" " alt="" coords="626,105,617,140,612,138,621,104"/>
-<area shape="rect" title=" " alt="" coords="671,152,731,177"/>
-<area shape="poly" title=" " alt="" coords="640,102,680,141,677,144,636,106"/>
-<area shape="rect" title=" " alt="" coords="755,152,817,177"/>
-<area shape="poly" title=" " alt="" coords="653,102,748,144,746,149,651,106"/>
+<area shape="poly" title=" " alt="" coords="375,33,286,75,283,70,373,28"/>
+<area shape="rect" title=" " alt="" coords="333,152,479,177"/>
+<area shape="poly" title=" " alt="" coords="387,33,362,65,355,84,357,103,368,123,383,141,379,144,364,127,351,105,350,83,357,62,383,29"/>
+<area shape="rect" title=" " alt="" coords="367,79,429,104"/>
+<area shape="poly" title=" " alt="" coords="401,31,401,65,395,65,395,31"/>
+<area shape="rect" title=" " alt="" coords="454,79,513,104"/>
+<area shape="poly" title=" " alt="" coords="413,29,461,68,457,72,410,33"/>
+<area shape="rect" title=" " alt="" coords="537,79,601,104"/>
+<area shape="poly" title=" " alt="" coords="426,28,529,71,527,76,424,33"/>
+<area shape="rect" href="game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="625,79,803,104"/>
+<area shape="poly" title=" " alt="" coords="449,28,650,73,649,78,448,33"/>
+<area shape="poly" title=" " alt="" coords="665,107,469,152,468,146,664,101"/>
+<area shape="rect" title=" " alt="" coords="535,152,605,177"/>
+<area shape="poly" title=" " alt="" coords="692,106,607,148,605,143,690,102"/>
+<area shape="rect" title=" " alt="" coords="630,152,705,177"/>
+<area shape="poly" title=" " alt="" coords="709,106,685,142,680,139,704,103"/>
+<area shape="rect" title=" " alt="" coords="729,152,789,177"/>
+<area shape="poly" title=" " alt="" coords="724,103,747,139,742,142,719,106"/>
+<area shape="rect" title=" " alt="" coords="813,152,876,177"/>
+<area shape="poly" title=" " alt="" coords="736,102,813,143,810,148,734,106"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">

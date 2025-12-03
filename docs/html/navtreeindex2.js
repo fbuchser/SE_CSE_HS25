@@ -1,5 +1,8 @@
 var NAVTREEINDEX2 =
 {
+"classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341":[1,0,38,0],
+"classSkipTurnResponseMessage.html#ae0770207d03c4393f4c508f3184240e8":[1,0,38,1],
+"classStartGameRequestMessage.html":[1,0,39],
 "classStartGameRequestMessage.html#a0826a48e2a907b92564d3f8acac713c2":[1,0,39,2],
 "classStartGameRequestMessage.html#a0e33e4d4714f77d2ba035fbf64bdeae9":[1,0,39,1],
 "classStartGameRequestMessage.html#a529462d98ac63c38d278699771aabbcf":[1,0,39,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX2 =
 "structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898":[0,0,0,3,0],
 "structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9":[0,0,0,3,6],
 "structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9":[1,0,0,3,6],
-"structBraendiDog_1_1Position.html":[1,0,0,5],
-"structBraendiDog_1_1Position.html":[0,0,0,5],
-"structBraendiDog_1_1Position.html#a0ac88f9b6d31cd391438708fffe90235":[1,0,0,5,8],
-"structBraendiDog_1_1Position.html#a0ac88f9b6d31cd391438708fffe90235":[0,0,0,5,8]
+"structBraendiDog_1_1Position.html":[1,0,0,5]
 };

@@ -1,5 +1,8 @@
 var NAVTREEINDEX1 =
 {
+"classConnectionFrame.html#a421f36132a4c0003405339103c42b93a":[1,0,7,5],
+"classConnectionFrame.html#a502f0b166709a2fde164544fcec63170":[1,0,7,10],
+"classConnectionFrame.html#a6edbb02e7f1b53db3fa8d97b8077bfda":[1,0,7,8],
 "classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178":[1,0,7,0],
 "classConnectionFrame.html#abb1c33cf62f39d8775682ba2737552c3":[1,0,7,7],
 "classConnectionFrame.html#ac148789b99cdc62ed768659c34b11cf9":[1,0,7,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX1 =
 "classSkipTurnRequestMessage.html#abac521b7cb6654d8b347b4b7eb4c8fcf":[1,0,37,1],
 "classSkipTurnRequestMessage.html#ad0e0d97ed252d518a26d36bfb2506db7":[1,0,37,0],
 "classSkipTurnResponseMessage.html":[1,0,38],
-"classSkipTurnResponseMessage.html#a74a58617ff6c8da8d57ce9a0da31495b":[1,0,38,2],
-"classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341":[1,0,38,0],
-"classSkipTurnResponseMessage.html#ae0770207d03c4393f4c508f3184240e8":[1,0,38,1],
-"classStartGameRequestMessage.html":[1,0,39]
+"classSkipTurnResponseMessage.html#a74a58617ff6c8da8d57ce9a0da31495b":[1,0,38,2]
 };
