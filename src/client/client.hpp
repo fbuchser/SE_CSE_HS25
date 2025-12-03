@@ -4,9 +4,10 @@
 
 #include <functional>
 #include <nlohmann/json.hpp>
+#include <queue>
 #include <string>
 #include <thread>
-#include <queue>
+
 #include "shared/game_types.hpp"
 
 /**

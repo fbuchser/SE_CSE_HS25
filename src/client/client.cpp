@@ -127,13 +127,13 @@ void Client::handleServerMessage(const nlohmann::json &message) {
     auto parsedMessage = Message::fromJson(message);
     MessageType messageType = parsedMessage->getMessageType();
     bool isGameMessage = (messageType == MessageType::PRIV_CARDS_DEALT ||
-                         messageType == MessageType::BRDC_GAMESTATE_UPDATE);
+                          messageType == MessageType::BRDC_GAMESTATE_UPDATE);
 
     // Queue game messages if main game panel is not ready yet
     if (isGameMessage && !isMainGameReady) {
-        gameMessageQueue.push(message.dump());
-        std::cout << "Queued game message while main game not ready" << std::endl;
-        return;
+      gameMessageQueue.push(message.dump());
+      std::cout << "Queued game message while main game not ready" << std::endl;
+      return;
     }
     switch (messageType) {
       // BRDC_* messages from server
@@ -233,18 +233,16 @@ void Client::handleServerMessage(const nlohmann::json &message) {
   }
 }
 
-
-
 // Set main game ready state and process queued messages if any
 void Client::setMainGameReady(bool ready) {
-    isMainGameReady = ready;
-    if (ready && updateCallback) {
-        std::cout << "Main game ready, processing queued messages" << std::endl;
-        while (!gameMessageQueue.empty()) {
-            updateCallback(gameMessageQueue.front());
-            gameMessageQueue.pop();
-        }
+  isMainGameReady = ready;
+  if (ready && updateCallback) {
+    std::cout << "Main game ready, processing queued messages" << std::endl;
+    while (!gameMessageQueue.empty()) {
+      updateCallback(gameMessageQueue.front());
+      gameMessageQueue.pop();
     }
+  }
 }
 void Client::notifyUpdate(const std::string &message) {
   if (updateCallback) {

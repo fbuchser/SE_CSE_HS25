@@ -78,7 +78,6 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     client->setMainGameReady(true);
     std::cout << "MainGameFrame initialization complete" << std::endl;
 
-
   } catch (const std::exception& e) {
     std::cerr << "Error during MainGameFrame initialization: " << e.what()
               << std::endl;
