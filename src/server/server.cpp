@@ -70,6 +70,8 @@ void Server::stop() {
 }
 
 std::array<std::optional<std::string>, 4> Server::getPlayerNames() const {
+  std::lock_guard<std::mutex> lock(playersMutex_);
+  
   std::array<std::optional<std::string>, 4> names;
   for (int i = 0; i < 4; i++) {
     if (players_[i].isActive) {
@@ -79,7 +81,10 @@ std::array<std::optional<std::string>, 4> Server::getPlayerNames() const {
   return names;
 }
 
-int Server::getNumPlayers() const { return numPlayers_; }
+int Server::getNumPlayers() const {
+  std::lock_guard<std::mutex> lock(playersMutex_);
+  return numPlayers_;
+}
 
 void Server::waitForPlayers() {
   int playerCounter = 0;
@@ -114,35 +119,40 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
 
   int playerId = -1;
 
-  // Search for first non-occupied ID
-  for (int id : idAssignmentOrder) {
-    if (!players_[id].isActive) {
-      playerId = id;
-      break;
+  // Critical section: Check availability and claim slot atomically
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    
+    // Search for first non-occupied ID
+    for (int id : idAssignmentOrder) {
+      if (!players_[id].isActive) {
+        playerId = id;
+        break;
+      }
     }
+    if (playerId == -1) {
+      sock.shutdown();
+      sock.close();
+      log("Connection error: maximum players reached.");
+      return -1;
+    }
+
+    log("Connecting player with ID " + std::to_string(playerId));
+
+    ClientInfo& p = players_[playerId];
+    p.id = playerId;
+    p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
+    p.isActive = true;  // Claim the slot immediately under lock
+    p.isReady = false;
+    p.lastHeartbeat = std::chrono::steady_clock::now();
+    if (p.name.empty()) {
+      p.name =
+          "Player " + std::to_string(playerId);  // Default username for players
+    }
+ 
+    ++numPlayers_;
   }
-
-  if (playerId == -1) {
-    sock.shutdown();
-    sock.close();
-    log("Connection error: maximum players reached.");
-    return -1;
-  }
-
-  log("Connecting player with ID " + std::to_string(playerId));
-
-  ClientInfo& p = players_[playerId];
-  p.id = playerId;
-  p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
-  p.isActive = true;
-  p.isReady = false;
-  p.lastHeartbeat = std::chrono::steady_clock::now();
-  if (p.name.empty()) {
-    p.name =
-        "Player " + std::to_string(playerId);  // Default username for players
-  }
-
-  ++numPlayers_;
+  // End critical section - slot is now claimed
 
   // Send client its ID
   ConnectionResponseMessage welcomeMessage(true, "", playerId);
@@ -389,6 +399,7 @@ void Server::setPlayerReady(int playerId) {
     return;
   }
 
+  std::lock_guard<std::mutex> lock(playersMutex_);
   auto& p = players_[playerId];
   if (!p.isActive) return;  // Check if player is active
 
@@ -399,6 +410,7 @@ void Server::setPlayerReady(int playerId) {
 bool Server::areAllPlayersReady() const {
   log("areAllPlayersReady Function called.");
 
+  std::lock_guard<std::mutex> lock(playersMutex_);
   int numReady = 0;
 
   for (const auto& player : players_) {
@@ -481,14 +493,17 @@ void Server::broadcastGameState() const {
 void Server::broadcastPlayerList() const {
   std::vector<PlayerInfo> playersInfo;
 
-  for (const auto& p : players_) {
-    if (!p.isActive) continue;
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    for (const auto& p : players_) {
+      if (!p.isActive) continue;
 
-    PlayerInfo info;
-    info.id = p.id;
-    info.name = p.name;
-    info.ready = p.isReady;
-    playersInfo.push_back(info);
+      PlayerInfo info;
+      info.id = p.id;
+      info.name = p.name;
+      info.ready = p.isReady;
+      playersInfo.push_back(info);
+    }
   }
 
   PlayerJoinedMessage playerJoinedMessage(playersInfo);
@@ -516,6 +531,8 @@ void Server::checkConnections() {
   using namespace std::chrono;
 
   const auto now = steady_clock::now();
+
+  std::lock_guard<std::mutex> lock(playersMutex_);
 
   for (auto& player : players_) {
     // Not connected, continue
