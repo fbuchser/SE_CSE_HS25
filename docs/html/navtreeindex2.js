@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classServerResponse.html#ac1c137d862c14e1ffbb378f18f35694e":[1,0,36,4],
 "classSkipTurnRequestMessage.html":[1,0,37],
 "classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab":[1,0,37,2],
 "classSkipTurnRequestMessage.html#abac521b7cb6654d8b347b4b7eb4c8fcf":[1,0,37,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "structBraendiDog_1_1Move.html#a1dc9fec1e969b07eb4ec76b51ea07bca":[0,0,0,3,2],
 "structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[1,0,0,3,5],
 "structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[0,0,0,3,5],
-"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[1,0,0,3,3],
-"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[0,0,0,3,3]
+"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[1,0,0,3,3]
 };

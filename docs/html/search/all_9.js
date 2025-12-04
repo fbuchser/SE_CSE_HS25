@@ -19,5 +19,6 @@ var searchData=
   ['isplayerturn_16',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
   ['isready_17',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]],
   ['isstartblocked_18',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]],
-  ['isvalidturn_19',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
+  ['isvalidname_19',['isValidName',['../classServer.html#a1ca0354ebb95325f51158fa09d7ef905',1,'Server']]],
+  ['isvalidturn_20',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
 ];

@@ -16,6 +16,7 @@ var classServer =
     [ "handleNewMessage", "classServer.html#a1a5be4aec3fc149b1d9555873333a8cd", null ],
     [ "handlePlayCard", "classServer.html#ac804575ae4790dc5efb17ff27c1883fe", null ],
     [ "handleSkipTurn", "classServer.html#a3b67377a3b2b391ea6bda64f8e1a0651", null ],
+    [ "isValidName", "classServer.html#a1ca0354ebb95325f51158fa09d7ef905", null ],
     [ "log", "classServer.html#a115fc4fdd3440d8d280748881418935c", null ],
     [ "logError", "classServer.html#adb6629910717e06f62d3d75b69038e02", null ],
     [ "logPlayerAction", "classServer.html#aafd3628280d4a40848ae0bf4b3f1d131", null ],
