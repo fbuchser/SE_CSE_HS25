@@ -185,9 +185,10 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   return playerId;
 }
 
-void Server::handlePlayCard(int playerId, const PlayCardRequestMessage& req) {
+void Server::handlePlayCard(size_t handIndex, int playerId,
+                            const PlayCardRequestMessage& req) {
   if (!gameRunning_ || !game_) {
-    PlayCardResponseMessage resp(false, "No game is running");
+    PlayCardResponseMessage resp(handIndex, false, "No game is running");
     return messagePlayer(playerId, resp.toJson());
   }
 
@@ -207,6 +208,20 @@ void Server::handlePlayCard(int playerId, const PlayCardRequestMessage& req) {
     if (!gs.isValidTurn(target_move)) {
       PlayCardResponseMessage resp(false, "Invalid move");
       return messagePlayer(playerId, resp.toJson());
+    }
+
+    // DEGUG: cout gamestate hands
+    for (size_t i = 0; i < 4; i++) {
+      auto playerOpt = gs.getPlayerByIndex(i);
+      if (playerOpt.has_value()) {
+        const auto& player = playerOpt.value();
+        const auto& hand = player.getHand();
+        std::cout << "Player " << i << " hand: ";
+        for (const auto& cardIdx : hand) {
+          std::cout << cardIdx << " ";
+        }
+        std::cout << std::endl;
+      }
     }
 
     // 4. Execute the move
@@ -291,9 +306,17 @@ void Server::newRound() {
   log("Starting new round.");
   auto dealtCards = game_->dealCards();
 
-  // TODO save cards in gamestate for reference if necessary
-
   for (const auto& [id, hand] : dealtCards) {
+    // Save in game state
+    auto& playerOpt = game_->getPlayerByIndex(id);
+    if (playerOpt.has_value()) {
+      playerOpt.value().setHand(hand);
+    } else {
+      std::cerr << "Error: Could not find player " << id
+                << " in game state when dealing new round cards!" << std::endl;
+      continue;
+    }
+    // Send private message to each player with their dealt cards
     CardsDealtMessage cardsMsg(id, hand);
     messagePlayer(static_cast<int>(id), cardsMsg.toJson());
   }
@@ -380,7 +403,7 @@ void Server::handleNewMessage(int playerId) {
             " requested to player a card");
 
         auto* msg = static_cast<PlayCardRequestMessage*>(parsedMessage.get());
-        handlePlayCard(playerId, *msg);
+        handlePlayCard(msg->move.handIndex, playerId, *msg);
       } else if (messageType == MessageType::REQ_SKIP_TURN) {
         log("Player " + std::to_string(playerId) +
             " requested to skip their turn");

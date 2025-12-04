@@ -198,7 +198,8 @@ class Server {
    * @param playerId The ID of the player attempting to play a card.
    * @param req The incoming PlayCardRequestMessage containing the move details.
    */
-  void handlePlayCard(int playerId, const PlayCardRequestMessage& req);
+  void handlePlayCard(size_t handIndex, int playerId,
+                      const PlayCardRequestMessage& req);
 
   /**
    * @brief Handles a player's request to skip their turn.
