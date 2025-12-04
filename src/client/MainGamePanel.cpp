@@ -98,7 +98,10 @@ void MainGameFrame::CreateUIComponents() {
       wxFont(18, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
 
   // Player name labels
-  for (int i = 0; i < (int)numPlayers && i < 4; i++) {
+  for (int i = 0; i < 4; i++) {
+    if (client->getPlayerList()[i].name.empty()) {
+      continue;  // skip empty player slots
+    }
     std::string name = getPlayerDisplayName(i);
     wxString playerName = wxString::FromUTF8(name.c_str());
     if (i == client->getPlayerIndex()) {
@@ -111,6 +114,7 @@ void MainGameFrame::CreateUIComponents() {
                                         wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
   }
 }
+
 bool MainGameFrame::LoadPlayerIcons() {
   try {
     yellowUserBitmap =
@@ -354,7 +358,11 @@ void MainGameFrame::CalculateUserIconPositions() {
   int boardSize = std::max(rect.GetWidth(), rect.GetHeight());
   int iconSize = std::max(30, std::min(boardSize / 8, 80));
 
-  for (int i = 0; i < (int)numPlayers && i < 4; ++i) {
+  for (int i = 0; i < 4; ++i) {
+    if (client->getPlayerList()[i].name.empty()) {
+      continue;  // skip empty player slots
+    }
+
     // Get this player's ACTUAL slot after board rotation
     int slot = getRotatedSlotForPlayer(i);
 
@@ -515,7 +523,7 @@ void MainGameFrame::testing_DebugUserIconPositions() {
 }
 
 void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
-  for (int player = 0; player < (int)numPlayers && player < 4; ++player) {
+  for (int player = 0; player < 4; ++player) {
     if (!playerNameLabels[player]) continue;
 
     // iconPos: top-left of icon
@@ -532,13 +540,6 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
 
     playerNameLabels[player]->SetPosition(wxPoint(labelX, labelY));
     playerNameLabels[player]->Show();  // ensure visible
-  }
-
-  // Hide any leftover labels for non-existing players
-  for (int player = numPlayers; player < 4; ++player) {
-    if (playerNameLabels[player]) {
-      playerNameLabels[player]->Hide();
-    }
   }
 }  // 1113
 
@@ -624,7 +625,10 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
   playerBitmaps[2] = wxBitmap(redImg);     // player 2
   playerBitmaps[3] = wxBitmap(yellowImg);  // player 3
 
-  for (int player = 0; player < (int)numPlayers && player < 4; ++player) {
+  for (int player = 0; player < 4; ++player) {
+    if (client->getPlayerList()[player].name.empty()) {
+      continue;  // skip empty player slots
+    }
     const wxPoint& pos = userIconPositions[player];
     dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
   }
@@ -634,14 +638,19 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
 
 std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
   // Get the latest player list from the client
-  auto players = client->getPlayerList();
+  auto players =
+      client->getPlayerList();  // client->getPlayerList()[i].name.empty()
 
   if (i < players.size() && !players[i].name.empty()) {
     return players[i].name;
   }
 
-  // Fallback if we don't have a name yet
-  return "Player " + std::to_string(i + 1);
+  // Return for absent players
+  std::cerr << "Player index " << i
+            << " should not be called for display name because they are "
+               "non-existent in GameState."
+            << std::endl;
+  return "";
 }
 
 void MainGameFrame::DrawMarbles(wxDC& dc) {
@@ -939,7 +948,10 @@ void MainGameFrame::UpdateGamestate() {
 
   // Update player info text
   std::string playerInfo = "Player information: ";
-  for (size_t i = 0; i < numPlayers; i++) {
+  for (size_t i = 0; i < 4; i++) {
+    if (client->getPlayerList()[i].name.empty()) {
+      continue;  // skip empty player slots
+    }
     playerInfo += getPlayerDisplayName(i);
     if (i == static_cast<size_t>(client->getPlayerIndex())) {
       playerInfo += " (You)";
@@ -949,7 +961,10 @@ void MainGameFrame::UpdateGamestate() {
   playerInfoText->SetLabel(playerInfo);
 
   // Update player name labels
-  for (size_t i = 0; i < numPlayers && i < 4; i++) {
+  for (size_t i = 0; i < 4; i++) {
+    if (client->getPlayerList()[i].name.empty()) {
+      continue;  // skip empty player slots
+    }
     std::string name = getPlayerDisplayName(i);
     wxString playerName = wxString::FromUTF8(name.c_str());
 
