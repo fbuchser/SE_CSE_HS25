@@ -32,13 +32,15 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
   mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
-  // Start Game Button (Initially Disabled)
-  startGameButton = new wxButton(this, wxID_ANY, "Start Game");
-  startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
-                        this);
-  startGameButton->Enable(false);
-  mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
-
+  if (client->getPlayerIndex() == 0) {
+    // Start Game Button (Initially Disabled)
+    startGameButton = new wxButton(this, wxID_ANY, "Start Game");
+    startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
+                          this);
+    startGameButton->Enable(false);
+    mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
+  }
+  
   // Bind the GUI to the client's update callback
   client->setUpdateCallback([this](const std::string& message) {
     wxThreadEvent* evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
@@ -91,7 +93,9 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
         playerList->DeselectAll();
       }
 
-      startGameButton->Enable(client->areAllPlayersReady());
+      if (client->getPlayerIndex() == 0) {
+        startGameButton->Enable(client->areAllPlayersReady());
+      }
       break;
     }
       //     case MessageType::BRDC_GAME_START: {
