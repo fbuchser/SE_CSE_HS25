@@ -736,8 +736,11 @@ class SkipTurnRequestMessage : public ClientRequest {
  */
 class PlayCardResponseMessage : public ServerResponse {
  public:
-  PlayCardResponseMessage(bool success, std::string err = "")
-      : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)) {}
+  size_t handIndex;  ///< Index of the played card in the player's hand
+
+  PlayCardResponseMessage(size_t handIndex, bool success, std::string err = "")
+      : ServerResponse(MessageType::RESP_PLAY_CARD, success, std::move(err)),
+        handIndex(handIndex) {}
   PlayCardResponseMessage() = default;
 
   MessageType getMessageType() const override {
@@ -745,7 +748,8 @@ class PlayCardResponseMessage : public ServerResponse {
   }
 
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, success_, errorMsg_)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardResponseMessage, handIndex, success_,
+                                 errorMsg_)
 };
 
 /**
