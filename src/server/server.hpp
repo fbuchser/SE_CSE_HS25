@@ -119,7 +119,7 @@ class Server {
    */
   void onSuccessfulConnection();
 
-    /**
+  /**
    * @brief Checks if a player's name is non-empty and unique.
    * @param name The name of the player requesting to connect.
    * @return Returns whether the name is valid.

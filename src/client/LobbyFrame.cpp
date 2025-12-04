@@ -40,7 +40,7 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
     startGameButton->Enable(false);
     mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
   }
-  
+
   // Bind the GUI to the client's update callback
   client->setUpdateCallback([this](const std::string& message) {
     wxThreadEvent* evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);

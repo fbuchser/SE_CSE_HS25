@@ -405,7 +405,7 @@ bool Server::isValidName(const std::string name) const {
   }
 
   // Name must be unique
-  for (auto & player : players_) {
+  for (auto& player : players_) {
     if (player.name == name) {
       logError("Player with name " + name + " already exists");
       return false;
@@ -447,7 +447,8 @@ bool Server::areAllPlayersReady() const {
     numReady++;
   }
 
-  log(std::to_string(numReady) + "/" + std::to_string(numReady) + " players are ready.");
+  log(std::to_string(numReady) + "/" + std::to_string(numReady) +
+      " players are ready.");
   return true;
 }
 
