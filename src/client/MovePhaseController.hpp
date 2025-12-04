@@ -13,35 +13,62 @@ class MovePhaseController {
   explicit MovePhaseController(Client* client, size_t myPlayerIndex,
                                BraendiDog::GameState& gameState);
 
-  // Update incoming state from server / UI (call when gamestate updates)
-  void setMyTurn(bool myTurn);
-
   // UI actions (call when the user clicks)
+  /**
+   * @brief Handle the event when a card in the player's hand is clicked.
+   * @param handIndex The index of the clicked card in the player's hand.
+   */
   void onCardClicked(int handIndex);
+  /**
+   * @brief Handle the event when a board position is clicked.
+   * @param pos The position on the board that was clicked.
+   */
   void onBoardPositionClicked(const BraendiDog::Position& pos);
+  /**
+   * @brief Handle the event when a board spot is clicked (convenience wrapper
+   * for track spots).
+   * @param spotIndex The index of the spot on the track.
+   */
   void onBoardSpotClicked(
       int spotIndex);  // convenience wrapper for track spots
 
   // helpers / getters
+  /**
+   * @brief Get the index of the currently selected card in hand.
+   * @return The index of the selected card, or -1 if no card is selected.
+   */
   int getSelectedHandIndex() const;
+  /**
+   * @brief Get the currently selected marble identifier.
+   * @return An optional containing the selected marble identifier, or
+   * std::nullopt if none is selected.
+   */
   std::optional<BraendiDog::MarbleIdentifier> getSelectedMarble() const;
 
   // callbacks UI can attach to for visual feedback
-  // statusCallback: message for statusText
+  /**
+   * @brief Callback function to update the status message in the UI.
+   * @param s The status message to display.
+   */
   std::function<void(const std::string&)> statusCallback;
-  // selectionChangedCallback: redraw/highlight the UI when selection changes
+  /**
+   * @brief Callback function to notify when the selection has changed.
+   */
   std::function<void()> selectionChangedCallback;
 
  private:
-  Client* client_ = nullptr;
-  size_t myPlayerIndex_ = 0;
-  BraendiDog::GameState& gameState_;
+  Client* client_;        ///< Pointer to the client for sending messages
+  size_t myPlayerIndex_;  ///< Index of the local player
+  BraendiDog::GameState& gameState_;  ///< Reference to the current game state
 
-  bool myTurn_ = false;  // whether it's this client's turn
+  // Selection state
+  int selectedHandIndex_;  ///< Index of the selected card in hand, -1 if none
+  int selectedCardID_;     ///< ID of the selected card
+  std::optional<BraendiDog::MarbleIdentifier>
+      selectedMarble_;  ///< Selected marble
 
-  int selectedHandIndex_ = -1;  // -1 none
-  size_t selectedCardID_ = 0;
-  std::optional<BraendiDog::MarbleIdentifier> selectedMarble_;
-
+  /**
+   * @brief Clear the current selections (card and marble).
+   */
   void clearSelection();
 };

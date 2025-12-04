@@ -5,21 +5,15 @@
 
 MovePhaseController::MovePhaseController(Client* client, size_t myPlayerIndex,
                                          BraendiDog::GameState& gameState)
-    : client_(client), myPlayerIndex_(myPlayerIndex), gameState_(gameState) {}
-
-void MovePhaseController::setMyTurn(bool myTurn) {
-  myTurn_ = myTurn;
-  if (statusCallback) {
-    statusCallback(myTurn_ ? "It's your turn — pick a card."
-                           : "Waiting for other players...");
-  }
-  // When turn changes, clear selection to avoid stale state
-  if (!myTurn_) clearSelection();
-  if (selectionChangedCallback) selectionChangedCallback();
-}
+    : client_(client),
+      myPlayerIndex_(myPlayerIndex),
+      gameState_(gameState),
+      selectedHandIndex_(-1),
+      selectedCardID_(-1),
+      selectedMarble_(std::nullopt) {}
 
 void MovePhaseController::onCardClicked(int handIndex) {
-  if (!myTurn_) {
+  if (!gameState_.isMyTurn(myPlayerIndex_)) {
     if (statusCallback) statusCallback("It's not your turn.");
     return;
   }
@@ -46,7 +40,7 @@ void MovePhaseController::onCardClicked(int handIndex) {
 }
 void MovePhaseController::onBoardPositionClicked(
     const BraendiDog::Position& pos) {
-  if (!myTurn_) {
+  if (!gameState_.isMyTurn(myPlayerIndex_)) {
     if (statusCallback) statusCallback("It's not your turn.");
     return;
   }

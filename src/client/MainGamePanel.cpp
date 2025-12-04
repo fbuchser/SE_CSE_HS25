@@ -870,6 +870,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               << static_cast<int>(message->getMessageType()) << std::endl;
 
     switch (message->getMessageType()) {
+      /// GAME STATE UPDATE///
       case MessageType::BRDC_GAMESTATE_UPDATE: {
         auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
         const BraendiDog::GameState& gs = gsMsg->gameState;
@@ -880,17 +881,10 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
                   << gameState_.getPlayerByIndex(0).value().getName()
                   << std::endl;
 
-        // inform controller about turn status
-        if (moveController) {
-          bool myTurn = (gs.getCurrentPlayer() ==
-                         static_cast<size_t>(client->getPlayerIndex()));
-          moveController->setMyTurn(myTurn);
-        }
-
         UpdateGamestate();
         break;
       }
-
+      /// PRIVATE CARDS DEALT ///
       case MessageType::PRIV_CARDS_DEALT: {
         auto* dealt = static_cast<CardsDealtMessage*>(message.get());
         if (dealt->getPlayerId() ==
