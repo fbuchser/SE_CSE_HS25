@@ -47,7 +47,18 @@ class Client {
    */
   void sendAction(nlohmann::json& actionJson);
 
-  void setMainGameReady(bool ready);
+  /**
+   * @brief Signals that the client is transitioning from lobby to game.
+   *        All subsequent messages will be buffered until game is ready.
+   */
+  void beginTransitionToGame();
+
+  /**
+   * @brief Signals that MainGameFrame is ready to receive messages.
+   *        Flushes buffered messages and switches to game mode.
+   */
+  void completeTransitionToGame();
+
   /**
    * @brief Sets a callback function to handle incoming server messages.
    * @param callback Function to call when new data is received.
@@ -109,18 +120,24 @@ class Client {
   bool areAllPlayersReady() const;
 
  private:
-  std::queue<std::string> gameMessageQueue;
-  bool isMainGameReady = false;
-  sockpp::tcp_connector connection;  ///< TCP connection to the server.
-  std::string initialBuffer_;  // Store any messages received during connection
+  // State machine for message routing
+  enum class ClientState {
+    LOBBY,         // In lobby, messages go to LobbyFrame
+    TRANSITIONING, // Switching to game, buffer messages
+    GAME           // In game, messages go to MainGameFrame
+  };
+  sockpp::tcp_connector connection;  ///< TCP connection to the server.  
   std::thread listenerThread;  ///< Thread to listen for server messages.
-  int playerIndex = -1;        ///< Player's assigned index from the server.
-  std::function<void(const std::string&)>
-      updateCallback;  ///< Callback function for received messages.
-  std::string
-      pendingMessage;   ///< Stores pending message if callback is not yet set.
+  
+  std::string initialBuffer_;  // Store any messages received during connection
+  ClientState state_ = ClientState::LOBBY;
+  std::queue<std::string> transitionBuffer_;  // Buffer messages during transition
+ 
+  std::function<void(const std::string&)> updateCallback;  ///< Callback function for received messages.
+  std::string pendingMessage;   ///< Stores pending message if callback is not yet set.
   bool running = true;  ///< Flag for controlling the listener thread loop.
-
+  
+  int playerIndex = -1;        ///< Player's assigned index from the server.
   std::array<PlayerStatus, 4> playerList_;  ///< Local representation of player
                                             ///< list with readiness status.
 

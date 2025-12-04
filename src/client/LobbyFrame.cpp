@@ -94,89 +94,33 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       startGameButton->Enable(client->areAllPlayersReady());
       break;
     }
-      //     case MessageType::BRDC_GAME_START: {
-      //     auto* startMessage = static_cast<GameStartMessage*>(message.get());
-      //     unsigned numPlayers = startMessage->numPlayers;
-      //     std::cout << "Received BRDC_GAME_START with " << numPlayers << "
-      //     players" << std::endl;
 
-      //     // Store messages that arrive during transition
-      //     std::queue<std::string> pendingMessages;
-
-      //     // Create temporary callback to store messages
-      //     client->setUpdateCallback([&pendingMessages](const std::string&
-      //     msg) {
-      //         std::cout << "Storing message during transition: " << msg <<
-      //         std::endl; pendingMessages.push(msg);
-      //     });
-
-      //     // Create and set up MainGameFrame
-      //     auto mainGameFrame = new MainGameFrame(L"BRÄNDI DOG Multiplayer
-      //     Game", client, numPlayers); wxPoint currentPos =
-      //     this->GetPosition(); mainGameFrame->SetPosition(currentPos);
-      //     mainGameFrame->Show(true);
-
-      //     // Process any messages that arrived during initialization
-      //     while (!pendingMessages.empty()) {
-      //         std::string msg = pendingMessages.front();
-      //         pendingMessages.pop();
-      //         std::cout << "Processing stored message: " << msg << std::endl;
-
-      //         auto evt = new wxThreadEvent(wxEVT_THREAD);
-      //         evt->SetString(msg);
-      //         mainGameFrame->GetEventHandler()->QueueEvent(evt);
-      //     }
-
-      //     // Clean up lobby
-      //     this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
-      //     std::cout << "Lobby callback cleared" << std::endl;
-
-      //     this->Destroy();
-      //     std::cout << "Lobby destroyed" << std::endl;
-      //     break;
-      // }
     case MessageType::BRDC_GAME_START: {
       auto* startMessage = static_cast<GameStartMessage*>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
       std::cout << "Received BRDC_GAME_START with " << numPlayers << " players"
                 << std::endl;
+      // Signal client to start buffering messages during transition
+      client->beginTransitionToGame();
 
-      // Store messages that arrive during transition
-      std::queue<std::string> pendingMessages;
-
-      // Create temporary callback to store messages
-      client->setUpdateCallback([&pendingMessages](const std::string& msg) {
-        std::cout << "Storing message during transition: " << msg << std::endl;
-        pendingMessages.push(msg);
-      });
-
-      // Create and set up MainGameFrame
+      // Create MainGameFrame
       auto mainGameFrame =
           new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
       wxPoint currentPos = this->GetPosition();
       mainGameFrame->SetPosition(currentPos);
       mainGameFrame->Show(true);
 
-      // Set up MainGameFrame's permanent callback
+      // Set up MainGameFrame's callback
       client->setUpdateCallback([mainGameFrame](const std::string& msg) {
         auto evt = new wxThreadEvent(wxEVT_THREAD);
         evt->SetString(msg);
         wxQueueEvent(mainGameFrame, evt);
-        std::cout << "MainGameFrame received message: " << msg << std::endl;
       });
 
-      // Process any messages that arrived during initialization
-      while (!pendingMessages.empty()) {
-        std::string msg = pendingMessages.front();
-        pendingMessages.pop();
-        std::cout << "Processing stored message: " << msg << std::endl;
+      // Signal completion - this flushes all buffered messages
+      client->completeTransitionToGame();
 
-        auto evt = new wxThreadEvent(wxEVT_THREAD);
-        evt->SetString(msg);
-        mainGameFrame->GetEventHandler()->QueueEvent(evt);
-      }
-
-      // Clean up lobby only after setting up MainGameFrame's callback
+      // Clean up lobby
       this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
       std::cout << "Lobby callback cleared" << std::endl;
 

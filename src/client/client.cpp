@@ -126,15 +126,22 @@ void Client::handleServerMessage(const nlohmann::json &message) {
   try {
     auto parsedMessage = Message::fromJson(message);
     MessageType messageType = parsedMessage->getMessageType();
-    bool isGameMessage = (messageType == MessageType::PRIV_CARDS_DEALT ||
-                          messageType == MessageType::BRDC_GAMESTATE_UPDATE);
-
-    // Queue game messages if main game panel is not ready yet
-    if (isGameMessage && !isMainGameReady) {
-      gameMessageQueue.push(message.dump());
-      std::cout << "Queued game message while main game not ready" << std::endl;
-      return;
+    
+    // Route based on client state
+    switch (state_) {
+      case ClientState::LOBBY:
+      case ClientState::GAME:
+        // Normal operation: deliver message immediately
+        break;
+       
+      case ClientState::TRANSITIONING:
+        // Buffer ALL messages during transition
+        transitionBuffer_.push(message.dump());
+        std::cout << "Buffered message during transition: " 
+                   << messageTypeToString(messageType) << std::endl;
+        return;  // Don't process now, will be flushed later
     }
+
     switch (messageType) {
       // BRDC_* messages from server
       case MessageType::BRDC_PLAYER_JOINED: {
@@ -233,17 +240,29 @@ void Client::handleServerMessage(const nlohmann::json &message) {
   }
 }
 
-// Set main game ready state and process queued messages if any
-void Client::setMainGameReady(bool ready) {
-  isMainGameReady = ready;
-  if (ready && updateCallback) {
-    std::cout << "Main game ready, processing queued messages" << std::endl;
-    while (!gameMessageQueue.empty()) {
-      updateCallback(gameMessageQueue.front());
-      gameMessageQueue.pop();
+// Signal beginning of transition from lobby to game
+void Client::beginTransitionToGame() {
+  std::cout << "Beginning transition to game - buffering messages" << std::endl;
+  state_ = ClientState::TRANSITIONING;
+}
+
+// Signal that MainGameFrame is ready and flush buffered messages
+void Client::completeTransitionToGame() {
+  std::cout << "Completing transition to game - flushing " 
+            << transitionBuffer_.size() << " buffered messages" << std::endl;
+  
+  state_ = ClientState::GAME;
+  
+  // Flush all buffered messages to the new callback
+  if (updateCallback) {
+    while (!transitionBuffer_.empty()) {
+      updateCallback(transitionBuffer_.front());
+      transitionBuffer_.pop();
     }
   }
 }
+
+// Notify the GUI of an incoming server message
 void Client::notifyUpdate(const std::string &message) {
   if (updateCallback) {
     // Check if there's a valid callback set
@@ -271,15 +290,6 @@ void Client::setUpdateCallback(
   if (!pendingMessage.empty()) {
     updateCallback(pendingMessage);
     pendingMessage.clear();
-  }
-
-  // If this is the main game callback and we have queued messages, process them
-  if (isMainGameReady && !gameMessageQueue.empty()) {
-    std::cout << "Processing queued game messages" << std::endl;
-    while (!gameMessageQueue.empty()) {
-      updateCallback(gameMessageQueue.front());
-      gameMessageQueue.pop();
-    }
   }
 }
 

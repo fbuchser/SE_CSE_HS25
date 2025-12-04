@@ -67,15 +67,7 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     CalculateUserIconPositions();
     UpdateGamestate();
 
-    // 8. Set up client callback last
-    std::cout << "Setting up client callback..." << std::endl;
-    client->setUpdateCallback([this](const std::string& message) {
-      auto evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
-      evt->SetString(message);
-      wxQueueEvent(this, evt);
-      std::cout << "MainGameFrame queued message: " << message << std::endl;
-    });
-    client->setMainGameReady(true);
+    // Note: Callback is set up by LobbyFrame after construction
     std::cout << "MainGameFrame initialization complete" << std::endl;
 
   } catch (const std::exception& e) {
