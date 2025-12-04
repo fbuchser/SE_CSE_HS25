@@ -136,6 +136,9 @@ std::optional<size_t> Player::getMarbleIndexByPos(const Position& pos) const {
 // Get Player Hand
 const std::vector<size_t>& Player::getHand() const { return hand; }
 
+// Check if Player's Hand is Empty
+bool Player::isHandEmpty() const { return hand.empty(); }
+
 // Set Marble Position by Index
 void Player::setMarblePosition(size_t marbleIndex,
                                const Position& newPosition) {

@@ -212,6 +212,12 @@ class Player {
    */
   const std::vector<size_t>& getHand() const;
 
+  /**
+   * @brief Check if the player's hand is empty.
+   * @return True if the hand is empty, false otherwise.
+   */
+  bool isHandEmpty() const;
+
   // Setters
   /**
    * @brief Set the position of a specific marble by index.

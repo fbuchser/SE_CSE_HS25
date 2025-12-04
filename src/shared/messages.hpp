@@ -706,6 +706,10 @@ class PlayCardRequestMessage : public ClientRequest {
       : ClientRequest(MessageType::REQ_PLAY_CARD, playerId), move(m) {}
   PlayCardRequestMessage() = default;
 
+  MessageType getMessageType() const override {
+    return MessageType::REQ_PLAY_CARD;
+  }
+
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayCardRequestMessage, playerId_, move)
 };
