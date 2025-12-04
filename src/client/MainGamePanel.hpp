@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "client/MovePhaseController.hpp"
+#include "shared/game.hpp"
 
 // Forward declarations
 class Client;
@@ -17,13 +18,13 @@ class MainGameFrame : public wxFrame {
   MainGameFrame(const wxString& title, Client* client, unsigned int numPlayers);
 
  private:
-  // last-known hand for this client (updated from server PRIV_CARDS_DEALT)
-  std::vector<size_t> currentHandIndices;
+  BraendiDog::GameState gameState_;  ///< Local copy of the current game state
+  // Move-phase controller (selection, validation + send)
+  std::unique_ptr<MovePhaseController> moveController;
+
   size_t getCardImageIndex(size_t cardIndex) const {
     return cardIndex + 1;  // image starts from Poker_1
   }
-  // Move-phase controller (selection, validation + send)
-  std::unique_ptr<MovePhaseController> moveController;
 
   bool LoadPlayerIcons();
   void CreateUIComponents();
@@ -80,7 +81,6 @@ class MainGameFrame : public wxFrame {
   // Board data
   std::vector<wxPoint> boardSpots;
   std::map<std::string, std::vector<int>> spotGroups;
-  std::vector<std::vector<int>> playerMarbles;
 
   // Plot a function
   void OnPaint(wxPaintEvent& event);

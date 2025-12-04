@@ -71,7 +71,7 @@ void Server::stop() {
 
 std::array<std::optional<std::string>, 4> Server::getPlayerNames() const {
   std::lock_guard<std::mutex> lock(playersMutex_);
-  
+
   std::array<std::optional<std::string>, 4> names;
   for (int i = 0; i < 4; i++) {
     if (players_[i].isActive) {
@@ -122,7 +122,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   // Critical section: Check availability and claim slot atomically
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
-    
+
     // Search for first non-occupied ID
     for (int id : idAssignmentOrder) {
       if (!players_[id].isActive) {
@@ -149,7 +149,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
       p.name =
           "Player " + std::to_string(playerId);  // Default username for players
     }
- 
+
     ++numPlayers_;
   }
   // End critical section - slot is now claimed
@@ -287,6 +287,8 @@ void Server::handleSkipTurn(int playerId) {
 void Server::newRound() {
   log("Starting new round.");
   auto dealtCards = game_->dealCards();
+
+  // TODO save cards in gamestate for reference if necessary
 
   for (const auto& [id, hand] : dealtCards) {
     CardsDealtMessage cardsMsg(id, hand);
@@ -442,14 +444,12 @@ void Server::startGame() {
   // Notify clients game is starting
   GameStartMessage startMsg(numPlayers_);
   broadcastMessage(startMsg.toJson());
-  // // Add a small delay to ensure clients are ready
-  // std::this_thread::sleep_for(std::chrono::milliseconds(500));
-
-  // Deal cards and send to each active player
-  newRound();
 
   // Broadcast initial game state
   broadcastGameState();
+
+  // Deal cards and send to each active player
+  newRound();
 }
 
 void Server::messagePlayer(int playerId, const nlohmann::json& message) const {

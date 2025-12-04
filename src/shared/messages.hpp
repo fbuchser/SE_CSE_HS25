@@ -15,35 +15,36 @@
  */
 enum class MessageType {
   // Server-to-Client responses
-  RESP_CONNECT,
-  RESP_READY,
-  RESP_START_GAME,
-  RESP_PLAY_CARD,
-  RESP_SKIP_TURN,
-  RESP_DISCONNECT,
+  RESP_CONNECT,     ///< Response to connection request --MessageType 0
+  RESP_READY,       ///< Response to ready status update --MessageType 1
+  RESP_START_GAME,  ///< Response to start game request --MessageType 2
+  RESP_PLAY_CARD,   ///< Response to play card request --MessageType 3
+  RESP_SKIP_TURN,   ///< Response to skip turn request --MessageType 4
+  RESP_DISCONNECT,  ///< Response to disconnect request --MessageType 5
 
   // Server broadcast messages
-  BRDC_PLAYER_JOINED,
-  BRDC_GAME_START,
-  BRDC_GAMESTATE_UPDATE,
-  BRDC_PLAYER_DISCONNECTED,
-  BRDC_PLAYER_FINISHED,
-  BRDC_RESULTS,
+  BRDC_PLAYER_JOINED,  ///< Notification of player joining --MessageType 6
+  BRDC_GAME_START,     ///< Notification that game is starting --MessageType 7
+  BRDC_GAMESTATE_UPDATE,  ///< Broadcast of updated game state --MessageType 8
+  BRDC_PLAYER_DISCONNECTED,  ///< Notification of player disconnecting
+                             ///< --MessageType 9
+  BRDC_PLAYER_FINISHED,  ///< Notification of player finishing --MessageType 10
+  BRDC_RESULTS,          ///< Notification of game results --MessageType 11
 
   // Server private messages
-  PRIV_CARDS_DEALT,
+  PRIV_CARDS_DEALT,  ///< Private message with dealt cards --MessageType 12
 
   // Client-to-Server requests
-  REQ_CONNECT,
-  REQ_READY,
-  REQ_START_GAME,
-  REQ_PLAY_CARD,
-  REQ_SKIP_TURN,
-  REQ_DISCONNECT,
+  REQ_CONNECT,     ///< Connection request --MessageType 13
+  REQ_READY,       ///< Ready status request --MessageType 14
+  REQ_START_GAME,  ///< Start game request --MessageType 15
+  REQ_PLAY_CARD,   ///< Game move request --MessageType 16
+  REQ_SKIP_TURN,   ///< Forced fold request --MessageType 17
+  REQ_DISCONNECT,  ///< Disconnect request --MessageType 18
 
   // Meta
-  ERROR,
-  HEARTBEAT,
+  ERROR,      ///< Error message --MessageType 19
+  HEARTBEAT,  ///< Heartbeat message --MessageType 20
 };
 
 /**

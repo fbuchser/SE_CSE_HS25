@@ -126,19 +126,19 @@ void Client::handleServerMessage(const nlohmann::json &message) {
   try {
     auto parsedMessage = Message::fromJson(message);
     MessageType messageType = parsedMessage->getMessageType();
-    
+
     // Route based on client state
     switch (state_) {
       case ClientState::LOBBY:
       case ClientState::GAME:
         // Normal operation: deliver message immediately
         break;
-       
+
       case ClientState::TRANSITIONING:
         // Buffer ALL messages during transition
         transitionBuffer_.push(message.dump());
-        std::cout << "Buffered message during transition: " 
-                   << messageTypeToString(messageType) << std::endl;
+        std::cout << "Buffered message during transition: "
+                  << messageTypeToString(messageType) << std::endl;
         return;  // Don't process now, will be flushed later
     }
 
@@ -167,6 +167,11 @@ void Client::handleServerMessage(const nlohmann::json &message) {
       }
       case MessageType::BRDC_GAME_START: {
         std::cout << "Game started by server!" << std::endl;
+        // CRITICAL: Start buffering immediately on this thread before notifying
+        // GUI This ensures GAMESTATE_UPDATE and CARDS_DEALT messages that
+        // arrive right after this one will be buffered instead of delivered to
+        // lobby
+        beginTransitionToGame();
         notifyUpdate(message.dump());
         break;
       }
@@ -248,18 +253,70 @@ void Client::beginTransitionToGame() {
 
 // Signal that MainGameFrame is ready and flush buffered messages
 void Client::completeTransitionToGame() {
-  std::cout << "Completing transition to game - flushing " 
-            << transitionBuffer_.size() << " buffered messages" << std::endl;
-  
-  state_ = ClientState::GAME;
-  
-  // Flush all buffered messages to the new callback
-  if (updateCallback) {
-    while (!transitionBuffer_.empty()) {
-      updateCallback(transitionBuffer_.front());
-      transitionBuffer_.pop();
+  std::queue<std::string> reordered;
+  std::optional<std::string> gameStateMsg;
+
+  std::cout << "=== BUFFER CONTENTS ===" << std::endl << std::flush;
+
+  while (!transitionBuffer_.empty()) {
+    std::string msg = transitionBuffer_.front();
+    transitionBuffer_.pop();
+
+    // DEBUG: Print what we're looking at
+    std::cout << "Checking message: " << msg.substr(0, 100) << "..."
+              << std::endl
+              << std::flush;
+
+    // Check if this is the GAMESTATE_UPDATE message
+    if (msg.find("\"msgType\":\"BRDC_GAMESTATE_UPDATE\"") !=
+        std::string::npos) {
+      std::cout << "FOUND GAMESTATE_UPDATE!" << std::endl << std::flush;
+      gameStateMsg = msg;
+    } else {
+      std::cout << "Not GAMESTATE_UPDATE, adding to reordered queue"
+                << std::endl
+                << std::flush;
+      reordered.push(msg);
     }
   }
+
+  std::cout << "=== END BUFFER ===" << std::endl << std::flush;
+  std::cout << "gameStateMsg has value: "
+            << (gameStateMsg.has_value() ? "YES" : "NO") << std::endl
+            << std::flush;
+  std::cout << "updateCallback is null: " << (updateCallback ? "NO" : "YES")
+            << std::endl
+            << std::flush;
+
+  state_ = ClientState::GAME;
+
+  if (gameStateMsg.has_value() && updateCallback) {
+    std::cout
+        << "Processing GAMESTATE_UPDATE first (reordered for initialization)"
+        << std::endl
+        << std::flush;
+    updateCallback(gameStateMsg.value());
+    std::cout << "GAMESTATE_UPDATE processed successfully" << std::endl
+              << std::flush;
+  } else {
+    std::cerr << "WARNING: No GAMESTATE_UPDATE found in transition buffer!"
+              << std::endl
+              << std::flush;
+  }
+
+  // Process remaining messages in original order
+  std::cout << "Processing " << reordered.size()
+            << " remaining buffered messages" << std::endl
+            << std::flush;
+  while (!reordered.empty() && updateCallback) {
+    std::string msg = reordered.front();
+    std::cout << "Processing buffered message: " << msg.substr(0, 50) << "..."
+              << std::endl
+              << std::flush;
+    updateCallback(msg);
+    reordered.pop();
+  }
+  std::cout << "All buffered messages processed" << std::endl << std::flush;
 }
 
 // Notify the GUI of an incoming server message

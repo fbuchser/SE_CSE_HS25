@@ -56,6 +56,15 @@ std::array<std::optional<BraendiDog::Player>, 4>& GameState::getPlayers() {
   return players;
 }
 
+// Get player by index
+const std::optional<BraendiDog::Player>& GameState::getPlayerByIndex(
+    size_t index) const {
+  return players[index];
+}
+std::optional<BraendiDog::Player>& GameState::getPlayerByIndex(size_t index) {
+  return players[index];
+}
+
 // Get current player index
 size_t GameState::getCurrentPlayer() const { return currentPlayer; }
 

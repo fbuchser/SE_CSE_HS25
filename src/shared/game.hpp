@@ -84,10 +84,18 @@ class GameState {
   const std::array<Card, 54>& getDeck() const;
   /**
    * @brief Get the array of players.
-   * @return Constant reference to the array of optional Player instances.
+   * @return Reference to the array of optional Player instances.
+   * @note const and non-const versions provided.
    */
   const std::array<std::optional<Player>, 4>& getPlayers() const;
   std::array<std::optional<BraendiDog::Player>, 4>& getPlayers();
+
+  /**
+   * @brief Get a player by index.
+   * @param index Index of the player to retrieve.
+   */
+  const std::optional<BraendiDog::Player>& getPlayerByIndex(size_t index) const;
+  std::optional<BraendiDog::Player>& getPlayerByIndex(size_t index);
 
   /**
    * @brief Get the index of the current player.

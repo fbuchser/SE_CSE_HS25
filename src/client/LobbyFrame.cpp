@@ -99,33 +99,33 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       auto* startMessage = static_cast<GameStartMessage*>(message.get());
       unsigned numPlayers = startMessage->numPlayers;
       std::cout << "Received BRDC_GAME_START with " << numPlayers << " players"
-                << std::endl;
-      // Signal client to start buffering messages during transition
-      client->beginTransitionToGame();
+                << std::endl
+                << std::flush;
 
-      // Create MainGameFrame
+      // Create MainGameFrame (but keep it hidden)
       auto mainGameFrame =
           new MainGameFrame(L"BRÄNDI DOG Multiplayer Game", client, numPlayers);
       wxPoint currentPos = this->GetPosition();
       mainGameFrame->SetPosition(currentPos);
-      mainGameFrame->Show(true);
 
-      // Set up MainGameFrame's callback
+      // Set up callback
       client->setUpdateCallback([mainGameFrame](const std::string& msg) {
         auto evt = new wxThreadEvent(wxEVT_THREAD);
         evt->SetString(msg);
         wxQueueEvent(mainGameFrame, evt);
       });
 
-      // Signal completion - this flushes all buffered messages
+      // Process buffered messages FIRST
       client->completeTransitionToGame();
+
+      // Process all pending events synchronously
+      wxSafeYield(mainGameFrame);
+      // THEN show the frame
+      mainGameFrame->Show(true);
 
       // Clean up lobby
       this->Unbind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
-      std::cout << "Lobby callback cleared" << std::endl;
-
       this->Destroy();
-      std::cout << "Lobby destroyed" << std::endl;
       break;
     }
     case MessageType::ERROR: {

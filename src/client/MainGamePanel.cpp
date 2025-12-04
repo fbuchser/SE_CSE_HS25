@@ -14,7 +14,8 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
                              const unsigned int numPlayers)
     : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1200, 900)),
       client(client),
-      numPlayers(numPlayers) {
+      numPlayers(numPlayers),
+      gameState_(BraendiDog::GameState()) {
   std::cout << "Starting MainGameFrame initialization..." << std::endl;
 
   try {
@@ -36,10 +37,6 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     // 3. Initialize game data
     std::cout << "Initializing game data..." << std::endl;
     InitializeBoardData();
-    playerMarbles.resize(numPlayers);
-    for (unsigned int i = 0; i < numPlayers; i++) {
-      playerMarbles[i].resize(4, -1);
-    }
 
     // 4. Load resources
     std::cout << "Loading resources..." << std::endl;
@@ -54,7 +51,7 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     // 6. Set up move controller
     std::cout << "Setting up move controller..." << std::endl;
     moveController = std::make_unique<MovePhaseController>(
-        client, static_cast<size_t>(client->getPlayerIndex()));
+        client, static_cast<size_t>(client->getPlayerIndex()), gameState_);
     moveController->statusCallback = [this](const std::string& s) {
       if (statusText) statusText->SetLabel(s);
     };
@@ -67,7 +64,14 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     CalculateUserIconPositions();
     UpdateGamestate();
 
-    // Note: Callback is set up by LobbyFrame after construction
+    // 8. Set up client callback last
+    std::cout << "Setting up client callback..." << std::endl;
+    client->setUpdateCallback([this](const std::string& message) {
+      auto evt = new wxThreadEvent(wxEVT_THREAD, wxID_ANY);
+      evt->SetString(message);
+      wxQueueEvent(this, evt);
+    });
+
     std::cout << "MainGameFrame initialization complete" << std::endl;
 
   } catch (const std::exception& e) {
@@ -642,26 +646,37 @@ std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
 
 void MainGameFrame::DrawMarbles(wxDC& dc) {
   const wxColour playerMarbleColors[4] = {
-      wxColour(65, 86, 183),  // 蓝色 (player 0)
-      wxColour(26, 89, 32),   // 绿色 (player 1)
-      wxColour(204, 58, 49),  // 红色 (player 2)
-      wxColour(239, 189, 56)  // 黄色 (player 3)
+      wxColour(65, 86, 183),  // blue (player 0)
+      wxColour(26, 89, 32),   // green (player 1)
+      wxColour(204, 58, 49),  // red (player 2)
+      wxColour(239, 189, 56)  // yellow (player 3)
   };
 
   const int marbleRadius = 10;
+  const auto& players = gameState_.getPlayers();
 
-  for (size_t p = 0; p < playerMarbles.size(); ++p) {
-    for (size_t m = 0; m < playerMarbles[p].size(); ++m) {
-      int spotIdx = playerMarbles[p][m];
+  for (size_t p = 0; p < players.size(); ++p) {
+    if (!players[p].has_value()) continue;  // Skip empty player slots
+
+    const auto& player = players[p].value();
+    const auto& marbles = player.getMarbles();
+
+    for (size_t m = 0; m < marbles.size(); ++m) {
+      const auto& marblePos = marbles[m];
       wxPoint center;
 
-      // 处理 TRACK 上的 marble
-      if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
-        center = boardSpots[spotIdx];
+      // Handle TRACK marbles
+      if (marblePos.boardLocation == BraendiDog::BoardLocation::TRACK) {
+        int spotIdx = static_cast<int>(marblePos.index);
+        if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
+          center = boardSpots[spotIdx];
+        } else {
+          continue;
+        }
       }
-      // 处理 HOME 的 marble (-1 到 -4)
-      else if (spotIdx >= -4 && spotIdx < 0) {
-        int homeIndex = -spotIdx - 1;  // 0, 1, 2, 3
+      // Handle HOME marbles
+      else if (marblePos.boardLocation == BraendiDog::BoardLocation::HOME) {
+        int homeIndex = static_cast<int>(marblePos.index);  // 0, 1, 2, 3
         std::string groupName;
         switch (p) {
           case 0:
@@ -692,8 +707,10 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
         } else {
           continue;
         }
-      } else if (spotIdx >= -14 && spotIdx < -10) {
-        int finishIndex = -spotIdx - 11;  // 0, 1, 2, 3
+      }
+      // Handle FINISH marbles
+      else if (marblePos.boardLocation == BraendiDog::BoardLocation::FINISH) {
+        int finishIndex = static_cast<int>(marblePos.index);  // 0, 1, 2, 3
         std::string groupName;
         switch (p) {
           case 0:
@@ -725,20 +742,13 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
           continue;
         }
       } else {
-        continue;
+        continue;  // Unknown location
       }
 
-      // draw marble
-      dc.SetPen(wxPen(wxColour(30, 30, 30), 2));
+      // Draw the marble at the computed center
+      dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
       dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
       dc.DrawCircle(center, marbleRadius);
-
-      // draw marble index
-      dc.SetTextForeground(wxColour(255, 255, 255));
-      dc.SetFont(wxFont(8, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
-                        wxFONTWEIGHT_BOLD));
-      std::string label = std::to_string(m);
-      dc.DrawText(label, center.x - 3, center.y - 5);
     }
   }
 }
@@ -753,7 +763,9 @@ void MainGameFrame::UpdatePlayerHand() {
   wxSize size = panel->GetSize();
   int playerCardWidth = 80;
   int playerCardHeight = 120;
-  int numPlayerCards = currentHandIndices.size();
+  const auto& myHand =
+      gameState_.getPlayerByIndex(client->getPlayerIndex()).value().getHand();
+  int numPlayerCards = myHand.size();
   int spacing = 20;
 
   int availableWidth = size.GetWidth();
@@ -766,8 +778,8 @@ void MainGameFrame::UpdatePlayerHand() {
   int bottomMargin = 40;
 
   // create card images
-  for (size_t i = 0; i < currentHandIndices.size(); i++) {
-    size_t imageIndex = getCardImageIndex(currentHandIndices[i]);
+  for (size_t i = 0; i < myHand.size(); i++) {
+    size_t imageIndex = getCardImageIndex(myHand[i]);
     wxString imagePath =
         wxString::Format("../assets/cards/Poker_%zu.png", imageIndex);
 
@@ -853,42 +865,14 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
         const BraendiDog::GameState& gs = gsMsg->gameState;
 
-        // update playerMarbles from game state
-        const auto& players = gs.getPlayers();
-        playerMarbles.clear();
-        playerMarbles.resize(players.size(), std::vector<int>(4, -1));
+        gameState_ = gs;
+        std::cout << "Updated gameState_" << std::endl;
+        std::cout << "Name player 0 if populated exists: "
+                  << gameState_.getPlayerByIndex(0).value().getName()
+                  << std::endl;
 
-        std::cout << "\n=== Received GameState Update ===" << std::endl;
-        for (size_t p = 0; p < players.size(); ++p) {
-          if (!players[p].has_value()) continue;
-          const auto& pl = players[p].value();
-          std::cout << "Player " << p << ":" << std::endl;
-
-          for (size_t m = 0; m < 4; ++m) {
-            const auto& pos = pl.getMarbles()[m];
-            std::cout << "  Marble " << m << ": ";
-
-            if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
-              playerMarbles[p][m] = static_cast<int>(pos.index);
-              std::cout << "  Set Player " << p << " Marble " << m << " to "
-                        << pos.index << std::endl;
-            } else if (pos.boardLocation == BraendiDog::BoardLocation::HOME) {
-              // HOME
-              playerMarbles[p][m] = -(static_cast<int>(m) + 1);
-              std::cout << "  Set Player " << p << " Marble " << m << " to HOME"
-                        << std::endl;
-            } else {
-              // FINISH
-              playerMarbles[p][m] = -(10 + static_cast<int>(m) + 1);
-              std::cout << "  Set Player " << p << " Marble " << m
-                        << " to FINISH" << std::endl;
-            }
-          }
-        }
-
-        // inform controller
+        // inform controller about turn status
         if (moveController) {
-          moveController->setPlayerMarbles(playerMarbles);
           bool myTurn = (gs.getCurrentPlayer() ==
                          static_cast<size_t>(client->getPlayerIndex()));
           moveController->setMyTurn(myTurn);
@@ -902,17 +886,26 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         auto* dealt = static_cast<CardsDealtMessage*>(message.get());
         if (dealt->getPlayerId() ==
             static_cast<size_t>(client->getPlayerIndex())) {
-          currentHandIndices = dealt->cards;
-
-          if (moveController) {
-            moveController->setPlayerHand(currentHandIndices);
+          // Safety check: ensure player exists in game state
+          auto& playerOpt = gameState_.getPlayerByIndex(dealt->getPlayerId());
+          if (!playerOpt.has_value()) {
+            std::cerr
+                << "ERROR: Player " << dealt->getPlayerId()
+                << " not found in game state when processing PRIV_CARDS_DEALT!"
+                << std::endl
+                << std::flush;
+            break;
           }
 
+          playerOpt.value().setHand(dealt->cards);
           UpdatePlayerHand();
-
           if (statusText) {
             statusText->SetLabel("Your hand received.");
           }
+        } else {
+          std::cerr << "Received PRIV_CARDS_DEALT for another player: "
+                    << dealt->getPlayerId() << std::endl
+                    << std::flush;
         }
         break;
       }

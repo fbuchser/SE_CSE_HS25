@@ -5,15 +5,15 @@
 #include <vector>
 
 #include "client/client.hpp"
+#include "shared/game.hpp"
 #include "shared/game_types.hpp"
 
 class MovePhaseController {
  public:
-  explicit MovePhaseController(Client* client, size_t myPlayerIndex);
+  explicit MovePhaseController(Client* client, size_t myPlayerIndex,
+                               BraendiDog::GameState& gameState);
 
   // Update incoming state from server / UI (call when gamestate updates)
-  void setPlayerHand(const std::vector<size_t>& hand);
-  void setPlayerMarbles(const std::vector<std::vector<int>>& marbles);
   void setMyTurn(bool myTurn);
 
   // UI actions (call when the user clicks)
@@ -35,16 +35,13 @@ class MovePhaseController {
  private:
   Client* client_ = nullptr;
   size_t myPlayerIndex_ = 0;
+  BraendiDog::GameState& gameState_;
 
-  bool myTurn_ = false;       // whether it's this client's turn
-  std::vector<size_t> hand_;  // the player's current hand (card IDs)
+  bool myTurn_ = false;  // whether it's this client's turn
 
   int selectedHandIndex_ = -1;  // -1 none
   size_t selectedCardID_ = 0;
   std::optional<BraendiDog::MarbleIdentifier> selectedMarble_;
-
-  // board mapping: playerID -> 4 marbles -> spot index (or -1 if not on track)
-  std::vector<std::vector<int>> playerMarbles_;
 
   void clearSelection();
 };

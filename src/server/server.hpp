@@ -84,7 +84,8 @@ class Server {
   std::string serverAddress_;  ///< Address of the server.
   int port_;                   ///< Port number for the server.
 
-  mutable std::mutex playersMutex_;  ///< Protects players_ and numPlayers_ from race conditions
+  mutable std::mutex playersMutex_;  ///< Protects players_ and numPlayers_ from
+                                     ///< race conditions
 
   int numPlayers_ = 0;  ///< Number of players.
   std::array<ClientInfo, 4>
