@@ -362,8 +362,9 @@ std::array<PlayerStatus, 4> Client::getPlayerList() const {
 
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
+  std::cout << "Checking if all players are ready" << std::endl;
   for (const auto &player : playerList_) {
-    if (!player.isReady) {
+    if (!player.name.empty() && !player.isReady) {
       return false;
     }
   }

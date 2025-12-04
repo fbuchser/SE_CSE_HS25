@@ -174,10 +174,13 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   auto* setNameMessage =
       static_cast<ConnectionRequestMessage*>(nameMessage.get());
   const std::string playerName = setNameMessage->name;
-  players_[playerId].name = playerName;
+
+  if (isValidName(playerName)) {
+    players_[playerId].name = playerName;
+  }
 
   log("Player " + std::to_string(playerId) +
-      " connected with name: " + playerName);
+      " connected with name: " + players_[playerId].name);
 
   return playerId;
 }
@@ -339,7 +342,7 @@ void Server::handleNewMessage(int playerId) {
           ReadyResponseMessage resp = ReadyResponseMessage(false, errorMsg);
         }
 
-        setPlayerReady((playerId));
+        setPlayerReady(playerId);
         broadcastPlayerList();
       } else if (messageType == MessageType::REQ_START_GAME) {
         log("Player " + std::to_string(playerId) + " requested to start game");
@@ -394,6 +397,23 @@ void Server::handleNewMessage(int playerId) {
   }
 }
 
+bool Server::isValidName(const std::string name) const {
+  // Name must be a non-empty string
+  if (name.empty()) {
+    logError("Name cannot be empty");
+    return false;
+  }
+
+  // Name must be unique
+  for (auto & player : players_) {
+    if (player.name == name) {
+      logError("Player with name " + name + " already exists");
+      return false;
+    }
+  }
+  return true;
+}
+
 void Server::setPlayerReady(int playerId) {
   log("setPlayerReady Function called by " + std::to_string(playerId));
 
@@ -427,8 +447,8 @@ bool Server::areAllPlayersReady() const {
     numReady++;
   }
 
-  log(std::to_string(numReady) + " players are ready, starting game.");
-  return (numReady >= 2);  // At least 2 players are ready
+  log(std::to_string(numReady) + "/" + std::to_string(numReady) + " players are ready.");
+  return true;
 }
 
 void Server::startGame() {

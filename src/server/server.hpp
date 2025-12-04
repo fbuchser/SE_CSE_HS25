@@ -119,6 +119,13 @@ class Server {
    */
   void onSuccessfulConnection();
 
+    /**
+   * @brief Checks if a player's name is non-empty and unique.
+   * @param name The name of the player requesting to connect.
+   * @return Returns whether the name is valid.
+   */
+  bool isValidName(const std::string name) const;
+
   /**
    * @brief Sends a broadcast of the current player list to all active clients.
    */
