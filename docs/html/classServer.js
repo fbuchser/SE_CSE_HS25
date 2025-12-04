@@ -34,6 +34,7 @@ var classServer =
     [ "gameRunning_", "classServer.html#a331db833a96cfef4848aed20b23940b0", null ],
     [ "numPlayers_", "classServer.html#a8e5aa51e6c729d8f59c1ee3b07c7fe67", null ],
     [ "players_", "classServer.html#a241e19f0695c54ea865163e4d1a5d675", null ],
+    [ "playersMutex_", "classServer.html#a7d85223906b617592e31864f7a7d1690", null ],
     [ "port_", "classServer.html#afae16357ea27fbd44c37e63cc9481c13", null ],
     [ "running_", "classServer.html#a47ffa90071b4fd66156ca624c628f3c1", null ],
     [ "serverAddress_", "classServer.html#a0e3a55e91c596e3574af291f26debf9e", null ]

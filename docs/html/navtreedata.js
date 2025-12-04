@@ -41,6 +41,7 @@ var NAVTREE =
         [ "All", "functions.html", "functions_dup" ],
         [ "Functions", "functions_func.html", "functions_func" ],
         [ "Variables", "functions_vars.html", null ],
+        [ "Enumerations", "functions_enum.html", null ],
         [ "Related Symbols", "functions_rela.html", null ]
       ] ]
     ] ],
@@ -59,9 +60,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ConnectionFrame_8cpp.html",
-"classConnectionFrame.html#a421f36132a4c0003405339103c42b93a",
-"classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341",
-"structBraendiDog_1_1Position.html"
+"classClientRequest.html#a2461a654da9b773f535f5ac81a84f65a",
+"classSkipTurnRequestMessage.html",
+"structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

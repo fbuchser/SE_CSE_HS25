@@ -103,6 +103,7 @@ $(document).ready(function(){initNavTree('server_8hpp.html',''); initResizable()
 <div class="contents">
 <div class="textblock"><code>#include &lt;sockpp/tcp_acceptor.h&gt;</code><br />
 <code>#include &lt;sockpp/tcp_socket.h&gt;</code><br />
+<code>#include &lt;mutex&gt;</code><br />
 <code>#include &lt;nlohmann/json.hpp&gt;</code><br />
 <code>#include &lt;unordered_map&gt;</code><br />
 <code>#include &quot;<a class="el" href="game_8hpp_source.html">shared/game.hpp</a>&quot;</code><br />
@@ -112,55 +113,57 @@ Include dependency graph for server.hpp:</div>
 <div class="dyncontent">
 <div class="center"><img src="server_8hpp__incl.png" border="0" usemap="#asrc_2server_2server_8hpp" alt=""/></div>
 <map name="asrc_2server_2server_8hpp" id="asrc_2server_2server_8hpp">
-<area shape="rect" title=" " alt="" coords="357,5,516,31"/>
+<area shape="rect" title=" " alt="" coords="396,5,555,31"/>
 <area shape="rect" title=" " alt="" coords="5,79,172,104"/>
-<area shape="poly" title=" " alt="" coords="381,33,159,78,158,73,380,28"/>
+<area shape="poly" title=" " alt="" coords="414,33,165,79,164,74,413,28"/>
 <area shape="rect" title=" " alt="" coords="196,79,349,104"/>
-<area shape="poly" title=" " alt="" coords="411,33,313,76,311,71,409,28"/>
-<area shape="rect" title=" " alt="" coords="806,372,953,397"/>
-<area shape="poly" title=" " alt="" coords="432,32,406,88,395,125,390,163,390,239,393,253,401,267,432,292,479,313,538,331,670,357,793,373,792,378,669,363,536,336,477,318,429,296,397,270,388,255,385,240,385,163,389,124,401,86,427,30"/>
-<area shape="rect" title=" " alt="" coords="425,79,549,104"/>
-<area shape="poly" title=" " alt="" coords="447,29,473,66,469,69,443,33"/>
-<area shape="rect" href="game_8hpp.html" title="Core game logic for Brändi Dog and GameState management." alt="" coords="863,152,997,177"/>
-<area shape="poly" title=" " alt="" coords="516,22,646,39,718,55,788,76,853,108,906,142,903,146,851,112,786,81,717,60,645,44,516,27"/>
-<area shape="rect" href="messages_8hpp.html" title=" " alt="" coords="611,79,775,104"/>
-<area shape="poly" title=" " alt="" coords="479,28,639,72,638,78,477,33"/>
-<area shape="poly" title=" " alt="" coords="928,178,914,226,886,359,881,358,909,225,923,177"/>
-<area shape="rect" title=" " alt="" coords="1018,225,1074,251"/>
-<area shape="poly" title=" " alt="" coords="950,175,1017,216,1014,220,947,180"/>
-<area shape="rect" title=" " alt="" coords="996,372,1067,397"/>
-<area shape="poly" title=" " alt="" coords="938,177,1022,358,1018,360,933,179"/>
-<area shape="rect" title=" " alt="" coords="783,225,842,251"/>
-<area shape="poly" title=" " alt="" coords="913,180,845,220,842,216,910,175"/>
-<area shape="rect" title=" " alt="" coords="1337,372,1400,397"/>
-<area shape="poly" title=" " alt="" coords="998,167,1078,173,1167,183,1247,200,1278,211,1301,223,1329,254,1348,290,1361,327,1368,358,1363,359,1356,328,1344,292,1325,257,1298,227,1276,215,1245,205,1166,189,1077,178,997,172"/>
-<area shape="rect" href="game__objects_8hpp.html" title="Core game objects for Brändi Dog. (&quot;Physical&quot; game entities like Cards and Players)" alt="" coords="1098,225,1287,251"/>
-<area shape="poly" title=" " alt="" coords="973,175,1138,219,1136,224,972,180"/>
-<area shape="rect" href="game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="1069,299,1247,324"/>
-<area shape="poly" title=" " alt="" coords="940,176,967,211,1008,249,1054,274,1102,292,1100,297,1052,279,1004,253,963,215,935,179"/>
-<area shape="poly" title=" " alt="" coords="1160,253,1038,301,970,335,912,367,909,363,967,330,1036,296,1158,248"/>
-<area shape="poly" title=" " alt="" coords="1141,253,1097,271,1077,284,1059,300,1043,328,1036,358,1031,357,1038,326,1055,297,1073,280,1095,266,1139,248"/>
-<area shape="poly" title=" " alt="" coords="1213,249,1282,297,1350,360,1346,364,1279,301,1210,253"/>
-<area shape="rect" title=" " alt="" coords="1237,372,1297,397"/>
-<area shape="poly" title=" " alt="" coords="1214,249,1240,269,1262,297,1271,328,1272,358,1267,358,1266,329,1257,300,1236,273,1210,253"/>
-<area shape="poly" title=" " alt="" coords="1189,252,1172,287,1167,285,1185,250"/>
-<area shape="poly" title=" " alt="" coords="1114,327,938,371,937,366,1113,321"/>
-<area shape="poly" title=" " alt="" coords="1139,326,1065,367,1063,363,1136,322"/>
-<area shape="poly" title=" " alt="" coords="1193,321,1325,366,1324,371,1191,327"/>
-<area shape="poly" title=" " alt="" coords="1177,322,1239,362,1236,367,1174,326"/>
-<area shape="rect" title=" " alt="" coords="1121,372,1195,397"/>
-<area shape="poly" title=" " alt="" coords="1161,324,1161,358,1155,358,1155,324"/>
-<area shape="poly" title=" " alt="" coords="611,106,523,125,487,138,465,154,461,164,466,176,496,217,534,252,576,281,621,307,714,344,797,367,796,372,712,349,619,311,573,286,530,256,493,220,461,179,456,164,461,150,485,133,521,120,610,101"/>
-<area shape="poly" title=" " alt="" coords="732,101,879,145,878,151,730,107"/>
-<area shape="poly" title=" " alt="" coords="723,102,758,121,789,150,805,181,813,211,807,212,800,182,785,154,754,126,720,106"/>
-<area shape="poly" title=" " alt="" coords="775,99,914,116,1076,143,1156,160,1227,179,1287,200,1330,223,1349,239,1360,256,1374,298,1375,311,1374,324,1373,359,1367,358,1369,324,1370,311,1369,299,1355,258,1345,243,1327,228,1285,205,1226,184,1154,165,1075,148,913,122,775,104"/>
-<area shape="poly" title=" " alt="" coords="707,102,727,124,746,151,755,180,755,205,758,227,763,238,773,249,792,261,820,271,891,287,974,298,1055,304,1054,309,974,303,890,293,818,276,790,266,770,253,759,241,753,229,750,205,749,181,741,153,723,127,703,106"/>
-<area shape="rect" title=" " alt="" coords="475,152,555,177"/>
-<area shape="poly" title=" " alt="" coords="665,106,558,149,556,144,663,102"/>
-<area shape="rect" title=" " alt="" coords="579,152,630,177"/>
-<area shape="poly" title=" " alt="" coords="680,106,631,145,628,141,677,102"/>
-<area shape="rect" title=" " alt="" coords="654,152,731,177"/>
-<area shape="poly" title=" " alt="" coords="695,104,695,138,690,138,690,104"/>
+<area shape="poly" title=" " alt="" coords="444,33,319,77,317,72,442,28"/>
+<area shape="rect" title=" " alt="" coords="374,79,438,104"/>
+<area shape="poly" title=" " alt="" coords="466,33,429,71,425,67,462,29"/>
+<area shape="rect" title=" " alt="" coords="894,372,1041,397"/>
+<area shape="poly" title=" " alt="" coords="478,31,478,163,478,239,481,253,489,267,520,292,567,313,626,331,758,357,881,373,880,378,757,363,624,336,565,318,517,296,485,270,476,255,473,240,473,163,473,31"/>
+<area shape="rect" title=" " alt="" coords="513,79,637,104"/>
+<area shape="poly" title=" " alt="" coords="493,29,549,68,546,73,490,33"/>
+<area shape="rect" href="game_8hpp.html" title="Core game logic for Brändi Dog and GameState management." alt="" coords="951,152,1085,177"/>
+<area shape="poly" title=" " alt="" coords="555,19,625,25,706,35,792,52,876,76,941,107,994,142,991,146,939,112,874,81,791,57,706,41,624,30,555,25"/>
+<area shape="rect" href="messages_8hpp.html" title=" " alt="" coords="699,79,863,104"/>
+<area shape="poly" title=" " alt="" coords="525,28,719,73,717,78,524,33"/>
+<area shape="poly" title=" " alt="" coords="1016,178,1002,226,974,359,969,358,997,225,1011,177"/>
+<area shape="rect" title=" " alt="" coords="1106,225,1162,251"/>
+<area shape="poly" title=" " alt="" coords="1038,175,1105,216,1102,220,1035,180"/>
+<area shape="rect" title=" " alt="" coords="1084,372,1155,397"/>
+<area shape="poly" title=" " alt="" coords="1026,177,1110,358,1106,360,1021,179"/>
+<area shape="rect" title=" " alt="" coords="871,225,930,251"/>
+<area shape="poly" title=" " alt="" coords="1001,180,933,220,930,216,998,175"/>
+<area shape="rect" title=" " alt="" coords="1425,372,1488,397"/>
+<area shape="poly" title=" " alt="" coords="1086,167,1166,173,1255,183,1335,200,1366,211,1389,223,1417,254,1436,290,1449,327,1456,358,1451,359,1444,328,1432,292,1413,257,1386,227,1364,215,1333,205,1254,189,1165,178,1085,172"/>
+<area shape="rect" href="game__objects_8hpp.html" title="Core game objects for Brändi Dog. (&quot;Physical&quot; game entities like Cards and Players)" alt="" coords="1186,225,1375,251"/>
+<area shape="poly" title=" " alt="" coords="1061,175,1226,219,1224,224,1060,180"/>
+<area shape="rect" href="game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="1157,299,1335,324"/>
+<area shape="poly" title=" " alt="" coords="1028,176,1055,211,1096,249,1142,274,1190,292,1188,297,1140,279,1092,253,1051,215,1023,179"/>
+<area shape="poly" title=" " alt="" coords="1248,253,1126,301,1058,335,1000,367,997,363,1055,330,1124,296,1246,248"/>
+<area shape="poly" title=" " alt="" coords="1229,253,1185,271,1165,284,1147,300,1131,328,1124,358,1119,357,1126,326,1143,297,1161,280,1183,266,1227,248"/>
+<area shape="poly" title=" " alt="" coords="1301,249,1370,297,1438,360,1434,364,1367,301,1298,253"/>
+<area shape="rect" title=" " alt="" coords="1325,372,1385,397"/>
+<area shape="poly" title=" " alt="" coords="1302,249,1328,269,1350,297,1359,328,1360,358,1355,358,1354,329,1345,300,1324,273,1298,253"/>
+<area shape="poly" title=" " alt="" coords="1277,252,1260,287,1255,285,1273,250"/>
+<area shape="poly" title=" " alt="" coords="1202,327,1026,371,1025,366,1201,321"/>
+<area shape="poly" title=" " alt="" coords="1227,326,1153,367,1151,363,1224,322"/>
+<area shape="poly" title=" " alt="" coords="1281,321,1413,366,1412,371,1279,327"/>
+<area shape="poly" title=" " alt="" coords="1265,322,1327,362,1324,367,1262,326"/>
+<area shape="rect" title=" " alt="" coords="1209,372,1283,397"/>
+<area shape="poly" title=" " alt="" coords="1249,324,1249,358,1243,358,1243,324"/>
+<area shape="poly" title=" " alt="" coords="699,106,611,125,575,138,553,154,549,164,554,176,584,217,622,252,664,281,709,307,802,344,885,367,884,372,800,349,707,311,661,286,618,256,581,220,549,179,544,164,549,150,573,133,609,120,698,101"/>
+<area shape="poly" title=" " alt="" coords="820,101,967,145,966,151,818,107"/>
+<area shape="poly" title=" " alt="" coords="811,102,846,121,877,150,893,181,901,211,895,212,888,182,873,154,842,126,808,106"/>
+<area shape="poly" title=" " alt="" coords="863,99,1002,116,1164,143,1244,160,1315,179,1375,200,1418,223,1437,239,1448,256,1462,298,1463,311,1462,324,1461,359,1455,358,1457,324,1458,311,1457,299,1443,258,1433,243,1415,228,1373,205,1314,184,1242,165,1163,148,1001,122,863,104"/>
+<area shape="poly" title=" " alt="" coords="795,102,815,124,834,151,843,180,843,205,846,227,851,238,861,249,880,261,908,271,979,287,1062,298,1143,304,1142,309,1062,303,978,293,906,276,878,266,858,253,847,241,841,229,838,205,837,181,829,153,811,127,791,106"/>
+<area shape="rect" title=" " alt="" coords="563,152,643,177"/>
+<area shape="poly" title=" " alt="" coords="753,106,646,149,644,144,751,102"/>
+<area shape="rect" title=" " alt="" coords="667,152,718,177"/>
+<area shape="poly" title=" " alt="" coords="768,106,719,145,716,141,765,102"/>
+<area shape="rect" title=" " alt="" coords="742,152,819,177"/>
+<area shape="poly" title=" " alt="" coords="783,104,783,138,778,138,778,104"/>
 </map>
 </div>
 </div><div class="textblock"><div class="dynheader">

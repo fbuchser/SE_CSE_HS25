@@ -7,6 +7,5 @@ var searchData=
   ['connectbutton_4',['connectButton',['../classConnectionFrame.html#ad5357683e3e90371b3fb7a923c0c35a5',1,'ConnectionFrame']]],
   ['connection_5',['connection',['../classClient.html#afb5752ddf8e204237a79d16fe6f14849',1,'Client']]],
   ['connectiontimeout_5f_6',['connectionTimeout_',['../classServer.html#a36458d5c251bff8ce6cfb8e4cf806fc9',1,'Server']]],
-  ['currenthandindices_7',['currentHandIndices',['../classMainGameFrame.html#a9e9cdf8ca810c1f438ea102eeb37526b',1,'MainGameFrame']]],
-  ['currentplayer_8',['currentPlayer',['../classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f',1,'BraendiDog::GameState']]]
+  ['currentplayer_7',['currentPlayer',['../classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f',1,'BraendiDog::GameState']]]
 ];

@@ -18,7 +18,7 @@ var searchData=
   ['move_15',['move',['../structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898',1,'BraendiDog::Move::Move()=default'],['../structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36',1,'BraendiDog::Move::Move(size_t cID, size_t hIndex, std::vector&lt; std::pair&lt; MarbleIdentifier, Position &gt; &gt; moves)'],['../classPlayCardRequestMessage.html#aab54f702308a1290ae84b516eaf2fdff',1,'PlayCardRequestMessage::move'],['../structBraendiDog_1_1Move.html',1,'BraendiDog::Move']]],
   ['movecontroller_16',['moveController',['../classMainGameFrame.html#a785e79d34147cc7c55ef5226354c95af',1,'MainGameFrame']]],
   ['movements_17',['movements',['../structBraendiDog_1_1Move.html#a0a9a87806308489c8ae52c03431eea06',1,'BraendiDog::Move']]],
-  ['movephasecontroller_18',['movephasecontroller',['../classMovePhaseController.html#a43fe3c04a824a253ddee6b4549ab94d7',1,'MovePhaseController::MovePhaseController()'],['../classMovePhaseController.html',1,'MovePhaseController']]],
+  ['movephasecontroller_18',['movephasecontroller',['../classMovePhaseController.html#af5e8e96589cdbc8ba0919cee6eaf227d',1,'MovePhaseController::MovePhaseController()'],['../classMovePhaseController.html',1,'MovePhaseController']]],
   ['movephasecontroller_2ecpp_19',['MovePhaseController.cpp',['../MovePhaseController_8cpp.html',1,'']]],
   ['movephasecontroller_2ehpp_20',['MovePhaseController.hpp',['../MovePhaseController_8hpp.html',1,'']]],
   ['moverules_21',['moveRules',['../classBraendiDog_1_1Card.html#a33f57e43a8bc3b6e77c8bfdafac48f7e',1,'BraendiDog::Card']]],

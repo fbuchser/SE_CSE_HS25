@@ -1,5 +1,11 @@
 var NAVTREEINDEX2 =
 {
+"classSkipTurnRequestMessage.html":[1,0,37],
+"classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab":[1,0,37,2],
+"classSkipTurnRequestMessage.html#abac521b7cb6654d8b347b4b7eb4c8fcf":[1,0,37,1],
+"classSkipTurnRequestMessage.html#ad0e0d97ed252d518a26d36bfb2506db7":[1,0,37,0],
+"classSkipTurnResponseMessage.html":[1,0,38],
+"classSkipTurnResponseMessage.html#a74a58617ff6c8da8d57ce9a0da31495b":[1,0,38,2],
 "classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341":[1,0,38,0],
 "classSkipTurnResponseMessage.html#ae0770207d03c4393f4c508f3184240e8":[1,0,38,1],
 "classStartGameRequestMessage.html":[1,0,39],
@@ -27,6 +33,7 @@ var NAVTREEINDEX2 =
 "functions_c.html":[1,3,0,3],
 "functions_d.html":[1,3,0,4],
 "functions_e.html":[1,3,0,5],
+"functions_enum.html":[1,3,3],
 "functions_f.html":[1,3,0,6],
 "functions_func.html":[1,3,1,0],
 "functions_func.html":[1,3,1],
@@ -59,7 +66,7 @@ var NAVTREEINDEX2 =
 "functions_o.html":[1,3,0,13],
 "functions_p.html":[1,3,0,14],
 "functions_r.html":[1,3,0,15],
-"functions_rela.html":[1,3,3],
+"functions_rela.html":[1,3,4],
 "functions_s.html":[1,3,0,16],
 "functions_t.html":[1,3,0,17],
 "functions_u.html":[1,3,0,18],
@@ -242,12 +249,5 @@ var NAVTREEINDEX2 =
 "structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[1,0,0,3,5],
 "structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[0,0,0,3,5],
 "structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[1,0,0,3,3],
-"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[0,0,0,3,3],
-"structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36":[1,0,0,3,1],
-"structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36":[0,0,0,3,1],
-"structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898":[1,0,0,3,0],
-"structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898":[0,0,0,3,0],
-"structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9":[0,0,0,3,6],
-"structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9":[1,0,0,3,6],
-"structBraendiDog_1_1Position.html":[1,0,0,5]
+"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[0,0,0,3,3]
 };

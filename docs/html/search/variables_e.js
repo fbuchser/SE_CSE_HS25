@@ -11,8 +11,9 @@ var searchData=
   ['startblocked_8',['startBlocked',['../classBraendiDog_1_1Player.html#a37813b5a978ae80754d678d908d79653',1,'BraendiDog::Player']]],
   ['startfield_9',['startField',['../classBraendiDog_1_1Player.html#a784ecba573366df06007e72d692de5fa',1,'BraendiDog::Player']]],
   ['startgamebutton_10',['startGameButton',['../classLobbyFrame.html#ace0f926ea00f34952b83c338a76e0802',1,'LobbyFrame']]],
-  ['statuscallback_11',['statusCallback',['../classMovePhaseController.html#a1227620ba0a3bbacb223e901e0c38085',1,'MovePhaseController']]],
-  ['statustext_12',['statusText',['../classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac',1,'MainGameFrame']]],
-  ['success_5f_13',['success_',['../classServerResponse.html#a0a4a2fddb2f2a07c1dbcdb1aff4d52de',1,'ServerResponse']]],
-  ['suit_14',['suit',['../classBraendiDog_1_1Card.html#a0367ef4529278200fd68676a837a3af9',1,'BraendiDog::Card']]]
+  ['state_5f_11',['state_',['../classClient.html#a2a6c0e007f21e2828f5177bb6e97ae52',1,'Client']]],
+  ['statuscallback_12',['statusCallback',['../classMovePhaseController.html#a1227620ba0a3bbacb223e901e0c38085',1,'MovePhaseController']]],
+  ['statustext_13',['statusText',['../classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac',1,'MainGameFrame']]],
+  ['success_5f_14',['success_',['../classServerResponse.html#a0a4a2fddb2f2a07c1dbcdb1aff4d52de',1,'ServerResponse']]],
+  ['suit_15',['suit',['../classBraendiDog_1_1Card.html#a0367ef4529278200fd68676a837a3af9',1,'BraendiDog::Card']]]
 ];
