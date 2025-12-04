@@ -10,7 +10,9 @@ MovePhaseController::MovePhaseController(Client* client, size_t myPlayerIndex,
       gameState_(gameState),
       selectedHandIndex_(-1),
       selectedCardID_(-1),
-      selectedMarble_(std::nullopt) {}
+      selectedMarble_(std::nullopt),
+      legalMoves_({}),
+      filteredMoves_({}) {}
 
 void MovePhaseController::onCardClicked(int handIndex) {
   if (!gameState_.isMyTurn(myPlayerIndex_)) {
@@ -18,26 +20,33 @@ void MovePhaseController::onCardClicked(int handIndex) {
     return;
   }
 
-  if (handIndex < 0 ||
-      handIndex >= static_cast<int>(gameState_.getPlayers()[myPlayerIndex_]
-                                        .value()
-                                        .getHand()
-                                        .size())) {
-    if (statusCallback) statusCallback("Invalid card selection.");
+  // If card+marble already selected, ignore card clicks
+  if (selectedMarble_.has_value()) {
+    if (statusCallback) statusCallback("Select destination for your move.");
     return;
   }
 
-  // Select the card, reset selected marble
+  // If clicking the same card, IGNORE
+  if (selectedHandIndex_ == handIndex) {
+    clearSelection();
+    if (statusCallback) statusCallback("Selection cleared.");
+    return;  // Do nothing
+  }
+
+  // Otherwise, SELECT/REPLACE card
   selectedHandIndex_ = handIndex;
   selectedCardID_ =
       gameState_.getPlayers()[myPlayerIndex_].value().getHand()[handIndex];
-  selectedMarble_.reset();
+
+  // Filter legal moves by selected card
+  filterByCard(handIndex);
+
   if (statusCallback) {
-    statusCallback("Card selected (ID=" + std::to_string(selectedCardID_) +
-                   "). Select one of your marbles to move.");
+    statusCallback("Card selected. Now select a marble.");
   }
   if (selectionChangedCallback) selectionChangedCallback();
 }
+
 void MovePhaseController::onBoardPositionClicked(
     const BraendiDog::Position& pos) {
   if (!gameState_.isMyTurn(myPlayerIndex_)) {
@@ -45,76 +54,47 @@ void MovePhaseController::onBoardPositionClicked(
     return;
   }
 
-  // === CASE 1: No card selected ===
+  auto marbleId = gameState_.isFieldOccupied(pos);
+
+  // CASE 1: No card selected - ignore clicks
   if (selectedHandIndex_ == -1) {
-    // Try selecting one of your marbles
-    auto marbleId = gameState_.isFieldOccupied(pos);
-
-    if (marbleId.has_value() && marbleId->playerID == myPlayerIndex_) {
-      selectedMarble_ = marbleId.value();
-      if (statusCallback)
-        statusCallback(
-            "Marble selected. Now select a destination with a card.");
-      if (selectionChangedCallback) selectionChangedCallback();
-      return;
-    }
-
-    // No card + clicked not your marble
-    if (statusCallback)
-      statusCallback("Click one of your marbles to select it.");
+    if (statusCallback) statusCallback("Select a card first.");
     return;
   }
 
-  // === CASE 2: Card selected but no marble selected ===
+  // CASE 2: Card selected - either selecting or switching marble
+  if (marbleId.has_value() && marbleId->playerID == myPlayerIndex_) {
+    // Clicking one of your marbles - select/switch to it
+    selectedMarble_ = marbleId.value();
+
+    // Filter moves by this marble
+    filterByMarble(marbleId.value());
+
+    if (statusCallback) {
+      statusCallback(
+          "Marble selected. Click destination or different marble to switch.");
+    }
+    if (selectionChangedCallback) selectionChangedCallback();
+    return;
+  }
+
+  // CASE 3: Card selected, trying to click destination without marble
   if (!selectedMarble_.has_value()) {
-    if (pos.boardLocation == BraendiDog::BoardLocation::TRACK &&
-        pos.playerID == myPlayerIndex_) {
-      // find marble
-      const auto& myMarbles =
-          gameState_.getPlayers()[myPlayerIndex_].value().getMarbles();
-      for (size_t m = 0; m < myMarbles.size(); ++m) {
-        if (myMarbles[m].boardLocation == BraendiDog::BoardLocation::TRACK &&
-            myMarbles[m].index == pos.index) {
-          selectedMarble_ = BraendiDog::MarbleIdentifier(myPlayerIndex_, m);
-          if (statusCallback)
-            statusCallback("Marble selected. Now click destination.");
-          if (selectionChangedCallback) selectionChangedCallback();
-          return;
-        }
-      }
-    }
-
-    if (statusCallback)
-      statusCallback("Please select one of your own marbles.");
+    if (statusCallback) statusCallback("Select a marble first.");
     return;
   }
 
-  // === CASE 3: Card AND marble selected => interpret click as destination ===
-  try {
-    std::vector<std::pair<BraendiDog::MarbleIdentifier, BraendiDog::Position>>
-        movements{{selectedMarble_.value(), pos}};
-
-    BraendiDog::Move move(selectedCardID_,
-                          static_cast<size_t>(selectedHandIndex_), movements);
-
-    client_->sendPlayCard(move);
-    if (statusCallback)
-      statusCallback("Move submitted to server, waiting for response...");
-  } catch (const std::exception& ex) {
-    if (statusCallback)
-      statusCallback(std::string("Failed to build/send move: ") + ex.what());
+  // CASE 4: Card AND marble selected, clicked a destination - SUBMIT
+  auto matchingMove = findMatchingMove(pos);
+  if (!matchingMove.has_value()) {
+    if (statusCallback) statusCallback("No legal move to that destination.");
+    return;
   }
+
+  client_->sendPlayCard(matchingMove.value());
+  if (statusCallback) statusCallback("Move submitted, waiting for server...");
 
   clearSelection();
-  if (selectionChangedCallback) selectionChangedCallback();
-}
-
-void MovePhaseController::onBoardSpotClicked(int spotIndex) {
-  // Convenience wrapper for typical track clicks: create a TRACK position with
-  // spotIndex and my playerID
-  BraendiDog::Position pos(BraendiDog::BoardLocation::TRACK,
-                           static_cast<size_t>(spotIndex), myPlayerIndex_);
-  onBoardPositionClicked(pos);
 }
 
 int MovePhaseController::getSelectedHandIndex() const {
@@ -126,8 +106,78 @@ MovePhaseController::getSelectedMarble() const {
   return selectedMarble_;
 }
 
+void MovePhaseController::setLegalMoves(
+    const std::vector<BraendiDog::Move> moves) {
+  legalMoves_ = moves;
+  filteredMoves_.clear();
+}
+
+void MovePhaseController::filterByCard(int handIndex) {
+  filteredMoves_.clear();
+  // filters legalMoves_ by handIndex
+  for (const auto& move : legalMoves_) {
+    if (move.getHandIndex() == static_cast<size_t>(handIndex)) {
+      filteredMoves_.push_back(move);
+    }
+    // if moves were found and hand index no longer matches break because moves
+    // are grouped by hand index
+    else if (!filteredMoves_.empty()) {
+      break;
+    }
+  }
+  if (filteredMoves_.empty()) {
+    if (statusCallback) statusCallback("No legal moves for selected card.");
+  } else {
+    if (statusCallback) statusCallback("Filtered moves by selected card.");
+    std::cout << "After card filter: " << filteredMoves_.size() << " moves"
+              << std::endl;
+  }
+}
+
+void MovePhaseController::filterByMarble(
+    const BraendiDog::MarbleIdentifier& marbleId) {
+  // filters filteredMoves_ by marbleId
+  std::vector<BraendiDog::Move> newFiltered;
+
+  for (const auto& move : filteredMoves_) {
+    // Check if this move involves the selected marble
+    // First movement in move is the actively moved marble
+    if (move.getMovements()[0].first.playerID == marbleId.playerID &&
+        move.getMovements()[0].first.marbleIdx == marbleId.marbleIdx) {
+      newFiltered.push_back(move);
+    }
+  }
+
+  filteredMoves_ = newFiltered;
+
+  if (filteredMoves_.empty()) {
+    if (statusCallback) statusCallback("No legal moves for selected marble.");
+  } else {
+    if (statusCallback) statusCallback("Filtered moves by selected marble.");
+    std::cout << "After marble filter: " << filteredMoves_.size() << " moves"
+              << std::endl;
+  }
+}
+
+std::optional<BraendiDog::Move> MovePhaseController::findMatchingMove(
+    const BraendiDog::Position& dest) const {
+  // searches filteredMoves_ for a move matching dest
+  // searches filteredMoves_ for a move matching dest
+  for (const auto& move : filteredMoves_) {
+    // Check if this move has the destination
+    // First movement in move is the actively moved marble
+    if (move.getMovements()[0].second.boardLocation == dest.boardLocation &&
+        move.getMovements()[0].second.index == dest.index) {
+      return move;
+    }
+  }
+  return std::nullopt;
+}
+
 void MovePhaseController::clearSelection() {
   selectedHandIndex_ = -1;
-  selectedCardID_ = 0;
+  selectedCardID_ = -1;
   selectedMarble_.reset();
+  filteredMoves_.clear();
+  if (selectionChangedCallback) selectionChangedCallback();
 }

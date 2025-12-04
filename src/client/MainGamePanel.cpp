@@ -2,6 +2,7 @@
 
 #include <wx/event.h>
 
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <set>
@@ -829,11 +830,6 @@ void MainGameFrame::UpdatePlayerHand() {
 }  // 1118
 
 void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
-  if (!isPlayerTurn()) {
-    warnPlayerTurnOrder();
-    return;
-  }
-
   wxPoint clickPos = event.GetPosition();
 
   for (size_t i = 0; i < boardSpots.size(); i++) {
@@ -845,13 +841,13 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
     if (distance <= 12) {
       std::cout << "Spot clicked: " << i << std::endl;
 
-      // TODO: Handle spot click based on game rules
-      if (moveController) {
-        moveController->onBoardSpotClicked(static_cast<int>(i));
-      } else {
-        // fallback behaviour (old logic or warn)
-        // TODO: existing logic...
-      }
+      if (!moveController) return;
+
+      // Convert spotIndex to proper Position
+      BraendiDog::Position position = spotIndexToPosition(i);
+      moveController->onBoardPositionClicked(position);
+
+      // Marble click handled, exit loop
       break;
     }
   }
@@ -875,13 +871,35 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         auto* gsMsg = static_cast<GameStateUpdateMessage*>(message.get());
         const BraendiDog::GameState& gs = gsMsg->gameState;
 
-        gameState_ = gs;
-        std::cout << "Updated gameState_" << std::endl;
-        std::cout << "Name player 0 if populated exists: "
-                  << gameState_.getPlayerByIndex(0).value().getName()
-                  << std::endl;
-
+        // Update local game state
+        // check if hand is empty before updating
+        // or if player does not exist yet because game just started
+        if (!gameState_.getPlayerByIndex(client->getPlayerIndex())
+                 .has_value() ||
+            gameState_.getPlayerByIndex(client->getPlayerIndex())
+                .value()
+                .isHandEmpty()) {
+          gameState_ = gs;
+          std::cout << "GameState updated, hand was empty." << std::endl;
+        } else {
+          // take hand from existing gamestate
+          auto hand = gameState_.getPlayerByIndex(client->getPlayerIndex())
+                          .value()
+                          .getHand();
+          gameState_ = gs;
+          gameState_.getPlayerByIndex(client->getPlayerIndex())
+              .value()
+              .setHand(hand);
+          std::cout << "GameState updated, hand preserved." << std::endl;
+        }
         UpdateGamestate();
+
+        if (gameState_.isMyTurn(client->getPlayerIndex())) {
+          statusText->SetLabel("It's your turn!");
+          takeTurn();
+        } else {
+          statusText->SetLabel("Waiting for other players to move...");
+        }
         break;
       }
       /// PRIVATE CARDS DEALT ///
@@ -905,6 +923,12 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
           if (statusText) {
             statusText->SetLabel("Your hand received.");
           }
+          if (gameState_.isMyTurn(client->getPlayerIndex())) {
+            statusText->SetLabel("It's your turn!");
+            takeTurn();
+          } else {
+            statusText->SetLabel("Waiting for other players to move...");
+          }
         } else {
           std::cerr << "Received PRIV_CARDS_DEALT for another player: "
                     << dealt->getPlayerId() << std::endl
@@ -912,7 +936,20 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         }
         break;
       }
+      case MessageType::RESP_PLAY_CARD: {
+        auto* resp = static_cast<PlayCardResponseMessage*>(message.get());
+        if (resp->getSuccess()) {
+          statusText->SetLabel("Card played successfully.");
+          // Update pop card in local copy of gamestate
+          auto& playerOpt =
+              gameState_.getPlayerByIndex(client->getPlayerIndex());
+          playerOpt.value().popCardFromHand(resp->handIndex);
 
+        } else {
+          statusText->SetLabel("Invalid move: " + resp->getErrorMsg());
+        }
+        break;
+      }
       default: {
         std::cout << "Unhandled message type: "
                   << static_cast<int>(message->getMessageType()) << std::endl;
@@ -974,6 +1011,22 @@ void MainGameFrame::UpdateGamestate() {
 
   panel->Refresh();
 }
+void MainGameFrame::takeTurn() const {
+  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+          .value()
+          .isHandEmpty()) {
+    return;  // at round start waits for priv cards deal call
+  }
+
+  std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves();
+  if (possibleMoves_.empty()) {
+    std::cout << "No legal moves available." << std::endl;
+    // TODO: send a skip turn request message to server
+    return;
+  }
+  moveController->setLegalMoves(std::move(possibleMoves_));
+  // TODO reset legal move if play card request is okayed
+}
 
 void MainGameFrame::UpdatePositions() {
   // Update status text position
@@ -1000,38 +1053,84 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
   event.Skip();
 }
 
-bool MainGameFrame::isPlayerTurn() const {
-  // TODO: Implement logic to check if it's player's turn
-  return true;
-}
-
-void MainGameFrame::warnPlayerTurnOrder() {
-  // TODO: Show warning if player tries to act when it's not their turn
-  wxMessageBox("It's not your turn!", "Error", wxOK | wxICON_WARNING);
-}
-
-void MainGameFrame::OnCardSelected(int cardIndex) {
-  // TODO: Implement card selection logic
-  if (!isPlayerTurn()) {
-    warnPlayerTurnOrder();
-    return;
-  }
-
-  std::cout << "Card selected: " << cardIndex << std::endl;
-  // TODO: Handle card selection based on game rules
-}
-
 void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
+  std::cout << "Card clicked: " << cardIndex << std::endl;
   if (!moveController) return;
   moveController->onCardClicked(static_cast<int>(cardIndex));
 }
 
-//     std::vector<int> handCards = client->getPlayerHand();
-//     if (cardIndex < handCards.size()) {
-//         int cardValue = handCards[cardIndex];
-//         std::cout << "Playing card: " << cardValue << std::endl;
+BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {
+  // Check if it's in blue_home
+  if (std::find(spotGroups.at("blue_home").begin(),
+                spotGroups.at("blue_home").end(),
+                spotIndex) != spotGroups.at("blue_home").end()) {
+    size_t homeIndex = spotIndex - 64;  // 64-67 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::HOME, homeIndex, 0);
+  }
 
-//         // send play to server
-//         client->sendPlay(cardValue);
-//     }
-// }//1118
+  // Check if it's in blue_finish (FINISH)
+  if (std::find(spotGroups.at("blue_finish").begin(),
+                spotGroups.at("blue_finish").end(),
+                spotIndex) != spotGroups.at("blue_finish").end()) {
+    size_t FINISHIndex = spotIndex - 68;  // 68-71 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::FINISH, FINISHIndex,
+                                0);
+  }
+
+  // Check if it's in green_home
+  if (std::find(spotGroups.at("green_home").begin(),
+                spotGroups.at("green_home").end(),
+                spotIndex) != spotGroups.at("green_home").end()) {
+    size_t homeIndex = spotIndex - 72;  // 72-75 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::HOME, homeIndex, 1);
+  }
+
+  // Check if it's in green_finish (FINISH)
+  if (std::find(spotGroups.at("green_finish").begin(),
+                spotGroups.at("green_finish").end(),
+                spotIndex) != spotGroups.at("green_finish").end()) {
+    size_t FINISHIndex = spotIndex - 76;  // 76-79 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::FINISH, FINISHIndex,
+                                1);
+  }
+
+  // Check if it's in red_home
+  if (std::find(spotGroups.at("red_home").begin(),
+                spotGroups.at("red_home").end(),
+                spotIndex) != spotGroups.at("red_home").end()) {
+    size_t homeIndex = spotIndex - 80;  // 80-83 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::HOME, homeIndex, 2);
+  }
+
+  // Check if it's in red_finish (FINISH)
+  if (std::find(spotGroups.at("red_finish").begin(),
+                spotGroups.at("red_finish").end(),
+                spotIndex) != spotGroups.at("red_finish").end()) {
+    size_t FINISHIndex = spotIndex - 84;  // 84-87 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::FINISH, FINISHIndex,
+                                2);
+  }
+
+  // Check if it's in yellow_home
+  if (std::find(spotGroups.at("yellow_home").begin(),
+                spotGroups.at("yellow_home").end(),
+                spotIndex) != spotGroups.at("yellow_home").end()) {
+    size_t homeIndex = spotIndex - 88;  // 88-91 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::HOME, homeIndex, 3);
+  }
+
+  // Check if it's in yellow_finish (FINISH)
+  if (std::find(spotGroups.at("yellow_finish").begin(),
+                spotGroups.at("yellow_finish").end(),
+                spotIndex) != spotGroups.at("yellow_finish").end()) {
+    size_t FINISHIndex = spotIndex - 92;  // 92-95 -> 0-3
+    return BraendiDog::Position(BraendiDog::BoardLocation::FINISH, FINISHIndex,
+                                3);
+  }
+
+  // Otherwise it's TRACK (includes track + start positions)
+  // For TRACK, the index is just the spotIndex itself
+  return BraendiDog::Position(BraendiDog::BoardLocation::TRACK,
+                              static_cast<size_t>(spotIndex),
+                              0);  // playerID doesn't matter for track
+}

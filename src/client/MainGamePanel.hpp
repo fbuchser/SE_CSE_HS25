@@ -64,7 +64,6 @@ class MainGameFrame : public wxFrame {
   // Player hand cards
   std::vector<wxStaticBitmap*> playerHandCards;
   void UpdatePlayerHand();
-  // void OnHandCardClicked(size_t cardIndex);//1118
 
   // UI Components
   wxPanel* panel;
@@ -81,6 +80,7 @@ class MainGameFrame : public wxFrame {
   // Board data
   std::vector<wxPoint> boardSpots;
   std::map<std::string, std::vector<int>> spotGroups;
+  BraendiDog::Position spotIndexToPosition(int spotIndex) const;
 
   // Plot a function
   void OnPaint(wxPaintEvent& event);
@@ -91,12 +91,10 @@ class MainGameFrame : public wxFrame {
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);
   void OnResize(wxSizeEvent& event);
-  void OnCardSelected(int cardIndex);
   void OnMarbleClicked(wxMouseEvent& event);
 
   // Helper methods
+  void takeTurn() const;
   void UpdateGamestate();
   void UpdatePositions();
-  bool isPlayerTurn() const;
-  void warnPlayerTurnOrder();
 };

@@ -45,6 +45,31 @@ class MovePhaseController {
    */
   std::optional<BraendiDog::MarbleIdentifier> getSelectedMarble() const;
 
+  // Setter for legal moves
+  /**
+   * @brief Set the legal moves available for the current turn.
+   * @param moves A vector of legal moves.
+   */
+  void setLegalMoves(const std::vector<BraendiDog::Move> moves);
+
+  // Filtering of legal moves based on selection
+  /**
+   * @brief Filter the legal moves based on the current selection - Card only.
+   */
+  void filterByCard(int handIndex);
+  /**
+   * @brief Filter the legal moves based on the current selection - Marble only.
+   */
+  void filterByMarble(const BraendiDog::MarbleIdentifier& marbleId);
+  /**
+   * @brief Find a matching move for a given destination position.
+   * @param dest The destination position to find a matching move for.
+   * @return An optional containing the matching move, or std::nullopt if none
+   * found.
+   */
+  std::optional<BraendiDog::Move> findMatchingMove(
+      const BraendiDog::Position& dest) const;
+
   // callbacks UI can attach to for visual feedback
   /**
    * @brief Callback function to update the status message in the UI.
@@ -60,6 +85,12 @@ class MovePhaseController {
   Client* client_;        ///< Pointer to the client for sending messages
   size_t myPlayerIndex_;  ///< Index of the local player
   BraendiDog::GameState& gameState_;  ///< Reference to the current game state
+
+  // Legal Options
+  std::vector<BraendiDog::Move> legalMoves_;     ///< Cached legal moves for the
+                                                 ///< current turn
+  std::vector<BraendiDog::Move> filteredMoves_;  ///< Filtered moves based on
+                                                 ///< selection
 
   // Selection state
   int selectedHandIndex_;  ///< Index of the selected card in hand, -1 if none
