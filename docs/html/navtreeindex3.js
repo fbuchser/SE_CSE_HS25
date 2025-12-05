@@ -1,5 +1,12 @@
 var NAVTREEINDEX3 =
 {
+"structBraendiDog_1_1Move.html#a0f12f02c5c9190adbb5e64fe152f014c":[1,0,0,3,4],
+"structBraendiDog_1_1Move.html#a0f12f02c5c9190adbb5e64fe152f014c":[0,0,0,3,4],
+"structBraendiDog_1_1Move.html#a1dc9fec1e969b07eb4ec76b51ea07bca":[1,0,0,3,2],
+"structBraendiDog_1_1Move.html#a1dc9fec1e969b07eb4ec76b51ea07bca":[0,0,0,3,2],
+"structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[1,0,0,3,5],
+"structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[0,0,0,3,5],
+"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[1,0,0,3,3],
 "structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[0,0,0,3,3],
 "structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36":[1,0,0,3,1],
 "structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36":[0,0,0,3,1],

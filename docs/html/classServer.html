@@ -192,9 +192,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:abcfb6f3eab9b6b976d96e49e7b28ecb1" id="r_abcfb6f3eab9b6b976d96e49e7b28ecb1"><td class="memItemLeft" align="right" valign="top">std::array&lt; std::optional&lt; std::string &gt;, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#abcfb6f3eab9b6b976d96e49e7b28ecb1">getPlayerNames</a> () const</td></tr>
 <tr class="memdesc:abcfb6f3eab9b6b976d96e49e7b28ecb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the names of all active players.  <br /></td></tr>
 <tr class="separator:abcfb6f3eab9b6b976d96e49e7b28ecb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac804575ae4790dc5efb17ff27c1883fe" id="r_ac804575ae4790dc5efb17ff27c1883fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#ac804575ae4790dc5efb17ff27c1883fe">handlePlayCard</a> (int playerId, const <a class="el" href="classPlayCardRequestMessage.html">PlayCardRequestMessage</a> &amp;req)</td></tr>
-<tr class="memdesc:ac804575ae4790dc5efb17ff27c1883fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles a client's request to play a card.  <br /></td></tr>
-<tr class="separator:ac804575ae4790dc5efb17ff27c1883fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc34727bdc6518efb1ab54838825cb70" id="r_abc34727bdc6518efb1ab54838825cb70"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#abc34727bdc6518efb1ab54838825cb70">handlePlayCard</a> (size_t handIndex, int playerId, const <a class="el" href="classPlayCardRequestMessage.html">PlayCardRequestMessage</a> &amp;req)</td></tr>
+<tr class="memdesc:abc34727bdc6518efb1ab54838825cb70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles a client's request to play a card.  <br /></td></tr>
+<tr class="separator:abc34727bdc6518efb1ab54838825cb70"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b67377a3b2b391ea6bda64f8e1a0651" id="r_a3b67377a3b2b391ea6bda64f8e1a0651"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classServer.html#a3b67377a3b2b391ea6bda64f8e1a0651">handleSkipTurn</a> (int playerId)</td></tr>
 <tr class="memdesc:a3b67377a3b2b391ea6bda64f8e1a0651"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handles a player's request to skip their turn.  <br /></td></tr>
 <tr class="separator:a3b67377a3b2b391ea6bda64f8e1a0651"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -335,7 +335,7 @@ Static Private Attributes</h2></td></tr>
 <p>Checks if all players are ready to start the game. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if all players are ready, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00432">432</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00455">455</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -364,7 +364,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Broadcasts the game state to all connected players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00507">507</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00530">530</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -394,7 +394,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Broadcasts a message to all active players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00499">499</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00522">522</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -423,7 +423,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Sends a broadcast of the current player list to all active clients. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00514">514</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00537">537</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -452,7 +452,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Checks the connection status of all clients, and updates any disconnected players. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00551">551</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00574">574</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -560,7 +560,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Broadcasts end-of-game results and performs necessary clean up. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00302">302</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00325">325</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -633,12 +633,12 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00318">318</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00341">341</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
-<a id="ac804575ae4790dc5efb17ff27c1883fe" name="ac804575ae4790dc5efb17ff27c1883fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac804575ae4790dc5efb17ff27c1883fe">&#9670;&#160;</a></span>handlePlayCard()</h2>
+<a id="abc34727bdc6518efb1ab54838825cb70" name="abc34727bdc6518efb1ab54838825cb70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc34727bdc6518efb1ab54838825cb70">&#9670;&#160;</a></span>handlePlayCard()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -649,6 +649,12 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void Server::handlePlayCard </td>
           <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>handIndex</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">int&#160;</td>
           <td class="paramname"><em>playerId</em>, </td>
         </tr>
@@ -717,7 +723,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00240">240</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00255">255</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -754,7 +760,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns whether the name is valid. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00400">400</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00423">423</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -784,7 +790,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Logs general server information or state. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00534">534</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00557">557</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -814,7 +820,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Logs error messages to CERR. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00538">538</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00561">561</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -861,7 +867,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00545">545</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00568">568</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -901,7 +907,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Sends a message to a specific player. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00476">476</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00499">499</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -931,7 +937,7 @@ Static Private Attributes</h2></td></tr>
 <p>Starts a new round of the game. </p>
 <p>Called when the previous round ends or a new game is started. Distributes a fresh set of cards, resets per-round player state, and broadcasts related updates. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00290">290</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00305">305</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -1005,7 +1011,7 @@ Static Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00417">417</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00440">440</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>
@@ -1061,7 +1067,7 @@ Static Private Attributes</h2></td></tr>
 
 <p>Starts the game when all players are ready. </p>
 
-<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00455">455</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="server_8cpp_source.html#l00478">478</a> of file <a class="el" href="server_8cpp_source.html">server.cpp</a>.</p>
 
 </div>
 </div>

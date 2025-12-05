@@ -15,7 +15,7 @@ var searchData=
   ['messagetype_12',['MessageType',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013',1,'messages.hpp']]],
   ['messagetypetostring_13',['messageTypeToString',['../messages_8hpp.html#aa9bdc92b890a85e05bcf64c3e5e7222a',1,'messages.hpp']]],
   ['metamessage_14',['metamessage',['../classMetaMessage.html#aff66f9f08fd68908d61fcc82a5568b55',1,'MetaMessage::MetaMessage()=default'],['../classMetaMessage.html#a98ed3dd527cbc44adc5f3d0dded2d8f2',1,'MetaMessage::MetaMessage(MessageType t)'],['../classMetaMessage.html',1,'MetaMessage']]],
-  ['move_15',['move',['../structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898',1,'BraendiDog::Move::Move()=default'],['../structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36',1,'BraendiDog::Move::Move(size_t cID, size_t hIndex, std::vector&lt; std::pair&lt; MarbleIdentifier, Position &gt; &gt; moves)'],['../classPlayCardRequestMessage.html#aab54f702308a1290ae84b516eaf2fdff',1,'PlayCardRequestMessage::move'],['../structBraendiDog_1_1Move.html',1,'BraendiDog::Move']]],
+  ['move_15',['move',['../classPlayCardRequestMessage.html#aab54f702308a1290ae84b516eaf2fdff',1,'PlayCardRequestMessage::move'],['../structBraendiDog_1_1Move.html#aa70d6567c9f4b5da9402c80dfc18c898',1,'BraendiDog::Move::Move()=default'],['../structBraendiDog_1_1Move.html#a893d8fca6b18ee9553ff47b775dafd36',1,'BraendiDog::Move::Move(size_t cID, size_t hIndex, std::vector&lt; std::pair&lt; MarbleIdentifier, Position &gt; &gt; moves)'],['../structBraendiDog_1_1Move.html',1,'BraendiDog::Move']]],
   ['movecontroller_16',['moveController',['../classMainGameFrame.html#a785e79d34147cc7c55ef5226354c95af',1,'MainGameFrame']]],
   ['movements_17',['movements',['../structBraendiDog_1_1Move.html#a0a9a87806308489c8ae52c03431eea06',1,'BraendiDog::Move']]],
   ['movephasecontroller_18',['movephasecontroller',['../classMovePhaseController.html#af5e8e96589cdbc8ba0919cee6eaf227d',1,'MovePhaseController::MovePhaseController()'],['../classMovePhaseController.html',1,'MovePhaseController']]],
@@ -24,6 +24,5 @@ var searchData=
   ['moverules_21',['moveRules',['../classBraendiDog_1_1Card.html#a33f57e43a8bc3b6e77c8bfdafac48f7e',1,'BraendiDog::Card']]],
   ['movetype_22',['MoveType',['../namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dce',1,'BraendiDog']]],
   ['msgtype_5f_23',['msgtype_',['../classMetaMessage.html#a5c2c450c76e7d612103158f3d25a4931',1,'MetaMessage::msgType_'],['../classPrivateMessage.html#a720fe0eea571a172e8cd8a1f0159da1c',1,'PrivateMessage::msgType_'],['../classBroadcastMessage.html#a06674a5b09931b0cb5e658a5ba88aded',1,'BroadcastMessage::msgType_'],['../classServerResponse.html#a385d75b7de7cfd0c1d493f9f7d0af4b7',1,'ServerResponse::msgType_'],['../classClientRequest.html#aab7fe9223efacde031d36401ab937e5e',1,'ClientRequest::msgType_']]],
-  ['myplayerindex_5f_24',['myPlayerIndex_',['../classMovePhaseController.html#a53ed9bbb3f2ee5e6b0b5406fbe4ed945',1,'MovePhaseController']]],
-  ['myturn_5f_25',['myTurn_',['../classMovePhaseController.html#a35a87825e19c1258f83320bcace6645e',1,'MovePhaseController']]]
+  ['myplayerindex_5f_24',['myPlayerIndex_',['../classMovePhaseController.html#a53ed9bbb3f2ee5e6b0b5406fbe4ed945',1,'MovePhaseController']]]
 ];

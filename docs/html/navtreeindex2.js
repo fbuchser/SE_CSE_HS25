@@ -1,5 +1,12 @@
 var NAVTREEINDEX2 =
 {
+"classServerResponse.html#a0089664aa1c3dbf3456b0e18e0b13ddd":[1,0,36,3],
+"classServerResponse.html#a0a4a2fddb2f2a07c1dbcdb1aff4d52de":[1,0,36,7],
+"classServerResponse.html#a1c1cb349d1035876a18568add242fee5":[1,0,36,5],
+"classServerResponse.html#a385d75b7de7cfd0c1d493f9f7d0af4b7":[1,0,36,6],
+"classServerResponse.html#a39974badec8265001393be08ac14ea85":[1,0,36,1],
+"classServerResponse.html#a8c3d8002ae9ab0cc02484e985d0b6de2":[1,0,36,0],
+"classServerResponse.html#a8e23a8fa7c6d93fb04fc9e82026de719":[1,0,36,2],
 "classServerResponse.html#ac1c137d862c14e1ffbb378f18f35694e":[1,0,36,4],
 "classSkipTurnRequestMessage.html":[1,0,37],
 "classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab":[1,0,37,2],
@@ -242,12 +249,5 @@ var NAVTREEINDEX2 =
 "structBraendiDog_1_1Move.html":[0,0,0,3],
 "structBraendiDog_1_1Move.html":[1,0,0,3],
 "structBraendiDog_1_1Move.html#a0a9a87806308489c8ae52c03431eea06":[0,0,0,3,7],
-"structBraendiDog_1_1Move.html#a0a9a87806308489c8ae52c03431eea06":[1,0,0,3,7],
-"structBraendiDog_1_1Move.html#a0f12f02c5c9190adbb5e64fe152f014c":[1,0,0,3,4],
-"structBraendiDog_1_1Move.html#a0f12f02c5c9190adbb5e64fe152f014c":[0,0,0,3,4],
-"structBraendiDog_1_1Move.html#a1dc9fec1e969b07eb4ec76b51ea07bca":[1,0,0,3,2],
-"structBraendiDog_1_1Move.html#a1dc9fec1e969b07eb4ec76b51ea07bca":[0,0,0,3,2],
-"structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[1,0,0,3,5],
-"structBraendiDog_1_1Move.html#a6b66ac9311ff6f7890308ead8e92b57c":[0,0,0,3,5],
-"structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221":[1,0,0,3,3]
+"structBraendiDog_1_1Move.html#a0a9a87806308489c8ae52c03431eea06":[1,0,0,3,7]
 };
