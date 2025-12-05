@@ -299,8 +299,9 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
       if (marblePos.index + moveValue > 3) {
         return std::nullopt;  // Invalid move, exceeds finish area
       } else {
-        possibleEndPos = Position(BoardLocation::FINISH,
-                                  marblePos.index + moveValue, currentPlayer);
+        possibleEndPos =
+            Position(BoardLocation::FINISH, marblePos.index + moveValue - 1,
+                     currentPlayer);
       }
     }
     // TRACK area move
