@@ -24,13 +24,6 @@ class MovePhaseController {
    * @param pos The position on the board that was clicked.
    */
   void onBoardPositionClicked(const BraendiDog::Position& pos);
-  /**
-   * @brief Handle the event when a board spot is clicked (convenience wrapper
-   * for track spots).
-   * @param spotIndex The index of the spot on the track.
-   */
-  void onBoardSpotClicked(
-      int spotIndex);  // convenience wrapper for track spots
 
   // helpers / getters
   /**
@@ -59,8 +52,9 @@ class MovePhaseController {
   void filterByCard(int handIndex);
   /**
    * @brief Filter the legal moves based on the current selection - Marble only.
+   * @return true if marble has legal moves, false otherwise
    */
-  void filterByMarble(const BraendiDog::MarbleIdentifier& marbleId);
+  bool filterByMarble(const BraendiDog::MarbleIdentifier& marbleId);
   /**
    * @brief Find a matching move for a given destination position.
    * @param dest The destination position to find a matching move for.
@@ -69,6 +63,11 @@ class MovePhaseController {
    */
   std::optional<BraendiDog::Move> findMatchingMove(
       const BraendiDog::Position& dest) const;
+
+  /**
+   * @brief Fold the current turn, sending a skip turn request to the server.
+   */
+  void foldTurn();
 
   // callbacks UI can attach to for visual feedback
   /**
@@ -80,6 +79,11 @@ class MovePhaseController {
    * @brief Callback function to notify when the selection has changed.
    */
   std::function<void()> selectionChangedCallback;
+
+  /**
+   * @brief Clear the current selections (card and marble).
+   */
+  void clearSelection();
 
  private:
   Client* client_;        ///< Pointer to the client for sending messages
@@ -97,9 +101,4 @@ class MovePhaseController {
   int selectedCardID_;     ///< ID of the selected card
   std::optional<BraendiDog::MarbleIdentifier>
       selectedMarble_;  ///< Selected marble
-
-  /**
-   * @brief Clear the current selections (card and marble).
-   */
-  void clearSelection();
 };

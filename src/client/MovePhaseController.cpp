@@ -64,11 +64,21 @@ void MovePhaseController::onBoardPositionClicked(
 
   // CASE 2: Card selected - either selecting or switching marble
   if (marbleId.has_value() && marbleId->playerID == myPlayerIndex_) {
-    // Clicking one of your marbles - select/switch to it
-    selectedMarble_ = marbleId.value();
+    // Reset to card-filtered moves
+    filterByCard(selectedHandIndex_);
 
-    // Filter moves by this marble
-    filterByMarble(marbleId.value());
+    // Try to filter by this marble
+    bool hasMovesForMarble = filterByMarble(marbleId.value());
+
+    if (!hasMovesForMarble) {
+      if (statusCallback) {
+        statusCallback("This marble can't be moved with the selected card.");
+      }
+      return;  // Don't select the marble
+    }
+
+    // Commit the selection
+    selectedMarble_ = marbleId.value();
 
     if (statusCallback) {
       statusCallback(
@@ -134,40 +144,47 @@ void MovePhaseController::filterByCard(int handIndex) {
   }
 }
 
-void MovePhaseController::filterByMarble(
+bool MovePhaseController::filterByMarble(
     const BraendiDog::MarbleIdentifier& marbleId) {
-  // filters filteredMoves_ by marbleId
   std::vector<BraendiDog::Move> newFiltered;
 
   for (const auto& move : filteredMoves_) {
-    // Check if this move involves the selected marble
-    // First movement in move is the actively moved marble
     if (move.getMovements()[0].first.playerID == marbleId.playerID &&
         move.getMovements()[0].first.marbleIdx == marbleId.marbleIdx) {
       newFiltered.push_back(move);
     }
   }
 
+  if (newFiltered.empty()) {
+    // Don't update filteredMoves_, return failure
+    return false;
+  }
+
   filteredMoves_ = newFiltered;
 
-  if (filteredMoves_.empty()) {
-    if (statusCallback) statusCallback("No legal moves for selected marble.");
-  } else {
-    if (statusCallback) statusCallback("Filtered moves by selected marble.");
-    std::cout << "After marble filter: " << filteredMoves_.size() << " moves"
-              << std::endl;
-  }
+  if (statusCallback) statusCallback("Filtered moves by selected marble.");
+  std::cout << "After marble filter: " << filteredMoves_.size() << " moves"
+            << std::endl;
+
+  return true;
 }
 
 std::optional<BraendiDog::Move> MovePhaseController::findMatchingMove(
     const BraendiDog::Position& dest) const {
-  // searches filteredMoves_ for a move matching dest
-  // searches filteredMoves_ for a move matching dest
   for (const auto& move : filteredMoves_) {
-    // Check if this move has the destination
-    // First movement in move is the actively moved marble
-    if (move.getMovements()[0].second.boardLocation == dest.boardLocation &&
-        move.getMovements()[0].second.index == dest.index) {
+    const auto& moveDest = move.getMovements()[0].second;
+
+    // Check boardLocation and index
+    bool locationMatches = (moveDest.boardLocation == dest.boardLocation &&
+                            moveDest.index == dest.index);
+
+    // For HOME and FINISH, also check playerID
+    if (dest.boardLocation == BraendiDog::BoardLocation::HOME ||
+        dest.boardLocation == BraendiDog::BoardLocation::FINISH) {
+      locationMatches = locationMatches && (moveDest.playerID == dest.playerID);
+    }
+
+    if (locationMatches) {
       return move;
     }
   }
@@ -180,4 +197,10 @@ void MovePhaseController::clearSelection() {
   selectedMarble_.reset();
   filteredMoves_.clear();
   if (selectionChangedCallback) selectionChangedCallback();
+}
+
+void MovePhaseController::foldTurn() {
+  client_->sendSkipTurn();
+  if (statusCallback)
+    statusCallback("No moves available, waiting for server...");
 }

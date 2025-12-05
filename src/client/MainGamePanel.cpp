@@ -907,17 +907,8 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         auto* dealt = static_cast<CardsDealtMessage*>(message.get());
         if (dealt->getPlayerId() ==
             static_cast<size_t>(client->getPlayerIndex())) {
-          // Safety check: ensure player exists in game state
-          auto& playerOpt = gameState_.getPlayerByIndex(dealt->getPlayerId());
-          if (!playerOpt.has_value()) {
-            std::cerr
-                << "ERROR: Player " << dealt->getPlayerId()
-                << " not found in game state when processing PRIV_CARDS_DEALT!"
-                << std::endl
-                << std::flush;
-            break;
-          }
-
+          auto& playerOpt =
+              gameState_.getPlayerByIndex(client->getPlayerIndex());
           playerOpt.value().setHand(dealt->cards);
           UpdatePlayerHand();
           if (statusText) {
@@ -936,6 +927,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         }
         break;
       }
+      /// PLAY CARD RESPONSE ///
       case MessageType::RESP_PLAY_CARD: {
         auto* resp = static_cast<PlayCardResponseMessage*>(message.get());
         if (resp->getSuccess()) {
@@ -944,9 +936,33 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
           auto& playerOpt =
               gameState_.getPlayerByIndex(client->getPlayerIndex());
           playerOpt.value().popCardFromHand(resp->handIndex);
+          UpdatePlayerHand();
+
+          // Update legal moves in move controller
+          moveController->setLegalMoves({});  // reset legal moves
+          moveController->clearSelection();
 
         } else {
           statusText->SetLabel("Invalid move: " + resp->getErrorMsg());
+        }
+        break;
+      }
+      /// FOLD TURN RESPONSE ///
+      case MessageType::RESP_SKIP_TURN: {
+        auto* resp = static_cast<SkipTurnResponseMessage*>(message.get());
+        if (resp->getSuccess()) {
+          statusText->SetLabel("Forced to fold for the round.");
+
+          auto& playerOpt =
+              gameState_.getPlayerByIndex(client->getPlayerIndex());
+          playerOpt.value().setHand({});  // clear hand on fold
+          UpdatePlayerHand();
+
+          // Update legal moves in move controller
+          moveController->setLegalMoves({});  // reset legal moves
+          moveController->clearSelection();
+        } else {
+          statusText->SetLabel("Invalid fold request: " + resp->getErrorMsg());
         }
         break;
       }
@@ -1012,6 +1028,11 @@ void MainGameFrame::UpdateGamestate() {
   panel->Refresh();
 }
 void MainGameFrame::takeTurn() const {
+  // Add turn check for safety
+  if (!gameState_.isMyTurn(client->getPlayerIndex())) {
+    return;
+  }
+
   if (gameState_.getPlayerByIndex(client->getPlayerIndex())
           .value()
           .isHandEmpty()) {
@@ -1021,11 +1042,10 @@ void MainGameFrame::takeTurn() const {
   std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves();
   if (possibleMoves_.empty()) {
     std::cout << "No legal moves available." << std::endl;
-    // TODO: send a skip turn request message to server
+    moveController->foldTurn();
     return;
   }
   moveController->setLegalMoves(std::move(possibleMoves_));
-  // TODO reset legal move if play card request is okayed
 }
 
 void MainGameFrame::UpdatePositions() {
