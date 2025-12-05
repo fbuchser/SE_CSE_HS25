@@ -196,7 +196,7 @@ void Server::handlePlayCard(size_t handIndex, int playerId,
 
   // 1. Check if it's the current player's
   if (!gs.isMyTurn(static_cast<size_t>(playerId))) {
-    PlayCardResponseMessage resp(false, "Not your turn");
+    PlayCardResponseMessage resp(handIndex, false, "Not your turn");
     return messagePlayer(playerId, resp.toJson());
   }
 
@@ -206,7 +206,7 @@ void Server::handlePlayCard(size_t handIndex, int playerId,
 
     // 3. Validate move using GameState logic
     if (!gs.isValidTurn(target_move)) {
-      PlayCardResponseMessage resp(false, "Invalid move");
+      PlayCardResponseMessage resp(handIndex, false, "Invalid move");
       return messagePlayer(playerId, resp.toJson());
     }
 
@@ -229,7 +229,7 @@ void Server::handlePlayCard(size_t handIndex, int playerId,
     auto [gameEnded, roundEnded] = gs.endTurn();
 
     // 6. Respond
-    PlayCardResponseMessage resp(true, "");
+    PlayCardResponseMessage resp(handIndex, true, "");
     messagePlayer(playerId, resp.toJson());
 
     // 7. Broadcast updated game state
@@ -247,7 +247,7 @@ void Server::handlePlayCard(size_t handIndex, int playerId,
   } catch (const std::exception& e) {
     logError("Could not make a move — " + std::string(e.what()));
 
-    PlayCardResponseMessage resp(false, e.what());
+    PlayCardResponseMessage resp(handIndex, false, e.what());
     return messagePlayer(playerId, resp.toJson());
   }
 }
@@ -399,10 +399,10 @@ void Server::handleNewMessage(int playerId) {
               StartGameResponseMessage(false, errorMsg);
         }
       } else if (messageType == MessageType::REQ_PLAY_CARD) {
-        log("Player " + std::to_string(playerId) +
-            " requested to player a card");
-
         auto* msg = static_cast<PlayCardRequestMessage*>(parsedMessage.get());
+        log("Player " + std::to_string(playerId) +
+            " requested to play the card at handIndex : " +
+            std::to_string(msg->move.handIndex));
         handlePlayCard(msg->move.handIndex, playerId, *msg);
       } else if (messageType == MessageType::REQ_SKIP_TURN) {
         log("Player " + std::to_string(playerId) +
@@ -411,7 +411,6 @@ void Server::handleNewMessage(int playerId) {
       } else if (messageType == MessageType::REQ_DISCONNECT) {
         log("Player " + std::to_string(playerId) + " requested to disconnect");
       }
-
     } catch (const std::exception& ex) {
       logError("Error handling action from player " + std::to_string(playerId) +
                ": " + ex.what());
