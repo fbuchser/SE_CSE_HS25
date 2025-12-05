@@ -136,8 +136,8 @@ class Client {
 
   std::function<void(const std::string&)>
       updateCallback;  ///< Callback function for received messages.
-  std::string
-      pendingMessage;   ///< Stores pending message if callback is not yet set.
+  std::queue<std::string> pendingMessages_;  ///< Stores pending messages if
+                                             ///< callback is not yet set.
   bool running = true;  ///< Flag for controlling the listener thread loop.
 
   int playerIndex = -1;  ///< Player's assigned index from the server.

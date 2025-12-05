@@ -326,7 +326,7 @@ void Client::notifyUpdate(const std::string &message) {
     updateCallback(message);
   } else {
     // If no callback, store the message for later delivery
-    pendingMessage = message;
+    pendingMessages_.push(message);
   }
 }
 
@@ -344,9 +344,9 @@ void Client::setUpdateCallback(
   updateCallback = callback;
 
   // Process any pending messages
-  if (!pendingMessage.empty()) {
-    updateCallback(pendingMessage);
-    pendingMessage.clear();
+  while (!pendingMessages_.empty()) {
+    updateCallback(pendingMessages_.front());
+    pendingMessages_.pop();
   }
 }
 
