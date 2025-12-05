@@ -839,12 +839,14 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
                                 std::pow(clickPos.y - pos.y, 2));
 
     if (distance <= 12) {
-      std::cout << "Spot clicked: " << i << std::endl;
-
       if (!moveController) return;
 
       // Convert spotIndex to proper Position
       BraendiDog::Position position = spotIndexToPosition(i);
+      std::cout << "Spot clicked: " << i << " at position: ("
+                << static_cast<int>(position.boardLocation) << ", "
+                << position.index << ", " << position.playerID << ")"
+                << std::endl;
       moveController->onBoardPositionClicked(position);
 
       // Marble click handled, exit loop
@@ -1074,7 +1076,13 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
 }
 
 void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
-  std::cout << "Card clicked: " << cardIndex << std::endl;
+  size_t cardValue;
+  if (cardIndex > 51)
+    cardValue = 14;  // Joker
+  else
+    cardValue = cardIndex % 13 + 1;  // 1-13
+  std::cout << "Card clicked: " << cardIndex << " with value: " << cardValue
+            << std::endl;
   if (!moveController) return;
   moveController->onCardClicked(static_cast<int>(cardIndex));
 }

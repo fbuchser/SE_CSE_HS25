@@ -20,23 +20,18 @@ void MovePhaseController::onCardClicked(int handIndex) {
     return;
   }
 
-  // If card+marble already selected, ignore card clicks
-  if (selectedMarble_.has_value()) {
-    if (statusCallback) statusCallback("Select destination for your move.");
-    return;
-  }
-
-  // If clicking the same card, IGNORE
+  // If clicking the same card, deselect everything
   if (selectedHandIndex_ == handIndex) {
     clearSelection();
     if (statusCallback) statusCallback("Selection cleared.");
-    return;  // Do nothing
+    return;
   }
 
-  // Otherwise, SELECT/REPLACE card
+  // SELECT/REPLACE card (even if marble was selected)
   selectedHandIndex_ = handIndex;
   selectedCardID_ =
       gameState_.getPlayers()[myPlayerIndex_].value().getHand()[handIndex];
+  selectedMarble_.reset();  // Clear marble selection when switching cards
 
   // Filter legal moves by selected card
   filterByCard(handIndex);

@@ -296,19 +296,38 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
     size_t startFieldIdx = players[currentPlayer]->getStartField();
     // FINISH area move
     if (marblePos.boardLocation == BoardLocation::FINISH) {
-      if (marblePos.index + moveValue > 3) {
-        return std::nullopt;  // Invalid move, exceeds finish area
-      } else {
-        possibleEndPos =
-            Position(BoardLocation::FINISH, marblePos.index + moveValue - 1,
-                     currentPlayer);
+      int targetIndex = marblePos.index + moveValue;
+
+      if (targetIndex < 0 || targetIndex > 3) {
+        return std::nullopt;  // Invalid move, outside finish area bounds
       }
+
+      // Check path for own marbles
+      int step = (moveValue > 0) ? 1 : -1;
+      for (int checkIdx = marblePos.index + step;
+           (step > 0 && checkIdx <= targetIndex) ||
+           (step < 0 && checkIdx >= targetIndex);
+           checkIdx += step) {
+        Position checkPos(BoardLocation::FINISH, checkIdx, currentPlayer);
+        auto occupant = isFieldOccupied(checkPos);
+        if (occupant.has_value() && occupant->playerID == currentPlayer) {
+          return std::nullopt;
+        }
+      }
+
+      possibleEndPos =
+          Position(BoardLocation::FINISH, targetIndex, currentPlayer);
     }
     // TRACK area move
     else {
       // Calculate end position index on track
-      size_t endIndex =
-          (marblePos.index + moveValue) % 64;  // Wrap around the track
+      int newIndex = static_cast<int>(marblePos.index) + moveValue;
+      size_t endIndex;
+      if (newIndex < 0) {
+        endIndex = static_cast<size_t>((64 + (newIndex % 64)) % 64);
+      } else {
+        endIndex = static_cast<size_t>(newIndex % 64);
+      }  // Wrap around the track
       // Check Start Blockage -> no move into finish area allowed
       // Only if current marble is moving from start field for the first time
       if (players[currentPlayer]->isStartBlocked() &&
@@ -329,19 +348,93 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
             continue;  // Skip players without blocked start
           }
           size_t anyStartIdx = playerOpt->getStartField();
-          // Check if crossing the start field
-          if ((marblePos.index < anyStartIdx && endIndex >= anyStartIdx) ||
-              (marblePos.index > anyStartIdx && endIndex <= marblePos.index)) {
-            return std::nullopt;  // Invalid move, blocked on start
+          bool crossesBlockedStart = false;
+
+          if (marblePos.index < endIndex) {
+            if (marblePos.index < anyStartIdx && endIndex >= anyStartIdx) {
+              crossesBlockedStart = true;
+            }
+          } else if (marblePos.index > endIndex) {
+            if (anyStartIdx >= marblePos.index || anyStartIdx <= endIndex) {
+              crossesBlockedStart = true;
+            }
+          }
+
+          if (crossesBlockedStart) {
+            return std::nullopt;
           }
         }
-        if (endIndex >= startFieldIdx && endIndex < startFieldIdx + 4) {
-          // Moving into finish area
-          size_t finishIndex = endIndex - startFieldIdx;
-          possibleEndPos =
-              Position(BoardLocation::FINISH, finishIndex, currentPlayer);
+        bool crossesOurStart = false;
+
+        if (marblePos.index < endIndex) {
+          if (marblePos.index <= startFieldIdx && endIndex > startFieldIdx) {
+            crossesOurStart = true;
+          }
+        } else if (marblePos.index > endIndex) {
+          if (startFieldIdx >= marblePos.index || startFieldIdx <= endIndex) {
+            crossesOurStart = true;
+          }
+        }
+
+        if (crossesOurStart) {
+          size_t finishIndex;
+          if (endIndex >= startFieldIdx) {
+            finishIndex = endIndex - startFieldIdx - 1;
+          } else {
+            finishIndex = (64 - startFieldIdx) + endIndex - 1;
+          }
+
+          if (finishIndex <= 3 && endIndex > startFieldIdx &&
+              endIndex <= startFieldIdx + 4) {
+            MarbleIdentifier movingMarble(
+                currentPlayer,
+                players[currentPlayer]->getMarbleIndexByPos(marblePos).value());
+
+            Position finishPos(BoardLocation::FINISH, finishIndex,
+                               currentPlayer);
+            Position trackPos(BoardLocation::TRACK, endIndex, currentPlayer);
+
+            auto finishOccupant = isFieldOccupied(finishPos);
+            auto trackOccupant = isFieldOccupied(trackPos);
+
+            bool finishBlocked = (finishOccupant.has_value() &&
+                                  finishOccupant->playerID == currentPlayer);
+            bool trackBlocked = (trackOccupant.has_value() &&
+                                 trackOccupant->playerID == currentPlayer);
+
+            if (finishBlocked && trackBlocked) {
+              return std::nullopt;
+            } else if (finishBlocked) {
+              possibleEndPos = trackPos;
+            } else if (trackBlocked) {
+              possibleEndPos = finishPos;
+            } else {
+              std::vector<std::pair<MarbleIdentifier, Position>> bothOptions;
+              bothOptions.push_back({movingMarble, finishPos});
+              bothOptions.push_back({movingMarble, trackPos});
+
+              if (finishOccupant.has_value()) {
+                bothOptions.push_back(
+                    {finishOccupant.value(),
+                     Position(BoardLocation::HOME,
+                              finishOccupant.value().marbleIdx,
+                              finishOccupant.value().playerID)});
+              }
+              if (trackOccupant.has_value()) {
+                bothOptions.push_back(
+                    {trackOccupant.value(),
+                     Position(BoardLocation::HOME,
+                              trackOccupant.value().marbleIdx,
+                              trackOccupant.value().playerID)});
+              }
+
+              return bothOptions;
+            }
+          } else {
+            possibleEndPos =
+                Position(BoardLocation::TRACK, endIndex, currentPlayer);
+          }
         } else {
-          // Regular track move
           possibleEndPos =
               Position(BoardLocation::TRACK, endIndex, currentPlayer);
         }
@@ -532,8 +625,42 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
           // card+cardRule+marble combination
           if (moveRule.first == MoveType::START ||
               moveRule.first == MoveType::SIMPLE) {
-            Move move(cardID, handIndex, movedMarbles.value());
-            legalMoves.push_back(move);
+            const auto& movements = movedMarbles.value();
+
+            if (movements.size() >= 2 &&
+                movements[0].first.marbleIdx == movements[1].first.marbleIdx &&
+                movements[0].first.playerID == movements[1].first.playerID &&
+                movements[0].second.boardLocation !=
+                    movements[1].second.boardLocation) {
+              std::vector<std::pair<MarbleIdentifier, Position>> finishOption;
+              finishOption.push_back(movements[0]);
+              if (movements.size() >= 3 &&
+                  movements[2].first.playerID != currentPlayer &&
+                  movements[2].second.boardLocation == BoardLocation::HOME &&
+                  movements[0].second.boardLocation == BoardLocation::FINISH) {
+                finishOption.push_back(movements[2]);
+              }
+              legalMoves.push_back(Move(cardID, handIndex, finishOption));
+
+              std::vector<std::pair<MarbleIdentifier, Position>> trackOption;
+              trackOption.push_back(movements[1]);
+              if (movements.size() >= 4 &&
+                  movements[3].first.playerID != currentPlayer &&
+                  movements[3].second.boardLocation == BoardLocation::HOME) {
+                trackOption.push_back(movements[3]);
+              } else if (movements.size() >= 3 &&
+                         movements[2].first.playerID != currentPlayer &&
+                         movements[2].second.boardLocation ==
+                             BoardLocation::HOME &&
+                         finishOption.size() == 1) {
+                trackOption.push_back(movements[2]);
+              }
+              legalMoves.push_back(Move(cardID, handIndex, trackOption));
+
+            } else {
+              Move move(cardID, handIndex, movements);
+              legalMoves.push_back(move);
+            }
           }
           // for SWAP multiple movement options possible (depending on opponent
           // marbles)
@@ -614,6 +741,7 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
 /// Server Game State Manipulation Methods ///
 
 // Server Validate Turn
+// Server Validate Turn
 bool GameState::isValidTurn(const BraendiDog::Move& move) const {
   bool valid = false;
 
@@ -661,42 +789,81 @@ bool GameState::isValidTurn(const BraendiDog::Move& move) const {
     // if valid check if movements match
     if (validatedMovements.has_value()) {
       const auto& valMoves = validatedMovements.value();
-      // check if number of movements match
-      if (valMoves.size() != movements.size()) {
+
+      // For multi-option moves (SWAP, finish/track alternatives),
+      // client sends one choice but validateMove returns all options
+      // Skip size check in these cases - matching logic below will verify
+      if (movements.size() < valMoves.size()) {
+        // Multi-option case - continue to matching logic
+      } else if (valMoves.size() != movements.size()) {
         std::cerr << "Error: Movement count mismatch for player "
                   << currentPlayer << " - expected " << valMoves.size()
                   << " movements, got " << movements.size() << std::endl;
         continue;  // try next moverule
       }
-      // check if all movements match
+
+      // Check if movements match
       bool allMatch = true;
-      for (const auto& valMove : valMoves) {
-        bool matchFound = false;
-        for (const auto& moveMovement : movements) {
-          if (valMove.first.playerID == moveMovement.first.playerID &&
-              valMove.first.marbleIdx == moveMovement.first.marbleIdx &&
-              valMove.second.boardLocation ==
-                  moveMovement.second.boardLocation &&
-              valMove.second.index == moveMovement.second.index) {
-            matchFound = true;
+
+      if (movements.size() < valMoves.size()) {
+        // Multi-option case: verify client's movements are a valid subset of
+        // valMoves Client picks one option (e.g., finish or track), we verify
+        // it's valid
+        for (const auto& clientMove : movements) {
+          bool matchFound = false;
+          for (const auto& validMove : valMoves) {
+            if (validMove.first.playerID == clientMove.first.playerID &&
+                validMove.first.marbleIdx == clientMove.first.marbleIdx &&
+                validMove.second.boardLocation ==
+                    clientMove.second.boardLocation &&
+                validMove.second.index == clientMove.second.index) {
+              matchFound = true;
+              break;
+            }
+          }
+          if (!matchFound) {
+            allMatch = false;
+            std::cerr << "Error: Movement mismatch for player " << currentPlayer
+                      << " - marble " << clientMove.first.marbleIdx
+                      << " move to position ("
+                      << static_cast<int>(clientMove.second.boardLocation)
+                      << ", " << clientMove.second.index
+                      << ") not found in valid options" << std::endl;
             break;
           }
         }
-        if (!matchFound) {
-          allMatch = false;
-          std::cerr << "Error: Movement mismatch for player " << currentPlayer
-                    << " - marble " << valMove.first.marbleIdx
-                    << " expected at position ("
-                    << static_cast<int>(valMove.second.boardLocation) << ", "
-                    << valMove.second.index << ")" << std::endl;
-          break;
+      } else {
+        // Normal case: all server movements must be in client's move
+        for (const auto& valMove : valMoves) {
+          bool matchFound = false;
+          for (const auto& moveMovement : movements) {
+            if (valMove.first.playerID == moveMovement.first.playerID &&
+                valMove.first.marbleIdx == moveMovement.first.marbleIdx &&
+                valMove.second.boardLocation ==
+                    moveMovement.second.boardLocation &&
+                valMove.second.index == moveMovement.second.index) {
+              matchFound = true;
+              break;
+            }
+          }
+          if (!matchFound) {
+            allMatch = false;
+            std::cerr << "Error: Movement mismatch for player " << currentPlayer
+                      << " - marble " << valMove.first.marbleIdx
+                      << " expected at position ("
+                      << static_cast<int>(valMove.second.boardLocation) << ", "
+                      << valMove.second.index << ")" << std::endl;
+            break;
+          }
         }
       }
+
       if (allMatch) {
         return true;  // valid move found
       }
     }
   }
+
   // no valid moverule match found
   std::cerr << "Error: executeMove called with invalid move for player "
             << activeMarbleID.playerID << " - no matching move rule found"
