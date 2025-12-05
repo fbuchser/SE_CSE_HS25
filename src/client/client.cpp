@@ -90,15 +90,6 @@ void Client::ServerListener() {
   char buf[4096];
   while (running) {  // Ensure the thread respects the running flag
     try {
-      ssize_t n = connection.read(buf, sizeof(buf));
-      if (n <= 0) {
-        notifyUpdate("");  // Notify GUI of a potential disconnect
-        break;
-      }
-
-      // Append new data to buffer
-      buffer.append(buf, n);
-
       // Process complete messages (newline-delimited)
       size_t pos;
       while ((pos = buffer.find('\n')) != std::string::npos) {
@@ -111,6 +102,14 @@ void Client::ServerListener() {
         }
       }
 
+      ssize_t n = connection.read(buf, sizeof(buf));
+      if (n <= 0) {
+        notifyUpdate("");  // Notify GUI of a potential disconnect
+        break;
+      }
+
+      // Append new data to buffer
+      buffer.append(buf, n);
     } catch (const std::exception &ex) {
       std::cerr << "Exception in ServerListener: " << ex.what() << std::endl;
       break;
