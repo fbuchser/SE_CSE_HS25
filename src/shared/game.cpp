@@ -261,7 +261,19 @@ std::optional<BraendiDog::MarbleIdentifier> GameState::isFieldOccupied(
     }
     // For each marble of player
     for (size_t mIdx = 0; mIdx < 4; ++mIdx) {
-      if (pos.equals(playerOpt->getMarblePosition(mIdx))) {
+      const Position& marblePos = playerOpt->getMarblePosition(mIdx);
+
+      // For TRACK, ignore playerID in comparison
+      bool matches = false;
+      if (pos.boardLocation == BoardLocation::TRACK) {
+        matches = (marblePos.boardLocation == pos.boardLocation &&
+                   marblePos.index == pos.index);
+      } else {
+        // For HOME/FINISH, use full comparison including playerID
+        matches = pos.equals(marblePos);
+      }
+
+      if (matches) {
         return MarbleIdentifier(pID, mIdx);
       }
     }
