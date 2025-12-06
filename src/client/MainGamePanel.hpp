@@ -87,6 +87,8 @@ class MainGameFrame : public wxFrame {
   void DrawBoard(wxDC& dc);
   void DrawMarbles(wxDC& dc);
   void InitializeBoardData();
+  wxPoint getPositionCenter(const BraendiDog::Position& pos) const;
+
 
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);

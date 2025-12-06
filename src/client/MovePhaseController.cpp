@@ -41,6 +41,38 @@ void MovePhaseController::onCardClicked(int handIndex) {
   }
   if (selectionChangedCallback) selectionChangedCallback();
 }
+std::vector<BraendiDog::Position> MovePhaseController::getPossibleDestinations() const {
+  std::vector<BraendiDog::Position> destinations;
+  
+  // No marble selected, no destinations
+  if (!selectedMarble_.has_value()) {
+    return destinations;
+  }
+  
+  // get all possible destinations from filteredMoves_
+  for (const auto& move : filteredMoves_) {
+    if (move.getMovements().empty()) continue;
+    
+    const BraendiDog::Position& dest = move.getMovements()[0].second;
+
+    bool alreadyAdded = false;
+    for (const auto& existing : destinations) {
+      if (existing.boardLocation == dest.boardLocation &&
+          existing.index == dest.index &&
+          (dest.boardLocation == BraendiDog::BoardLocation::TRACK ||
+           existing.playerID == dest.playerID)) {
+        alreadyAdded = true;
+        break;
+      }
+    }
+    
+    if (!alreadyAdded) {
+      destinations.push_back(dest);
+    }
+  }
+  
+  return destinations;
+}
 
 void MovePhaseController::onBoardPositionClicked(
     const BraendiDog::Position& pos) {
