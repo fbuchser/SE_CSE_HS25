@@ -26,7 +26,7 @@ var classClient =
     [ "connection", "classClient.html#afb5752ddf8e204237a79d16fe6f14849", null ],
     [ "initialBuffer_", "classClient.html#ac9c40fcee274a09e6a0d80aec7b427f6", null ],
     [ "listenerThread", "classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7", null ],
-    [ "pendingMessage", "classClient.html#a01ccca9b7ee80dc295837600199ad452", null ],
+    [ "pendingMessages_", "classClient.html#a43cc7d620fe39f96f0aead3746761d9d", null ],
     [ "playerIndex", "classClient.html#aa4caba77e1efb29dfe0e2df4fb823dfe", null ],
     [ "playerList_", "classClient.html#a1e37ab4c23b1e45a92aa502a2534e8b2", null ],
     [ "running", "classClient.html#adeacd725b6a8822d1a2174b74bda385a", null ],

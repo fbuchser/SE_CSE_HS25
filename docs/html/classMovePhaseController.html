@@ -99,7 +99,6 @@ $(document).ready(function(){initNavTree('classMovePhaseController.html',''); in
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
-<a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classMovePhaseController-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">MovePhaseController Class Reference</div></div>
@@ -130,9 +129,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0060456e673ea07939adf4ad922dcd17" id="r_a0060456e673ea07939adf4ad922dcd17"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a0060456e673ea07939adf4ad922dcd17">onBoardPositionClicked</a> (const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;pos)</td></tr>
 <tr class="memdesc:a0060456e673ea07939adf4ad922dcd17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle the event when a board position is clicked.  <br /></td></tr>
 <tr class="separator:a0060456e673ea07939adf4ad922dcd17"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad69b738fa3194c58f52c7db247db694c" id="r_ad69b738fa3194c58f52c7db247db694c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ad69b738fa3194c58f52c7db247db694c">onBoardSpotClicked</a> (int spotIndex)</td></tr>
-<tr class="memdesc:ad69b738fa3194c58f52c7db247db694c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle the event when a board spot is clicked (convenience wrapper for track spots).  <br /></td></tr>
-<tr class="separator:ad69b738fa3194c58f52c7db247db694c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a959ca89dd306cd70af83f3a94bb91fbe" id="r_a959ca89dd306cd70af83f3a94bb91fbe"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a959ca89dd306cd70af83f3a94bb91fbe">getSelectedHandIndex</a> () const</td></tr>
 <tr class="memdesc:a959ca89dd306cd70af83f3a94bb91fbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the index of the currently selected card in hand.  <br /></td></tr>
 <tr class="separator:a959ca89dd306cd70af83f3a94bb91fbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -145,12 +141,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abbdd54083e064c0639b519e0455233c6" id="r_abbdd54083e064c0639b519e0455233c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#abbdd54083e064c0639b519e0455233c6">filterByCard</a> (int handIndex)</td></tr>
 <tr class="memdesc:abbdd54083e064c0639b519e0455233c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filter the legal moves based on the current selection - Card only.  <br /></td></tr>
 <tr class="separator:abbdd54083e064c0639b519e0455233c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5024cdfbbe60a544c64fc3d5972dc788" id="r_a5024cdfbbe60a544c64fc3d5972dc788"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a5024cdfbbe60a544c64fc3d5972dc788">filterByMarble</a> (const <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">BraendiDog::MarbleIdentifier</a> &amp;marbleId)</td></tr>
-<tr class="memdesc:a5024cdfbbe60a544c64fc3d5972dc788"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filter the legal moves based on the current selection - Marble only.  <br /></td></tr>
-<tr class="separator:a5024cdfbbe60a544c64fc3d5972dc788"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf1bcf460ce9cfbec6df0e631a8a5b8a" id="r_adf1bcf460ce9cfbec6df0e631a8a5b8a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#adf1bcf460ce9cfbec6df0e631a8a5b8a">filterByMarble</a> (const <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">BraendiDog::MarbleIdentifier</a> &amp;marbleId)</td></tr>
+<tr class="memdesc:adf1bcf460ce9cfbec6df0e631a8a5b8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filter the legal moves based on the current selection - Marble only.  <br /></td></tr>
+<tr class="separator:adf1bcf460ce9cfbec6df0e631a8a5b8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5d4ef2596eefde3fd36ef275183df5e4" id="r_a5d4ef2596eefde3fd36ef275183df5e4"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a5d4ef2596eefde3fd36ef275183df5e4">findMatchingMove</a> (const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;dest) const</td></tr>
 <tr class="memdesc:a5d4ef2596eefde3fd36ef275183df5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find a matching move for a given destination position.  <br /></td></tr>
 <tr class="separator:a5d4ef2596eefde3fd36ef275183df5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b691d295e4e032f60c10de05eb2df3f" id="r_a9b691d295e4e032f60c10de05eb2df3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a9b691d295e4e032f60c10de05eb2df3f">foldTurn</a> ()</td></tr>
+<tr class="memdesc:a9b691d295e4e032f60c10de05eb2df3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fold the current turn, sending a skip turn request to the server.  <br /></td></tr>
+<tr class="separator:a9b691d295e4e032f60c10de05eb2df3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8bd962a92bf6b64f653397f46ab5201" id="r_ae8bd962a92bf6b64f653397f46ab5201"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ae8bd962a92bf6b64f653397f46ab5201">clearSelection</a> ()</td></tr>
+<tr class="memdesc:ae8bd962a92bf6b64f653397f46ab5201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the current selections (card and marble).  <br /></td></tr>
+<tr class="separator:ae8bd962a92bf6b64f653397f46ab5201"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -160,12 +162,6 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a79f1d3a1f3bb82d536903aeb3445f2e5" id="r_a79f1d3a1f3bb82d536903aeb3445f2e5"><td class="memItemLeft" align="right" valign="top">std::function&lt; void()&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a79f1d3a1f3bb82d536903aeb3445f2e5">selectionChangedCallback</a></td></tr>
 <tr class="memdesc:a79f1d3a1f3bb82d536903aeb3445f2e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback function to notify when the selection has changed.  <br /></td></tr>
 <tr class="separator:a79f1d3a1f3bb82d536903aeb3445f2e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
-Private Member Functions</h2></td></tr>
-<tr class="memitem:ae8bd962a92bf6b64f653397f46ab5201" id="r_ae8bd962a92bf6b64f653397f46ab5201"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ae8bd962a92bf6b64f653397f46ab5201">clearSelection</a> ()</td></tr>
-<tr class="memdesc:ae8bd962a92bf6b64f653397f46ab5201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the current selections (card and marble).  <br /></td></tr>
-<tr class="separator:ae8bd962a92bf6b64f653397f46ab5201"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -246,9 +242,6 @@ Private Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">void MovePhaseController::clearSelection </td>
@@ -257,16 +250,11 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 <p>Clear the current selections (card and marble). </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00177">177</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00189">189</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -288,18 +276,18 @@ Private Attributes</h2></td></tr>
 
 <p>Filter the legal moves based on the current selection - Card only. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00115">115</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00120">120</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a5024cdfbbe60a544c64fc3d5972dc788" name="a5024cdfbbe60a544c64fc3d5972dc788"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5024cdfbbe60a544c64fc3d5972dc788">&#9670;&#160;</a></span>filterByMarble()</h2>
+<a id="adf1bcf460ce9cfbec6df0e631a8a5b8a" name="adf1bcf460ce9cfbec6df0e631a8a5b8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf1bcf460ce9cfbec6df0e631a8a5b8a">&#9670;&#160;</a></span>filterByMarble()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void MovePhaseController::filterByMarble </td>
+          <td class="memname">bool MovePhaseController::filterByMarble </td>
           <td>(</td>
           <td class="paramtype">const <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html">BraendiDog::MarbleIdentifier</a> &amp;&#160;</td>
           <td class="paramname"><em>marbleId</em></td><td>)</td>
@@ -309,8 +297,9 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Filter the legal moves based on the current selection - Marble only. </p>
+<dl class="section return"><dt>Returns</dt><dd>true if marble has legal moves, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00137">137</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00142">142</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -339,7 +328,28 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>An optional containing the matching move, or std::nullopt if none found. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00162">162</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00167">167</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a9b691d295e4e032f60c10de05eb2df3f" name="a9b691d295e4e032f60c10de05eb2df3f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b691d295e4e032f60c10de05eb2df3f">&#9670;&#160;</a></span>foldTurn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::foldTurn </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fold the current turn, sending a skip turn request to the server. </p>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00197">197</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -361,7 +371,7 @@ Private Attributes</h2></td></tr>
 <p>Get the index of the currently selected card in hand. </p>
 <dl class="section return"><dt>Returns</dt><dd>The index of the selected card, or -1 if no card is selected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00100">100</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00105">105</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -383,7 +393,7 @@ Private Attributes</h2></td></tr>
 <p>Get the currently selected marble identifier. </p>
 <dl class="section return"><dt>Returns</dt><dd>An optional containing the selected marble identifier, or std::nullopt if none is selected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00105">105</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00110">110</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -411,33 +421,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00050">50</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
-
-</div>
-</div>
-<a id="ad69b738fa3194c58f52c7db247db694c" name="ad69b738fa3194c58f52c7db247db694c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad69b738fa3194c58f52c7db247db694c">&#9670;&#160;</a></span>onBoardSpotClicked()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void MovePhaseController::onBoardSpotClicked </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>spotIndex</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Handle the event when a board spot is clicked (convenience wrapper for track spots). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">spotIndex</td><td>The index of the spot on the track. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00045">45</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -493,7 +477,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00109">109</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00114">114</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -520,7 +504,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pointer to the client for sending messages. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00085">85</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00089">89</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -545,7 +529,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Filtered moves based on selection </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00092">92</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00096">96</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -571,7 +555,7 @@ Private Attributes</h2></td></tr>
 
 <p>Reference to the current game state. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00087">87</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00091">91</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -596,7 +580,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Cached legal moves for the current turn </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00090">90</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00094">94</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -622,7 +606,7 @@ Private Attributes</h2></td></tr>
 
 <p>Index of the local player. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00086">86</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00090">90</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -648,7 +632,7 @@ Private Attributes</h2></td></tr>
 
 <p>ID of the selected card. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00097">97</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00101">101</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -674,7 +658,7 @@ Private Attributes</h2></td></tr>
 
 <p>Index of the selected card in hand, -1 if none. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00096">96</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00100">100</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -700,7 +684,7 @@ Private Attributes</h2></td></tr>
 
 <p>Selected marble. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00099">99</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00103">103</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -718,7 +702,7 @@ Private Attributes</h2></td></tr>
 
 <p>Callback function to notify when the selection has changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00082">82</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00081">81</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -742,7 +726,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00078">78</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00077">77</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
