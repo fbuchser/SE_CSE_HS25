@@ -586,15 +586,11 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
     for (int idx : group.second) {
       if (idx >= static_cast<int>(boardSpots.size())) continue;
 
-      if (isFinish || isStart) {
+      if (isFinish || isStart || isHome) {
         // Outline only in the group's color
         dc.SetBrush(
             wxBrush(wxColour(182, 153, 113)));  // or wxTRANSPARENT_BRUSH
         dc.SetPen(wxPen(color, 4));
-      } else if (isHome) {
-        // Filled with the group's color
-        dc.SetBrush(wxBrush(color));  // filled with color
-        dc.SetPen(wxPen(color, 1));
       } else if (isTrack) {
         dc.SetBrush(wxBrush(wxColour(182, 153, 113)));
         dc.SetPen(wxPen(wxColour(182, 153, 113), 1));
