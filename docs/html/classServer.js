@@ -14,8 +14,9 @@ var classServer =
     [ "handleGameEnd", "classServer.html#a05dbe49d14eddd13fc1f785f11dbccec", null ],
     [ "handleNewConnection", "classServer.html#a5febc149ece13c32064f5d55e09cfaa7", null ],
     [ "handleNewMessage", "classServer.html#a1a5be4aec3fc149b1d9555873333a8cd", null ],
-    [ "handlePlayCard", "classServer.html#ac804575ae4790dc5efb17ff27c1883fe", null ],
+    [ "handlePlayCard", "classServer.html#abc34727bdc6518efb1ab54838825cb70", null ],
     [ "handleSkipTurn", "classServer.html#a3b67377a3b2b391ea6bda64f8e1a0651", null ],
+    [ "isValidName", "classServer.html#a1ca0354ebb95325f51158fa09d7ef905", null ],
     [ "log", "classServer.html#a115fc4fdd3440d8d280748881418935c", null ],
     [ "logError", "classServer.html#adb6629910717e06f62d3d75b69038e02", null ],
     [ "logPlayerAction", "classServer.html#aafd3628280d4a40848ae0bf4b3f1d131", null ],
@@ -34,6 +35,7 @@ var classServer =
     [ "gameRunning_", "classServer.html#a331db833a96cfef4848aed20b23940b0", null ],
     [ "numPlayers_", "classServer.html#a8e5aa51e6c729d8f59c1ee3b07c7fe67", null ],
     [ "players_", "classServer.html#a241e19f0695c54ea865163e4d1a5d675", null ],
+    [ "playersMutex_", "classServer.html#a7d85223906b617592e31864f7a7d1690", null ],
     [ "port_", "classServer.html#afae16357ea27fbd44c37e63cc9481c13", null ],
     [ "running_", "classServer.html#a47ffa90071b4fd66156ca624c628f3c1", null ],
     [ "serverAddress_", "classServer.html#a0e3a55e91c596e3574af291f26debf9e", null ]

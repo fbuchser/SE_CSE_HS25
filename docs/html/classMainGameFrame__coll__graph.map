@@ -1,7 +1,9 @@
 <map id="MainGameFrame" name="MainGameFrame">
-<area shape="rect" id="Node000001" title=" " alt="" coords="27,93,162,119"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="134,93,269,119"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,5,88,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,41,90,91,86,94,57,44"/>
-<area shape="rect" id="Node000003" href="$classClient.html" title="Handles the client&#45;side networking and communication with the server." alt="" coords="113,5,173,31"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="132,44,104,94,99,91,127,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,35,182,91,179,95,78,40"/>
+<area shape="rect" id="Node000003" href="$classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game." alt="" coords="112,5,291,31"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,45,204,93,199,93,199,45"/>
+<area shape="rect" id="Node000004" href="$classClient.html" title="Handles the client&#45;side networking and communication with the server." alt="" coords="315,5,375,31"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="327,43,291,72,239,96,237,91,288,67,323,39"/>
 </map>

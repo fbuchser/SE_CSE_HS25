@@ -141,6 +141,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ac497ebe5f1e61ca9392ff5411e26d0aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2d1783e82df6267d975f0a9a2087de8f" id="r_a2d1783e82df6267d975f0a9a2087de8f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayCardRequestMessage.html#a2d1783e82df6267d975f0a9a2087de8f">PlayCardRequestMessage</a> ()=default</td></tr>
 <tr class="separator:a2d1783e82df6267d975f0a9a2087de8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d08961299259498debc4be5e3d948e5" id="r_a1d08961299259498debc4be5e3d948e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayCardRequestMessage.html#a1d08961299259498debc4be5e3d948e5">getMessageType</a> () const override</td></tr>
+<tr class="memdesc:a1d08961299259498debc4be5e3d948e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the type of this message.  <br /></td></tr>
+<tr class="separator:a1d08961299259498debc4be5e3d948e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classClientRequest"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classClientRequest')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classClientRequest.html">ClientRequest</a></td></tr>
 <tr class="memitem:a815e7b713388637f746f3089a42f7368 inherit pub_methods_classClientRequest" id="r_a815e7b713388637f746f3089a42f7368"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClientRequest.html#a815e7b713388637f746f3089a42f7368">ClientRequest</a> (<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> t, size_t id)</td></tr>
 <tr class="memdesc:a815e7b713388637f746f3089a42f7368 inherit pub_methods_classClientRequest"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructs a client request message.  <br /></td></tr>
@@ -150,9 +153,6 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ab0874a622d3437261928c732de0bbff5 inherit pub_methods_classClientRequest" id="r_ab0874a622d3437261928c732de0bbff5"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClientRequest.html#ab0874a622d3437261928c732de0bbff5">getPlayerId</a> () const</td></tr>
 <tr class="memdesc:ab0874a622d3437261928c732de0bbff5 inherit pub_methods_classClientRequest"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the player ID of the sender.  <br /></td></tr>
 <tr class="separator:ab0874a622d3437261928c732de0bbff5 inherit pub_methods_classClientRequest"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2461a654da9b773f535f5ac81a84f65a inherit pub_methods_classClientRequest" id="r_a2461a654da9b773f535f5ac81a84f65a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classClientRequest.html#a2461a654da9b773f535f5ac81a84f65a">getMessageType</a> () const override</td></tr>
-<tr class="memdesc:a2461a654da9b773f535f5ac81a84f65a inherit pub_methods_classClientRequest"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the type of this message.  <br /></td></tr>
-<tr class="separator:a2461a654da9b773f535f5ac81a84f65a inherit pub_methods_classClientRequest"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="inherit_header pub_methods_classMessage"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classMessage')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classMessage.html">Message</a></td></tr>
 <tr class="memitem:a5a489bb5624b522457e07724510523ac inherit pub_methods_classMessage" id="r_a5a489bb5624b522457e07724510523ac"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMessage.html#a5a489bb5624b522457e07724510523ac">~Message</a> ()=default</td></tr>
 <tr class="memdesc:a5a489bb5624b522457e07724510523ac inherit pub_methods_classMessage"><td class="mdescLeft">&#160;</td><td class="mdescRight">Virtual destructor for proper inheritance cleanup.  <br /></td></tr>
@@ -194,7 +194,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p><a class="el" href="classClient.html" title="Handles the client-side networking and communication with the server.">Client</a> request to play a card and execute a move. </p>
 <p>NOTE: Passes Move object (defined in <a class="el" href="game__types_8hpp.html" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)">game_types.hpp</a>) to specify the move details. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00700">700</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00701">701</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ac497ebe5f1e61ca9392ff5411e26d0aa" name="ac497ebe5f1e61ca9392ff5411e26d0aa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac497ebe5f1e61ca9392ff5411e26d0aa">&#9670;&#160;</a></span>PlayCardRequestMessage() <span class="overload">[1/2]</span></h2>
@@ -230,7 +230,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00704">704</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00705">705</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -259,6 +259,39 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a1d08961299259498debc4be5e3d948e5" name="a1d08961299259498debc4be5e3d948e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d08961299259498debc4be5e3d948e5">&#9670;&#160;</a></span>getMessageType()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013">MessageType</a> PlayCardRequestMessage::getMessageType </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">override</span><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the type of this message. </p>
+<dl class="section return"><dt>Returns</dt><dd>MessageType of the request </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classClientRequest.html#a2461a654da9b773f535f5ac81a84f65a">ClientRequest</a>.</p>
+
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00709">709</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="aab54f702308a1290ae84b516eaf2fdff" name="aab54f702308a1290ae84b516eaf2fdff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aab54f702308a1290ae84b516eaf2fdff">&#9670;&#160;</a></span>move</h2>
@@ -272,7 +305,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00702">702</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00703">703</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>

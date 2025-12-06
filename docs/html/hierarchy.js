@@ -40,6 +40,7 @@ var hierarchy =
       ] ]
     ] ],
     [ "BraendiDog::Move", "structBraendiDog_1_1Move.html", null ],
+    [ "MovePhaseController", "classMovePhaseController.html", null ],
     [ "BraendiDog::Player", "classBraendiDog_1_1Player.html", null ],
     [ "Player", "structPlayer.html", null ],
     [ "PlayerInfo", "structPlayerInfo.html", null ],

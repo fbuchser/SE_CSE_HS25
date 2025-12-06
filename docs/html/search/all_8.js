@@ -1,11 +1,11 @@
 var searchData=
 [
   ['hand_0',['hand',['../classBraendiDog_1_1Player.html#ad6f114bbd794ce8f4f0b4b11423a3d9b',1,'BraendiDog::Player']]],
-  ['handindex_1',['handIndex',['../structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9',1,'BraendiDog::Move']]],
+  ['handindex_1',['handindex',['../structBraendiDog_1_1Move.html#ae7164ab582b616a61a80a17282cb29c9',1,'BraendiDog::Move::handIndex'],['../classPlayCardResponseMessage.html#a0128995e1906d8a640f946df13edab44',1,'PlayCardResponseMessage::handIndex']]],
   ['handlegameend_2',['handleGameEnd',['../classServer.html#a05dbe49d14eddd13fc1f785f11dbccec',1,'Server']]],
   ['handlenewconnection_3',['handleNewConnection',['../classServer.html#a5febc149ece13c32064f5d55e09cfaa7',1,'Server']]],
   ['handlenewmessage_4',['handleNewMessage',['../classServer.html#a1a5be4aec3fc149b1d9555873333a8cd',1,'Server']]],
-  ['handleplaycard_5',['handlePlayCard',['../classServer.html#ac804575ae4790dc5efb17ff27c1883fe',1,'Server']]],
+  ['handleplaycard_5',['handlePlayCard',['../classServer.html#abc34727bdc6518efb1ab54838825cb70',1,'Server']]],
   ['handleservermessage_6',['handleServerMessage',['../classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7',1,'Client']]],
   ['handleskipturn_7',['handleSkipTurn',['../classServer.html#a3b67377a3b2b391ea6bda64f8e1a0651',1,'Server']]],
   ['heartbeat_8',['HEARTBEAT',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a0d895a0a05a7cce9b2c0c8bb252f78cc',1,'messages.hpp']]],

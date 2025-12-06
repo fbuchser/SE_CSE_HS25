@@ -13,11 +13,12 @@ var searchData=
   ['isactiveingame_10',['isActiveInGame',['../classBraendiDog_1_1Player.html#a90c14d1b69e8fbcdbab6c74a4a833e11',1,'BraendiDog::Player']]],
   ['isactiveinround_11',['isActiveInRound',['../classBraendiDog_1_1Player.html#a7ef419311f164f1dae4e993cdc45311d',1,'BraendiDog::Player']]],
   ['isfieldoccupied_12',['isFieldOccupied',['../classBraendiDog_1_1GameState.html#a48af29c1955dd79de95eaaf023d7ce1d',1,'BraendiDog::GameState']]],
-  ['isinfinish_13',['isInFinish',['../structBraendiDog_1_1Position.html#adfc17626621eda7d86d41421282e6dab',1,'BraendiDog::Position']]],
-  ['isinhome_14',['isInHome',['../structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700',1,'BraendiDog::Position']]],
-  ['ismyturn_15',['isMyTurn',['../classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff',1,'BraendiDog::GameState']]],
-  ['isplayerturn_16',['isPlayerTurn',['../classMainGameFrame.html#ad818c4ae240344f78589f1c471b89f29',1,'MainGameFrame']]],
+  ['ishandempty_13',['isHandEmpty',['../classBraendiDog_1_1Player.html#a3b63ebdd4922119def8052996dc7de4d',1,'BraendiDog::Player']]],
+  ['isinfinish_14',['isInFinish',['../structBraendiDog_1_1Position.html#adfc17626621eda7d86d41421282e6dab',1,'BraendiDog::Position']]],
+  ['isinhome_15',['isInHome',['../structBraendiDog_1_1Position.html#a849b4b260902579c34c35652c5ff5700',1,'BraendiDog::Position']]],
+  ['ismyturn_16',['isMyTurn',['../classBraendiDog_1_1GameState.html#a068cba4798c2004c5b29fa5b582555ff',1,'BraendiDog::GameState']]],
   ['isready_17',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]],
   ['isstartblocked_18',['isStartBlocked',['../classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b',1,'BraendiDog::Player']]],
-  ['isvalidturn_19',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
+  ['isvalidname_19',['isValidName',['../classServer.html#a1ca0354ebb95325f51158fa09d7ef905',1,'Server']]],
+  ['isvalidturn_20',['isValidTurn',['../classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c',1,'BraendiDog::GameState']]]
 ];

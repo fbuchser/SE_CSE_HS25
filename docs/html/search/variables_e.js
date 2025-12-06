@@ -1,13 +1,11 @@
 var searchData=
 [
-  ['serveraddress_5f_0',['serverAddress_',['../classServer.html#a0e3a55e91c596e3574af291f26debf9e',1,'Server']]],
-  ['serveraddressfield_1',['serverAddressField',['../classConnectionFrame.html#a502f0b166709a2fde164544fcec63170',1,'ConnectionFrame']]],
-  ['socket_2',['socket',['../structServer_1_1ClientInfo.html#a0fdc58d063e635c894547b3adccfb14c',1,'Server::ClientInfo']]],
-  ['spotgroups_3',['spotGroups',['../classMainGameFrame.html#a8175ccdf3188eb959fe4c91218ced4d0',1,'MainGameFrame']]],
-  ['startblocked_4',['startBlocked',['../classBraendiDog_1_1Player.html#a37813b5a978ae80754d678d908d79653',1,'BraendiDog::Player']]],
-  ['startfield_5',['startField',['../classBraendiDog_1_1Player.html#a784ecba573366df06007e72d692de5fa',1,'BraendiDog::Player']]],
-  ['startgamebutton_6',['startGameButton',['../classLobbyFrame.html#ace0f926ea00f34952b83c338a76e0802',1,'LobbyFrame']]],
-  ['statustext_7',['statusText',['../classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac',1,'MainGameFrame']]],
-  ['success_5f_8',['success_',['../classServerResponse.html#a0a4a2fddb2f2a07c1dbcdb1aff4d52de',1,'ServerResponse']]],
-  ['suit_9',['suit',['../classBraendiDog_1_1Card.html#a0367ef4529278200fd68676a837a3af9',1,'BraendiDog::Card']]]
+  ['rank_0',['rank',['../classBraendiDog_1_1Card.html#a452c8e7798fc6587127e7859ed5c26f8',1,'BraendiDog::Card']]],
+  ['rankings_1',['rankings',['../classGameResultsMessage.html#a65d40604c106eeda54ab0985d17373ca',1,'GameResultsMessage']]],
+  ['ready_2',['ready',['../structPlayerInfo.html#af22ff1babd6aad924404618c52301df9',1,'PlayerInfo']]],
+  ['reduserbitmap_3',['redUserBitmap',['../classMainGameFrame.html#ac680ec0e7079caf73eb9462b94cedbec',1,'MainGameFrame']]],
+  ['roundcardcount_4',['roundCardCount',['../classBraendiDog_1_1GameState.html#a83bfbdfa800fb70a58dbf59499d9d89b',1,'BraendiDog::GameState']]],
+  ['roundstartplayer_5',['roundStartPlayer',['../classBraendiDog_1_1GameState.html#af4e3ab6313f4a55e0695d09ce981d6c6',1,'BraendiDog::GameState']]],
+  ['running_6',['running',['../classClient.html#adeacd725b6a8822d1a2174b74bda385a',1,'Client']]],
+  ['running_5f_7',['running_',['../classServer.html#a47ffa90071b4fd66156ca624c628f3c1',1,'Server']]]
 ];

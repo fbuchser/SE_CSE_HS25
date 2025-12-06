@@ -13,6 +13,7 @@ var classBraendiDog_1_1Player =
     [ "getStartField", "classBraendiDog_1_1Player.html#a95d596394212696c421bba94eb16f1a0", null ],
     [ "isActiveInGame", "classBraendiDog_1_1Player.html#a90c14d1b69e8fbcdbab6c74a4a833e11", null ],
     [ "isActiveInRound", "classBraendiDog_1_1Player.html#a7ef419311f164f1dae4e993cdc45311d", null ],
+    [ "isHandEmpty", "classBraendiDog_1_1Player.html#a3b63ebdd4922119def8052996dc7de4d", null ],
     [ "isStartBlocked", "classBraendiDog_1_1Player.html#a84c1e8480f3e366aace434fb5974af2b", null ],
     [ "popCardFromHand", "classBraendiDog_1_1Player.html#abf3062f207405de479acc05b50bcf563", null ],
     [ "resetStartBlocked", "classBraendiDog_1_1Player.html#ac82d7b1032b69298809c01eac9825a78", null ],

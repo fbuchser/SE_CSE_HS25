@@ -1,8 +1,15 @@
 var classClient =
 [
+    [ "ClientState", "classClient.html#a4f1471283bad71772b960e73b565c090", [
+      [ "LOBBY", "classClient.html#a4f1471283bad71772b960e73b565c090a531109fbee70c7b3d1196aff910e52a2", null ],
+      [ "TRANSITIONING", "classClient.html#a4f1471283bad71772b960e73b565c090a5e174e130ee1847f37541ba5786207a3", null ],
+      [ "GAME", "classClient.html#a4f1471283bad71772b960e73b565c090a4504e1ed59cd9732b8a844e5424e6f13", null ]
+    ] ],
     [ "Client", "classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06", null ],
     [ "~Client", "classClient.html#a840e519ca781888cbd54181572ebe3a7", null ],
     [ "areAllPlayersReady", "classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba", null ],
+    [ "beginTransitionToGame", "classClient.html#ae103fc0c092d1bb81d8d127da05fe5e9", null ],
+    [ "completeTransitionToGame", "classClient.html#a2ebd7b4d998973babaa808de51463f1c", null ],
     [ "getPlayerIndex", "classClient.html#ae9952e856ad35db81062e7a1dd7508a3", null ],
     [ "getPlayerList", "classClient.html#a659e4887ae5d1f525e6c59c16dfaeb98", null ],
     [ "handleServerMessage", "classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7", null ],
@@ -19,9 +26,11 @@ var classClient =
     [ "connection", "classClient.html#afb5752ddf8e204237a79d16fe6f14849", null ],
     [ "initialBuffer_", "classClient.html#ac9c40fcee274a09e6a0d80aec7b427f6", null ],
     [ "listenerThread", "classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7", null ],
-    [ "pendingMessage", "classClient.html#a01ccca9b7ee80dc295837600199ad452", null ],
+    [ "pendingMessages_", "classClient.html#a43cc7d620fe39f96f0aead3746761d9d", null ],
     [ "playerIndex", "classClient.html#aa4caba77e1efb29dfe0e2df4fb823dfe", null ],
     [ "playerList_", "classClient.html#a1e37ab4c23b1e45a92aa502a2534e8b2", null ],
     [ "running", "classClient.html#adeacd725b6a8822d1a2174b74bda385a", null ],
+    [ "state_", "classClient.html#a2a6c0e007f21e2828f5177bb6e97ae52", null ],
+    [ "transitionBuffer_", "classClient.html#ad1c6d9493dbf1b47377faec70183d987", null ],
     [ "updateCallback", "classClient.html#ae27293c1b3a23af4f213efb2f0004ff9", null ]
 ];

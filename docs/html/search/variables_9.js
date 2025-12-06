@@ -1,8 +1,9 @@
 var searchData=
 [
-  ['label_0',['label',['../classInputField.html#a8106dac796d586a3b934223ab3b51b52',1,'InputField']]],
-  ['lastheartbeat_1',['lastHeartbeat',['../structServer_1_1ClientInfo.html#aa39afeaa83f9858a4c54c64086cb7205',1,'Server::ClientInfo']]],
-  ['lastplayedcard_2',['lastPlayedCard',['../classBraendiDog_1_1GameState.html#a8c281ab80ed06ec89acbca19c001d754',1,'BraendiDog::GameState']]],
-  ['leaderboard_3',['leaderBoard',['../classBraendiDog_1_1GameState.html#a3bc01778bdd08c4f26f860bb6f52e1dc',1,'BraendiDog::GameState']]],
-  ['listenerthread_4',['listenerThread',['../classClient.html#a83cb2e17f2254fd7b36d197426ef2fb7',1,'Client']]]
+  ['id_0',['id',['../structServer_1_1ClientInfo.html#a35e0bb59de265fd8fdfc1e46d78c3d3d',1,'Server::ClientInfo::id'],['../classBraendiDog_1_1Player.html#ad526c524839861329f487bcb784fd103',1,'BraendiDog::Player::id'],['../structPlayerInfo.html#a2e00186c5de37208cac16157b9db918a',1,'PlayerInfo::id']]],
+  ['idassignmentorder_1',['idAssignmentOrder',['../classServer.html#a95e419c22b1bbfe9e96580b2c16987a4',1,'Server']]],
+  ['index_2',['index',['../structBraendiDog_1_1Position.html#a0ac88f9b6d31cd391438708fffe90235',1,'BraendiDog::Position']]],
+  ['initialbuffer_5f_3',['initialBuffer_',['../classClient.html#ac9c40fcee274a09e6a0d80aec7b427f6',1,'Client']]],
+  ['isactive_4',['isActive',['../structServer_1_1ClientInfo.html#a6bdf78c7d5c478747fd6be4ecb4e2057',1,'Server::ClientInfo']]],
+  ['isready_5',['isready',['../structPlayerStatus.html#a14b8ec9e1d35a148f564a72ef68301a1',1,'PlayerStatus::isReady'],['../structServer_1_1ClientInfo.html#a285776958875eda3d25b9f53b4fb2a8d',1,'Server::ClientInfo::isReady']]]
 ];
