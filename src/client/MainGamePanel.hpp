@@ -89,7 +89,6 @@ class MainGameFrame : public wxFrame {
   void InitializeBoardData();
   wxPoint getPositionCenter(const BraendiDog::Position& pos) const;
 
-
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);
   void OnResize(wxSizeEvent& event);

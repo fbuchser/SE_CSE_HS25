@@ -650,7 +650,8 @@ std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
   return "";
 }
 
-wxPoint MainGameFrame::getPositionCenter(const BraendiDog::Position& pos) const {
+wxPoint MainGameFrame::getPositionCenter(
+    const BraendiDog::Position& pos) const {
   // TRACK
   if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
     int spotIdx = static_cast<int>(pos.index);
@@ -659,11 +660,11 @@ wxPoint MainGameFrame::getPositionCenter(const BraendiDog::Position& pos) const 
     }
     return wxPoint(-1, -1);
   }
-  
+
   // HOME&FINISH
   std::string groupName;
   bool isHome = (pos.boardLocation == BraendiDog::BoardLocation::HOME);
-  
+
   switch (pos.playerID) {
     case 0:
       groupName = isHome ? "blue_home" : "blue_finish";
@@ -680,20 +681,19 @@ wxPoint MainGameFrame::getPositionCenter(const BraendiDog::Position& pos) const 
     default:
       return wxPoint(-1, -1);
   }
-  
+
   // get spot index within the group
   int posIndex = static_cast<int>(pos.index);
   auto it = spotGroups.find(groupName);
-  
-  if (it != spotGroups.end() && 
-      posIndex >= 0 && 
+
+  if (it != spotGroups.end() && posIndex >= 0 &&
       posIndex < static_cast<int>(it->second.size())) {
     int spotIdx = it->second[posIndex];
     if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
       return boardSpots[spotIdx];
     }
   }
-  
+
   return wxPoint(-1, -1);
 }
 void MainGameFrame::DrawMarbles(wxDC& dc) {
@@ -714,11 +714,11 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
 
   const int marbleRadius = 10;
   const auto& players = gameState_.getPlayers();
-  
+
   // get possible destinations and selected marble from move controller
   std::vector<BraendiDog::Position> possibleDests;
   std::optional<BraendiDog::MarbleIdentifier> selectedMarble;
-  
+
   if (moveController) {
     possibleDests = moveController->getPossibleDestinations();
     selectedMarble = moveController->getSelectedMarble();
@@ -734,14 +734,14 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
     for (size_t m = 0; m < marbles.size(); ++m) {
       const auto& marblePos = marbles[m];
       wxPoint center = getPositionCenter(marblePos);
-      
-      if (center.x == -1) continue;  
+
+      if (center.x == -1) continue;
 
       // check if this marble is selected
       bool isSelected = false;
       if (selectedMarble.has_value()) {
-        isSelected = (selectedMarble->playerID == p && 
-                     selectedMarble->marbleIdx == m);
+        isSelected =
+            (selectedMarble->playerID == p && selectedMarble->marbleIdx == m);
       }
 
       // draw marble
@@ -750,7 +750,7 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
         dc.SetPen(wxPen(playerHighlightColors[p % 4], 3));
         dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
         dc.DrawCircle(center, marbleRadius);
-        
+
         // outer highlight ring
         dc.SetPen(wxPen(playerHighlightColors[p % 4], 3));
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
@@ -764,12 +764,12 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
     }
   }
 
-  //draw possible destinations highlight
+  // draw possible destinations highlight
   if (!possibleDests.empty() && selectedMarble.has_value()) {
     // highlight color based on selected marble's player
     size_t highlightPlayerID = selectedMarble->playerID;
     wxColour highlightColor = playerHighlightColors[highlightPlayerID % 4];
-    
+
     for (const auto& dest : possibleDests) {
       wxPoint center = getPositionCenter(dest);
       if (center.x == -1) continue;
@@ -778,17 +778,16 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
       dc.SetPen(wxPen(highlightColor, 4));
       dc.SetBrush(*wxTRANSPARENT_BRUSH);
       dc.DrawCircle(center, marbleRadius + 4);
-      
+
       // // inner ring
       // dc.SetPen(wxPen(highlightColor, 2));
       // dc.DrawCircle(center, marbleRadius + 3);
-      
+
       // center dot
       dc.SetPen(*wxTRANSPARENT_PEN);
-      wxColour transparentHighlight(highlightColor.Red(), 
-                                   highlightColor.Green(), 
-                                   highlightColor.Blue(), 
-                                   180);  // alpha = 180
+      wxColour transparentHighlight(
+          highlightColor.Red(), highlightColor.Green(), highlightColor.Blue(),
+          180);  // alpha = 180
       dc.SetBrush(wxBrush(transparentHighlight));
       dc.DrawCircle(center, 4);
     }

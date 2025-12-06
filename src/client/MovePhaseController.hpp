@@ -37,11 +37,11 @@ class MovePhaseController {
    * std::nullopt if none is selected.
    */
   std::optional<BraendiDog::MarbleIdentifier> getSelectedMarble() const;
-    /**
-     * @brief Get the possible destination positions based on the current
-     * selection.
-     * @return A vector of possible destination positions.
-     */
+  /**
+   * @brief Get the possible destination positions based on the current
+   * selection.
+   * @return A vector of possible destination positions.
+   */
   std::vector<BraendiDog::Position> getPossibleDestinations() const;
 
   // Setter for legal moves

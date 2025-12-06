@@ -41,18 +41,19 @@ void MovePhaseController::onCardClicked(int handIndex) {
   }
   if (selectionChangedCallback) selectionChangedCallback();
 }
-std::vector<BraendiDog::Position> MovePhaseController::getPossibleDestinations() const {
+std::vector<BraendiDog::Position> MovePhaseController::getPossibleDestinations()
+    const {
   std::vector<BraendiDog::Position> destinations;
-  
+
   // No marble selected, no destinations
   if (!selectedMarble_.has_value()) {
     return destinations;
   }
-  
+
   // get all possible destinations from filteredMoves_
   for (const auto& move : filteredMoves_) {
     if (move.getMovements().empty()) continue;
-    
+
     const BraendiDog::Position& dest = move.getMovements()[0].second;
 
     bool alreadyAdded = false;
@@ -65,12 +66,12 @@ std::vector<BraendiDog::Position> MovePhaseController::getPossibleDestinations()
         break;
       }
     }
-    
+
     if (!alreadyAdded) {
       destinations.push_back(dest);
     }
   }
-  
+
   return destinations;
 }
 
