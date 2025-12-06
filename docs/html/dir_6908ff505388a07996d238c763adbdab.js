@@ -9,7 +9,5 @@ var dir_6908ff505388a07996d238c763adbdab =
     [ "LobbyFrame.cpp", "LobbyFrame_8cpp.html", null ],
     [ "LobbyFrame.hpp", "LobbyFrame_8hpp.html", "LobbyFrame_8hpp" ],
     [ "MainGamePanel.cpp", "MainGamePanel_8cpp.html", null ],
-    [ "MainGamePanel.hpp", "MainGamePanel_8hpp.html", "MainGamePanel_8hpp" ],
-    [ "MovePhaseController.cpp", "MovePhaseController_8cpp.html", null ],
-    [ "MovePhaseController.hpp", "MovePhaseController_8hpp.html", "MovePhaseController_8hpp" ]
+    [ "MainGamePanel.hpp", "MainGamePanel_8hpp.html", "MainGamePanel_8hpp" ]
 ];

@@ -5,9 +5,9 @@ var indexSectionsWithContent =
   2: "bn",
   3: "cglms",
   4: "abcdefghilmnoprstuvw~",
-  5: "_abcdefghilmnprstuy",
-  6: "bcmrs",
-  7: "abcdefghjklnpqrst",
+  5: "_abcdeghilmnprstuy",
+  6: "bmrs",
+  7: "abcdefhjknpqrst",
   8: "ft",
   9: "i"
 };

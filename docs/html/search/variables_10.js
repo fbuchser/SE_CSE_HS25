@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['textctrl_0',['textCtrl',['../classInputField.html#a55b10c4115bd37e0c42fd55d2f0d47b9',1,'InputField']]],
-  ['timestamp_1',['timestamp',['../classHeartbeatMessage.html#a76312e3f71d10d17bd3c075b90ccd1b7',1,'HeartbeatMessage']]],
-  ['transitionbuffer_5f_2',['transitionBuffer_',['../classClient.html#ad1c6d9493dbf1b47377faec70183d987',1,'Client']]]
+  ['updatecallback_0',['updateCallback',['../classClient.html#ae27293c1b3a23af4f213efb2f0004ff9',1,'Client']]],
+  ['usericonpositions_1',['userIconPositions',['../classMainGameFrame.html#a2edf8deaf38d318eb214334ab8bd85a0',1,'MainGameFrame']]]
 ];

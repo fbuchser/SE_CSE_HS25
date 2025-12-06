@@ -1,58 +1,47 @@
 <map id="src/shared/game_types.hpp" name="src/shared/game_types.hpp">
-<area shape="rect" id="Node000001" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="585,5,787,31"/>
-<area shape="rect" id="Node000002" href="$MovePhaseController_8hpp.html" title=" " alt="" coords="417,225,667,251"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="673,44,552,226,548,223,668,41"/>
-<area shape="rect" id="Node000010" href="$client_8cpp.html" title=" " alt="" coords="5,299,153,324"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="572,23,474,33,365,55,309,72,255,93,204,121,157,154,127,189,105,230,91,270,84,299,79,298,86,268,100,228,122,186,154,150,201,116,253,89,307,67,363,49,473,27,571,18"/>
-<area shape="rect" id="Node000011" href="$client_8hpp.html" title=" " alt="" coords="167,152,317,177"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="639,38,278,154,276,149,637,32"/>
-<area shape="rect" id="Node000012" href="$game_8hpp.html" title="Core game logic for Brändi Dog and GameState management." alt="" coords="724,152,883,177"/>
-<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="706,40,796,150,792,153,702,43"/>
-<area shape="rect" id="Node000017" href="$messages_8hpp.html" title=" " alt="" coords="742,225,929,251"/>
-<area shape="poly" id="edge35_Node000001_Node000017" title=" " alt="" coords="686,45,685,74,688,108,697,144,714,176,729,192,747,205,788,223,785,228,745,209,725,196,709,179,692,146,683,109,680,74,681,44"/>
-<area shape="rect" id="Node000019" href="$game__objects_8hpp.html" title="Core game objects for Brändi Dog. (&quot;Physical&quot; game entities like Cards and Players)" alt="" coords="856,79,1068,104"/>
-<area shape="poly" id="edge30_Node000001_Node000019" title=" " alt="" coords="744,31,918,76,917,81,743,37"/>
-<area shape="rect" id="Node000021" href="$game__types_8cpp.html" title=" " alt="" coords="1142,152,1342,177"/>
-<area shape="poly" id="edge34_Node000001_Node000021" title=" " alt="" coords="801,24,937,41,1010,56,1082,76,1124,93,1164,113,1226,150,1224,154,1162,118,1122,98,1080,81,1009,62,936,47,800,29"/>
-<area shape="rect" id="Node000003" href="$MainGamePanel_8hpp.html" title=" " alt="" coords="554,299,773,324"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="575,255,645,296,642,301,572,260"/>
-<area shape="rect" id="Node000009" href="$MovePhaseController_8cpp.html" title=" " alt="" coords="279,299,530,324"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="509,259,428,301,426,296,507,254"/>
-<area shape="rect" id="Node000004" href="$LobbyFrame_8hpp.html" title=" " alt="" coords="361,372,555,397"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="618,331,492,374,490,369,617,326"/>
-<area shape="rect" id="Node000008" href="$MainGamePanel_8cpp.html" title=" " alt="" coords="579,372,798,397"/>
-<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="675,336,687,371,682,373,670,338"/>
-<area shape="rect" id="Node000005" href="$ConnectionFrame_8hpp.html" title=" " alt="" coords="345,445,571,471"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="461,411,461,445,455,445,455,411"/>
-<area shape="rect" id="Node000007" href="$LobbyFrame_8cpp.html" title=" " alt="" coords="693,445,885,471"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="525,398,736,443,735,448,524,403"/>
-<area shape="rect" id="Node000006" href="$ConnectionFrame_8cpp.html" title=" " alt="" coords="345,519,571,544"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="461,484,461,519,455,519,455,484"/>
-<area shape="poly" id="edge13_Node000011_Node000002" title=" " alt="" coords="304,178,494,223,493,228,303,183"/>
-<area shape="poly" id="edge11_Node000011_Node000004" title=" " alt="" coords="232,191,220,220,212,255,212,291,217,307,225,322,246,338,281,351,368,369,366,375,279,356,244,342,221,326,212,309,207,292,207,254,215,218,227,189"/>
-<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="240,191,238,222,240,257,250,292,269,322,305,332,386,344,586,369,586,375,385,350,304,337,266,326,245,295,235,258,233,222,235,191"/>
-<area shape="poly" id="edge14_Node000011_Node000010" title=" " alt="" coords="220,188,174,227,94,300,90,296,171,223,216,184"/>
-<area shape="poly" id="edge17_Node000012_Node000002" title=" " alt="" coords="749,183,585,228,584,223,747,178"/>
-<area shape="poly" id="edge16_Node000012_Node000003" title=" " alt="" coords="778,188,732,227,698,266,673,300,669,297,694,263,728,223,774,184"/>
-<area shape="rect" id="Node000013" href="$server_8cpp.html" title=" " alt="" coords="1102,372,1259,397"/>
-<area shape="poly" id="edge18_Node000012_Node000013" title=" " alt="" coords="897,176,1045,199,1163,223,1216,234,1260,242,1280,249,1298,259,1316,275,1334,297,1340,312,1338,326,1331,337,1319,347,1285,363,1247,375,1245,369,1284,358,1316,343,1327,334,1333,324,1334,313,1329,300,1312,279,1295,264,1278,254,1259,248,1215,240,1161,228,1044,204,896,181"/>
-<area shape="rect" id="Node000014" href="$server_8hpp.html" title=" " alt="" coords="1160,299,1319,324"/>
-<area shape="poly" id="edge19_Node000012_Node000014" title=" " alt="" coords="897,176,1024,197,1082,210,1123,223,1155,240,1185,260,1229,297,1226,301,1182,264,1152,244,1121,228,1080,215,1023,203,896,181"/>
-<area shape="rect" id="Node000016" href="$game_8cpp.html" title=" " alt="" coords="953,225,1110,251"/>
-<area shape="poly" id="edge22_Node000012_Node000016" title=" " alt="" coords="854,179,995,223,994,228,852,184"/>
-<area shape="poly" id="edge23_Node000012_Node000017" title=" " alt="" coords="817,189,833,224,828,226,812,191"/>
-<area shape="poly" id="edge21_Node000014_Node000013" title=" " alt="" coords="1223,336,1192,374,1188,370,1219,333"/>
-<area shape="rect" id="Node000015" href="$main_8cpp.html" title=" " alt="" coords="1284,372,1435,397"/>
-<area shape="poly" id="edge20_Node000014_Node000015" title=" " alt="" coords="1272,329,1341,369,1338,374,1269,333"/>
-<area shape="poly" id="edge24_Node000017_Node000007" title=" " alt="" coords="835,265,827,326,813,398,796,446,791,444,807,397,822,325,830,264"/>
-<area shape="poly" id="edge25_Node000017_Node000008" title=" " alt="" coords="827,265,810,295,787,326,751,354,716,374,713,369,748,350,783,322,806,292,823,262"/>
-<area shape="poly" id="edge26_Node000017_Node000010" title=" " alt="" coords="728,252,154,306,154,300,728,247"/>
-<area shape="poly" id="edge27_Node000017_Node000013" title=" " alt="" coords="920,250,1021,271,1066,284,1098,296,1123,313,1144,334,1175,370,1171,374,1140,337,1119,317,1095,301,1064,289,1020,277,918,256"/>
-<area shape="poly" id="edge28_Node000017_Node000014" title=" " alt="" coords="914,250,1175,296,1174,301,913,256"/>
-<area shape="rect" id="Node000018" href="$messages_8cpp.html" title=" " alt="" coords="898,299,1085,324"/>
-<area shape="poly" id="edge29_Node000017_Node000018" title=" " alt="" coords="874,254,967,296,965,301,872,259"/>
-<area shape="poly" id="edge31_Node000019_Node000012" title=" " alt="" coords="925,112,830,154,828,149,923,107"/>
-<area shape="rect" id="Node000020" href="$game__objects_8cpp.html" title=" " alt="" coords="907,152,1118,177"/>
-<area shape="poly" id="edge32_Node000019_Node000020" title=" " alt="" coords="981,114,1007,150,1002,153,976,117"/>
-<area shape="poly" id="edge33_Node000019_Node000021" title=" " alt="" coords="1021,105,1197,149,1196,154,1019,110"/>
+<area shape="rect" id="Node000001" title="Core game types and enums for Brändi Dog. (Descriptive structs and enums for abstract game concepts)" alt="" coords="905,5,1107,31"/>
+<area shape="rect" id="Node000002" href="$client_8cpp.html" title=" " alt="" coords="5,299,153,324"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="949,37,783,81,546,149,312,228,111,301,109,296,310,223,544,144,781,76,948,32"/>
+<area shape="rect" id="Node000003" href="$client_8hpp.html" title=" " alt="" coords="542,152,691,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="963,38,648,154,647,149,961,33"/>
+<area shape="rect" id="Node000009" href="$game_8hpp.html" title="Core game logic for Brändi Dog and GameState management." alt="" coords="1019,152,1177,177"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="1023,41,1093,150,1088,153,1019,44"/>
+<area shape="rect" id="Node000014" href="$messages_8hpp.html" title=" " alt="" coords="887,225,1074,251"/>
+<area shape="poly" id="edge27_Node000001_Node000014" title=" " alt="" coords="1006,45,985,225,979,225,1000,45"/>
+<area shape="rect" id="Node000016" href="$game__objects_8hpp.html" title="Core game objects for Brändi Dog. (&quot;Physical&quot; game entities like Cards and Players)" alt="" coords="1151,79,1363,104"/>
+<area shape="poly" id="edge22_Node000001_Node000016" title=" " alt="" coords="1060,32,1217,76,1215,81,1059,37"/>
+<area shape="rect" id="Node000018" href="$game__types_8cpp.html" title=" " alt="" coords="1437,152,1637,177"/>
+<area shape="poly" id="edge26_Node000001_Node000018" title=" " alt="" coords="1121,25,1245,43,1312,58,1376,76,1418,93,1459,113,1521,150,1518,154,1456,118,1416,98,1374,81,1310,63,1244,49,1120,31"/>
+<area shape="poly" id="edge8_Node000003_Node000002" title=" " alt="" coords="562,184,123,301,121,296,560,178"/>
+<area shape="rect" id="Node000004" href="$LobbyFrame_8hpp.html" title=" " alt="" coords="428,225,621,251"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="593,188,541,227,538,223,590,183"/>
+<area shape="rect" id="Node000008" href="$MainGamePanel_8cpp.html" title=" " alt="" coords="645,299,863,324"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="639,186,745,297,741,300,635,189"/>
+<area shape="rect" id="Node000005" href="$ConnectionFrame_8hpp.html" title=" " alt="" coords="178,299,405,324"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="475,257,330,301,328,296,474,252"/>
+<area shape="rect" id="Node000007" href="$LobbyFrame_8cpp.html" title=" " alt="" coords="429,299,621,324"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="527,264,527,299,522,299,522,264"/>
+<area shape="rect" id="Node000006" href="$ConnectionFrame_8cpp.html" title=" " alt="" coords="178,372,405,397"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="294,338,294,372,289,372,289,338"/>
+<area shape="rect" id="Node000010" href="$server_8cpp.html" title=" " alt="" coords="1209,372,1366,397"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="1155,179,1198,196,1245,221,1289,255,1308,275,1323,298,1328,318,1323,339,1300,373,1296,370,1318,337,1322,318,1318,300,1303,278,1285,259,1242,226,1196,201,1153,184"/>
+<area shape="rect" id="Node000011" href="$server_8hpp.html" title=" " alt="" coords="1149,299,1308,324"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="1120,186,1220,297,1216,300,1116,190"/>
+<area shape="rect" id="Node000013" href="$game_8cpp.html" title=" " alt="" coords="1383,225,1541,251"/>
+<area shape="poly" id="edge14_Node000009_Node000013" title=" " alt="" coords="1170,177,1404,223,1403,228,1169,183"/>
+<area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="1069,187,1001,227,998,223,1066,182"/>
+<area shape="poly" id="edge13_Node000011_Node000010" title=" " alt="" coords="1249,333,1280,370,1276,374,1245,336"/>
+<area shape="rect" id="Node000012" href="$main_8cpp.html" title=" " alt="" coords="1033,372,1184,397"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="1199,333,1130,374,1127,369,1196,329"/>
+<area shape="poly" id="edge18_Node000014_Node000002" title=" " alt="" coords="873,248,556,268,166,301,154,303,153,297,166,296,556,263,873,243"/>
+<area shape="poly" id="edge16_Node000014_Node000007" title=" " alt="" coords="894,255,599,301,598,296,894,250"/>
+<area shape="poly" id="edge17_Node000014_Node000008" title=" " alt="" coords="932,257,791,301,790,296,930,252"/>
+<area shape="poly" id="edge19_Node000014_Node000010" title=" " alt="" coords="1013,255,1139,322,1256,369,1254,374,1137,326,1011,260"/>
+<area shape="poly" id="edge20_Node000014_Node000011" title=" " alt="" coords="1034,252,1189,296,1188,301,1033,257"/>
+<area shape="rect" id="Node000015" href="$messages_8cpp.html" title=" " alt="" coords="887,299,1074,324"/>
+<area shape="poly" id="edge21_Node000014_Node000015" title=" " alt="" coords="983,264,983,299,978,299,978,264"/>
+<area shape="poly" id="edge23_Node000016_Node000009" title=" " alt="" coords="1220,112,1125,154,1123,149,1218,107"/>
+<area shape="rect" id="Node000017" href="$game__objects_8cpp.html" title=" " alt="" coords="1202,152,1413,177"/>
+<area shape="poly" id="edge24_Node000016_Node000017" title=" " alt="" coords="1275,114,1301,150,1297,153,1271,117"/>
+<area shape="poly" id="edge25_Node000016_Node000018" title=" " alt="" coords="1315,105,1492,149,1491,154,1314,110"/>
 </map>

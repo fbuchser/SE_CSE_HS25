@@ -23,8 +23,6 @@ var classBraendiDog_1_1GameState =
     [ "getDeck", "classBraendiDog_1_1GameState.html#a729a27bbe463b5aa96214a5973677ca4", null ],
     [ "getLastPlayedCard", "classBraendiDog_1_1GameState.html#a1acfdb7cb9a03d472ef935a7f6a795f8", null ],
     [ "getLeaderBoard", "classBraendiDog_1_1GameState.html#a8680b4f414ebccc55379c9a5cd4cb5b7", null ],
-    [ "getPlayerByIndex", "classBraendiDog_1_1GameState.html#aa879794ef64ad8d5e6d9d89e1f8e4ae6", null ],
-    [ "getPlayerByIndex", "classBraendiDog_1_1GameState.html#ac399ec55222f11a24a61a07f1c037b32", null ],
     [ "getPlayers", "classBraendiDog_1_1GameState.html#a763466426fdaf2950d1387ecd41d584f", null ],
     [ "getPlayers", "classBraendiDog_1_1GameState.html#ae1d56d1de1ceb23a3b600f0ea544be51", null ],
     [ "getRoundCardCount", "classBraendiDog_1_1GameState.html#a013cfc3a65cf7bcafc4c12e3af01a0e9", null ],
