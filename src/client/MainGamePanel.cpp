@@ -27,6 +27,7 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
       throw std::runtime_error("Failed to create main panel");
     }
     panel->SetBackgroundColour(*wxWHITE);
+    SetMinSize(wxSize(1200, 900));
 
     // 2. Set up event handlers
     std::cout << "Setting up event handlers..." << std::endl;
