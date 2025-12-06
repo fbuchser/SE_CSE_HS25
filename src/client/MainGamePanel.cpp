@@ -1093,7 +1093,7 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
   // First time we get a REAL panel size -> initialize board!
   if (!boardInitialized) {
     wxSize s = panel->GetSize();
-    
+
     if (s.GetWidth() > 200 && s.GetHeight() > 200) {
       InitializeBoardData();
       CalculateUserIconPositions();
@@ -1112,7 +1112,7 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
     });
   }
 
-  //this->Update();
+  // this->Update();
   event.Skip();
 }
 
