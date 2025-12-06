@@ -10,6 +10,7 @@ var classMainGameFrame =
     [ "getCardImageIndex", "classMainGameFrame.html#a8f16d2fac87dde1f4ec8b011d4a02b5e", null ],
     [ "getGroupCenter", "classMainGameFrame.html#a913d1fa45471827a3512483b35caf01b", null ],
     [ "getPlayerDisplayName", "classMainGameFrame.html#a99364e8c756c8fcb5bf7c24b12c0f686", null ],
+    [ "getPositionCenter", "classMainGameFrame.html#a82fb772fec6a98ba6c8a40617e66b9c4", null ],
     [ "getRotatedSlotForPlayer", "classMainGameFrame.html#aa82ff889f50c9eaf3a7bb472cd77ea82", null ],
     [ "InitializeBoardData", "classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db", null ],
     [ "LoadPlayerIcons", "classMainGameFrame.html#a9a3ae325d6d221e08601c37548b471e8", null ],
