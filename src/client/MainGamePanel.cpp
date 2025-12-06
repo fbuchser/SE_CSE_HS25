@@ -292,6 +292,33 @@ void MainGameFrame::InitializeBoardData() {
                          52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63};
 }
 
+void MainGameFrame::RecenterBoard() {
+  if (boardSpots.empty()) return;
+
+  wxSize size = panel->GetSize();
+  wxRect rect = GetBoardRect();
+
+  // Old center (of the currently positioned board)
+  int oldCenterX = rect.GetX() + rect.GetWidth() / 2;
+  int oldCenterY = rect.GetY() + rect.GetHeight() / 2;
+
+  // New center (25% above, 75% below)
+  int newCenterX = size.GetWidth() / 2;
+  double available = size.GetHeight() - rect.GetHeight();
+  int newTop = static_cast<int>(available * 0.25);
+  int newCenterY = newTop + rect.GetHeight() / 2;
+
+  // Center the board on the panel
+  int offsetX = newCenterX - oldCenterX;
+  int offsetY = newCenterY - oldCenterY;
+  for (wxPoint& p : boardSpots) {
+    p.x += offsetX;
+    p.y += offsetY;
+  }
+
+  CalculateUserIconPositions();
+}
+
 wxPoint MainGameFrame::getGroupCenter(const std::vector<int>& indices) const {
   double sumX = 0, sumY = 0;
   int count = 0;
@@ -1062,12 +1089,29 @@ void MainGameFrame::UpdatePositions() {
 }
 
 void MainGameFrame::OnResize(wxSizeEvent& event) {
-  InitializeBoardData();
-  UpdatePositions();
-  CalculateUserIconPositions();
-  UpdatePlayerHand();
-  panel->Refresh();
-  this->Update();
+  // First time we get a REAL panel size -> initialize board!
+  if (!boardInitialized) {
+    wxSize s = panel->GetSize();
+    
+    if (s.GetWidth() > 200 && s.GetHeight() > 200) {
+      InitializeBoardData();
+      CalculateUserIconPositions();
+      UpdateGamestate();
+      panel->Refresh();
+      boardInitialized = true;
+      // from now on: board will not be re-scaled/-rotated/-recreated
+    }
+  } else {
+    // Delay handling until wxWidgets finishes resizing
+    CallAfter([this]() {
+      RecenterBoard();
+      UpdatePositions();
+      UpdatePlayerHand();
+      panel->Refresh();
+    });
+  }
+
+  //this->Update();
   event.Skip();
 }
 

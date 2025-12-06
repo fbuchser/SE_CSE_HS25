@@ -37,6 +37,8 @@ class MainGameFrame : public wxFrame {
   void testing_DebugUserIconPositions();
 
   wxRect GetBoardRect() const;
+  bool boardInitialized = false;
+  void RecenterBoard();
 
   wxPoint getGroupCenter(const std::vector<int>& indices) const;
   int determineSlotFromPosition(const wxPoint& center, const wxPoint& p) const;
