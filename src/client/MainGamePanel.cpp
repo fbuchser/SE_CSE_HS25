@@ -548,6 +548,7 @@ void MainGameFrame::OnPaint(wxPaintEvent& event) {
   wxPaintDC dc(panel);
   DrawBoard(dc);
   DrawMarbles(dc);
+  DrawCardHighlight(dc);
 }
 
 void MainGameFrame::DrawBoard(wxDC& dc) {
@@ -793,6 +794,28 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
     }
   }
 }
+
+void MainGameFrame::DrawCardHighlight(wxDC& dc) {
+    if (highlightedCardIndex < 0 || highlightedCardIndex >= (int)playerHandCards.size())
+        return;
+
+    wxStaticBitmap* card = playerHandCards[highlightedCardIndex];
+    wxPoint pos = card->GetPosition();
+    wxSize  size = card->GetSize();
+
+    dc.SetPen(wxPen(wxColour(100, 170, 255), 4));   // soft blue outline
+    dc.SetBrush(*wxTRANSPARENT_BRUSH);
+
+    // draw rectangle around the card
+    dc.DrawRoundedRectangle(
+        pos.x - 2,
+        pos.y - 2,
+        size.GetWidth() + 4,
+        size.GetHeight() + 4,
+        6
+    );
+}
+
 void MainGameFrame::UpdatePlayerHand() {
   // clear existing cards
   for (auto card : playerHandCards) {
@@ -943,6 +966,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               gameState_.getPlayerByIndex(client->getPlayerIndex());
           playerOpt.value().setHand(dealt->cards);
           UpdatePlayerHand();
+          highlightedCardIndex = -1;
           if (statusText) {
             statusText->SetLabel("Your hand received.");
           }
@@ -973,7 +997,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
           // Update legal moves in move controller
           moveController->setLegalMoves({});  // reset legal moves
           moveController->clearSelection();
-
+          highlightedCardIndex = -1;
         } else {
           statusText->SetLabel("Invalid move: " + resp->getErrorMsg());
         }
@@ -989,6 +1013,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               gameState_.getPlayerByIndex(client->getPlayerIndex());
           playerOpt.value().setHand({});  // clear hand on fold
           UpdatePlayerHand();
+          highlightedCardIndex = -1;
 
           // Update legal moves in move controller
           moveController->setLegalMoves({});  // reset legal moves
@@ -1115,6 +1140,11 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
             << std::endl;
   if (!moveController) return;
   moveController->onCardClicked(static_cast<int>(cardIndex));
+
+  // read the updated selection
+  highlightedCardIndex = moveController->getSelectedHandIndex();
+  // redraw panel including highlight
+  panel->Refresh();
 }
 
 BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {

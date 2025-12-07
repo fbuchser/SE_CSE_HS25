@@ -89,6 +89,9 @@ class MainGameFrame : public wxFrame {
   void InitializeBoardData();
   wxPoint getPositionCenter(const BraendiDog::Position& pos) const;
 
+  int highlightedCardIndex = -1;
+  void DrawCardHighlight(wxDC& dc);
+
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);
   void OnResize(wxSizeEvent& event);
