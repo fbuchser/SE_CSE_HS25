@@ -656,14 +656,14 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
       int maxExpand = 25;                 // how far outward the glow spreads
 
       for (int i = 0; i < layers; ++i) {
-        float t = (float)i / (layers - 1);     // 0 → 1
-        int expand = (int)(t * maxExpand);     // outward growth
+        float t = (float)i / (layers - 1);  // 0 → 1
+        int expand = (int)(t * maxExpand);  // outward growth
 
         // Alpha: solid in the center, fades outward
-        int alpha = (int)(160 * (1.0f - t));   // 160 → 0
+        int alpha = (int)(160 * (1.0f - t));  // 160 → 0
 
-        wxColour glow(baseColor.Red(), baseColor.Green(),
-                      baseColor.Blue(), alpha);
+        wxColour glow(baseColor.Red(), baseColor.Green(), baseColor.Blue(),
+                      alpha);
 
         int w = innerW + expand;
         int h = innerH + expand;
@@ -844,51 +844,47 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
 }
 
 void MainGameFrame::DrawCardHighlight(wxDC& dc) {
-    if (highlightedCardIndex < 0 || highlightedCardIndex >= (int)playerHandCards.size())
-        return;
+  if (highlightedCardIndex < 0 ||
+      highlightedCardIndex >= (int)playerHandCards.size())
+    return;
 
-    wxStaticBitmap* card = playerHandCards[highlightedCardIndex];
-    wxPoint pos = card->GetPosition();
-    wxSize  size = card->GetSize();
+  wxStaticBitmap* card = playerHandCards[highlightedCardIndex];
+  wxPoint pos = card->GetPosition();
+  wxSize size = card->GetSize();
 
-    dc.SetPen(wxPen(wxColour(100, 170, 255), 4));   // soft blue outline
-    dc.SetBrush(*wxTRANSPARENT_BRUSH);
+  dc.SetPen(wxPen(wxColour(100, 170, 255), 4));  // soft blue outline
+  dc.SetBrush(*wxTRANSPARENT_BRUSH);
 
-    // draw rectangle around the card
-    dc.DrawRoundedRectangle(
-        pos.x - 2,
-        pos.y - 2,
-        size.GetWidth() + 4,
-        size.GetHeight() + 4,
-        6
-    );
+  // draw rectangle around the card
+  dc.DrawRoundedRectangle(pos.x - 2, pos.y - 2, size.GetWidth() + 4,
+                          size.GetHeight() + 4, 6);
 }
 
 void MainGameFrame::DrawLastPlayedCard(wxDC& dc) {
-    if (lastPlayedCardImageIndex < 0) return;
+  if (lastPlayedCardImageIndex < 0) return;
 
-    // Load card bitmap
-    wxString imagePath =
-        wxString::Format("../assets/cards/Poker_%d.png", lastPlayedCardImageIndex);
+  // Load card bitmap
+  wxString imagePath = wxString::Format("../assets/cards/Poker_%d.png",
+                                        lastPlayedCardImageIndex);
 
-    wxBitmap bitmap(imagePath, wxBITMAP_TYPE_PNG);
-    if (!bitmap.IsOk()) return;
+  wxBitmap bitmap(imagePath, wxBITMAP_TYPE_PNG);
+  if (!bitmap.IsOk()) return;
 
-    // Rescale
-    int cardW = 90;
-    int cardH = 135;
+  // Rescale
+  int cardW = 90;
+  int cardH = 135;
 
-    wxImage img = bitmap.ConvertToImage();
-    img.Rescale(cardW, cardH, wxIMAGE_QUALITY_HIGH);
-    bitmap = wxBitmap(img);
+  wxImage img = bitmap.ConvertToImage();
+  img.Rescale(cardW, cardH, wxIMAGE_QUALITY_HIGH);
+  bitmap = wxBitmap(img);
 
-    // Center of board
-    wxRect rect = GetBoardRect();
-    int cx = rect.GetX() + rect.GetWidth() / 2 - cardW / 2;
-    int cy = rect.GetY() + rect.GetHeight() / 2 - cardH / 2;
+  // Center of board
+  wxRect rect = GetBoardRect();
+  int cx = rect.GetX() + rect.GetWidth() / 2 - cardW / 2;
+  int cy = rect.GetY() + rect.GetHeight() / 2 - cardH / 2;
 
-    // Draw the card itself
-    dc.DrawBitmap(bitmap, cx, cy, true);
+  // Draw the card itself
+  dc.DrawBitmap(bitmap, cx, cy, true);
 }
 
 void MainGameFrame::UpdatePlayerHand() {
@@ -1024,7 +1020,8 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         }
 
         if (gs.getLastPlayedCard().has_value()) {
-          lastPlayedCardImageIndex = getCardImageIndex(gs.getLastPlayedCard().value());
+          lastPlayedCardImageIndex =
+              getCardImageIndex(gs.getLastPlayedCard().value());
         } else {
           lastPlayedCardImageIndex = -1;
         }
