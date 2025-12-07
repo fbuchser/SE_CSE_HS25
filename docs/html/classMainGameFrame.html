@@ -154,6 +154,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a08d41c5b02275f36928aab0070c8ea2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3e481a0cd848f06fa184c352666d14bb" id="r_a3e481a0cd848f06fa184c352666d14bb"><td class="memItemLeft" align="right" valign="top">wxRect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a3e481a0cd848f06fa184c352666d14bb">GetBoardRect</a> () const</td></tr>
 <tr class="separator:a3e481a0cd848f06fa184c352666d14bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad15e00780cd7a77c441dbe0080c205fb" id="r_ad15e00780cd7a77c441dbe0080c205fb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ad15e00780cd7a77c441dbe0080c205fb">RecenterBoard</a> ()</td></tr>
+<tr class="separator:ad15e00780cd7a77c441dbe0080c205fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a913d1fa45471827a3512483b35caf01b" id="r_a913d1fa45471827a3512483b35caf01b"><td class="memItemLeft" align="right" valign="top">wxPoint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a913d1fa45471827a3512483b35caf01b">getGroupCenter</a> (const std::vector&lt; int &gt; &amp;indices) const</td></tr>
 <tr class="separator:a913d1fa45471827a3512483b35caf01b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e7bc3828dfe323bd97793a643fefbec" id="r_a6e7bc3828dfe323bd97793a643fefbec"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a6e7bc3828dfe323bd97793a643fefbec">determineSlotFromPosition</a> (const wxPoint &amp;center, const wxPoint &amp;p) const</td></tr>
@@ -176,8 +178,6 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:acd8f8498834056a77094a1969fe72bc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa88802ec648e9b6bb0e974f52bbcc8db" id="r_aa88802ec648e9b6bb0e974f52bbcc8db"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db">InitializeBoardData</a> ()</td></tr>
 <tr class="separator:aa88802ec648e9b6bb0e974f52bbcc8db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a82fb772fec6a98ba6c8a40617e66b9c4" id="r_a82fb772fec6a98ba6c8a40617e66b9c4"><td class="memItemLeft" align="right" valign="top">wxPoint&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a82fb772fec6a98ba6c8a40617e66b9c4">getPositionCenter</a> (const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;pos) const</td></tr>
-<tr class="separator:a82fb772fec6a98ba6c8a40617e66b9c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa8ed462cd0e9589b20f7815306b5dcd9" id="r_aa8ed462cd0e9589b20f7815306b5dcd9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aa8ed462cd0e9589b20f7815306b5dcd9">OnServerUpdate</a> (wxThreadEvent &amp;event)</td></tr>
 <tr class="separator:aa8ed462cd0e9589b20f7815306b5dcd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac3defa9f86941b4e9a420e48b86fcda1" id="r_ac3defa9f86941b4e9a420e48b86fcda1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ac3defa9f86941b4e9a420e48b86fcda1">OnResize</a> (wxSizeEvent &amp;event)</td></tr>
@@ -198,6 +198,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ad2666825fd7cc1a6ac65ca87f168f7f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a785e79d34147cc7c55ef5226354c95af" id="r_a785e79d34147cc7c55ef5226354c95af"><td class="memItemLeft" align="right" valign="top">std::unique_ptr&lt; <a class="el" href="classMovePhaseController.html">MovePhaseController</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a785e79d34147cc7c55ef5226354c95af">moveController</a></td></tr>
 <tr class="separator:a785e79d34147cc7c55ef5226354c95af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a494a756e09fb3f327bf31ce665583b03" id="r_a494a756e09fb3f327bf31ce665583b03"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a494a756e09fb3f327bf31ce665583b03">boardInitialized</a> = false</td></tr>
+<tr class="separator:a494a756e09fb3f327bf31ce665583b03"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8ca202232c41ffa04d4c6359f3a01b78" id="r_a8ca202232c41ffa04d4c6359f3a01b78"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a8ca202232c41ffa04d4c6359f3a01b78">boardMinX</a></td></tr>
 <tr class="separator:a8ca202232c41ffa04d4c6359f3a01b78"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7fe4aaf2b9e2bb5ffa76e551ca87153c" id="r_a7fe4aaf2b9e2bb5ffa76e551ca87153c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a7fe4aaf2b9e2bb5ffa76e551ca87153c">boardMinY</a></td></tr>
@@ -307,7 +309,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00352">352</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00380">380</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -334,7 +336,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00084">84</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00085">85</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -372,7 +374,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00312">312</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00340">340</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -400,7 +402,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00553">553</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00581">581</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -428,7 +430,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00699">699</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00681">681</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -455,7 +457,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00136">136</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00137">137</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -511,7 +513,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00295">295</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00323">323</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -539,35 +541,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00636">636</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
-
-</div>
-</div>
-<a id="a82fb772fec6a98ba6c8a40617e66b9c4" name="a82fb772fec6a98ba6c8a40617e66b9c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82fb772fec6a98ba6c8a40617e66b9c4">&#9670;&#160;</a></span>getPositionCenter()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">wxPoint MainGameFrame::getPositionCenter </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;&#160;</td>
-          <td class="paramname"><em>pos</em></td><td>)</td>
-          <td> const</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00653">653</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00664">664</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -595,7 +569,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00323">323</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00351">351</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -622,7 +596,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00147">147</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00148">148</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -649,7 +623,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00119">119</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00120">120</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -677,7 +651,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01108">1108</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01119">1119</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -705,7 +679,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00862">862</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00856">856</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -733,7 +707,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00547">547</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00575">575</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -761,7 +735,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01098">1098</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01092">1092</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -793,7 +767,7 @@ Private Attributes</h2></td></tr>
 <p>PLAY CARD RESPONSE ///</p>
 <p>FOLD TURN RESPONSE ///</p>
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00890">890</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00884">884</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -855,7 +829,34 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00439">439</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00467">467</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad15e00780cd7a77c441dbe0080c205fb" name="ad15e00780cd7a77c441dbe0080c205fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad15e00780cd7a77c441dbe0080c205fb">&#9670;&#160;</a></span>RecenterBoard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MainGameFrame::RecenterBoard </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00296">296</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -883,7 +884,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01120">1120</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01131">1131</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -910,7 +911,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01062">1062</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01056">1056</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -937,7 +938,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00518">518</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00546">546</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -964,7 +965,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01014">1014</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01008">1008</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -991,7 +992,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00796">796</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00790">790</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1019,7 +1020,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00526">526</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00554">554</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1046,7 +1047,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01083">1083</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01077">1077</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1071,7 +1072,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00051">51</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00053">53</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1095,7 +1096,31 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00046">46</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00048">48</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a494a756e09fb3f327bf31ce665583b03" name="a494a756e09fb3f327bf31ce665583b03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a494a756e09fb3f327bf31ce665583b03">&#9670;&#160;</a></span>boardInitialized</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MainGameFrame::boardInitialized = false</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00040">40</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1119,7 +1144,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00045">45</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00047">47</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1143,7 +1168,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00045">45</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00047">47</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1167,7 +1192,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00045">45</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00047">47</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1191,7 +1216,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00045">45</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00047">47</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1215,7 +1240,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00047">47</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00049">49</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1239,7 +1264,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00081">81</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00083">83</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1263,7 +1288,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00046">46</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00048">48</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1287,7 +1312,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00075">75</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00077">77</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1337,7 +1362,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00052">52</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00054">54</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1385,7 +1410,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00078">78</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00080">80</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1409,7 +1434,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00069">69</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00071">71</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1433,7 +1458,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00072">72</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00074">74</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1457,7 +1482,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00065">65</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00067">67</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1481,7 +1506,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00071">71</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00073">73</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1505,7 +1530,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00055">55</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00057">57</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1529,7 +1554,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00050">50</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00052">52</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1553,7 +1578,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00082">82</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00084">84</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1577,7 +1602,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00070">70</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00072">72</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1601,7 +1626,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00058">58</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00060">60</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -1625,7 +1650,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00049">49</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00051">51</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
