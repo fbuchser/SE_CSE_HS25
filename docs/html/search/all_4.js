@@ -7,5 +7,7 @@ var searchData=
   ['disconnectrequestmessage_4',['disconnectrequestmessage',['../classDisconnectRequestMessage.html',1,'DisconnectRequestMessage'],['../classDisconnectRequestMessage.html#ad5bd02635a72ead3d1f4819a9621ed07',1,'DisconnectRequestMessage::DisconnectRequestMessage(size_t id)'],['../classDisconnectRequestMessage.html#a5cd75f9d74f6e0034b06bc63fabe9037',1,'DisconnectRequestMessage::DisconnectRequestMessage()=default']]],
   ['disconnectresponsemessage_5',['disconnectresponsemessage',['../classDisconnectResponseMessage.html',1,'DisconnectResponseMessage'],['../classDisconnectResponseMessage.html#a9fead2b7f3140dbd36cab84437e07ae0',1,'DisconnectResponseMessage::DisconnectResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classDisconnectResponseMessage.html#a76cf3beab641c305203e56426742eb84',1,'DisconnectResponseMessage::DisconnectResponseMessage()=default']]],
   ['drawboard_6',['DrawBoard',['../classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8',1,'MainGameFrame']]],
-  ['drawmarbles_7',['DrawMarbles',['../classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8',1,'MainGameFrame']]]
+  ['drawcardhighlight_7',['DrawCardHighlight',['../classMainGameFrame.html#aeb5020a492a226d84b8d6a5a9d570f61',1,'MainGameFrame']]],
+  ['drawlastplayedcard_8',['DrawLastPlayedCard',['../classMainGameFrame.html#a7ed23724d3b3a0140a734e8bf52faf27',1,'MainGameFrame']]],
+  ['drawmarbles_9',['DrawMarbles',['../classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8',1,'MainGameFrame']]]
 ];
