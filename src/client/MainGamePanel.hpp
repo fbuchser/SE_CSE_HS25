@@ -93,6 +93,7 @@ class MainGameFrame : public wxFrame {
   void DrawCardHighlight(wxDC& dc);
   int lastPlayedCardImageIndex = -1;
   void DrawLastPlayedCard(wxDC& dc);
+  int currentTurnPlayer = -1;
 
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);

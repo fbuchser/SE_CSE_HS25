@@ -629,6 +629,22 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
       continue;  // skip empty player slots
     }
     const wxPoint& pos = userIconPositions[player];
+
+    // Highlight current player's turn with a glowing ellipse
+    if (player == currentTurnPlayer) {
+      int glowW = iconSize - 5;
+      int glowH = iconSize - 5;
+
+      int glowX = pos.x - (glowW - iconSize) / 2;
+      int glowY = pos.y - (glowH - iconSize) / 2 + 6;
+
+      //wxColour glow(200, 170, 130, 160);  // soft brown highlight
+      wxColour glow(255, 255, 255);  // white
+      dc.SetBrush(wxBrush(glow));
+      dc.SetPen(*wxTRANSPARENT_PEN);
+      dc.DrawEllipse(glowX, glowY, glowW, glowH);
+    }
+
     dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
   }
 
@@ -983,6 +999,8 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         }
 
         panel->Refresh();
+
+        currentTurnPlayer = gameState_.getCurrentPlayer();
 
         UpdateGamestate();
 
