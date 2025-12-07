@@ -91,6 +91,8 @@ class MainGameFrame : public wxFrame {
 
   int highlightedCardIndex = -1;
   void DrawCardHighlight(wxDC& dc);
+  int lastPlayedCardImageIndex = -1;
+  void DrawLastPlayedCard(wxDC& dc);
 
   // Event handlers
   void OnServerUpdate(wxThreadEvent& event);

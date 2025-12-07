@@ -549,6 +549,7 @@ void MainGameFrame::OnPaint(wxPaintEvent& event) {
   DrawBoard(dc);
   DrawMarbles(dc);
   DrawCardHighlight(dc);
+  DrawLastPlayedCard(dc);
 }
 
 void MainGameFrame::DrawBoard(wxDC& dc) {
@@ -816,6 +817,33 @@ void MainGameFrame::DrawCardHighlight(wxDC& dc) {
     );
 }
 
+void MainGameFrame::DrawLastPlayedCard(wxDC& dc) {
+    if (lastPlayedCardImageIndex < 0) return;
+
+    // Load card bitmap
+    wxString imagePath =
+        wxString::Format("../assets/cards/Poker_%d.png", lastPlayedCardImageIndex);
+
+    wxBitmap bitmap(imagePath, wxBITMAP_TYPE_PNG);
+    if (!bitmap.IsOk()) return;
+
+    // Rescale
+    int cardW = 90;
+    int cardH = 135;
+
+    wxImage img = bitmap.ConvertToImage();
+    img.Rescale(cardW, cardH, wxIMAGE_QUALITY_HIGH);
+    bitmap = wxBitmap(img);
+
+    // Center of board
+    wxRect rect = GetBoardRect();
+    int cx = rect.GetX() + rect.GetWidth() / 2 - cardW / 2;
+    int cy = rect.GetY() + rect.GetHeight() / 2 - cardH / 2;
+
+    // Draw the card itself
+    dc.DrawBitmap(bitmap, cx, cy, true);
+}
+
 void MainGameFrame::UpdatePlayerHand() {
   // clear existing cards
   for (auto card : playerHandCards) {
@@ -947,6 +975,15 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               .setHand(hand);
           std::cout << "GameState updated, hand preserved." << std::endl;
         }
+
+        if (gs.getLastPlayedCard().has_value()) {
+          lastPlayedCardImageIndex = getCardImageIndex(gs.getLastPlayedCard().value());
+        } else {
+          lastPlayedCardImageIndex = -1;
+        }
+
+        panel->Refresh();
+
         UpdateGamestate();
 
         if (gameState_.isMyTurn(client->getPlayerIndex())) {
@@ -998,6 +1035,8 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
           moveController->setLegalMoves({});  // reset legal moves
           moveController->clearSelection();
           highlightedCardIndex = -1;
+
+          panel->Refresh();
         } else {
           statusText->SetLabel("Invalid move: " + resp->getErrorMsg());
         }
