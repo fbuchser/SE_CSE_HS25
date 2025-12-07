@@ -632,7 +632,7 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
 
     // Highlight current player's turn with a glowing ellipse
     if (player == currentTurnPlayer) {
-      int glowW = iconSize - 5;
+      /* int glowW = iconSize - 5;
       int glowH = iconSize - 5;
 
       int glowX = pos.x - (glowW - iconSize) / 2;
@@ -642,7 +642,38 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
       wxColour glow(255, 255, 255);  // white
       dc.SetBrush(wxBrush(glow));
       dc.SetPen(*wxTRANSPARENT_PEN);
-      dc.DrawEllipse(glowX, glowY, glowW, glowH);
+      dc.DrawEllipse(glowX, glowY, glowW, glowH); */
+
+      int innerW = iconSize - 20;
+      int innerH = iconSize - 20;
+
+      int innerX = pos.x - (innerW - iconSize) / 2;
+      int innerY = pos.y - (innerH - iconSize) / 2 + 6;
+
+      // Glow style
+      wxColour baseColor(255, 255, 255);  // white
+      int layers = 20;                    // smoothness
+      int maxExpand = 25;                 // how far outward the glow spreads
+
+      for (int i = 0; i < layers; ++i) {
+        float t = (float)i / (layers - 1);     // 0 → 1
+        int expand = (int)(t * maxExpand);     // outward growth
+
+        // Alpha: solid in the center, fades outward
+        int alpha = (int)(160 * (1.0f - t));   // 160 → 0
+
+        wxColour glow(baseColor.Red(), baseColor.Green(),
+                      baseColor.Blue(), alpha);
+
+        int w = innerW + expand;
+        int h = innerH + expand;
+        int x = innerX - expand / 2;
+        int y = innerY - expand / 2;
+
+        dc.SetPen(*wxTRANSPARENT_PEN);
+        dc.SetBrush(wxBrush(glow));
+        dc.DrawEllipse(x, y, w, h);
+      }
     }
 
     dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
