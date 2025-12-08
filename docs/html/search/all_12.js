@@ -2,7 +2,7 @@ var searchData=
 [
   ['randnamegenerator_0',['randNameGenerator',['../classConnectionFrame.html#a421f36132a4c0003405339103c42b93a',1,'ConnectionFrame']]],
   ['rank_1',['rank',['../namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488',1,'BraendiDog::Rank'],['../classBraendiDog_1_1Card.html#a452c8e7798fc6587127e7859ed5c26f8',1,'BraendiDog::Card::rank']]],
-  ['rankings_2',['rankings',['../classGameResultsMessage.html#a65d40604c106eeda54ab0985d17373ca',1,'GameResultsMessage']]],
+  ['rankings_2',['rankings',['../classGameResultsMessage.html#ad52a2c3dca503e18b1255f62760d45a5',1,'GameResultsMessage']]],
   ['ready_3',['ready',['../structPlayerInfo.html#af22ff1babd6aad924404618c52301df9',1,'PlayerInfo']]],
   ['readymessage_4',['readymessage',['../classReadyMessage.html#a563d969a98e2e7e37e3dddc942d8f595',1,'ReadyMessage::ReadyMessage(size_t id)'],['../classReadyMessage.html#a48ccb1a5a89303c7e4c99f6ab376eda0',1,'ReadyMessage::ReadyMessage()=default'],['../classReadyMessage.html',1,'ReadyMessage']]],
   ['readyresponsemessage_5',['readyresponsemessage',['../classReadyResponseMessage.html',1,'ReadyResponseMessage'],['../classReadyResponseMessage.html#a012cff6429504ce08f8ca3dba41996e8',1,'ReadyResponseMessage::ReadyResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classReadyResponseMessage.html#aa0e08f5e58e31a29874bc6d56adf74d0',1,'ReadyResponseMessage::ReadyResponseMessage()=default']]],
