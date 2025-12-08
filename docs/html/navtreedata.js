@@ -61,8 +61,8 @@ var NAVTREEINDEX =
 [
 "ConnectionFrame_8cpp.html",
 "classClient.html#afb5752ddf8e204237a79d16fe6f14849",
-"classServer.html#acb2282d5c615b2a952d262ba0c6bfdc0",
-"structBraendiDog_1_1MarbleIdentifier.html#ad98f6fbd3a84d2c0df3bb9f174bd354b"
+"classServer.html#abb27d30b40a94326e3fd629d3b30b7d5",
+"structBraendiDog_1_1MarbleIdentifier.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

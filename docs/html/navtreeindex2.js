@@ -1,5 +1,10 @@
 var NAVTREEINDEX2 =
 {
+"classServer.html#abb27d30b40a94326e3fd629d3b30b7d5":[1,0,35,23],
+"classServer.html#abc34727bdc6518efb1ab54838825cb70":[1,0,35,14],
+"classServer.html#abceb98d2ad2920fe6a91b198c492c0a1":[1,0,35,29],
+"classServer.html#abcfb6f3eab9b6b976d96e49e7b28ecb1":[1,0,35,10],
+"classServer.html#ac4dd9250fed1f6024dc7fbb8995f24df":[1,0,35,9],
 "classServer.html#acb2282d5c615b2a952d262ba0c6bfdc0":[1,0,35,1],
 "classServer.html#acff132506fb3b491c5a1ebb1c1b62a04":[1,0,35,7],
 "classServer.html#ad58c4fff2ce0ae3c2634464c4f9b0f5a":[1,0,35,24],
@@ -244,10 +249,5 @@ var NAVTREEINDEX2 =
 "server_8cpp_source.html":[2,0,0,1,1],
 "server_8hpp.html":[2,0,0,1,2],
 "server_8hpp_source.html":[2,0,0,1,2],
-"structBraendiDog_1_1MarbleIdentifier.html":[0,0,0,2],
-"structBraendiDog_1_1MarbleIdentifier.html":[1,0,0,2],
-"structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2":[0,0,0,2,2],
-"structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2":[1,0,0,2,2],
-"structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3":[0,0,0,2,3],
-"structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3":[1,0,0,2,3]
+"structBraendiDog_1_1MarbleIdentifier.html":[0,0,0,2]
 };
