@@ -710,7 +710,7 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
     const wxPoint& pos = userIconPositions[player];
 
     // Highlight current player's turn with a glowing ellipse
-    if (player == currentTurnPlayer) {
+    if (player == gameState_.getCurrentPlayer()) {
       /* int glowW = iconSize - 5;
       int glowH = iconSize - 5;
 
@@ -940,11 +940,13 @@ void MainGameFrame::DrawCardHighlight(wxDC& dc) {
 }
 
 void MainGameFrame::DrawLastPlayedCard(wxDC& dc) {
-  if (lastPlayedCardImageIndex < 0) return;
+  if (!gameState_.getLastPlayedCard().has_value()) return;
 
   // Load card bitmap
-  wxString imagePath = wxString::Format("../assets/cards/Poker_%d.png",
-                                        lastPlayedCardImageIndex);
+  int cardImageIndex =
+      getCardImageIndex(gameState_.getLastPlayedCard().value());
+  wxString imagePath =
+      wxString::Format("../assets/cards/Poker_%d.png", cardImageIndex);
 
   wxBitmap bitmap(imagePath, wxBITMAP_TYPE_PNG);
   if (!bitmap.IsOk()) return;
@@ -1097,16 +1099,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
           std::cout << "GameState updated, hand preserved." << std::endl;
         }
 
-        if (gs.getLastPlayedCard().has_value()) {
-          lastPlayedCardImageIndex =
-              getCardImageIndex(gs.getLastPlayedCard().value());
-        } else {
-          lastPlayedCardImageIndex = -1;
-        }
-
         panel->Refresh();
-
-        currentTurnPlayer = gameState_.getCurrentPlayer();
 
         UpdateGamestate();
 

@@ -79,6 +79,8 @@ class MainGameFrame : public wxFrame {
   wxPoint userIconPositions[4];  ///< Positions of user icons for each player
   std::vector<wxStaticBitmap*>
       playerHandCards;  ///< Visual representations of cards in player's hand
+  int highlightedCardIndex =
+      -1;  ///< Index of currently highlighted card in hand
 
   // ============================================================================
   // Resource Management
@@ -188,12 +190,18 @@ class MainGameFrame : public wxFrame {
   // ============================================================================
   wxPoint getPositionCenter(const BraendiDog::Position& pos) const;
 
-  int highlightedCardIndex = -1;
+  /**
+   * @brief Draw highlight around the selected card in player's hand
+   * @param dc Device context for drawing
+   */
   void DrawCardHighlight(wxDC& dc);
-  int lastPlayedCardImageIndex = -1;
+
+  /**
+   * @brief Draw the last played card on the board
+   * @param dc Device context for drawing
+   */
   void DrawLastPlayedCard(wxDC& dc);
-  int currentTurnPlayer = -1;
-  
+
   /**
    * @brief Handle paint events to redraw the board and marbles
    * @param event Paint event
@@ -211,7 +219,6 @@ class MainGameFrame : public wxFrame {
    * @param dc Device context for drawing
    */
   void DrawMarbles(wxDC& dc);
-  void InitializeBoardData();
 
   /**
    * @brief Handle server update events
