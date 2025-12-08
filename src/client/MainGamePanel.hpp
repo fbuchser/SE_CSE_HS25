@@ -186,7 +186,14 @@ class MainGameFrame : public wxFrame {
   // ============================================================================
   // Drawing Methods
   // ============================================================================
+  wxPoint getPositionCenter(const BraendiDog::Position& pos) const;
 
+  int highlightedCardIndex = -1;
+  void DrawCardHighlight(wxDC& dc);
+  int lastPlayedCardImageIndex = -1;
+  void DrawLastPlayedCard(wxDC& dc);
+  int currentTurnPlayer = -1;
+  
   /**
    * @brief Handle paint events to redraw the board and marbles
    * @param event Paint event
@@ -204,10 +211,7 @@ class MainGameFrame : public wxFrame {
    * @param dc Device context for drawing
    */
   void DrawMarbles(wxDC& dc);
-
-  // ============================================================================
-  // Event Handlers
-  // ============================================================================
+  void InitializeBoardData();
 
   /**
    * @brief Handle server update events

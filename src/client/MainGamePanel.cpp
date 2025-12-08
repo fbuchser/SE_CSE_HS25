@@ -628,6 +628,8 @@ void MainGameFrame::OnPaint(wxPaintEvent& event) {
   wxPaintDC dc(panel);
   DrawBoard(dc);
   DrawMarbles(dc);
+  DrawCardHighlight(dc);
+  DrawLastPlayedCard(dc);
 }
 
 void MainGameFrame::DrawBoard(wxDC& dc) {
@@ -706,6 +708,53 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
       continue;  // skip empty player slots
     }
     const wxPoint& pos = userIconPositions[player];
+
+    // Highlight current player's turn with a glowing ellipse
+    if (player == currentTurnPlayer) {
+      /* int glowW = iconSize - 5;
+      int glowH = iconSize - 5;
+
+      int glowX = pos.x - (glowW - iconSize) / 2;
+      int glowY = pos.y - (glowH - iconSize) / 2 + 6;
+
+      //wxColour glow(200, 170, 130, 160);  // soft brown highlight
+      wxColour glow(255, 255, 255);  // white
+      dc.SetBrush(wxBrush(glow));
+      dc.SetPen(*wxTRANSPARENT_PEN);
+      dc.DrawEllipse(glowX, glowY, glowW, glowH); */
+
+      int innerW = iconSize - 20;
+      int innerH = iconSize - 20;
+
+      int innerX = pos.x - (innerW - iconSize) / 2;
+      int innerY = pos.y - (innerH - iconSize) / 2 + 6;
+
+      // Glow style
+      wxColour baseColor(255, 255, 255);  // white
+      int layers = 20;                    // smoothness
+      int maxExpand = 25;                 // how far outward the glow spreads
+
+      for (int i = 0; i < layers; ++i) {
+        float t = (float)i / (layers - 1);  // 0 → 1
+        int expand = (int)(t * maxExpand);  // outward growth
+
+        // Alpha: solid in the center, fades outward
+        int alpha = (int)(160 * (1.0f - t));  // 160 → 0
+
+        wxColour glow(baseColor.Red(), baseColor.Green(), baseColor.Blue(),
+                      alpha);
+
+        int w = innerW + expand;
+        int h = innerH + expand;
+        int x = innerX - expand / 2;
+        int y = innerY - expand / 2;
+
+        dc.SetPen(*wxTRANSPARENT_PEN);
+        dc.SetBrush(wxBrush(glow));
+        dc.DrawEllipse(x, y, w, h);
+      }
+    }
+
     dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
   }
 
@@ -729,6 +778,52 @@ std::string MainGameFrame::getPlayerDisplayName(size_t i) const {
   return "";
 }
 
+wxPoint MainGameFrame::getPositionCenter(
+    const BraendiDog::Position& pos) const {
+  // TRACK
+  if (pos.boardLocation == BraendiDog::BoardLocation::TRACK) {
+    int spotIdx = static_cast<int>(pos.index);
+    if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
+      return boardSpots[spotIdx];
+    }
+    return wxPoint(-1, -1);
+  }
+
+  // HOME&FINISH
+  std::string groupName;
+  bool isHome = (pos.boardLocation == BraendiDog::BoardLocation::HOME);
+
+  switch (pos.playerID) {
+    case 0:
+      groupName = isHome ? "blue_home" : "blue_finish";
+      break;
+    case 1:
+      groupName = isHome ? "green_home" : "green_finish";
+      break;
+    case 2:
+      groupName = isHome ? "red_home" : "red_finish";
+      break;
+    case 3:
+      groupName = isHome ? "yellow_home" : "yellow_finish";
+      break;
+    default:
+      return wxPoint(-1, -1);
+  }
+
+  // get spot index within the group
+  int posIndex = static_cast<int>(pos.index);
+  auto it = spotGroups.find(groupName);
+
+  if (it != spotGroups.end() && posIndex >= 0 &&
+      posIndex < static_cast<int>(it->second.size())) {
+    int spotIdx = it->second[posIndex];
+    if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
+      return boardSpots[spotIdx];
+    }
+  }
+
+  return wxPoint(-1, -1);
+}
 void MainGameFrame::DrawMarbles(wxDC& dc) {
   const wxColour playerMarbleColors[4] = {
       wxColour(65, 86, 183),  // blue (player 0)
@@ -737,104 +832,138 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
       wxColour(239, 189, 56)  // yellow (player 3)
   };
 
+  // highlight colors for players
+  const wxColour playerHighlightColors[4] = {
+      wxColour(100, 150, 255),  // light blue (player 0)
+      wxColour(50, 200, 80),    // light green (player 1)
+      wxColour(255, 100, 100),  // light red (player 2)
+      wxColour(255, 220, 100)   // light yellow (player 3)
+  };
+
+  const int marbleRadius = 10;
   const auto& players = gameState_.getPlayers();
 
+  // get possible destinations and selected marble from move controller
+  std::vector<BraendiDog::Position> possibleDests;
+  std::optional<BraendiDog::MarbleIdentifier> selectedMarble;
+
+  if (moveController) {
+    possibleDests = moveController->getPossibleDestinations();
+    selectedMarble = moveController->getSelectedMarble();
+  }
+
+  // draw marbles
   for (size_t p = 0; p < players.size(); ++p) {
-    if (!players[p].has_value()) continue;  // Skip empty player slots
+    if (!players[p].has_value()) continue;
 
     const auto& player = players[p].value();
     const auto& marbles = player.getMarbles();
 
     for (size_t m = 0; m < marbles.size(); ++m) {
       const auto& marblePos = marbles[m];
-      wxPoint center;
+      wxPoint center = getPositionCenter(marblePos);
 
-      // Handle TRACK marbles
-      if (marblePos.boardLocation == BraendiDog::BoardLocation::TRACK) {
-        int spotIdx = static_cast<int>(marblePos.index);
-        if (spotIdx >= 0 && spotIdx < static_cast<int>(boardSpots.size())) {
-          center = boardSpots[spotIdx];
-        } else {
-          continue;
-        }
+      if (center.x == -1) continue;
+
+      // check if this marble is selected
+      bool isSelected = false;
+      if (selectedMarble.has_value()) {
+        isSelected =
+            (selectedMarble->playerID == p && selectedMarble->marbleIdx == m);
       }
-      // Handle HOME marbles
-      else if (marblePos.boardLocation == BraendiDog::BoardLocation::HOME) {
-        int homeIndex = static_cast<int>(marblePos.index);  // 0, 1, 2, 3
-        std::string groupName;
-        switch (p) {
-          case 0:
-            groupName = "blue_home";
-            break;
-          case 1:
-            groupName = "green_home";
-            break;
-          case 2:
-            groupName = "red_home";
-            break;
-          case 3:
-            groupName = "yellow_home";
-            break;
-          default:
-            continue;
-        }
 
-        if (spotGroups.find(groupName) != spotGroups.end() &&
-            homeIndex < static_cast<int>(spotGroups[groupName].size())) {
-          int homeSpotIdx = spotGroups[groupName][homeIndex];
-          if (homeSpotIdx >= 0 &&
-              homeSpotIdx < static_cast<int>(boardSpots.size())) {
-            center = boardSpots[homeSpotIdx];
-          } else {
-            continue;
-          }
-        } else {
-          continue;
-        }
-      }
-      // Handle FINISH marbles
-      else if (marblePos.boardLocation == BraendiDog::BoardLocation::FINISH) {
-        int finishIndex = static_cast<int>(marblePos.index);  // 0, 1, 2, 3
-        std::string groupName;
-        switch (p) {
-          case 0:
-            groupName = "blue_finish";
-            break;
-          case 1:
-            groupName = "green_finish";
-            break;
-          case 2:
-            groupName = "red_finish";
-            break;
-          case 3:
-            groupName = "yellow_finish";
-            break;
-          default:
-            continue;
-        }
+      // draw marble
+      if (isSelected) {
+        // chosen marble with highlight
+        dc.SetPen(wxPen(playerHighlightColors[p % 4], 3));
+        dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
+        dc.DrawCircle(center, marbleRadius);
 
-        if (spotGroups.find(groupName) != spotGroups.end() &&
-            finishIndex < static_cast<int>(spotGroups[groupName].size())) {
-          int finishSpotIdx = spotGroups[groupName][finishIndex];
-          if (finishSpotIdx >= 0 &&
-              finishSpotIdx < static_cast<int>(boardSpots.size())) {
-            center = boardSpots[finishSpotIdx];
-          } else {
-            continue;
-          }
-        } else {
-          continue;
-        }
+        // outer highlight ring
+        dc.SetPen(wxPen(playerHighlightColors[p % 4], 3));
+        dc.SetBrush(*wxTRANSPARENT_BRUSH);
+        dc.DrawCircle(center, marbleRadius + 4);
       } else {
-        continue;  // Unknown location
+        // normal marble
+        dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
+        dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
+        dc.DrawCircle(center, marbleRadius);
       }
-
-      // Draw the marble at the computed center
-      dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
-      dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
-      dc.DrawCircle(center, scaledMarbleRadius_);
     }
   }
+
+  // draw possible destinations highlight
+  if (!possibleDests.empty() && selectedMarble.has_value()) {
+    // highlight color based on selected marble's player
+    size_t highlightPlayerID = selectedMarble->playerID;
+    wxColour highlightColor = playerHighlightColors[highlightPlayerID % 4];
+
+    for (const auto& dest : possibleDests) {
+      wxPoint center = getPositionCenter(dest);
+      if (center.x == -1) continue;
+
+      // outer ring
+      dc.SetPen(wxPen(highlightColor, 4));
+      dc.SetBrush(*wxTRANSPARENT_BRUSH);
+      dc.DrawCircle(center, marbleRadius + 4);
+
+      // // inner ring
+      // dc.SetPen(wxPen(highlightColor, 2));
+      // dc.DrawCircle(center, marbleRadius + 3);
+
+      // center dot
+      dc.SetPen(*wxTRANSPARENT_PEN);
+      wxColour transparentHighlight(
+          highlightColor.Red(), highlightColor.Green(), highlightColor.Blue(),
+          180);  // alpha = 180
+      dc.SetBrush(wxBrush(transparentHighlight));
+      dc.DrawCircle(center, 4);
+    }
+  }
+}
+
+void MainGameFrame::DrawCardHighlight(wxDC& dc) {
+  if (highlightedCardIndex < 0 ||
+      highlightedCardIndex >= (int)playerHandCards.size())
+    return;
+
+  wxStaticBitmap* card = playerHandCards[highlightedCardIndex];
+  wxPoint pos = card->GetPosition();
+  wxSize size = card->GetSize();
+
+  dc.SetPen(wxPen(wxColour(100, 170, 255), 4));  // soft blue outline
+  dc.SetBrush(*wxTRANSPARENT_BRUSH);
+
+  // draw rectangle around the card
+  dc.DrawRoundedRectangle(pos.x - 2, pos.y - 2, size.GetWidth() + 4,
+                          size.GetHeight() + 4, 6);
+}
+
+void MainGameFrame::DrawLastPlayedCard(wxDC& dc) {
+  if (lastPlayedCardImageIndex < 0) return;
+
+  // Load card bitmap
+  wxString imagePath = wxString::Format("../assets/cards/Poker_%d.png",
+                                        lastPlayedCardImageIndex);
+
+  wxBitmap bitmap(imagePath, wxBITMAP_TYPE_PNG);
+  if (!bitmap.IsOk()) return;
+
+  // Rescale
+  int cardW = 90;
+  int cardH = 135;
+
+  wxImage img = bitmap.ConvertToImage();
+  img.Rescale(cardW, cardH, wxIMAGE_QUALITY_HIGH);
+  bitmap = wxBitmap(img);
+
+  // Center of board
+  wxRect rect = GetBoardRect();
+  int cx = rect.GetX() + rect.GetWidth() / 2 - cardW / 2;
+  int cy = rect.GetY() + rect.GetHeight() / 2 - cardH / 2;
+
+  // Draw the card itself
+  dc.DrawBitmap(bitmap, cx, cy, true);
 }
 
 void MainGameFrame::UpdatePlayerHand() {
@@ -967,6 +1096,18 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               .setHand(hand);
           std::cout << "GameState updated, hand preserved." << std::endl;
         }
+
+        if (gs.getLastPlayedCard().has_value()) {
+          lastPlayedCardImageIndex =
+              getCardImageIndex(gs.getLastPlayedCard().value());
+        } else {
+          lastPlayedCardImageIndex = -1;
+        }
+
+        panel->Refresh();
+
+        currentTurnPlayer = gameState_.getCurrentPlayer();
+
         UpdateGamestate();
 
         if (gameState_.isMyTurn(client->getPlayerIndex())) {
@@ -986,6 +1127,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               gameState_.getPlayerByIndex(client->getPlayerIndex());
           playerOpt.value().setHand(dealt->cards);
           UpdatePlayerHand();
+          highlightedCardIndex = -1;
           if (statusText) {
             statusText->SetLabel("Your hand received.");
           }
@@ -1016,7 +1158,9 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
           // Update legal moves in move controller
           moveController->setLegalMoves({});  // reset legal moves
           moveController->clearSelection();
+          highlightedCardIndex = -1;
 
+          panel->Refresh();
         } else {
           statusText->SetLabel("Invalid move: " + resp->getErrorMsg());
         }
@@ -1032,6 +1176,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
               gameState_.getPlayerByIndex(client->getPlayerIndex());
           playerOpt.value().setHand({});  // clear hand on fold
           UpdatePlayerHand();
+          highlightedCardIndex = -1;
 
           // Update legal moves in move controller
           moveController->setLegalMoves({});  // reset legal moves
@@ -1157,6 +1302,11 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
             << std::endl;
   if (!moveController) return;
   moveController->onCardClicked(static_cast<int>(cardIndex));
+
+  // read the updated selection
+  highlightedCardIndex = moveController->getSelectedHandIndex();
+  // redraw panel including highlight
+  panel->Refresh();
 }
 
 BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {
