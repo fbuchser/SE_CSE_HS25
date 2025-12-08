@@ -143,9 +143,9 @@ void Client::handleServerMessage(const nlohmann::json &message) {
 
     switch (messageType) {
       // BRDC_* messages from server
-      case MessageType::BRDC_PLAYER_JOINED: {
+      case MessageType::BRDC_PLAYER_LIST: {
         auto *playerListMessage =
-            static_cast<PlayerJoinedMessage *>(parsedMessage.get());
+            static_cast<PlayerListUpdateMessage *>(parsedMessage.get());
 
         // Clear the current list
         playerList_.fill(

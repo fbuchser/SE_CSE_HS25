@@ -588,8 +588,8 @@ void Server::broadcastPlayerList() const {
     }
   }
 
-  PlayerJoinedMessage playerJoinedMessage(playersInfo);
-  broadcastMessage(playerJoinedMessage.toJson());
+  PlayerListUpdateMessage msg(playersInfo);
+  broadcastMessage(msg.toJson());
 }
 
 void Server::log(const std::string& message) const {
