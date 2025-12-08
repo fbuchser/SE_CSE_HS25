@@ -115,7 +115,7 @@ $(document).ready(function(){initNavTree('MainGamePanel_8cpp_source.html',''); i
 <div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classMainGameFrame.html#a40259d41a223ab453f893c3a6c869159">   14</a></span><a class="code hl_function" href="classMainGameFrame.html#a40259d41a223ab453f893c3a6c869159">MainGameFrame::MainGameFrame</a>(<span class="keyword">const</span> wxString&amp; title, <a class="code hl_class" href="classClient.html">Client</a>* client,</div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>                             <span class="keyword">const</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">int</span> numPlayers)</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(950, 775)),</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(900, 750)),</div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>      client(client),</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>      numPlayers(numPlayers),</div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>      gameState_(<a class="code hl_namespace" href="namespaceBraendiDog.html">BraendiDog</a>::GameState()),</div>
@@ -125,8 +125,8 @@ $(document).ready(function(){initNavTree('MainGamePanel_8cpp_source.html',''); i
 <div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>      scaledIconSize_(80),</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>      iconDistanceMultiplier_(1.35),</div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>      playerNameLabels{nullptr, nullptr, nullptr, nullptr},</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      MIN_WINDOW_HEIGHT(775),</div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>      MIN_WINDOW_WIDTH(950)</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>      MIN_WINDOW_HEIGHT(750),</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>      MIN_WINDOW_WIDTH(900)</div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">// Incredibly important for 2 Player games</span></div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  std::cout &lt;&lt; <span class="stringliteral">&quot;Starting MainGameFrame initialization...&quot;</span> &lt;&lt; std::endl;</div>
