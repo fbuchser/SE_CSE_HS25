@@ -229,7 +229,7 @@ class Server {
   /**
    * @brief Updates game state and clients when a client disconnects
    */
-   void handleDisconnect(const size_t playerId);
+  void handleDisconnect(const size_t playerId);
 };
 
 #endif  // SERVER_HPP

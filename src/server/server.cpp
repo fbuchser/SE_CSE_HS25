@@ -352,8 +352,8 @@ void Server::handleDisconnect(const size_t playerId) {
 
     // Close socket
     if (p.socket) {
-        p.socket->shutdown();
-        p.socket->close();
+      p.socket->shutdown();
+      p.socket->close();
     }
 
     // Update player info
@@ -368,7 +368,7 @@ void Server::handleDisconnect(const size_t playerId) {
     log("Cleaned up after disconnected player " + std::to_string(playerId));
   }
 
-    broadcastPlayerList();
+  broadcastPlayerList();
 }
 
 void Server::handleNewMessage(int playerId) {

@@ -24,7 +24,7 @@ enum class MessageType {
 
   // Server broadcast messages
   BRDC_PLAYER_LIST,  ///< Notification of player joining --MessageType 6
-  BRDC_GAME_START,     ///< Notification that game is starting --MessageType 7
+  BRDC_GAME_START,   ///< Notification that game is starting --MessageType 7
   BRDC_GAMESTATE_UPDATE,  ///< Broadcast of updated game state --MessageType 8
   BRDC_PLAYER_DISCONNECTED,  ///< Notification of player disconnecting
                              ///< --MessageType 9
