@@ -500,6 +500,13 @@ GameState::checkSwapMove(const Position& marblePos) const {
           players[currentPlayer]->getMarbleIndexByPos(marblePos).value()),
       marblePos);
 
+  // Swap away if blocked on start not allowed
+  if (players[currentPlayer]->getStartBlocked().has_value() &&
+      players[currentPlayer]->getStartBlocked().value() ==
+          movingMarble.first.marbleIdx) {
+    return std::nullopt;  // Cannot swap if own marble is blocked on start
+  }
+
   std::vector<std::pair<MarbleIdentifier, Position>> swapMoves;
 
   for (size_t pID = 0; pID < 4; ++pID) {
@@ -514,8 +521,11 @@ GameState::checkSwapMove(const Position& marblePos) const {
     for (size_t mIdx = 0; mIdx < 4; ++mIdx) {
       const Position& opponentMarblePos = opponentOpt->getMarblePosition(mIdx);
       // Check if on TRACK and if not blocked on start
-      if (opponentMarblePos.boardLocation == BoardLocation::TRACK &&
-          opponentOpt->getStartBlocked() != mIdx) {
+      if (opponentMarblePos.boardLocation == BoardLocation::TRACK) {
+        if (opponentOpt->getStartBlocked().has_value() &&
+            opponentOpt->getStartBlocked().value() == mIdx) {
+          continue;  // Skip blocked opponent marble
+        }
         // Valid swap candidate
         std::pair<MarbleIdentifier, Position> opponentMarble(
             MarbleIdentifier(pID, mIdx), opponentMarblePos);
