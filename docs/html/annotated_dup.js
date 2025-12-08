@@ -39,7 +39,7 @@ var annotated_dup =
     [ "PlayerDisconnectedMessage", "classPlayerDisconnectedMessage.html", "classPlayerDisconnectedMessage" ],
     [ "PlayerFinishedMessage", "classPlayerFinishedMessage.html", "classPlayerFinishedMessage" ],
     [ "PlayerInfo", "structPlayerInfo.html", "structPlayerInfo" ],
-    [ "PlayerJoinedMessage", "classPlayerJoinedMessage.html", "classPlayerJoinedMessage" ],
+    [ "PlayerListUpdateMessage", "classPlayerListUpdateMessage.html", "classPlayerListUpdateMessage" ],
     [ "PlayerStatus", "structPlayerStatus.html", "structPlayerStatus" ],
     [ "PrivateMessage", "classPrivateMessage.html", "classPrivateMessage" ],
     [ "ReadyMessage", "classReadyMessage.html", "classReadyMessage" ],

@@ -14,7 +14,7 @@ var searchData=
   ['playernamelabels_11',['playerNameLabels',['../classMainGameFrame.html#af0a6c2b71c08b30494b4823c0cc80955',1,'MainGameFrame']]],
   ['players_12',['players',['../classBraendiDog_1_1GameState.html#a79a1818ac2b04358e9673ddc4672a945',1,'BraendiDog::GameState']]],
   ['players_5f_13',['players_',['../classServer.html#a241e19f0695c54ea865163e4d1a5d675',1,'Server']]],
-  ['playerslist_14',['playersList',['../classPlayerJoinedMessage.html#ae2851b07cd8df60a753360e79ad51775',1,'PlayerJoinedMessage']]],
+  ['playerslist_14',['playersList',['../classPlayerListUpdateMessage.html#a02435f5adb7be3fc86189ca48451eacd',1,'PlayerListUpdateMessage']]],
   ['playersmutex_5f_15',['playersMutex_',['../classServer.html#a7d85223906b617592e31864f7a7d1690',1,'Server']]],
   ['port_5f_16',['port_',['../classServer.html#afae16357ea27fbd44c37e63cc9481c13',1,'Server']]],
   ['portfield_17',['portField',['../classConnectionFrame.html#a32f0b75636ef9caedb91a25ad4130bd0',1,'ConnectionFrame']]]
