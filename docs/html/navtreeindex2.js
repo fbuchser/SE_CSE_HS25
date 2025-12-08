@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classServer.html#acb2282d5c615b2a952d262ba0c6bfdc0":[1,0,35,1],
 "classServer.html#acff132506fb3b491c5a1ebb1c1b62a04":[1,0,35,7],
 "classServer.html#ad58c4fff2ce0ae3c2634464c4f9b0f5a":[1,0,35,24],
 "classServer.html#adb6629910717e06f62d3d75b69038e02":[1,0,35,18],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2":[0,0,0,2,2],
 "structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2":[1,0,0,2,2],
 "structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3":[0,0,0,2,3],
-"structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3":[1,0,0,2,3],
-"structBraendiDog_1_1MarbleIdentifier.html#ad98f6fbd3a84d2c0df3bb9f174bd354b":[0,0,0,2,0]
+"structBraendiDog_1_1MarbleIdentifier.html#a9fa1348194ceefac9d93ef45d0124dc3":[1,0,0,2,3]
 };

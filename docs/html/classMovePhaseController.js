@@ -6,7 +6,6 @@ var classMovePhaseController =
     [ "filterByMarble", "classMovePhaseController.html#adf1bcf460ce9cfbec6df0e631a8a5b8a", null ],
     [ "findMatchingMove", "classMovePhaseController.html#a5d4ef2596eefde3fd36ef275183df5e4", null ],
     [ "foldTurn", "classMovePhaseController.html#a9b691d295e4e032f60c10de05eb2df3f", null ],
-    [ "getPossibleDestinations", "classMovePhaseController.html#a2df2f4fc387e98267c18fcc47e014754", null ],
     [ "getSelectedHandIndex", "classMovePhaseController.html#a959ca89dd306cd70af83f3a94bb91fbe", null ],
     [ "getSelectedMarble", "classMovePhaseController.html#aa7b2ccbd7d1e99d7f20286698b7ef6ea", null ],
     [ "onBoardPositionClicked", "classMovePhaseController.html#a0060456e673ea07939adf4ad922dcd17", null ],

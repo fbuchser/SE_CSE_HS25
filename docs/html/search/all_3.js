@@ -15,7 +15,7 @@ var searchData=
   ['checkstartmove_12',['checkStartMove',['../classBraendiDog_1_1GameState.html#a2dd8e1c7547451230e028fcbba8232d7',1,'BraendiDog::GameState']]],
   ['checkswapmove_13',['checkSwapMove',['../classBraendiDog_1_1GameState.html#ab43c749d80d5a6fceaf84c624f667b37',1,'BraendiDog::GameState']]],
   ['clearselection_14',['clearSelection',['../classMovePhaseController.html#ae8bd962a92bf6b64f653397f46ab5201',1,'MovePhaseController']]],
-  ['client_15',['client',['../classClient.html',1,'Client'],['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client::Client()'],['../classLobbyFrame.html#a18911c8035b8181fbb2ac38813701229',1,'LobbyFrame::client'],['../classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f',1,'MainGameFrame::client']]],
+  ['client_15',['client',['../classClient.html',1,'Client'],['../classLobbyFrame.html#a18911c8035b8181fbb2ac38813701229',1,'LobbyFrame::client'],['../classMainGameFrame.html#a663abe2c68642a7a9744aca5a9913c4f',1,'MainGameFrame::client'],['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client::Client()']]],
   ['client_2ecpp_16',['client.cpp',['../client_8cpp.html',1,'']]],
   ['client_2ehpp_17',['client.hpp',['../client_8hpp.html',1,'']]],
   ['client_5f_18',['client_',['../classMovePhaseController.html#ae32eafdb2ac936d332f8bed8e4b7c7c2',1,'MovePhaseController']]],
@@ -35,5 +35,5 @@ var searchData=
   ['connectiontimeout_5f_32',['connectionTimeout_',['../classServer.html#a36458d5c251bff8ce6cfb8e4cf806fc9',1,'Server']]],
   ['createuicomponents_33',['CreateUIComponents',['../classMainGameFrame.html#add4ce35460821719bf8196ceb4f1d3f5',1,'MainGameFrame']]],
   ['currentplayer_34',['currentPlayer',['../classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f',1,'BraendiDog::GameState']]],
-  ['currentturnplayer_35',['currentTurnPlayer',['../classMainGameFrame.html#a61dc176083d5d11e231be96f5d49e45b',1,'MainGameFrame']]]
+  ['currentscalefactor_5f_35',['currentScaleFactor_',['../classMainGameFrame.html#ad2318e70c74d2690b190dff292dd48bd',1,'MainGameFrame']]]
 ];

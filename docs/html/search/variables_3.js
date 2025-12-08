@@ -8,5 +8,5 @@ var searchData=
   ['connection_5',['connection',['../classClient.html#afb5752ddf8e204237a79d16fe6f14849',1,'Client']]],
   ['connectiontimeout_5f_6',['connectionTimeout_',['../classServer.html#a36458d5c251bff8ce6cfb8e4cf806fc9',1,'Server']]],
   ['currentplayer_7',['currentPlayer',['../classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f',1,'BraendiDog::GameState']]],
-  ['currentturnplayer_8',['currentTurnPlayer',['../classMainGameFrame.html#a61dc176083d5d11e231be96f5d49e45b',1,'MainGameFrame']]]
+  ['currentscalefactor_5f_8',['currentScaleFactor_',['../classMainGameFrame.html#ad2318e70c74d2690b190dff292dd48bd',1,'MainGameFrame']]]
 ];

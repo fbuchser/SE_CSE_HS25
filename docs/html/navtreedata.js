@@ -61,7 +61,7 @@ var NAVTREEINDEX =
 [
 "ConnectionFrame_8cpp.html",
 "classClient.html#afb5752ddf8e204237a79d16fe6f14849",
-"classServer.html#acff132506fb3b491c5a1ebb1c1b62a04",
+"classServer.html#acb2282d5c615b2a952d262ba0c6bfdc0",
 "structBraendiDog_1_1MarbleIdentifier.html#ad98f6fbd3a84d2c0df3bb9f174bd354b"
 ];
 
