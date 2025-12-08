@@ -1248,12 +1248,25 @@ void MainGameFrame::UpdateGamestate() {
 
     if (playerNameLabels[i]) {
       playerNameLabels[i]->SetLabel(playerName);
-      // You could highlight current player's turn here
+
+      // Highlight current player's turn
+      wxFont f = playerNameLabels[i]->GetFont();
+      if (i == gameState_.getCurrentPlayer()) {
+        f.SetWeight(wxFONTWEIGHT_BOLD);
+      } else {
+        f.SetWeight(wxFONTWEIGHT_NORMAL);
+      }
+      playerNameLabels[i]->SetFont(f);
+
+      playerNameLabels[i]->Refresh();
     }
+
+    playerNameLabels[i]->Refresh();
   }
 
   panel->Refresh();
 }
+
 void MainGameFrame::takeTurn() const {
   // Add turn check for safety
   if (!gameState_.isMyTurn(client->getPlayerIndex())) {
