@@ -231,8 +231,8 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classDisconnectResponseMessage.html">DisconnectResponseMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> response confirming disconnection.  <a href="classDisconnectResponseMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerListUpdateMessage.html">PlayerListUpdateMessage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast message updating the player list when a player joins.  <a href="classPlayerListUpdateMessage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classPlayerJoinedMessage.html">PlayerJoinedMessage</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast message updating the player list when a player joins.  <a href="classPlayerJoinedMessage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classGameStartMessage.html">GameStartMessage</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Broadcast announcing game start.  <a href="classGameStartMessage.html#details">More...</a><br /></td></tr>
@@ -290,7 +290,7 @@ Enumerations</h2></td></tr>
 , <br />
 &#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a4f7293fa66e23fe91618d4c4577ec5d1">RESP_SKIP_TURN</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8">RESP_DISCONNECT</a>
-, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013ac04ee52557c90ee7dee435c4599513b0">BRDC_PLAYER_LIST</a>
+, <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b">BRDC_PLAYER_JOINED</a>
 , <a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8ead6d409fd23106729448aca0730d4a">BRDC_GAME_START</a>
 , <br />
 &#160;&#160;<a class="el" href="messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013af72eb69c87389f0048d741352d70e2f5">BRDC_GAMESTATE_UPDATE</a>
@@ -413,7 +413,7 @@ Functions</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8" name="ac6606ebe91c8ac66a2c314c79f5ab013afef086b8aa3e947f8e1266371bf4a4f8"></a>RESP_DISCONNECT&#160;</td><td class="fielddoc"><p>Response to disconnect request &ndash;MessageType 5. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013ac04ee52557c90ee7dee435c4599513b0" name="ac6606ebe91c8ac66a2c314c79f5ab013ac04ee52557c90ee7dee435c4599513b0"></a>BRDC_PLAYER_LIST&#160;</td><td class="fielddoc"><p>Notification of player joining &ndash;MessageType 6. </p>
+<tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b" name="ac6606ebe91c8ac66a2c314c79f5ab013afa983237cdc305bac3564075c349299b"></a>BRDC_PLAYER_JOINED&#160;</td><td class="fielddoc"><p>Notification of player joining &ndash;MessageType 6. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ac6606ebe91c8ac66a2c314c79f5ab013a8ead6d409fd23106729448aca0730d4a" name="ac6606ebe91c8ac66a2c314c79f5ab013a8ead6d409fd23106729448aca0730d4a"></a>BRDC_GAME_START&#160;</td><td class="fielddoc"><p>Notification that game is starting &ndash;MessageType 7. </p>
 </td></tr>

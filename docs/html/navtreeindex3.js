@@ -1,6 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"structBraendiDog_1_1MarbleIdentifier.html":[0,0,0,2],
 "structBraendiDog_1_1MarbleIdentifier.html":[1,0,0,2],
 "structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2":[0,0,0,2,2],
 "structBraendiDog_1_1MarbleIdentifier.html#a7f6164e91db3791fbc6a2c7ef050f0b2":[1,0,0,2,2],

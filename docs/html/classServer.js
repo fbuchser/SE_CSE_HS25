@@ -11,7 +11,6 @@ var classServer =
     [ "dealCards", "classServer.html#aa9ef36495e9852180ba1abde288f62a8", null ],
     [ "getNumPlayers", "classServer.html#ac4dd9250fed1f6024dc7fbb8995f24df", null ],
     [ "getPlayerNames", "classServer.html#abcfb6f3eab9b6b976d96e49e7b28ecb1", null ],
-    [ "handleDisconnect", "classServer.html#a79a4cbebe52d125b5307c6f0c7833ca2", null ],
     [ "handleGameEnd", "classServer.html#a05dbe49d14eddd13fc1f785f11dbccec", null ],
     [ "handleNewConnection", "classServer.html#a5febc149ece13c32064f5d55e09cfaa7", null ],
     [ "handleNewMessage", "classServer.html#a1a5be4aec3fc149b1d9555873333a8cd", null ],

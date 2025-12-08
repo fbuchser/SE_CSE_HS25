@@ -13,7 +13,7 @@ var hierarchy =
         [ "GameStateUpdateMessage", "classGameStateUpdateMessage.html", null ],
         [ "PlayerDisconnectedMessage", "classPlayerDisconnectedMessage.html", null ],
         [ "PlayerFinishedMessage", "classPlayerFinishedMessage.html", null ],
-        [ "PlayerListUpdateMessage", "classPlayerListUpdateMessage.html", null ]
+        [ "PlayerJoinedMessage", "classPlayerJoinedMessage.html", null ]
       ] ],
       [ "ClientRequest", "classClientRequest.html", [
         [ "DisconnectRequestMessage", "classDisconnectRequestMessage.html", null ],
