@@ -132,9 +132,7 @@ void MainGameFrame::CreateUIComponents() {
     }
     std::string name = getPlayerDisplayName(i);
     wxString playerName = wxString::FromUTF8(name.c_str());
-    if (i == client->getPlayerIndex()) {
-      playerName += " (You)";
-    }
+    
     playerNameLabels[i] =
         new wxStaticText(panel, wxID_ANY, playerName, wxDefaultPosition);
     playerNameLabels[i]->SetForegroundColour(wxColour(0, 0, 0));
@@ -1197,20 +1195,15 @@ void MainGameFrame::UpdateGamestate() {
     wxString playerName = wxString::FromUTF8(name.c_str());
 
     bool isMe = (i == static_cast<size_t>(client->getPlayerIndex()));
-        bool isCurrent = (i == gameState_.getCurrentPlayer());
+    bool isCurrent = (i == gameState_.getCurrentPlayer());
 
-        // Build label text
-        if (isCurrent) {
-            if (isMe) {
-                playerName = "Your turn!";
-            } else {
-                playerName += "'s turn!";
-            }
-        } else {
-            // normal label
-            if (isMe) {
-                playerName += " (You)";
-            }
+    // Build label text
+    if (isCurrent) {
+      if (isMe) {
+        playerName = "Your turn!";
+      } else {
+        playerName += "'s turn!";
+      }
     }
 
     if (playerNameLabels[i]) {
@@ -1232,6 +1225,7 @@ void MainGameFrame::UpdateGamestate() {
   }
 
   panel->Refresh();
+  UpdatePlayerNameLabelsPositions(scaledIconSize_);
 }
 
 void MainGameFrame::takeTurn() const {
