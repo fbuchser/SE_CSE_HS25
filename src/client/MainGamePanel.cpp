@@ -611,13 +611,13 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
         labelX = iconPos.x - labelSize.GetWidth();
         break;
       case 1:
-        labelX = iconPos.x + 5;
+        labelX = iconPos.x + iconSize;
         break;
       case 2:
         labelX = iconPos.x + iconSize;
         break;
       case 3:
-        labelX = iconPos.x - 5 - labelSize.GetWidth() + iconSize;
+        labelX = iconPos.x - labelSize.GetWidth();
         break;
     }
 
@@ -625,16 +625,16 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
     int labelY;
     switch (slot) {
       case 0:
-        labelY = iconPos.y + iconSize - labelSize.GetHeight() - 5;
+        labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
         break;
       case 1:
-        labelY = iconPos.y + iconSize + 5;
+        labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
         break;
       case 2:
-        labelY = iconPos.y + 5;
+        labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
         break;
       case 3:
-        labelY = iconPos.y - labelSize.GetHeight() - 5;
+        labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
         break;
     }
 
