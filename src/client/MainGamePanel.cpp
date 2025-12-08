@@ -13,10 +13,20 @@
 // MainGameFrame
 MainGameFrame::MainGameFrame(const wxString& title, Client* client,
                              const unsigned int numPlayers)
-    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(1200, 900)),
+    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(950, 775)),
       client(client),
       numPlayers(numPlayers),
-      gameState_(BraendiDog::GameState()) {
+      gameState_(BraendiDog::GameState()),
+      currentScaleFactor_(1.0),
+      scaledSpotRadius_(12),
+      scaledMarbleRadius_(10),
+      scaledIconSize_(80),
+      iconDistanceMultiplier_(1.35),
+      playerNameLabels{nullptr, nullptr, nullptr, nullptr},
+      MIN_WINDOW_HEIGHT(775),
+      MIN_WINDOW_WIDTH(950)
+// Incredibly important for 2 Player games
+{
   std::cout << "Starting MainGameFrame initialization..." << std::endl;
 
   try {
@@ -27,7 +37,17 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
       throw std::runtime_error("Failed to create main panel");
     }
     panel->SetBackgroundColour(*wxWHITE);
-    SetMinSize(wxSize(1200, 900));
+    SetMinSize(wxSize(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT));
+    // Force proper panel size before initializing
+    wxSize panelSize = panel->GetSize();
+    std::cout << "Initial panel size: " << panelSize.GetWidth() << "x"
+              << panelSize.GetHeight() << std::endl;
+    // Panel is 20x20 (too small), force it to proper size
+    panel->SetSize(wxSize(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT));
+    // Re-fetch panel size
+    panelSize = panel->GetSize();
+    std::cout << "Panel size after SetSize: " << panelSize.GetWidth() << "x"
+              << panelSize.GetHeight() << std::endl;
 
     // 2. Set up event handlers
     std::cout << "Setting up event handlers..." << std::endl;
@@ -63,8 +83,13 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
 
     // 7. Final setup
     std::cout << "Performing final setup..." << std::endl;
+    // Initialize with proper panel size
+    std::cout << "Initializing board data..." << std::endl;
     CalculateUserIconPositions();
-    UpdateGamestate();
+
+    std::cout << "Board initialization complete" << std::endl;
+    // Force initial paint:
+    panel->Refresh();
 
     // 8. Set up client callback last
     std::cout << "Setting up client callback..." << std::endl;
@@ -82,6 +107,7 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     throw;  // Re-throw to ensure proper error handling
   }
 }
+
 void MainGameFrame::CreateUIComponents() {
   // Status text
   statusText = new wxStaticText(panel, wxID_ANY, "Waiting for game to start...",
@@ -208,16 +234,10 @@ void MainGameFrame::InitializeBoardData() {
     boardMaxY = std::max(boardMaxY, p.y);
   }
 
+  const double TARGET_BOARD_SIZE = 400.0;
   boardWidth = boardMaxX - boardMinX + 50;
   boardHeight = boardMaxY - boardMinY + 50;
-  boardScaleFactor = 1.0;
-
-  if (boardWidth > panelSize.GetWidth() * 0.7 ||
-      boardHeight > panelSize.GetHeight() * 0.6) {
-    double scaleX = (panelSize.GetWidth() * 0.7) / boardWidth;
-    double scaleY = (panelSize.GetHeight() * 0.6) / boardHeight;
-    boardScaleFactor = std::min(scaleX, scaleY);
-  }  // 1118
+  boardScaleFactor = TARGET_BOARD_SIZE / std::max(boardWidth, boardHeight);
 
   // Scale points based on panel size
   for (wxPoint& p : points) {
@@ -253,8 +273,8 @@ void MainGameFrame::InitializeBoardData() {
       double rx = dx, ry = dy;
 
       switch (cwSteps) {
-        case 1:  // player 3: 90° clockwise in math coords -> 3*90° clockwise in
-                 // wx coords
+        case 1:  // player 3: 90° clockwise in math coords -> 3*90° clockwise
+                 // in wx coords
           rx = dy;
           ry = -dx;
           break;
@@ -291,6 +311,27 @@ void MainGameFrame::InitializeBoardData() {
                          26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38,
                          39, 40, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51,
                          52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63};
+
+  // ===== CALCULATE ALL SCALED DIMENSIONS ONCE =====
+  currentScaleFactor_ = boardScaleFactor;
+  scaledSpotRadius_ = static_cast<int>(12.0 * boardScaleFactor);
+  if (panelSize.GetWidth() <= MIN_WINDOW_WIDTH ||
+      panelSize.GetHeight() <= MIN_WINDOW_HEIGHT) {
+    scaledSpotRadius_ = static_cast<int>(scaledSpotRadius_ * 0.85);
+  }
+  scaledSpotRadius_ = std::max(10, std::min(scaledSpotRadius_, 15));
+
+  scaledMarbleRadius_ = static_cast<int>(10.0 * boardScaleFactor);
+  scaledMarbleRadius_ = std::max(8, std::min(scaledMarbleRadius_, 12));
+
+  scaledIconSize_ = static_cast<int>(80.0 * boardScaleFactor);
+  scaledIconSize_ = std::max(40, std::min(scaledIconSize_, 100));
+
+  iconDistanceMultiplier_ = 1.35;
+
+  // std::cout << "Spot radius: " << scaledSpotRadius_
+  //           << ", Marble radius: " << scaledMarbleRadius_
+  //           << ", Icon size: " << scaledIconSize_ << std::endl;
 }
 
 void MainGameFrame::RecenterBoard() {
@@ -384,8 +425,7 @@ void MainGameFrame::CalculateUserIconPositions() {
   int centerY = rect.GetY() + rect.GetHeight() / 2;
 
   // Size of icon (relative to window size)
-  int boardSize = std::max(rect.GetWidth(), rect.GetHeight());
-  int iconSize = std::max(30, std::min(boardSize / 8, 80));
+  int iconSize = scaledIconSize_;
 
   for (int i = 0; i < 4; ++i) {
     if (client->getPlayerList()[i].name.empty()) {
@@ -500,41 +540,22 @@ void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
   int offsetX = 0;
   int offsetY = 0;
 
-  /* switch (slot) {
-    case 0:            // lower-left (your own POV seat)
-      offsetX = -250;  // left
-      offsetY = 20;    // down
-      break;
-    case 1:           // lower-right
-      offsetX = 20;   // right
-      offsetY = 250;  // down
-      break;
-    case 2:           // upper-right
-      offsetX = 250;  // right
-      offsetY = -20;  // up
-      break;
-    case 3:            // upper-left
-      offsetX = -20;   // left
-      offsetY = -250;  // up
-      break;
-  } */
-
   switch (slot) {
-    case 0:            // bottom-left (your own POV seat)
-      offsetX = -235;  // left
-      offsetY = 0;     // down
+    case 0:  // bottom-left
+      offsetX = static_cast<int>(-2.9 * scaledIconSize_);
+      offsetY = 0;
       break;
-    case 1:           // bottom-right
-      offsetX = 10;   // right
-      offsetY = 195;  // down
+    case 1:  // bottom-right
+      offsetX = static_cast<int>(0.1 * scaledIconSize_);
+      offsetY = static_cast<int>(2.4 * scaledIconSize_);
       break;
-    case 2:           // top-right
-      offsetX = 210;  // right
-      offsetY = -15;  // up
+    case 2:  // top-right
+      offsetX = static_cast<int>(2.6 * scaledIconSize_);
+      offsetY = static_cast<int>(-0.2 * scaledIconSize_);
       break;
-    case 3:            // top-left
-      offsetX = -40;   // left
-      offsetY = -210;  // up
+    case 3:  // top-left
+      offsetX = static_cast<int>(-0.5 * scaledIconSize_);
+      offsetY = static_cast<int>(-2.6 * scaledIconSize_);
       break;
   }
 
@@ -561,11 +582,42 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
     // Get the label size to center it under the icon
     wxSize labelSize = playerNameLabels[player]->GetSize();
 
-    // Center horizontally: icon center minus half label width
-    int labelX = iconPos.x + (iconSize - labelSize.GetWidth()) / 2 + 5;
+    // Get this player's ACTUAL slot after board rotation
+    int slot = getRotatedSlotForPlayer(player);
+
+    // Horizontal alignment: depending on player slot
+    int labelX;
+    switch (slot) {
+      case 0:
+        labelX = iconPos.x - labelSize.GetWidth();
+        break;
+      case 1:
+        labelX = iconPos.x + 5;
+        break;
+      case 2:
+        labelX = iconPos.x + iconSize;
+        break;
+      case 3:
+        labelX = iconPos.x - 5 - labelSize.GetWidth() + iconSize;
+        break;
+    }
 
     // Place just below the icon (tweak "+ 10" to move closer/further)
-    int labelY = iconPos.y + iconSize + 20;
+    int labelY;
+    switch (slot) {
+      case 0:
+        labelY = iconPos.y + iconSize - labelSize.GetHeight() - 5;
+        break;
+      case 1:
+        labelY = iconPos.y + iconSize + 5;
+        break;
+      case 2:
+        labelY = iconPos.y + 5;
+        break;
+      case 3:
+        labelY = iconPos.y - labelSize.GetHeight() - 5;
+        break;
+    }
 
     playerNameLabels[player]->SetPosition(wxPoint(labelX, labelY));
     playerNameLabels[player]->Show();  // ensure visible
@@ -618,7 +670,7 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
         // Outline only in the group's color
         dc.SetBrush(
             wxBrush(wxColour(182, 153, 113)));  // or wxTRANSPARENT_BRUSH
-        dc.SetPen(wxPen(color, 4));
+        dc.SetPen(wxPen(color, 3));
       } else if (isTrack) {
         dc.SetBrush(wxBrush(wxColour(182, 153, 113)));
         dc.SetPen(wxPen(wxColour(182, 153, 113), 1));
@@ -627,13 +679,12 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
         dc.SetBrush(wxBrush(color));
       }
 
-      dc.DrawCircle(boardSpots[idx], 12);
+      dc.DrawCircle(boardSpots[idx], scaledSpotRadius_);
     }
   }
 
-  int boardSize = std::max(boardWidth, boardHeight);
-  int iconSize = boardSize / 8;
-  iconSize = std::max(30, std::min(iconSize, 80));
+  // Use pre-calculated icon size
+  int iconSize = scaledIconSize_;
 
   wxImage blueImg = blueUserBitmap.ConvertToImage().Rescale(
       iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
@@ -686,7 +737,6 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
       wxColour(239, 189, 56)  // yellow (player 3)
   };
 
-  const int marbleRadius = 10;
   const auto& players = gameState_.getPlayers();
 
   for (size_t p = 0; p < players.size(); ++p) {
@@ -782,7 +832,7 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
       // Draw the marble at the computed center
       dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
       dc.SetBrush(wxBrush(playerMarbleColors[p % 4]));
-      dc.DrawCircle(center, marbleRadius);
+      dc.DrawCircle(center, scaledMarbleRadius_);
     }
   }
 }
@@ -795,16 +845,15 @@ void MainGameFrame::UpdatePlayerHand() {
   playerHandCards.clear();
 
   wxSize size = panel->GetSize();
-  int playerCardWidth = 80;
-  int playerCardHeight = 120;
+  int playerCardHeight = 110;
+  int playerCardWidth = playerCardHeight / 3 * 2;  // maintain aspect ratio
+
   const auto& myHand =
       gameState_.getPlayerByIndex(client->getPlayerIndex()).value().getHand();
   int numPlayerCards = myHand.size();
   int spacing = 20;
 
   int availableWidth = size.GetWidth();
-  int totalPlayerWidth =
-      numPlayerCards * playerCardWidth + (numPlayerCards - 1) * spacing;
 
   int startX = (availableWidth - (numPlayerCards * playerCardWidth +
                                   (numPlayerCards - 1) * spacing)) /
@@ -862,7 +911,7 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
     double distance = std::sqrt(std::pow(clickPos.x - pos.x, 2) +
                                 std::pow(clickPos.y - pos.y, 2));
 
-    if (distance <= 12) {
+    if (distance <= scaledSpotRadius_) {
       if (!moveController) return;
 
       // Convert spotIndex to proper Position
@@ -1011,11 +1060,6 @@ void MainGameFrame::UpdateGamestate() {
     placeholderText->Hide();
   }
 
-  // For demonstration - place player 0's first marble at position 20
-  // if (playerMarbles.size() > 0) {
-  //   playerMarbles[0][0] = 20;
-  // }
-
   // Update status text
   statusText->SetLabel("Game in progress - Brändi Dog Board");
 
@@ -1090,30 +1134,17 @@ void MainGameFrame::UpdatePositions() {
 }
 
 void MainGameFrame::OnResize(wxSizeEvent& event) {
-  // First time we get a REAL panel size -> initialize board!
-  if (!boardInitialized) {
-    wxSize s = panel->GetSize();
+  // Board is already initialized in constructor
+  // This only handles user-initiated window resizing
+  wxSize clientSize = this->GetClientSize();
+  panel->SetSize(clientSize);
 
-    if (s.GetWidth() > 200 && s.GetHeight() > 200) {
-      InitializeBoardData();
-      CalculateUserIconPositions();
-      UpdateGamestate();
-      panel->Refresh();
-      boardInitialized = true;
-      // from now on: board will not be re-scaled/-rotated/-recreated
-    }
-  } else {
-    // Delay handling until wxWidgets finishes resizing
-    CallAfter([this]() {
-      RecenterBoard();
-      UpdatePositions();
-      UpdatePlayerHand();
-      panel->Refresh();
-    });
-  }
-
-  // this->Update();
-  event.Skip();
+  CallAfter([this]() {
+    RecenterBoard();
+    UpdatePositions();
+    UpdatePlayerHand();
+    panel->Refresh();
+  });
 }
 
 void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
