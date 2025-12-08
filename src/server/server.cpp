@@ -107,9 +107,6 @@ void Server::waitForPlayers() {
     // Start a thread to process actions for this client
     std::thread(&Server::handleNewMessage, this, playerId).detach();
 
-    // Handle post-connection workflow (e.g., broadcast updates, check
-    // readiness)
-    // onSuccessfulConnection();
     broadcastPlayerList();
   }
 }
@@ -602,7 +599,6 @@ void Server::checkConnections() {
       if (numPlayers_ > 0) {
         --numPlayers_;
       }
-      // onSuccessfulConnection();
 
       broadcastPlayerList();
     }
