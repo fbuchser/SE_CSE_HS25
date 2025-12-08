@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['gameresultsmessage_0',['gameresultsmessage',['../classGameResultsMessage.html#aaf8363e086eec61ed1bb00db26db3037',1,'GameResultsMessage::GameResultsMessage()=default'],['../classGameResultsMessage.html#a7c1180588088fffd70fb06d5393a6f1d',1,'GameResultsMessage::GameResultsMessage(const std::array&lt; std::optional&lt; int &gt;, 4 &gt; &amp;rankings)']]],
+  ['gameresultsmessage_0',['gameresultsmessage',['../classGameResultsMessage.html#aaf8363e086eec61ed1bb00db26db3037',1,'GameResultsMessage::GameResultsMessage()=default'],['../classGameResultsMessage.html#acbe6b3c6ec02758d64b52b75d58d387d',1,'GameResultsMessage::GameResultsMessage(const std::array&lt; size_t, 4 &gt; &amp;rankings)']]],
   ['gamestartmessage_1',['gamestartmessage',['../classGameStartMessage.html#a03b47a02d95b8a6ac5340b4830023002',1,'GameStartMessage::GameStartMessage()=default'],['../classGameStartMessage.html#a86c4ff9639be7bf9ce5b1ae9e7e4d4aa',1,'GameStartMessage::GameStartMessage(int numPlayers)']]],
   ['gamestate_2',['gamestate',['../classBraendiDog_1_1GameState.html#a35f5e04ff76a8d3d18d55030e7fd793e',1,'BraendiDog::GameState::GameState()=default'],['../classBraendiDog_1_1GameState.html#a914bfb153c3868f7cf70a13b000739e5',1,'BraendiDog::GameState::GameState(const std::array&lt; std::optional&lt; std::string &gt;, 4 &gt; &amp;gamePlayers)']]],
   ['gamestateupdatemessage_3',['gamestateupdatemessage',['../classGameStateUpdateMessage.html#a2db00eba061c859d4abf84c4893808ac',1,'GameStateUpdateMessage::GameStateUpdateMessage()=default'],['../classGameStateUpdateMessage.html#a7a44419fa98570a6746bf58543d67dd6',1,'GameStateUpdateMessage::GameStateUpdateMessage(const BraendiDog::GameState &amp;state)']]],
@@ -18,7 +18,7 @@ var searchData=
   ['gethandindex_15',['getHandIndex',['../structBraendiDog_1_1Move.html#a6c9ffddfd04317cf1cf4174490e2e221',1,'BraendiDog::Move']]],
   ['getid_16',['getId',['../classBraendiDog_1_1Player.html#af595689b8366751a89f414ab4e9c654f',1,'BraendiDog::Player']]],
   ['getlastplayedcard_17',['getLastPlayedCard',['../classBraendiDog_1_1GameState.html#a1acfdb7cb9a03d472ef935a7f6a795f8',1,'BraendiDog::GameState']]],
-  ['getleaderboard_18',['getLeaderBoard',['../classBraendiDog_1_1GameState.html#ae6517417d3d68cca04e97c6cc8a6df68',1,'BraendiDog::GameState']]],
+  ['getleaderboard_18',['getLeaderBoard',['../classBraendiDog_1_1GameState.html#a8680b4f414ebccc55379c9a5cd4cb5b7',1,'BraendiDog::GameState']]],
   ['getmarbleindexbypos_19',['getMarbleIndexByPos',['../classBraendiDog_1_1Player.html#ac2bd6c8730d8e01aa8f6977c328face9',1,'BraendiDog::Player']]],
   ['getmarbleposition_20',['getMarblePosition',['../classBraendiDog_1_1Player.html#a6e051db70716910466bb82f423a02b38',1,'BraendiDog::Player']]],
   ['getmarbles_21',['getMarbles',['../classBraendiDog_1_1Player.html#a8d40d6e5886698a3d9033cd781c7b226',1,'BraendiDog::Player']]],

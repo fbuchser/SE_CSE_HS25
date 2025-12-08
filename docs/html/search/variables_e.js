@@ -1,7 +1,7 @@
 var searchData=
 [
   ['rank_0',['rank',['../classBraendiDog_1_1Card.html#a452c8e7798fc6587127e7859ed5c26f8',1,'BraendiDog::Card']]],
-  ['rankings_1',['rankings',['../classGameResultsMessage.html#ad52a2c3dca503e18b1255f62760d45a5',1,'GameResultsMessage']]],
+  ['rankings_1',['rankings',['../classGameResultsMessage.html#a65d40604c106eeda54ab0985d17373ca',1,'GameResultsMessage']]],
   ['ready_2',['ready',['../structPlayerInfo.html#af22ff1babd6aad924404618c52301df9',1,'PlayerInfo']]],
   ['reduserbitmap_3',['redUserBitmap',['../classMainGameFrame.html#ac680ec0e7079caf73eb9462b94cedbec',1,'MainGameFrame']]],
   ['roundcardcount_4',['roundCardCount',['../classBraendiDog_1_1GameState.html#a83bfbdfa800fb70a58dbf59499d9d89b',1,'BraendiDog::GameState']]],
