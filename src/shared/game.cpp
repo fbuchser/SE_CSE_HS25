@@ -16,7 +16,7 @@ GameState::GameState(
   roundStartPlayer = 0;  // First player to start always player 0
   roundCardCount = 6;    // Initial card count per player -> Round 1 = 6 cards
   lastPlayedCard = std::nullopt;
-  leaderBoard.fill(4);  // Initialize with invalid player IDs
+  leaderBoard.fill(std::nullopt);  // Initialize with invalid player IDs
 
   // Initialise players
   players.fill(std::nullopt);
@@ -80,7 +80,7 @@ std::optional<size_t> GameState::getLastPlayedCard() const {
 }
 
 // Get leaderboard
-const std::array<size_t, 4>& GameState::getLeaderBoard() const {
+const std::array<std::optional<int>, 4>& GameState::getLeaderBoard() const {
   return leaderBoard;
 }
 
@@ -135,23 +135,24 @@ void GameState::setLastPlayedCard(std::optional<size_t> cardID) {
 
 // Add player to leaderboard as finished
 void GameState::addLeaderBoardFinished(size_t playerID) {
-  for (size_t i = 0; i < leaderBoard.size(); ++i) {
-    if (leaderBoard[i] == 4) {  // Find first empty slot from start
-      leaderBoard[i] = playerID;
-      break;
-    }
-  }
+  // get max rank in leaderboard
+  // if all are nullopt or -1, next rank is 0
+  // if int >= 0, next rank is max + 1
+  int nextRank = std::max_element(leaderBoard.begin(), leaderBoard.end(),
+                                  [](const std::optional<int>& a,
+                                     const std::optional<int>& b) {
+                                    int valA = a.has_value() ? a.value() : -1;
+                                    int valB = b.has_value() ? b.value() : -1;
+                                    return valA < valB;
+                                  })
+                     ->value_or(-1) +
+                 1;
+  leaderBoard[playerID] = nextRank;
 }
 
 // Add player to leaderboard as disconnected
 void GameState::addLeaderBoardDisconnected(size_t playerID) {
-  for (size_t i = 0; i < leaderBoard.size(); ++i) {
-    size_t revIndex = leaderBoard.size() - 1 - i;
-    if (leaderBoard[revIndex] == 4) {  // Find first empty slot from end
-      leaderBoard[revIndex] = playerID;
-      break;
-    }
-  }
+  leaderBoard[playerID] = -1;  // Indicate disconnection with -1
 }
 
 /// Methods ///
@@ -930,7 +931,7 @@ void GameState::executeFold() {
 }
 
 // Execute Move
-void GameState::executeMove(BraendiDog::Move move) {
+bool GameState::executeMove(BraendiDog::Move move) {
   // Update marble positions
   for (const auto& movement : move.getMovements()) {
     size_t pID = movement.first.playerID;
@@ -972,9 +973,15 @@ void GameState::executeMove(BraendiDog::Move move) {
   // Check if player has finished
   // Update status & leaderboard accordingly
   if (players[currentPlayer]->checkFinished()) {
+    players[currentPlayer]->setHand(
+        std::vector<size_t>());  // remove any remaining cards
+    players[currentPlayer]->setActiveInRound(false);
     players[currentPlayer]->setActiveInGame(false);
     addLeaderBoardFinished(currentPlayer);
+    return true;
   }
+  // Move executed successfully, player not finished
+  return false;
 }
 
 }  // namespace BraendiDog

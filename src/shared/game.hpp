@@ -43,7 +43,8 @@ class GameState {
   size_t roundCardCount;  ///< Number of cards dealt in the current round.
   std::optional<size_t>
       lastPlayedCard;  ///< ID of the last played card for display.
-  std::array<size_t, 4> leaderBoard;  ///< Player IDs in finishing order.
+  std::array<std::optional<int>, 4>
+      leaderBoard;  ///< Player IDs in finishing order.
 
  public:
   // Constructors
@@ -122,7 +123,7 @@ class GameState {
    * @brief Get the leaderboard of finished players.
    * @return Constant reference to the array of player IDs in finishing order.
    */
-  const std::array<size_t, 4>& getLeaderBoard() const;
+  const std::array<std::optional<int>, 4>& getLeaderBoard() const;
 
   // Setters
   /**
@@ -284,8 +285,9 @@ class GameState {
    * @brief Update all Move and CurrentPlayer related GameState attributes
    * according to the given move.
    * @param move Move to execute.
+   * @return True if the move was the players finish move, false otherwise.
    */
-  void executeMove(BraendiDog::Move move);
+  bool executeMove(BraendiDog::Move move);
 
   // TODO: Implement more game logic methods
 };
@@ -319,7 +321,7 @@ inline void from_json(const nlohmann::json& j, GameState& gs) {
   gs.roundStartPlayer = j.at("roundStartPlayer").get<size_t>();
   gs.roundCardCount = j.at("roundCardCount").get<size_t>();
   gs.lastPlayedCard = j.at("lastPlayedCard").get<std::optional<size_t>>();
-  gs.leaderBoard = j.at("leaderBoard").get<std::array<size_t, 4>>();
+  gs.leaderBoard = j.at("leaderBoard").get<std::array<std::optional<int>, 4>>();
 };
 
 }  // namespace BraendiDog

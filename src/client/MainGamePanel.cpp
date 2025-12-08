@@ -1103,6 +1103,12 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
 
         UpdateGamestate();
 
+        // Check if game ended
+        if (gameState_.checkGameEnd()) {
+          // Rest gets handled by BRDC_PLAYER_FINISHED and BRDC_RESULTS message
+          return;
+        }
+
         if (gameState_.isMyTurn(client->getPlayerIndex())) {
           statusText->SetLabel("It's your turn!");
           takeTurn();
@@ -1177,6 +1183,37 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         } else {
           statusText->SetLabel("Invalid fold request: " + resp->getErrorMsg());
         }
+        break;
+      }
+      /// BROADCAST if PLAYER FINISHED ///
+      case MessageType::BRDC_PLAYER_FINISHED: {
+        auto* finMsg = static_cast<PlayerFinishedMessage*>(message.get());
+        const size_t pId = finMsg->playerId;
+        std::string playerName = getPlayerDisplayName(pId);
+        statusText->SetLabel("Player " + playerName +
+                             " has finished the game!");
+        if (pId == static_cast<size_t>(client->getPlayerIndex())) {
+          // Update pop card in local copy of gamestate
+          auto& playerOpt = gameState_.getPlayerByIndex(pId);
+          playerOpt.value().setHand({});  // clear hand on finish
+          UpdatePlayerHand();
+
+          // Update legal moves in move controller
+          moveController->setLegalMoves({});  // reset legal moves
+          moveController->clearSelection();
+          highlightedCardIndex = -1;
+
+          panel->Refresh();
+        }
+        // TODO: Show some visual indication if client is the finisher and if
+        // not maybe indicate finished visually on player icon
+        break;
+      }
+      /// GAME END RESULTS ///
+      case MessageType::BRDC_RESULTS: {
+        auto* resMsg = static_cast<GameResultsMessage*>(message.get());
+        statusText->SetLabel("Game Over!");
+        // TODO: Show results dialog
         break;
       }
       default: {
