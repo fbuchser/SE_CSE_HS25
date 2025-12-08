@@ -19,7 +19,8 @@ TEST(GameStateTest, CreationAndGetters) {
   EXPECT_EQ(gameState.getRoundStartPlayer(), 0);
   EXPECT_EQ(gameState.getRoundCardCount(), 6);
   EXPECT_EQ(gameState.getLastPlayedCard(), std::nullopt);
-  auto leaderBoardExpected = std::array<size_t, 4>{4, 4, 4, 4};
+  auto leaderBoardExpected = std::array<std::optional<int>, 4>{
+      std::nullopt, std::nullopt, std::nullopt, std::nullopt};
   EXPECT_EQ(gameState.getLeaderBoard(), leaderBoardExpected);
   EXPECT_EQ(gameState.getDeck().size(), 54);
 

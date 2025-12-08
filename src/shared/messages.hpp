@@ -814,8 +814,8 @@ class PlayerFinishedMessage : public BroadcastMessage {
  */
 class GameResultsMessage : public BroadcastMessage {
  public:
-  std::array<size_t, 4> rankings;
-  GameResultsMessage(const std::array<size_t, 4>& rankings)
+  std::array<std::optional<int>, 4> rankings;
+  GameResultsMessage(const std::array<std::optional<int>, 4>& rankings)
       : BroadcastMessage(MessageType::BRDC_RESULTS), rankings(rankings) {}
   GameResultsMessage() = default;
 

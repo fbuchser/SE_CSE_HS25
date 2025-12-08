@@ -225,7 +225,7 @@ void Server::handlePlayCard(size_t handIndex, int playerId,
     }
 
     // 4. Execute the move
-    gs.executeMove(target_move);
+    bool playerFinished = gs.executeMove(target_move);
     auto [gameEnded, roundEnded] = gs.endTurn();
 
     // 6. Respond
@@ -235,11 +235,17 @@ void Server::handlePlayCard(size_t handIndex, int playerId,
     // 7. Broadcast updated game state
     broadcastGameState();
 
-    // 8. Broadcast game end if needed
+    // 8. If player finished, broadcast message
+    if (playerFinished) {
+      PlayerFinishedMessage finishMsg(static_cast<size_t>(playerId));
+      broadcastMessage(finishMsg.toJson());
+    }
+
+    // 9. Broadcast game end if needed
     if (gameEnded) {
       handleGameEnd();
     }
-    // 9. Deal cards again if round ended
+    // 10. Deal cards again if round ended
     else if (roundEnded) {
       newRound();
     }
@@ -331,11 +337,14 @@ void Server::handleGameEnd() {
   GameResultsMessage resultsMsg(leaderboard);
   broadcastMessage(resultsMsg.toJson());
 
-  gameRunning_ = false;
+  // ISSUE: game set to not running and stop
+  // Messages are still being processed after this point
+  // the results broadcast and everything else needs to happen before this
+  // gameRunning_ = false;
 
   // TODO: Implement post game logic
   // For now, just stop server from running
-  stop();
+  // stop();
 }
 
 void Server::handleNewMessage(int playerId) {
