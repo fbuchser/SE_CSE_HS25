@@ -540,7 +540,7 @@ void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
   int offsetX = 0;
   int offsetY = 0;
 
-  switch (slot) {
+  /* switch (slot) {
     case 0:  // bottom-left
       offsetX = static_cast<int>(-2.9 * scaledIconSize_);
       offsetY = 0;
@@ -556,6 +556,25 @@ void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
     case 3:  // top-left
       offsetX = static_cast<int>(-0.5 * scaledIconSize_);
       offsetY = static_cast<int>(-2.6 * scaledIconSize_);
+      break;
+  } */
+
+  switch (slot) {
+    case 0:            // bottom-left (your own POV seat)
+      offsetX = -150;  // left
+      offsetY = -13;     // up
+      break;
+    case 1:           // bottom-right
+      offsetX = -10;   // left
+      offsetY = 150;  // down
+      break;
+    case 2:           // top-right
+      offsetX = 153;  // right
+      offsetY = 13;  // down
+      break;
+    case 3:            // top-left
+      offsetX = 10;   // right
+      offsetY = -150;  // up
       break;
   }
 
