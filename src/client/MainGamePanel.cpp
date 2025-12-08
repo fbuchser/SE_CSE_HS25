@@ -13,7 +13,7 @@
 // MainGameFrame
 MainGameFrame::MainGameFrame(const wxString& title, Client* client,
                              const unsigned int numPlayers)
-    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(950, 775)),
+    : wxFrame(nullptr, wxID_ANY, title, wxDefaultPosition, wxSize(900, 750)),
       client(client),
       numPlayers(numPlayers),
       gameState_(BraendiDog::GameState()),
@@ -23,8 +23,8 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
       scaledIconSize_(80),
       iconDistanceMultiplier_(1.35),
       playerNameLabels{nullptr, nullptr, nullptr, nullptr},
-      MIN_WINDOW_HEIGHT(775),
-      MIN_WINDOW_WIDTH(950)
+      MIN_WINDOW_HEIGHT(750),
+      MIN_WINDOW_WIDTH(900)
 // Incredibly important for 2 Player games
 {
   std::cout << "Starting MainGameFrame initialization..." << std::endl;

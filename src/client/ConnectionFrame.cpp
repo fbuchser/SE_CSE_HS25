@@ -74,16 +74,17 @@ void ConnectionFrame::OnConnectButtonClicked(wxCommandEvent& event) {
 wxString ConnectionFrame::randNameGenerator() const {
   // Generate a random name for the player
   const std::vector<std::string> names_1 = {
-      "The Brave",   "The Wise",        "The Swift",      "The Bold",
-      "The Cunning", "The Fearless",    "The Just",       "The Kind",
-      "The Strong",  "The Clever",      "The Quick",      "The Loyal",
-      "The Daring",  "The Witty",       "The Charming",   "The Fierce",
-      "The Gentle",  "The Adventurous", "The Mysterious", "The Radiant"};
+      "The Brave",   "The Wise",     "The Swift",    "The Bold",
+      "The Cunning", "The Fearless", "The Just",     "The Kind",
+      "The Strong",  "The Clever",   "The Quick",    "The Loyal",
+      "The Daring",  "The Witty",    "The Charming", "The Fierce",
+      "The Gentle",  "The Creative", "The Cheery",   "The Radiant"};
 
   const std::vector<std::string> names_2 = {
-      "Lama",  "Kangaroo", "Penguin", "Elephant", "Tiger", "Lion",  "Giraffe",
-      "Zebra", "Panda",    "Koala",   "Dolphin",  "Whale", "Eagle", "Falcon",
-      "Hawk",  "Owl",      "Fox",     "Wolf",     "Bear"};
+      "Lama",  "Emu",   "Penguin", "Stingray", "Tiger", "Lion",  "Cheetah",
+      "Zebra", "Panda", "Koala",   "Dolphin",  "Whale", "Eagle", "Falcon",
+      "Hawk",  "Owl",   "Fox",     "Wolf",     "Bear"};
+
   // Seed the random number generator
   srand(static_cast<unsigned int>(time(nullptr)));
   return wxString(names_1[rand() % names_1.size()] + " " +
