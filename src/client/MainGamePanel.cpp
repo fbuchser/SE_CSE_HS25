@@ -132,7 +132,7 @@ void MainGameFrame::CreateUIComponents() {
     }
     std::string name = getPlayerDisplayName(i);
     wxString playerName = wxString::FromUTF8(name.c_str());
-    
+
     playerNameLabels[i] =
         new wxStaticText(panel, wxID_ANY, playerName, wxDefaultPosition);
     playerNameLabels[i]->SetForegroundColour(wxColour(0, 0, 0));
@@ -560,18 +560,18 @@ void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
   switch (slot) {
     case 0:            // bottom-left (your own POV seat)
       offsetX = -150;  // left
-      offsetY = -13;     // up
+      offsetY = -13;   // up
       break;
     case 1:           // bottom-right
-      offsetX = -10;   // left
+      offsetX = -10;  // left
       offsetY = 150;  // down
       break;
     case 2:           // top-right
       offsetX = 153;  // right
-      offsetY = 13;  // down
+      offsetY = 13;   // down
       break;
     case 3:            // top-left
-      offsetX = 10;   // right
+      offsetX = 10;    // right
       offsetY = -150;  // up
       break;
   }
@@ -725,7 +725,7 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
       continue;  // skip empty player slots
     }
     const wxPoint& pos = userIconPositions[player];
-    
+
     dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
   }
 
