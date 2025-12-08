@@ -70,7 +70,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
   MessageType messageType = message->getMessageType();
 
   switch (messageType) {
-    case MessageType::BRDC_PLAYER_JOINED: {
+    case MessageType::BRDC_PLAYER_LIST: {
       playerList->Clear();
 
       int localIdx = wxNOT_FOUND;

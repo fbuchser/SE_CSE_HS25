@@ -166,16 +166,16 @@
 // //
 // -----------------------------------------------------------------------------
 
-// TEST_F(MessageTest, PlayerJoinedMessage) {
+// TEST_F(MessageTest, PlayerListUpdateMessage) {
 //   std::vector<PlayerInfo> list = {{0, "Alice", true}, {2, "Bob", false}};
-//   PlayerJoinedMessage msg(list);
+//   PlayerListUpdateMessage msg(list);
 //   nlohmann::json j = msg.toJson();
-//   EXPECT_EQ(j["msgType"], "BRDC_PLAYER_JOINED");
+//   EXPECT_EQ(j["msgType"], "BRDC_PLAYER_LIST");
 //   EXPECT_EQ(j["playersList"].size(), 2);
 
 //   auto parsed = Message::fromJson(j);
-//   EXPECT_EQ(parsed->getMessageType(), MessageType::BRDC_PLAYER_JOINED);
-//   auto* m = dynamic_cast<PlayerJoinedMessage*>(parsed.get());
+//   EXPECT_EQ(parsed->getMessageType(), MessageType::BRDC_PLAYER_LIST);
+//   auto* m = dynamic_cast<PlayerListUpdateMessage*>(parsed.get());
 //   ASSERT_NE(m, nullptr);
 //   EXPECT_EQ(m->playersList.size(), 2);
 // }
@@ -466,16 +466,16 @@ TEST_F(MessageTest, DisconnectResponseMessage) {
 // SERVER BROADCAST MESSAGES
 // -----------------------------------------------------------------------------
 
-TEST_F(MessageTest, PlayerJoinedMessage) {
+TEST_F(MessageTest, PlayerListUpdateMessage) {
   std::vector<PlayerInfo> list = {{0, "Alice", true}, {2, "Bob", false}};
-  PlayerJoinedMessage msg(list);
+  PlayerListUpdateMessage msg(list);
   nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "BRDC_PLAYER_JOINED");
+  EXPECT_EQ(j["msgType"], "BRDC_PLAYER_LIST");
   EXPECT_EQ(j["playersList"].size(), 2);
 
   auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::BRDC_PLAYER_JOINED);
-  auto* m = dynamic_cast<PlayerJoinedMessage*>(parsed.get());
+  EXPECT_EQ(parsed->getMessageType(), MessageType::BRDC_PLAYER_LIST);
+  auto* m = dynamic_cast<PlayerListUpdateMessage*>(parsed.get());
   ASSERT_NE(m, nullptr);
   EXPECT_EQ(m->playersList.size(), 2);
 }

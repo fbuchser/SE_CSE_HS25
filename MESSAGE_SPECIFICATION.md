@@ -32,7 +32,7 @@ Based on Software Design Specifications Sections 4.1.1 - 4.1.19
 - Store mapping: playerID ↔ socket connection
 
 **Expected Response:** RESP_CONNECT  
-**Followed By:** BRDC_PLAYER_JOINED (on success)
+**Followed By:** BRDC_PLAYER_LIST (on success)
 
 ---
 
@@ -52,11 +52,11 @@ Based on Software Design Specifications Sections 4.1.1 - 4.1.19
 ```
 
 **Expected Response:** None  
-**Followed By:** BRDC_PLAYER_JOINED (on success)
+**Followed By:** BRDC_PLAYER_LIST (on success)
 
 ---
 
-## 3. BRDC_PLAYER_JOINED
+## 3. BRDC_PLAYER_LIST
 **Direction:** Server → All Clients  
 **Purpose:** Broadcasts new player list to all active clients for display in lobby screen  
 **Trigger:** Server successfully processes REQ_CONNECT
@@ -64,7 +64,7 @@ Based on Software Design Specifications Sections 4.1.1 - 4.1.19
 **Content:**
 ```json
 {
-  "msgType": "BRDC_PLAYER_JOINED",
+  "msgType": "BRDC_PLAYER_LIST",
   "players": {
     "int": "string"  // Map of playerId to username
   }

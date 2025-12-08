@@ -225,6 +225,11 @@ class Server {
    * @brief Broadcasts end-of-game results and performs necessary clean up.
    */
   void handleGameEnd();
+
+  /**
+   * @brief Updates game state and clients when a client disconnects
+   */
+  void handleDisconnect(const size_t playerId);
 };
 
 #endif  // SERVER_HPP

@@ -50,8 +50,8 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
         return Message::fromJsonImpl<DisconnectResponseMessage>(json);
 
       // Server broadcast messages
-      case MessageType::BRDC_PLAYER_JOINED:
-        return Message::fromJsonImpl<PlayerJoinedMessage>(json);
+      case MessageType::BRDC_PLAYER_LIST:
+        return Message::fromJsonImpl<PlayerListUpdateMessage>(json);
       case MessageType::BRDC_GAME_START:
         return Message::fromJsonImpl<GameStartMessage>(json);
       case MessageType::BRDC_GAMESTATE_UPDATE:

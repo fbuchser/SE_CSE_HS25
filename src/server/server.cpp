@@ -107,9 +107,6 @@ void Server::waitForPlayers() {
     // Start a thread to process actions for this client
     std::thread(&Server::handleNewMessage, this, playerId).detach();
 
-    // Handle post-connection workflow (e.g., broadcast updates, check
-    // readiness)
-    // onSuccessfulConnection();
     broadcastPlayerList();
   }
 }
@@ -347,12 +344,45 @@ void Server::handleGameEnd() {
   // stop();
 }
 
+void Server::handleDisconnect(const size_t playerId) {
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+
+    auto& p = players_[playerId];
+
+    // Close socket
+    if (p.socket) {
+      p.socket->shutdown();
+      p.socket->close();
+    }
+
+    // Update player info
+    p.isActive = false;
+    p.isReady = false;
+    p.socket = nullptr;
+
+    if (numPlayers_ > 0) {
+      numPlayers_--;
+    }
+
+    log("Cleaned up after disconnected player " + std::to_string(playerId));
+  }
+
+  broadcastPlayerList();
+}
+
 void Server::handleNewMessage(int playerId) {
   while (true) {
     try {
       char buf[1024];
       ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
-      if (n <= 0) break;  // Connection closed or error
+
+      // Connection closed or error reading from socket
+      if (n <= 0) {
+        log("Player " + std::to_string(playerId) + " disconnected.");
+        handleDisconnect(playerId);
+        break;
+      }
 
       std::string message(buf, n);
       nlohmann::json messageJson = nlohmann::json::parse(message);
@@ -558,8 +588,8 @@ void Server::broadcastPlayerList() const {
     }
   }
 
-  PlayerJoinedMessage playerJoinedMessage(playersInfo);
-  broadcastMessage(playerJoinedMessage.toJson());
+  PlayerListUpdateMessage msg(playersInfo);
+  broadcastMessage(msg.toJson());
 }
 
 void Server::log(const std::string& message) const {
@@ -602,7 +632,6 @@ void Server::checkConnections() {
       if (numPlayers_ > 0) {
         --numPlayers_;
       }
-      // onSuccessfulConnection();
 
       broadcastPlayerList();
     }

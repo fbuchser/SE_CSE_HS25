@@ -23,8 +23,8 @@ enum class MessageType {
   RESP_DISCONNECT,  ///< Response to disconnect request --MessageType 5
 
   // Server broadcast messages
-  BRDC_PLAYER_JOINED,  ///< Notification of player joining --MessageType 6
-  BRDC_GAME_START,     ///< Notification that game is starting --MessageType 7
+  BRDC_PLAYER_LIST,  ///< Notification of player joining --MessageType 6
+  BRDC_GAME_START,   ///< Notification that game is starting --MessageType 7
   BRDC_GAMESTATE_UPDATE,  ///< Broadcast of updated game state --MessageType 8
   BRDC_PLAYER_DISCONNECTED,  ///< Notification of player disconnecting
                              ///< --MessageType 9
@@ -67,8 +67,8 @@ inline std::string messageTypeToString(MessageType type) {
     case MessageType::RESP_DISCONNECT:
       return "RESP_DISCONNECT";
 
-    case MessageType::BRDC_PLAYER_JOINED:
-      return "BRDC_PLAYER_JOINED";
+    case MessageType::BRDC_PLAYER_LIST:
+      return "BRDC_PLAYER_LIST";
     case MessageType::BRDC_GAME_START:
       return "BRDC_GAME_START";
     case MessageType::BRDC_GAMESTATE_UPDATE:
@@ -126,8 +126,8 @@ inline MessageType stringToMessageType(const std::string& s) {
   else if (s == "RESP_DISCONNECT")
     return MessageType::RESP_DISCONNECT;
 
-  else if (s == "BRDC_PLAYER_JOINED")
-    return MessageType::BRDC_PLAYER_JOINED;
+  else if (s == "BRDC_PLAYER_LIST")
+    return MessageType::BRDC_PLAYER_LIST;
   else if (s == "BRDC_GAME_START")
     return MessageType::BRDC_GAME_START;
   else if (s == "BRDC_GAMESTATE_UPDATE")
@@ -597,20 +597,20 @@ class DisconnectResponseMessage : public ServerResponse {
  *
  * Note: Uses map<size_t, string> per spec (playerId to username mapping)
  */
-class PlayerJoinedMessage : public BroadcastMessage {
+class PlayerListUpdateMessage : public BroadcastMessage {
  public:
   std::vector<PlayerInfo> playersList;  ///< Map of playerId to username
-  PlayerJoinedMessage(std::vector<PlayerInfo> playersInfo)
-      : BroadcastMessage(MessageType::BRDC_PLAYER_JOINED),
+  PlayerListUpdateMessage(std::vector<PlayerInfo> playersInfo)
+      : BroadcastMessage(MessageType::BRDC_PLAYER_LIST),
         playersList(std::move(playersInfo)) {}
-  PlayerJoinedMessage() = default;
+  PlayerListUpdateMessage() = default;
 
   MessageType getMessageType() const override {
-    return MessageType::BRDC_PLAYER_JOINED;
+    return MessageType::BRDC_PLAYER_LIST;
   }
 
   IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerJoinedMessage, playersList)
+  NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerListUpdateMessage, playersList)
 };
 
 /**
