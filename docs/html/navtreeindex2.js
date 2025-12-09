@@ -1,5 +1,9 @@
 var NAVTREEINDEX2 =
 {
+"classServer.html#a87247b8c3575afbe67885dd71afbb9d9":[1,0,35,23],
+"classServer.html#a8e5aa51e6c729d8f59c1ee3b07c7fe67":[1,0,35,34],
+"classServer.html#aa1574f3bedbb825909ce77fe986c87a8":[1,0,35,27],
+"classServer.html#aa9ef36495e9852180ba1abde288f62a8":[1,0,35,8],
 "classServer.html#aafd3628280d4a40848ae0bf4b3f1d131":[1,0,35,20],
 "classServer.html#abb27d30b40a94326e3fd629d3b30b7d5":[1,0,35,24],
 "classServer.html#abc34727bdc6518efb1ab54838825cb70":[1,0,35,15],
@@ -57,8 +61,8 @@ var NAVTREEINDEX2 =
 "functions_e.html":[1,3,0,5],
 "functions_enum.html":[1,3,3],
 "functions_f.html":[1,3,0,6],
-"functions_func.html":[1,3,1,0],
 "functions_func.html":[1,3,1],
+"functions_func.html":[1,3,1,0],
 "functions_func_b.html":[1,3,1,1],
 "functions_func_c.html":[1,3,1,2],
 "functions_func_d.html":[1,3,1,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX2 =
 "namespacemembers_func.html":[0,1,1],
 "namespacenlohmann.html":[0,0,1],
 "namespaces.html":[0,0],
-"pages.html":[],
-"server_8cpp.html":[2,0,0,1,1],
-"server_8cpp_source.html":[2,0,0,1,1],
-"server_8hpp.html":[2,0,0,1,2],
-"server_8hpp_source.html":[2,0,0,1,2]
+"pages.html":[]
 };
