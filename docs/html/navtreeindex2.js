@@ -1,11 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"classServer.html#a62bcb801e5bedf2437f3b99b82927539":[1,0,35,4],
-"classServer.html#a786f7497e80baf98f0834d918f81ca92":[1,0,35,21],
-"classServer.html#a79a4cbebe52d125b5307c6f0c7833ca2":[1,0,35,11],
-"classServer.html#a7d85223906b617592e31864f7a7d1690":[1,0,35,36],
-"classServer.html#a7eac07d2582fa01c2671362efa955b31":[1,0,35,26],
-"classServer.html#a87247b8c3575afbe67885dd71afbb9d9":[1,0,35,23],
 "classServer.html#a8e5aa51e6c729d8f59c1ee3b07c7fe67":[1,0,35,34],
 "classServer.html#aa1574f3bedbb825909ce77fe986c87a8":[1,0,35,27],
 "classServer.html#aa9ef36495e9852180ba1abde288f62a8":[1,0,35,8],
@@ -66,8 +60,8 @@ var NAVTREEINDEX2 =
 "functions_e.html":[1,3,0,5],
 "functions_enum.html":[1,3,3],
 "functions_f.html":[1,3,0,6],
-"functions_func.html":[1,3,1,0],
 "functions_func.html":[1,3,1],
+"functions_func.html":[1,3,1,0],
 "functions_func_b.html":[1,3,1,1],
 "functions_func_c.html":[1,3,1,2],
 "functions_func_d.html":[1,3,1,3],
@@ -249,5 +243,11 @@ var NAVTREEINDEX2 =
 "namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795":[0,0,0,6,2],
 "namespaceBraendiDog.html#ae15d85cc44e2c247a823e565f3638fc2":[0,0,0,18],
 "namespaceBraendiDog.html#ae1e7e81a056266b420fc83cfbe64d823":[0,0,0,14],
-"namespacemembers.html":[0,1,0]
+"namespacemembers.html":[0,1,0],
+"namespacemembers_enum.html":[0,1,2],
+"namespacemembers_func.html":[0,1,1],
+"namespacenlohmann.html":[0,0,1],
+"namespaces.html":[0,0],
+"pages.html":[],
+"server_8cpp.html":[2,0,0,1,1]
 };

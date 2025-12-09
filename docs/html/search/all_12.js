@@ -5,7 +5,7 @@ var searchData=
   ['rankings_2',['rankings',['../classGameResultsMessage.html#ad52a2c3dca503e18b1255f62760d45a5',1,'GameResultsMessage']]],
   ['ready_3',['ready',['../structPlayerInfo.html#af22ff1babd6aad924404618c52301df9',1,'PlayerInfo']]],
   ['readymessage_4',['readymessage',['../classReadyMessage.html#a563d969a98e2e7e37e3dddc942d8f595',1,'ReadyMessage::ReadyMessage(size_t id)'],['../classReadyMessage.html#a48ccb1a5a89303c7e4c99f6ab376eda0',1,'ReadyMessage::ReadyMessage()=default'],['../classReadyMessage.html',1,'ReadyMessage']]],
-  ['readyresponsemessage_5',['readyresponsemessage',['../classReadyResponseMessage.html',1,'ReadyResponseMessage'],['../classReadyResponseMessage.html#aa0e08f5e58e31a29874bc6d56adf74d0',1,'ReadyResponseMessage::ReadyResponseMessage()=default'],['../classReadyResponseMessage.html#a012cff6429504ce08f8ca3dba41996e8',1,'ReadyResponseMessage::ReadyResponseMessage(bool success, std::string err=&quot;&quot;)']]],
+  ['readyresponsemessage_5',['readyresponsemessage',['../classReadyResponseMessage.html',1,'ReadyResponseMessage'],['../classReadyResponseMessage.html#a012cff6429504ce08f8ca3dba41996e8',1,'ReadyResponseMessage::ReadyResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classReadyResponseMessage.html#aa0e08f5e58e31a29874bc6d56adf74d0',1,'ReadyResponseMessage::ReadyResponseMessage()=default']]],
   ['recenterboard_6',['RecenterBoard',['../classMainGameFrame.html#ad15e00780cd7a77c441dbe0080c205fb',1,'MainGameFrame']]],
   ['reduserbitmap_7',['redUserBitmap',['../classMainGameFrame.html#ac680ec0e7079caf73eb9462b94cedbec',1,'MainGameFrame']]],
   ['req_5fconnect_8',['REQ_CONNECT',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a2055787f9904504cc7eae1eb0ac135ef',1,'messages.hpp']]],
@@ -23,10 +23,7 @@ var searchData=
   ['resp_5fstart_5fgame_20',['RESP_START_GAME',['../messages_8hpp.html#ac6606ebe91c8ac66a2c314c79f5ab013a8c84a3187af654b3c327ecfcb617ff64',1,'messages.hpp']]],
   ['roundcardcount_21',['roundCardCount',['../classBraendiDog_1_1GameState.html#a83bfbdfa800fb70a58dbf59499d9d89b',1,'BraendiDog::GameState']]],
   ['roundstartplayer_22',['roundStartPlayer',['../classBraendiDog_1_1GameState.html#af4e3ab6313f4a55e0695d09ce981d6c6',1,'BraendiDog::GameState']]],
-  ['rulesbutton_23',['rulesButton',['../classMainGameFrame.html#a10ba7a03f0bd23c66bf2289506582a18',1,'MainGameFrame']]],
-  ['rulesiconbitmap_24',['rulesIconBitmap',['../classMainGameFrame.html#aba0f70f3fea6bb46868fc3594bdd61e3',1,'MainGameFrame']]],
-  ['rulesimagebitmap_25',['rulesImageBitmap',['../classMainGameFrame.html#a597e18ae8ca256c6539d92aadc7075ca',1,'MainGameFrame']]],
-  ['run_26',['run',['../classServer.html#abb27d30b40a94326e3fd629d3b30b7d5',1,'Server']]],
-  ['running_27',['running',['../classClient.html#adeacd725b6a8822d1a2174b74bda385a',1,'Client']]],
-  ['running_5f_28',['running_',['../classServer.html#a47ffa90071b4fd66156ca624c628f3c1',1,'Server']]]
+  ['run_23',['run',['../classServer.html#abb27d30b40a94326e3fd629d3b30b7d5',1,'Server']]],
+  ['running_24',['running',['../classClient.html#adeacd725b6a8822d1a2174b74bda385a',1,'Client']]],
+  ['running_5f_25',['running_',['../classServer.html#a47ffa90071b4fd66156ca624c628f3c1',1,'Server']]]
 ];

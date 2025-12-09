@@ -13,7 +13,6 @@ var classBraendiDog_1_1GameState =
     [ "checkSwapMove", "classBraendiDog_1_1GameState.html#ab43c749d80d5a6fceaf84c624f667b37", null ],
     [ "computeLegalMoves", "classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782", null ],
     [ "dealCards", "classBraendiDog_1_1GameState.html#afa2c037a39a59e9adeb47a2dcb8aa424", null ],
-    [ "disconnectPlayer", "classBraendiDog_1_1GameState.html#ac63a2ab1831260c1e483fb3928ce609a", null ],
     [ "endTurn", "classBraendiDog_1_1GameState.html#ad29d0c31f7d3d07737d2ccf348666f4b", null ],
     [ "executeFold", "classBraendiDog_1_1GameState.html#a045e09bdef9fc7727be8f004465c001a", null ],
     [ "executeMove", "classBraendiDog_1_1GameState.html#a2c029525718d4ae235dd0aae269e1607", null ],
