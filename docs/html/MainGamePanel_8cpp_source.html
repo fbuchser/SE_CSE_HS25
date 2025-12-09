@@ -989,7 +989,7 @@ $(document).ready(function(){initNavTree('MainGamePanel_8cpp_source.html',''); i
 <div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>        <span class="comment">// outer highlight ring</span></div>
 <div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>        dc.SetPen(wxPen(playerHighlightColors[p % 4], 3));</div>
 <div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>        dc.SetBrush(*wxTRANSPARENT_BRUSH);</div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>        dc.DrawCircle(center, marbleRadius + 4);</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>        dc.DrawCircle(center, marbleRadius + 2);</div>
 <div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>      } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>        <span class="comment">// normal marble</span></div>
 <div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>        dc.SetPen(wxPen(wxColour(30, 30, 30), 1));</div>
@@ -1012,7 +1012,7 @@ $(document).ready(function(){initNavTree('MainGamePanel_8cpp_source.html',''); i
 <div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>      <span class="comment">// outer ring</span></div>
 <div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>      dc.SetPen(wxPen(highlightColor, 4));</div>
 <div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>      dc.SetBrush(*wxTRANSPARENT_BRUSH);</div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>      dc.DrawCircle(center, marbleRadius + 4);</div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>      dc.DrawCircle(center, marbleRadius);</div>
 <div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span> </div>
 <div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>      <span class="comment">// // inner ring</span></div>
 <div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>      <span class="comment">// dc.SetPen(wxPen(highlightColor, 2));</span></div>
