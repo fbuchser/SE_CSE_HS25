@@ -70,6 +70,12 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     std::cout << "Creating UI components..." << std::endl;
     CreateUIComponents();
 
+    // initialize wasPreviouslyConnected_
+    auto players = client->getPlayerList();
+    for (int i = 0; i < 4; i++) {
+      wasPreviouslyConnected_[i] = !players[i].name.empty();
+    }
+
     // 6. Set up move controller
     std::cout << "Setting up move controller..." << std::endl;
     moveController = std::make_unique<MovePhaseController>(
@@ -151,6 +157,8 @@ bool MainGameFrame::LoadPlayerIcons() {
         wxBitmap("../assets/user_icons/blue_user.png", wxBITMAP_TYPE_PNG);
     greenUserBitmap =
         wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
+    greyUserBitmap =
+        wxBitmap("../assets/user_icons/grey_user.png", wxBITMAP_TYPE_PNG);
     return true;
   } catch (const std::exception& e) {
     std::cerr << "Failed to load player icons: " << e.what() << std::endl;
@@ -593,6 +601,15 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
   for (int player = 0; player < 4; ++player) {
     if (!playerNameLabels[player]) continue;
 
+    bool disconnected =
+        (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
+                   player) != disconnectedPlayers_.end());
+
+    if (client->getPlayerList()[player].name.empty() && !disconnected) {
+      playerNameLabels[player]->Hide();
+      continue;
+    }
+
     // iconPos: top-left of icon
     const wxPoint& iconPos = userIconPositions[player];
 
@@ -713,20 +730,31 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
                                                           wxIMAGE_QUALITY_HIGH);
   wxImage yellowImg = yellowUserBitmap.ConvertToImage().Rescale(
       iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
+  wxImage greyImg = greyUserBitmap.ConvertToImage().Rescale(
+      iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
 
   wxBitmap playerBitmaps[4];
   playerBitmaps[0] = wxBitmap(blueImg);    // player 0
   playerBitmaps[1] = wxBitmap(greenImg);   // player 1
   playerBitmaps[2] = wxBitmap(redImg);     // player 2
   playerBitmaps[3] = wxBitmap(yellowImg);  // player 3
+  wxBitmap greyBmp(greyImg);               // disconnected player
 
   for (int player = 0; player < 4; ++player) {
-    if (client->getPlayerList()[player].name.empty()) {
+    bool disconnected =
+        (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
+                   player) != disconnectedPlayers_.end());
+
+    if (client->getPlayerList()[player].name.empty() && !disconnected) {
       continue;  // skip empty player slots
     }
     const wxPoint& pos = userIconPositions[player];
 
-    dc.DrawBitmap(playerBitmaps[player], pos.x, pos.y, true);
+    wxBitmap bmp = playerBitmaps[player];
+
+    if (disconnected) bmp = greyBmp;
+
+    dc.DrawBitmap(bmp, pos.x, pos.y, true);
   }
 
   // testing_DebugUserIconPositions();
@@ -1187,6 +1215,34 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         // TODO: Show results dialog
         break;
       }
+      /// ? ///
+      case MessageType::BRDC_PLAYER_LIST: {
+        auto* listMsg = static_cast<PlayerListUpdateMessage*>(message.get());
+
+        auto players = client->getPlayerList();
+
+        // 2. Re-render name labels & icon positions
+        for (int i = 0; i < 4; i++) {
+          bool isNowConnected = !players[i].name.empty();
+
+          // Detect disconnect: previously connected → now not connected
+          if (wasPreviouslyConnected_[i] && !isNowConnected) {
+            if (std::find(disconnectedPlayers_.begin(),
+                          disconnectedPlayers_.end(),
+                          i) == disconnectedPlayers_.end()) {
+              disconnectedPlayers_.push_back(i);
+            }
+          }
+
+          // Update previous connection state
+          wasPreviouslyConnected_[i] = isNowConnected;
+        }
+
+        CalculateUserIconPositions();
+        UpdateGamestate();
+        panel->Refresh();
+        break;
+      }
       default: {
         std::cout << "Unhandled message type: "
                   << static_cast<int>(message->getMessageType()) << std::endl;
@@ -1225,10 +1281,26 @@ void MainGameFrame::UpdateGamestate() {
 
   // Update player name labels
   for (size_t i = 0; i < 4; i++) {
-    if (client->getPlayerList()[i].name.empty()) {
+    bool disconnected =
+        (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
+                   i) != disconnectedPlayers_.end());
+
+    if (client->getPlayerList()[i].name.empty() && !disconnected) {
       continue;  // skip empty player slots
     }
     std::string name = getPlayerDisplayName(i);
+    if (name.empty() && disconnected) {
+      // Optional: fallback if server cleared name before we saved it
+      name = "Player";
+    }
+
+    if (disconnected) {
+      name += " (Disconnected)";
+      playerNameLabels[i]->SetForegroundColour(wxColour(120, 120, 120));
+    } else {
+      playerNameLabels[i]->SetForegroundColour(wxColour(0, 0, 0));
+    }
+
     wxString playerName = wxString::FromUTF8(name.c_str());
 
     bool isMe = (i == static_cast<size_t>(client->getPlayerIndex()));
@@ -1248,11 +1320,11 @@ void MainGameFrame::UpdateGamestate() {
 
       // Highlight current player's turn
       wxFont f = playerNameLabels[i]->GetFont();
-      if (i == gameState_.getCurrentPlayer()) {
+      if (isCurrent)
         f.SetWeight(wxFONTWEIGHT_BOLD);
-      } else {
+      else
         f.SetWeight(wxFONTWEIGHT_NORMAL);
-      }
+
       playerNameLabels[i]->SetFont(f);
 
       playerNameLabels[i]->Refresh();

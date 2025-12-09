@@ -81,6 +81,8 @@ class MainGameFrame : public wxFrame {
       playerHandCards;  ///< Visual representations of cards in player's hand
   int highlightedCardIndex =
       -1;  ///< Index of currently highlighted card in hand
+  std::array<bool, 4> wasPreviouslyConnected_ = {false, false, false, false};
+  std::vector<int> disconnectedPlayers_;
 
   // ============================================================================
   // Resource Management
@@ -90,6 +92,7 @@ class MainGameFrame : public wxFrame {
   wxBitmap redUserBitmap;     ///< Red player icon bitmap
   wxBitmap blueUserBitmap;    ///< Blue player icon bitmap
   wxBitmap greenUserBitmap;   ///< Green player icon bitmap
+  wxBitmap greyUserBitmap;    ///< Grey player icon bitmap
 
   // ============================================================================
   // Initialization Methods
