@@ -70,7 +70,7 @@ class MainGameFrame : public wxFrame {
   wxStaticText* statusText;       ///< Status text display
   wxStaticText* playerInfoText;   ///< Player information text display
   wxStaticText* placeholderText;  ///< Placeholder text shown before game starts
-  wxStaticBitmap* rulesButton;     ///< Clickable image to display game rules
+  wxStaticBitmap* rulesButton;    ///< Clickable image to display game rules
 
   // ============================================================================
   // Player Data
@@ -91,8 +91,8 @@ class MainGameFrame : public wxFrame {
   wxBitmap redUserBitmap;     ///< Red player icon bitmap
   wxBitmap blueUserBitmap;    ///< Blue player icon bitmap
   wxBitmap greenUserBitmap;   ///< Green player icon bitmap
-  wxBitmap rulesIconBitmap;        ///< Rules icon bitmap
-  wxBitmap rulesImageBitmap;       ///< Full rules image bitmap
+  wxBitmap rulesIconBitmap;   ///< Rules icon bitmap
+  wxBitmap rulesImageBitmap;  ///< Full rules image bitmap
 
   // ============================================================================
   // Initialization Methods
