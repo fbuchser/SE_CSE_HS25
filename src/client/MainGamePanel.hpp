@@ -71,6 +71,7 @@ class MainGameFrame : public wxFrame {
   wxStaticText* playerInfoText;   ///< Player information text display
   wxStaticText* placeholderText;  ///< Placeholder text shown before game starts
   wxStaticBitmap* rulesButton;    ///< Clickable image to display game rules
+  wxStaticBitmap* diceIcon;       ///< Dice icon display
 
   // ============================================================================
   // Player Data
@@ -93,6 +94,7 @@ class MainGameFrame : public wxFrame {
   wxBitmap greenUserBitmap;   ///< Green player icon bitmap
   wxBitmap rulesIconBitmap;   ///< Rules icon bitmap
   wxBitmap rulesImageBitmap;  ///< Full rules image bitmap
+  wxBitmap diceImages[6];     ///< Dice face images
 
   // ============================================================================
   // Initialization Methods
@@ -276,6 +278,12 @@ class MainGameFrame : public wxFrame {
    * @param event Button event
    */
   void OnRulesButtonClicked(wxCommandEvent& event);
+
+  /**
+   * @brief Update the dice icon based on current card count
+   * @param cardCount Number of cards dealt to each player
+   */
+  void UpdateDiceIcon(int cardCount);
 
   // ============================================================================
   // Debug & Utility Methods
