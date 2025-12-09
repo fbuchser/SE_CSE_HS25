@@ -139,6 +139,24 @@ void MainGameFrame::CreateUIComponents() {
     playerNameLabels[i]->SetFont(wxFont(10, wxFONTFAMILY_DEFAULT,
                                         wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
   }
+  // Rules button
+  wxSize panelSize = panel->GetSize();
+  int iconSize = 70; 
+  if (!rulesIconBitmap.IsOk()) {
+    rulesIconBitmap = wxBitmap("../assets/rules_icon.png", wxBITMAP_TYPE_PNG);
+  }
+  
+  if (rulesIconBitmap.IsOk()) {
+    rulesButton = new wxStaticBitmap(panel, wxID_ANY, rulesIconBitmap,
+                                    wxPoint(panelSize.GetWidth() - rulesIconBitmap.GetWidth() - 10, 10));
+    rulesButton->SetToolTip("Show Game Rules");
+    
+    // Bind click event to show rules dialog
+    rulesButton->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& event) {
+      wxCommandEvent cmdEvent(wxEVT_COMMAND_BUTTON_CLICKED);
+      OnRulesButtonClicked(cmdEvent);
+    });
+  }
 }
 
 bool MainGameFrame::LoadPlayerIcons() {
@@ -151,6 +169,13 @@ bool MainGameFrame::LoadPlayerIcons() {
         wxBitmap("../assets/user_icons/blue_user.png", wxBITMAP_TYPE_PNG);
     greenUserBitmap =
         wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
+    wxImage rulesIconImage = 
+        wxImage("../assets/rules_icon.png", wxBITMAP_TYPE_PNG);
+    int buttonSize = 70; 
+    rulesIconImage.Rescale(buttonSize, buttonSize, wxIMAGE_QUALITY_HIGH);
+    rulesIconBitmap = wxBitmap(rulesIconImage);
+    rulesImageBitmap =
+        wxBitmap("../assets/Rules.png", wxBITMAP_TYPE_PNG);
     return true;
   } catch (const std::exception& e) {
     std::cerr << "Failed to load player icons: " << e.what() << std::endl;
@@ -1299,6 +1324,13 @@ void MainGameFrame::UpdatePositions() {
   wxSize size = this->GetClientSize();
   int newY = size.GetHeight() - 30;
   playerInfoText->SetPosition(wxPoint(10, newY));
+
+  // Update rules button position at top-right corner
+  if (rulesButton) {
+    wxSize panelSize = panel->GetSize();
+    wxSize iconSize = rulesButton->GetSize();
+    rulesButton->SetPosition(wxPoint(panelSize.GetWidth() - iconSize.GetWidth() - 10, 10));
+  }
 }
 
 void MainGameFrame::OnResize(wxSizeEvent& event) {
@@ -1330,6 +1362,51 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
   highlightedCardIndex = moveController->getSelectedHandIndex();
   // redraw panel including highlight
   panel->Refresh();
+}
+
+void MainGameFrame::OnRulesButtonClicked(wxCommandEvent& event) {
+
+  wxDialog* rulesDialog = new wxDialog(this, wxID_ANY, "Brändi Dog Rules",
+                                      wxDefaultPosition, wxSize(800, 600),
+                                      wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+  
+  if (!rulesImageBitmap.IsOk()) {
+    rulesImageBitmap = wxBitmap("../assets/Rules.png", wxBITMAP_TYPE_PNG);
+  }
+  
+  if (rulesImageBitmap.IsOk()) {
+    wxScrolledWindow* scrolledWindow = new wxScrolledWindow(rulesDialog, wxID_ANY);
+    
+    int imgWidth = rulesImageBitmap.GetWidth();
+    int imgHeight = rulesImageBitmap.GetHeight();
+    
+    scrolledWindow->SetVirtualSize(imgWidth, imgHeight);
+    scrolledWindow->SetScrollRate(10, 10); 
+    
+    wxStaticBitmap* rulesImage = new wxStaticBitmap(
+        scrolledWindow, wxID_ANY, rulesImageBitmap, wxPoint(0, 0));
+    
+    wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
+    mainSizer->Add(scrolledWindow, 1, wxEXPAND | wxALL, 5);
+    
+    wxButton* closeButton = new wxButton(rulesDialog, wxID_CLOSE, "Close");
+    closeButton->Bind(wxEVT_BUTTON, [rulesDialog](wxCommandEvent&) {
+      rulesDialog->EndModal(wxID_CLOSE);
+    });
+    
+    wxBoxSizer* buttonSizer = new wxBoxSizer(wxHORIZONTAL);
+    buttonSizer->Add(closeButton, 0, wxALIGN_CENTER | wxALL, 5);
+    mainSizer->Add(buttonSizer, 0, wxALIGN_CENTER | wxBOTTOM, 10);
+    
+    rulesDialog->SetSizer(mainSizer);
+  } else {
+
+    wxMessageBox("Unable to load rules image.", "Error", wxICON_ERROR);
+  }
+  
+
+  rulesDialog->ShowModal();
+  rulesDialog->Destroy();
 }
 
 BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {

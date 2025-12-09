@@ -70,6 +70,7 @@ class MainGameFrame : public wxFrame {
   wxStaticText* statusText;       ///< Status text display
   wxStaticText* playerInfoText;   ///< Player information text display
   wxStaticText* placeholderText;  ///< Placeholder text shown before game starts
+  wxStaticBitmap* rulesButton;     ///< Clickable image to display game rules
 
   // ============================================================================
   // Player Data
@@ -90,6 +91,8 @@ class MainGameFrame : public wxFrame {
   wxBitmap redUserBitmap;     ///< Red player icon bitmap
   wxBitmap blueUserBitmap;    ///< Blue player icon bitmap
   wxBitmap greenUserBitmap;   ///< Green player icon bitmap
+  wxBitmap rulesIconBitmap;        ///< Rules icon bitmap
+  wxBitmap rulesImageBitmap;       ///< Full rules image bitmap
 
   // ============================================================================
   // Initialization Methods
@@ -267,6 +270,12 @@ class MainGameFrame : public wxFrame {
    * @brief Update the visual display of player's hand cards
    */
   void UpdatePlayerHand();
+
+  /**
+   * @brief Show rules dialog when rules button is clicked
+   * @param event Button event
+   */
+  void OnRulesButtonClicked(wxCommandEvent& event);
 
   // ============================================================================
   // Debug & Utility Methods
