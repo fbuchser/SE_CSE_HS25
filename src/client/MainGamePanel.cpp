@@ -434,8 +434,12 @@ void MainGameFrame::CalculateUserIconPositions() {
   int iconSize = scaledIconSize_;
 
   for (int i = 0; i < 4; ++i) {
-    if (client->getPlayerList()[i].name.empty()) {
-      continue;  // skip empty player slots
+    bool disconnected =
+        (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
+                   i) != disconnectedPlayers_.end());
+
+    if (client->getPlayerList()[i].name.empty() && !disconnected) {
+      continue;  // skip truly empty slots, but NOT disconnected players
     }
 
     // Get this player's ACTUAL slot after board rotation
