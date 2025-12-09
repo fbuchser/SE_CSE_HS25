@@ -853,7 +853,7 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
         // outer highlight ring
         dc.SetPen(wxPen(playerHighlightColors[p % 4], 3));
         dc.SetBrush(*wxTRANSPARENT_BRUSH);
-        dc.DrawCircle(center, marbleRadius + 4);
+        dc.DrawCircle(center, marbleRadius + 2);
       } else {
         // normal marble
         dc.SetPen(wxPen(wxColour(30, 30, 30), 1));
@@ -876,7 +876,7 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
       // outer ring
       dc.SetPen(wxPen(highlightColor, 4));
       dc.SetBrush(*wxTRANSPARENT_BRUSH);
-      dc.DrawCircle(center, marbleRadius + 4);
+      dc.DrawCircle(center, marbleRadius);
 
       // // inner ring
       // dc.SetPen(wxPen(highlightColor, 2));
