@@ -61,8 +61,8 @@ var NAVTREEINDEX =
 [
 "ConnectionFrame_8cpp.html",
 "classClient.html#afb5752ddf8e204237a79d16fe6f14849",
-"classServer.html#a87247b8c3575afbe67885dd71afbb9d9",
-"server_8cpp.html"
+"classServer.html#a79a4cbebe52d125b5307c6f0c7833ca2",
+"namespacenlohmann.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
