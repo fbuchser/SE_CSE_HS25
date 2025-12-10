@@ -1078,7 +1078,7 @@ void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
     double distance = std::sqrt(std::pow(clickPos.x - pos.x, 2) +
                                 std::pow(clickPos.y - pos.y, 2));
 
-    if (distance <= scaledSpotRadius_) {
+    if (distance <= scaledSpotRadius_ + 2) {
       if (!moveController) return;
 
       // Convert spotIndex to proper Position
