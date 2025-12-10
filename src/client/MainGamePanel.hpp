@@ -249,6 +249,14 @@ class MainGameFrame : public wxFrame {
    */
   void OnHandCardClicked(size_t cardIndex);
 
+  /**
+   * @brief Shows a popup dialog for Joker card rank selection
+   * @param handIndex Index of the Joker card in player's hand
+   * @return True if a rank was selected, false if canceled
+   */
+  bool ShowJokerSelectionPopup(int handIndex);
+    
+
   // ============================================================================
   // Game Logic & Update Methods
   // ============================================================================
@@ -284,6 +292,13 @@ class MainGameFrame : public wxFrame {
    * @param cardCount Number of cards dealt to each player
    */
   void UpdateDiceIcon(int cardCount);
+
+      /**
+     * @brief Checks if a card at the specified index is a Joker
+     * @param handIndex Index in player's hand
+     * @return True if the card is a Joker
+     */
+    bool IsJokerCard(int handIndex) const;
 
   // ============================================================================
   // Debug & Utility Methods
