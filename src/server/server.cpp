@@ -365,10 +365,41 @@ void Server::handleDisconnect(const size_t playerId) {
       numPlayers_--;
     }
 
+    // Re-arrange Player ID's if game hasn't started
+    if (!gameRunning_) {
+      std::array<ClientInfo, 4> updatedPlayers;
+
+      int assignmentIdx = 0;
+      for (auto &p : players_) {
+        if (p.isActive) {
+          size_t updatedId = idAssignmentOrder[assignmentIdx];
+
+          updatedPlayers[updatedId] = std::move(p);
+          updatedPlayers[updatedId].id = updatedId;
+          updatedPlayers[updatedId].id = updatedId;
+        }
+      }
+      players_ = std::move(updatedPlayers);
+    }
+
     log("Cleaned up after disconnected player " + std::to_string(playerId));
+
   }
 
-  broadcastPlayerList();
+  // Send disconnect message to remaining players
+  PlayerDisconnectedMessage disconnectMsg(playerId);
+  broadcastMessage(disconnectMsg.toJson());
+
+  // LOBBY -> update player list
+  if (!gameRunning_) {
+    broadcastPlayerList();
+  } 
+  // MAIN GAME -> update game state
+  else {
+    // Update gamestate and call gamestate update
+    // game_->disconnectPlayer(playerId);
+    broadcastGameState();
+  }
 }
 
 void Server::handleNewMessage(int playerId) {
@@ -573,6 +604,8 @@ void Server::broadcastGameState() const {
 }
 
 void Server::broadcastPlayerList() const {
+  log("Broadcasting player list");
+
   std::vector<PlayerInfo> playersInfo;
 
   {
@@ -607,33 +640,4 @@ void Server::logPlayerAction(int playerId,
                              const nlohmann::json& actionJson) const {
   std::cout << "[Action] Player " << playerId << ": " << actionJson.dump()
             << std::endl;
-}
-
-void Server::checkConnections() {
-  using namespace std::chrono;
-
-  const auto now = steady_clock::now();
-
-  std::lock_guard<std::mutex> lock(playersMutex_);
-
-  for (auto& player : players_) {
-    // Not connected, continue
-    if (!player.isActive || !player.socket) continue;
-
-    if (player.lastHeartbeat.time_since_epoch().count() == 0) continue;
-
-    if (now - player.lastHeartbeat > connectionTimeout_) {
-      log("Player " + std::to_string(player.id) + " timed out.");
-      player.socket->shutdown();
-      player.socket->close();
-      player.isActive = false;
-      player.isReady = false;
-
-      if (numPlayers_ > 0) {
-        --numPlayers_;
-      }
-
-      broadcastPlayerList();
-    }
-  }
 }
