@@ -1224,7 +1224,7 @@ $(document).ready(function(){initNavTree('MainGamePanel_8cpp_source.html',''); i
 <div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>    <span class="keywordtype">double</span> distance = std::sqrt(std::pow(clickPos.x - pos.x, 2) +</div>
 <div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>                                std::pow(clickPos.y - pos.y, 2));</div>
 <div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span> </div>
-<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>    <span class="keywordflow">if</span> (distance &lt;= <a class="code hl_variable" href="classMainGameFrame.html#a02d0b0f3daa31ef40ccca67c8d6acea0">scaledSpotRadius_</a>) {</div>
+<div class="line"><a id="l01081" name="l01081"></a><span class="lineno"> 1081</span>    <span class="keywordflow">if</span> (distance &lt;= <a class="code hl_variable" href="classMainGameFrame.html#a02d0b0f3daa31ef40ccca67c8d6acea0">scaledSpotRadius_</a> + 2) {</div>
 <div class="line"><a id="l01082" name="l01082"></a><span class="lineno"> 1082</span>      <span class="keywordflow">if</span> (!<a class="code hl_variable" href="classMainGameFrame.html#a785e79d34147cc7c55ef5226354c95af">moveController</a>) <span class="keywordflow">return</span>;</div>
 <div class="line"><a id="l01083" name="l01083"></a><span class="lineno"> 1083</span> </div>
 <div class="line"><a id="l01084" name="l01084"></a><span class="lineno"> 1084</span>      <span class="comment">// Convert spotIndex to proper Position</span></div>
