@@ -69,6 +69,16 @@ class Server {
  private:
   /** @brief Player-specific data slot. */
   struct ClientInfo {
+    ClientInfo() = default;
+    
+    // ENABLE MOVE
+    ClientInfo(ClientInfo&&) = default;
+    ClientInfo& operator=(ClientInfo&&) = default;
+
+    // DELETE COPY
+    ClientInfo(const ClientInfo&) = delete;
+    ClientInfo& operator=(const ClientInfo&) = delete;
+
     int id = -1;  ///< ID of the player
     std::unique_ptr<sockpp::tcp_socket>
         socket;             ///< Connection socket of the client
