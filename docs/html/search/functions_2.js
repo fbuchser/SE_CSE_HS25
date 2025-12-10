@@ -12,13 +12,14 @@ var searchData=
   ['checksimplemove_9',['checkSimpleMove',['../classBraendiDog_1_1GameState.html#abb47690195fbf1459a4e8291a4e55884',1,'BraendiDog::GameState']]],
   ['checkstartmove_10',['checkStartMove',['../classBraendiDog_1_1GameState.html#a2dd8e1c7547451230e028fcbba8232d7',1,'BraendiDog::GameState']]],
   ['checkswapmove_11',['checkSwapMove',['../classBraendiDog_1_1GameState.html#ab43c749d80d5a6fceaf84c624f667b37',1,'BraendiDog::GameState']]],
-  ['clearselection_12',['clearSelection',['../classMovePhaseController.html#ae8bd962a92bf6b64f653397f46ab5201',1,'MovePhaseController']]],
-  ['client_13',['Client',['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client']]],
-  ['clientrequest_14',['clientrequest',['../classClientRequest.html#a815e7b713388637f746f3089a42f7368',1,'ClientRequest::ClientRequest(MessageType t, size_t id)'],['../classClientRequest.html#aa0e9c3ea864d7c4b12d0288e5164ddce',1,'ClientRequest::ClientRequest()=default']]],
-  ['completetransitiontogame_15',['completeTransitionToGame',['../classClient.html#a2ebd7b4d998973babaa808de51463f1c',1,'Client']]],
-  ['computelegalmoves_16',['computeLegalMoves',['../classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782',1,'BraendiDog::GameState']]],
-  ['connectionframe_17',['ConnectionFrame',['../classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178',1,'ConnectionFrame']]],
-  ['connectionrequestmessage_18',['connectionrequestmessage',['../classConnectionRequestMessage.html#a056a3176319d1c139f00aca64ee16a0c',1,'ConnectionRequestMessage::ConnectionRequestMessage(std::string name)'],['../classConnectionRequestMessage.html#aadde2438f7fee82d307469afd9c00a6f',1,'ConnectionRequestMessage::ConnectionRequestMessage()=default']]],
-  ['connectionresponsemessage_19',['connectionresponsemessage',['../classConnectionResponseMessage.html#a58cb6fd6929aeba9720657b5886a675b',1,'ConnectionResponseMessage::ConnectionResponseMessage(bool success, std::string err, size_t id)'],['../classConnectionResponseMessage.html#a9159fcb3a3ec1f4b6cbc688c160d33fb',1,'ConnectionResponseMessage::ConnectionResponseMessage()=default']]],
-  ['createuicomponents_20',['CreateUIComponents',['../classMainGameFrame.html#add4ce35460821719bf8196ceb4f1d3f5',1,'MainGameFrame']]]
+  ['clearjokerrank_12',['clearJokerRank',['../classMovePhaseController.html#ac32e0861cdef478ae8bb11e07aefb933',1,'MovePhaseController']]],
+  ['clearselection_13',['clearSelection',['../classMovePhaseController.html#ae8bd962a92bf6b64f653397f46ab5201',1,'MovePhaseController']]],
+  ['client_14',['Client',['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client']]],
+  ['clientrequest_15',['clientrequest',['../classClientRequest.html#a815e7b713388637f746f3089a42f7368',1,'ClientRequest::ClientRequest(MessageType t, size_t id)'],['../classClientRequest.html#aa0e9c3ea864d7c4b12d0288e5164ddce',1,'ClientRequest::ClientRequest()=default']]],
+  ['completetransitiontogame_16',['completeTransitionToGame',['../classClient.html#a2ebd7b4d998973babaa808de51463f1c',1,'Client']]],
+  ['computelegalmoves_17',['computeLegalMoves',['../classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782',1,'BraendiDog::GameState']]],
+  ['connectionframe_18',['ConnectionFrame',['../classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178',1,'ConnectionFrame']]],
+  ['connectionrequestmessage_19',['connectionrequestmessage',['../classConnectionRequestMessage.html#a056a3176319d1c139f00aca64ee16a0c',1,'ConnectionRequestMessage::ConnectionRequestMessage(std::string name)'],['../classConnectionRequestMessage.html#aadde2438f7fee82d307469afd9c00a6f',1,'ConnectionRequestMessage::ConnectionRequestMessage()=default']]],
+  ['connectionresponsemessage_20',['connectionresponsemessage',['../classConnectionResponseMessage.html#a58cb6fd6929aeba9720657b5886a675b',1,'ConnectionResponseMessage::ConnectionResponseMessage(bool success, std::string err, size_t id)'],['../classConnectionResponseMessage.html#a9159fcb3a3ec1f4b6cbc688c160d33fb',1,'ConnectionResponseMessage::ConnectionResponseMessage()=default']]],
+  ['createuicomponents_21',['CreateUIComponents',['../classMainGameFrame.html#add4ce35460821719bf8196ceb4f1d3f5',1,'MainGameFrame']]]
 ];
