@@ -1,14 +1,22 @@
 var searchData=
 [
-  ['rank_0',['rank',['../classBraendiDog_1_1Card.html#a452c8e7798fc6587127e7859ed5c26f8',1,'BraendiDog::Card']]],
-  ['rankings_1',['rankings',['../classGameResultsMessage.html#ad52a2c3dca503e18b1255f62760d45a5',1,'GameResultsMessage']]],
-  ['ready_2',['ready',['../structPlayerInfo.html#af22ff1babd6aad924404618c52301df9',1,'PlayerInfo']]],
-  ['reduserbitmap_3',['redUserBitmap',['../classMainGameFrame.html#ac680ec0e7079caf73eb9462b94cedbec',1,'MainGameFrame']]],
-  ['roundcardcount_4',['roundCardCount',['../classBraendiDog_1_1GameState.html#a83bfbdfa800fb70a58dbf59499d9d89b',1,'BraendiDog::GameState']]],
-  ['roundstartplayer_5',['roundStartPlayer',['../classBraendiDog_1_1GameState.html#af4e3ab6313f4a55e0695d09ce981d6c6',1,'BraendiDog::GameState']]],
-  ['rulesbutton_6',['rulesButton',['../classMainGameFrame.html#a10ba7a03f0bd23c66bf2289506582a18',1,'MainGameFrame']]],
-  ['rulesiconbitmap_7',['rulesIconBitmap',['../classMainGameFrame.html#aba0f70f3fea6bb46868fc3594bdd61e3',1,'MainGameFrame']]],
-  ['rulesimagebitmap_8',['rulesImageBitmap',['../classMainGameFrame.html#a597e18ae8ca256c6539d92aadc7075ca',1,'MainGameFrame']]],
-  ['running_9',['running',['../classClient.html#adeacd725b6a8822d1a2174b74bda385a',1,'Client']]],
-  ['running_5f_10',['running_',['../classServer.html#a47ffa90071b4fd66156ca624c628f3c1',1,'Server']]]
+  ['scalediconsize_5f_0',['scaledIconSize_',['../classMainGameFrame.html#ae231418fa2bfde712c62b785c692c19c',1,'MainGameFrame']]],
+  ['scaledmarbleradius_5f_1',['scaledMarbleRadius_',['../classMainGameFrame.html#a3c1901e32d48cea82ac6ffe49779b437',1,'MainGameFrame']]],
+  ['scaledspotradius_5f_2',['scaledSpotRadius_',['../classMainGameFrame.html#a02d0b0f3daa31ef40ccca67c8d6acea0',1,'MainGameFrame']]],
+  ['selectedcardid_5f_3',['selectedCardID_',['../classMovePhaseController.html#ac486c5b047a308f3404aa387be91792d',1,'MovePhaseController']]],
+  ['selectedhandindex_5f_4',['selectedHandIndex_',['../classMovePhaseController.html#abd7922e26fed3715b7cc30e40be7d215',1,'MovePhaseController']]],
+  ['selectedmarble_5f_5',['selectedMarble_',['../classMovePhaseController.html#a152d4a4a0f7819aeaae34e37fc9f96ac',1,'MovePhaseController']]],
+  ['selectionchangedcallback_6',['selectionChangedCallback',['../classMovePhaseController.html#a79f1d3a1f3bb82d536903aeb3445f2e5',1,'MovePhaseController']]],
+  ['serveraddress_5f_7',['serverAddress_',['../classServer.html#a0e3a55e91c596e3574af291f26debf9e',1,'Server']]],
+  ['serveraddressfield_8',['serverAddressField',['../classConnectionFrame.html#a502f0b166709a2fde164544fcec63170',1,'ConnectionFrame']]],
+  ['socket_9',['socket',['../structServer_1_1ClientInfo.html#a0fdc58d063e635c894547b3adccfb14c',1,'Server::ClientInfo']]],
+  ['spotgroups_10',['spotGroups',['../classMainGameFrame.html#a8175ccdf3188eb959fe4c91218ced4d0',1,'MainGameFrame']]],
+  ['startblocked_11',['startBlocked',['../classBraendiDog_1_1Player.html#a37813b5a978ae80754d678d908d79653',1,'BraendiDog::Player']]],
+  ['startfield_12',['startField',['../classBraendiDog_1_1Player.html#a784ecba573366df06007e72d692de5fa',1,'BraendiDog::Player']]],
+  ['startgamebutton_13',['startGameButton',['../classLobbyFrame.html#ace0f926ea00f34952b83c338a76e0802',1,'LobbyFrame']]],
+  ['state_5f_14',['state_',['../classClient.html#a2a6c0e007f21e2828f5177bb6e97ae52',1,'Client']]],
+  ['statuscallback_15',['statusCallback',['../classMovePhaseController.html#a1227620ba0a3bbacb223e901e0c38085',1,'MovePhaseController']]],
+  ['statustext_16',['statusText',['../classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac',1,'MainGameFrame']]],
+  ['success_5f_17',['success_',['../classServerResponse.html#a0a4a2fddb2f2a07c1dbcdb1aff4d52de',1,'ServerResponse']]],
+  ['suit_18',['suit',['../classBraendiDog_1_1Card.html#a0367ef4529278200fd68676a837a3af9',1,'BraendiDog::Card']]]
 ];
