@@ -1,5 +1,9 @@
 var NAVTREEINDEX3 =
 {
+"namespacenlohmann.html":[0,0,1],
+"namespaces.html":[0,0],
+"pages.html":[],
+"server_8cpp.html":[2,0,0,1,1],
 "server_8cpp_source.html":[2,0,0,1,1],
 "server_8hpp.html":[2,0,0,1,2],
 "server_8hpp_source.html":[2,0,0,1,2],
