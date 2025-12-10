@@ -61,6 +61,7 @@ var searchData=
   ['getsuit_58',['getSuit',['../classBraendiDog_1_1Card.html#a2efe4a6019131774c7dddcb431f265b7',1,'BraendiDog::Card']]],
   ['getvalue_59',['getValue',['../classInputField.html#abf8772b4331e10f7d8f236556f24948d',1,'InputField']]],
   ['greenuserbitmap_60',['greenUserBitmap',['../classMainGameFrame.html#a954a95db98dcc4338d7fce14a1070c87',1,'MainGameFrame']]],
-  ['guihelpers_2ecpp_61',['guiHelpers.cpp',['../guiHelpers_8cpp.html',1,'']]],
-  ['guihelpers_2ehpp_62',['guiHelpers.hpp',['../guiHelpers_8hpp.html',1,'']]]
+  ['greyuserbitmap_61',['greyUserBitmap',['../classMainGameFrame.html#acfce7c248f41c35a2f1c721bdf7bb237',1,'MainGameFrame']]],
+  ['guihelpers_2ecpp_62',['guiHelpers.cpp',['../guiHelpers_8cpp.html',1,'']]],
+  ['guihelpers_2ehpp_63',['guiHelpers.hpp',['../guiHelpers_8hpp.html',1,'']]]
 ];

@@ -45,8 +45,10 @@ var classMainGameFrame =
     [ "currentScaleFactor_", "classMainGameFrame.html#ad2318e70c74d2690b190dff292dd48bd", null ],
     [ "diceIcon", "classMainGameFrame.html#a2a0d1c03c747483bc3856f25bd3a5206", null ],
     [ "diceImages", "classMainGameFrame.html#ab7157d837b6fa4a9a07d7069b30d0fd2", null ],
+    [ "disconnectedPlayers_", "classMainGameFrame.html#abcc012e2d570d0ff44c19d744885bfbb", null ],
     [ "gameState_", "classMainGameFrame.html#ad2666825fd7cc1a6ac65ca87f168f7f2", null ],
     [ "greenUserBitmap", "classMainGameFrame.html#a954a95db98dcc4338d7fce14a1070c87", null ],
+    [ "greyUserBitmap", "classMainGameFrame.html#acfce7c248f41c35a2f1c721bdf7bb237", null ],
     [ "highlightedCardIndex", "classMainGameFrame.html#a6932ad65553c411916f1880b9a2eb613", null ],
     [ "iconDistanceMultiplier_", "classMainGameFrame.html#a91bc02d011d752c5e6fd25c79e5b4553", null ],
     [ "MIN_WINDOW_HEIGHT", "classMainGameFrame.html#a355c512e5b8bd69c80065454dd7e3c92", null ],
@@ -68,5 +70,6 @@ var classMainGameFrame =
     [ "spotGroups", "classMainGameFrame.html#a8175ccdf3188eb959fe4c91218ced4d0", null ],
     [ "statusText", "classMainGameFrame.html#a8fdee5d7e60866bcdeda2b822a70a0ac", null ],
     [ "userIconPositions", "classMainGameFrame.html#a2edf8deaf38d318eb214334ab8bd85a0", null ],
+    [ "wasPreviouslyConnected_", "classMainGameFrame.html#ad854a747fc9e7e721ff2a160272126d1", null ],
     [ "yellowUserBitmap", "classMainGameFrame.html#a41f0bd142a1bd737be84ac1f6380fdee", null ]
 ];

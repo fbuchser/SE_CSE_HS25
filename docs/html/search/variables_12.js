@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['yellowuserbitmap_0',['yellowUserBitmap',['../classMainGameFrame.html#a41f0bd142a1bd737be84ac1f6380fdee',1,'MainGameFrame']]]
+  ['waspreviouslyconnected_5f_0',['wasPreviouslyConnected_',['../classMainGameFrame.html#ad854a747fc9e7e721ff2a160272126d1',1,'MainGameFrame']]]
 ];
