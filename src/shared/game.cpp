@@ -389,7 +389,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
 
           // Check if move path crosses a start field
           // Case 1: Moving forward (not wrapping around track)
-          if (marblePos.index < endIndex && newIndex >= 0) {
+          if ( (moveValue > 0) && (marblePos.index < endIndex)) {
             // Simple range check: start < anyStartIdx <= end
             if (marblePos.index <= anyStartIdx && endIndex >= anyStartIdx) {
               if (startBlocked) {
@@ -401,7 +401,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
             }
           }
           // Case 2: Moving forward but wrapping around (e.g., from 62 to 2)
-          else if (marblePos.index > endIndex && newIndex >= 0) {
+          else if ((moveValue > 0) && (marblePos.index > endIndex)) {
             // Check if blocked start is after marble position OR before end
             // position
             if (anyStartIdx >= marblePos.index || anyStartIdx <= endIndex) {
@@ -414,7 +414,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
             }
           }
           // Case 3: Moving backward (not wrapping around track)
-          else if (marblePos.index > endIndex && newIndex < 0) {
+          else if ((moveValue < 0) && (marblePos.index > endIndex)) {
             // Simple range check: end <= anyStartIdx < start
             if (endIndex <= anyStartIdx && anyStartIdx <= marblePos.index) {
               if (startBlocked) {
@@ -426,7 +426,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
             }
           }
           // Case 4: Moving backward but wrapping around (e.g., from 2 to 62)
-          else if (marblePos.index < endIndex && newIndex < 0) {
+          else if ((moveValue < 0) && (marblePos.index < endIndex)) {
             // Check if blocked start is before marble position OR after end
             // position
             if (anyStartIdx <= marblePos.index || anyStartIdx >= endIndex) {
@@ -452,13 +452,13 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
           // only: 0 to 3)
           size_t finishIndex;
           // Forward move crossing start
-          if (newIndex >= 0) {
+          if ((moveValue > 0)) {
             finishIndex = endIndex - startFieldIdx - 1;
           }
           // Backward move crossing start
           else {
             if (startFieldIdx == 0) {
-              finishIndex = 65 - endIndex - 1;
+              finishIndex = 64 - endIndex - 1;
             } else {
               finishIndex = startFieldIdx - endIndex - 1;
             }
