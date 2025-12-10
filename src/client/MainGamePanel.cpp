@@ -1401,10 +1401,16 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
 
 void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
   size_t cardValue;
-  if (cardIndex > 51)
+  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+          .value()
+          .getHand()[cardIndex] > 51)
     cardValue = 14;  // Joker
   else
-    cardValue = cardIndex % 13 + 1;  // 1-13
+    cardValue = gameState_.getPlayerByIndex(client->getPlayerIndex())
+                        .value()
+                        .getHand()[cardIndex] %
+                    13 +
+                1;  // 1-13
   std::cout << "Card clicked: " << cardIndex << " with value: " << cardValue
             << std::endl;
   if (!moveController) return;
