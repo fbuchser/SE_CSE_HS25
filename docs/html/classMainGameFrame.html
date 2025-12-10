@@ -207,6 +207,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:ab3c0a3b05d9494332bf1293f68137ef0" id="r_ab3c0a3b05d9494332bf1293f68137ef0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ab3c0a3b05d9494332bf1293f68137ef0">OnHandCardClicked</a> (size_t cardIndex)</td></tr>
 <tr class="memdesc:ab3c0a3b05d9494332bf1293f68137ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle hand card click events.  <br /></td></tr>
 <tr class="separator:ab3c0a3b05d9494332bf1293f68137ef0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a854e8a6dfa6e5c40d9ee33b72ce91253" id="r_a854e8a6dfa6e5c40d9ee33b72ce91253"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a854e8a6dfa6e5c40d9ee33b72ce91253">ShowJokerSelectionPopup</a> (int handIndex)</td></tr>
+<tr class="memdesc:a854e8a6dfa6e5c40d9ee33b72ce91253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows a popup dialog for Joker card rank selection.  <br /></td></tr>
+<tr class="separator:a854e8a6dfa6e5c40d9ee33b72ce91253"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad50f363dedcdebd4e8206b5f769b1bd4" id="r_ad50f363dedcdebd4e8206b5f769b1bd4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ad50f363dedcdebd4e8206b5f769b1bd4">takeTurn</a> () const</td></tr>
 <tr class="memdesc:ad50f363dedcdebd4e8206b5f769b1bd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Take a turn if it's the current player's turn.  <br /></td></tr>
 <tr class="separator:ad50f363dedcdebd4e8206b5f769b1bd4"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -225,6 +228,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:aef3178fcd972b0e8ad2a07f66817f6c7" id="r_aef3178fcd972b0e8ad2a07f66817f6c7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#aef3178fcd972b0e8ad2a07f66817f6c7">UpdateDiceIcon</a> (int cardCount)</td></tr>
 <tr class="memdesc:aef3178fcd972b0e8ad2a07f66817f6c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the dice icon based on current card count.  <br /></td></tr>
 <tr class="separator:aef3178fcd972b0e8ad2a07f66817f6c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad4e8cb9948729cfaf1e1c4a89cea6cbe" id="r_ad4e8cb9948729cfaf1e1c4a89cea6cbe"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#ad4e8cb9948729cfaf1e1c4a89cea6cbe">IsJokerCard</a> (int handIndex) const</td></tr>
+<tr class="memdesc:ad4e8cb9948729cfaf1e1c4a89cea6cbe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if a card at the specified index is a Joker.  <br /></td></tr>
+<tr class="separator:ad4e8cb9948729cfaf1e1c4a89cea6cbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a08d41c5b02275f36928aab0070c8ea2d" id="r_a08d41c5b02275f36928aab0070c8ea2d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMainGameFrame.html#a08d41c5b02275f36928aab0070c8ea2d">testing_DebugUserIconPositions</a> ()</td></tr>
 <tr class="memdesc:a08d41c5b02275f36928aab0070c8ea2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Debug output for user icon positions.  <br /></td></tr>
 <tr class="separator:a08d41c5b02275f36928aab0070c8ea2d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -709,7 +715,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Image index for loading the card image </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00302">302</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8hpp_source.html#l00316">316</a> of file <a class="el" href="MainGamePanel_8hpp_source.html">MainGamePanel.hpp</a>.</p>
 
 </div>
 </div>
@@ -878,6 +884,43 @@ Private Attributes</h2></td></tr>
 <p>Initialize board data including spot positions and groups. </p>
 
 <p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l00225">225</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ad4e8cb9948729cfaf1e1c4a89cea6cbe" name="ad4e8cb9948729cfaf1e1c4a89cea6cbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4e8cb9948729cfaf1e1c4a89cea6cbe">&#9670;&#160;</a></span>IsJokerCard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MainGameFrame::IsJokerCard </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>handIndex</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks if a card at the specified index is a Joker. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handIndex</td><td>Index in player's hand </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the card is a Joker </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01557">1557</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1087,7 +1130,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01419">1419</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01438">1438</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>
@@ -1237,6 +1280,43 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a854e8a6dfa6e5c40d9ee33b72ce91253" name="a854e8a6dfa6e5c40d9ee33b72ce91253"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a854e8a6dfa6e5c40d9ee33b72ce91253">&#9670;&#160;</a></span>ShowJokerSelectionPopup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool MainGameFrame::ShowJokerSelectionPopup </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>handIndex</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Shows a popup dialog for Joker card rank selection. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">handIndex</td><td>Index of the Joker card in player's hand </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if a rank was selected, false if canceled </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01573">1573</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a6b56cf850e58fbf53ec1140ec029a3d6" name="a6b56cf850e58fbf53ec1140ec029a3d6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6b56cf850e58fbf53ec1140ec029a3d6">&#9670;&#160;</a></span>spotIndexToPosition()</h2>
 
@@ -1270,7 +1350,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="namespaceBraendiDog.html" title="Namespace for BraendiDog game objects and logic.">BraendiDog</a> position object </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01462">1462</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MainGamePanel_8cpp_source.html#l01481">1481</a> of file <a class="el" href="MainGamePanel_8cpp_source.html">MainGamePanel.cpp</a>.</p>
 
 </div>
 </div>

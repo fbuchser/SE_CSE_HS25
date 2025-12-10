@@ -1,5 +1,12 @@
 var NAVTREEINDEX3 =
 {
+"namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23ab82057c0f8a7631cf533363631986a00":[0,0,0,6,1],
+"namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795":[0,0,0,6,2],
+"namespaceBraendiDog.html#ae15d85cc44e2c247a823e565f3638fc2":[0,0,0,18],
+"namespaceBraendiDog.html#ae1e7e81a056266b420fc83cfbe64d823":[0,0,0,14],
+"namespacemembers.html":[0,1,0],
+"namespacemembers_enum.html":[0,1,2],
+"namespacemembers_func.html":[0,1,1],
 "namespacenlohmann.html":[0,0,1],
 "namespaces.html":[0,0],
 "pages.html":[],
