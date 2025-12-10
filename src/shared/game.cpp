@@ -389,7 +389,7 @@ GameState::checkSimpleMove(const Position& marblePos, int moveValue) const {
 
           // Check if move path crosses a start field
           // Case 1: Moving forward (not wrapping around track)
-          if ( (moveValue > 0) && (marblePos.index < endIndex)) {
+          if ((moveValue > 0) && (marblePos.index < endIndex)) {
             // Simple range check: start < anyStartIdx <= end
             if (marblePos.index <= anyStartIdx && endIndex >= anyStartIdx) {
               if (startBlocked) {
