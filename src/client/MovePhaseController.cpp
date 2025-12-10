@@ -223,7 +223,7 @@ std::optional<BraendiDog::Move> MovePhaseController::findMatchingMove(
 void MovePhaseController::clearSelection() {
   selectedHandIndex_ = -1;
   selectedCardID_ = -1;
-  jokerSelectedRank_ = -1;  
+  jokerSelectedRank_ = -1;
   selectedMarble_.reset();
   filteredMoves_.clear();
   if (selectionChangedCallback) selectionChangedCallback();
@@ -235,14 +235,8 @@ void MovePhaseController::foldTurn() {
     statusCallback("No moves available, waiting for server...");
 }
 
-void MovePhaseController::setJokerRank(int rank) {
-    jokerSelectedRank_ = rank;
-}
+void MovePhaseController::setJokerRank(int rank) { jokerSelectedRank_ = rank; }
 
-int MovePhaseController::getJokerRank() const {
-    return jokerSelectedRank_;
-}
+int MovePhaseController::getJokerRank() const { return jokerSelectedRank_; }
 
-void MovePhaseController::clearJokerRank() {
-    jokerSelectedRank_ = -1;
-}
+void MovePhaseController::clearJokerRank() { jokerSelectedRank_ = -1; }

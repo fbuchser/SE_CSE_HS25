@@ -255,7 +255,6 @@ class MainGameFrame : public wxFrame {
    * @return True if a rank was selected, false if canceled
    */
   bool ShowJokerSelectionPopup(int handIndex);
-    
 
   // ============================================================================
   // Game Logic & Update Methods
@@ -293,12 +292,12 @@ class MainGameFrame : public wxFrame {
    */
   void UpdateDiceIcon(int cardCount);
 
-      /**
-     * @brief Checks if a card at the specified index is a Joker
-     * @param handIndex Index in player's hand
-     * @return True if the card is a Joker
-     */
-    bool IsJokerCard(int handIndex) const;
+  /**
+   * @brief Checks if a card at the specified index is a Joker
+   * @param handIndex Index in player's hand
+   * @return True if the card is a Joker
+   */
+  bool IsJokerCard(int handIndex) const;
 
   // ============================================================================
   // Debug & Utility Methods

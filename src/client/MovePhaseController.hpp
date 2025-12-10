@@ -44,21 +44,21 @@ class MovePhaseController {
    */
   std::vector<BraendiDog::Position> getPossibleDestinations() const;
   /**
-     * @brief Sets the rank for a Joker card
-     * @param rank The rank value (1-13 for A-K)
-     */
-    void setJokerRank(int rank);
-    
-    /**
-     * @brief Gets the currently selected Joker rank
-     * @return The selected rank, or -1 if not set
-     */
-    int getJokerRank() const;
+   * @brief Sets the rank for a Joker card
+   * @param rank The rank value (1-13 for A-K)
+   */
+  void setJokerRank(int rank);
 
-    /**
-     * @brief Clears the selected Joker rank
-     */
-    void clearJokerRank() ;
+  /**
+   * @brief Gets the currently selected Joker rank
+   * @return The selected rank, or -1 if not set
+   */
+  int getJokerRank() const;
+
+  /**
+   * @brief Clears the selected Joker rank
+   */
+  void clearJokerRank();
 
   // Setter for legal moves
   /**
@@ -122,5 +122,6 @@ class MovePhaseController {
   int selectedCardID_;     ///< ID of the selected card
   std::optional<BraendiDog::MarbleIdentifier>
       selectedMarble_;  ///< Selected marble
-  int jokerSelectedRank_ = -1;  ///< The rank selected for a Joker card, -1 if not set
+  int jokerSelectedRank_ =
+      -1;  ///< The rank selected for a Joker card, -1 if not set
 };
