@@ -145,10 +145,43 @@ void MainGameFrame::CreateUIComponents() {
     playerNameLabels[i]->SetFont(wxFont(10, wxFONTFAMILY_DEFAULT,
                                         wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
   }
+
+  wxSize panelSize = panel->GetSize();
+
+  // Rules button
+  if (!rulesIconBitmap.IsOk()) {
+    rulesIconBitmap = wxBitmap("../assets/rules_icon.png", wxBITMAP_TYPE_PNG);
+  }
+
+  if (rulesIconBitmap.IsOk()) {
+    int centerY = panelSize.GetHeight() / 2;
+    rulesButton = new wxStaticBitmap(
+        panel, wxID_ANY, rulesIconBitmap,
+        wxPoint(panelSize.GetWidth() - rulesIconBitmap.GetWidth() - 3,
+                centerY + 40));
+    rulesButton->SetToolTip("Show Game Rules");
+
+    // Bind click event to rules button
+    rulesButton->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent& event) {
+      wxCommandEvent cmdEvent(wxEVT_COMMAND_BUTTON_CLICKED);
+      OnRulesButtonClicked(cmdEvent);
+    });
+  }
+
+  // Create dice icon (independent of rules button)
+  if (diceImages[5].IsOk()) {
+    int centerY = panelSize.GetHeight() / 2;
+    diceIcon = new wxStaticBitmap(
+        panel, wxID_ANY, diceImages[5],
+        wxPoint(panelSize.GetWidth() - diceImages[5].GetWidth() - 10,
+                centerY - 30));
+    diceIcon->SetToolTip("Current deal: 6 cards per player");
+  }
 }
 
 bool MainGameFrame::LoadPlayerIcons() {
   try {
+    // Load player icons
     yellowUserBitmap =
         wxBitmap("../assets/user_icons/yellow_user.png", wxBITMAP_TYPE_PNG);
     redUserBitmap =
@@ -159,6 +192,26 @@ bool MainGameFrame::LoadPlayerIcons() {
         wxBitmap("../assets/user_icons/green_user.png", wxBITMAP_TYPE_PNG);
     greyUserBitmap =
         wxBitmap("../assets/user_icons/grey_user.png", wxBITMAP_TYPE_PNG);
+    wxImage rulesIconImage =
+        wxImage("../assets/rules_icon.png", wxBITMAP_TYPE_PNG);
+    // Load and rescale rules icon
+    int buttonSize = 70;
+    rulesIconImage.Rescale(buttonSize, buttonSize, wxIMAGE_QUALITY_HIGH);
+    rulesIconBitmap = wxBitmap(rulesIconImage);
+    rulesImageBitmap = wxBitmap("../assets/Rules.png", wxBITMAP_TYPE_PNG);
+    // Load and rescale dice images
+    int diceSize = 60;
+    for (int i = 0; i < 6; i++) {
+      wxString filename = wxString::Format("../assets/dice/dice_%d.png", i + 1);
+      wxImage diceImage = wxImage(filename, wxBITMAP_TYPE_PNG);
+
+      if (diceImage.IsOk()) {
+        diceImage.Rescale(diceSize, diceSize, wxIMAGE_QUALITY_HIGH);
+        diceImages[i] = wxBitmap(diceImage);
+      } else {
+        std::cerr << "Failed to load dice image: " << filename << std::endl;
+      }
+    }
     return true;
   } catch (const std::exception& e) {
     std::cerr << "Failed to load player icons: " << e.what() << std::endl;
@@ -1036,6 +1089,18 @@ void MainGameFrame::UpdatePlayerHand() {
   panel->Refresh();
 }  // 1118
 
+void MainGameFrame::UpdateDiceIcon(int cardCount) {
+  if (!diceIcon) return;
+  int index = std::max(1, std::min(6, cardCount)) - 1;
+
+  if (diceImages[index].IsOk()) {
+    diceIcon->SetBitmap(diceImages[index]);
+    diceIcon->SetToolTip(
+        wxString::Format("Current deal: %d cards per player", index + 1));
+    diceIcon->Refresh();
+  }
+}
+
 void MainGameFrame::OnMarbleClicked(wxMouseEvent& event) {
   wxPoint clickPos = event.GetPosition();
 
@@ -1118,6 +1183,9 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         } else {
           statusText->SetLabel("Waiting for other players to move...");
         }
+
+        int roundCardCount = gs.getRoundCardCount();
+        UpdateDiceIcon(roundCardCount);
         break;
       }
       /// PRIVATE CARDS DEALT ///
@@ -1375,6 +1443,22 @@ void MainGameFrame::UpdatePositions() {
   wxSize size = this->GetClientSize();
   int newY = size.GetHeight() - 30;
   playerInfoText->SetPosition(wxPoint(10, newY));
+
+  // Update rules button position at top-right corner
+  if (rulesButton) {
+    wxSize panelSize = panel->GetSize();
+    wxSize iconSize = rulesButton->GetSize();
+    int centerY = panelSize.GetHeight() / 2;
+    rulesButton->SetPosition(
+        wxPoint(panelSize.GetWidth() - iconSize.GetWidth() - 3, centerY + 40));
+  }
+  if (diceIcon) {
+    wxSize panelSize = panel->GetSize();
+    wxSize diceSize = diceIcon->GetSize();
+    int centerY = panelSize.GetHeight() / 2;
+    diceIcon->SetPosition(
+        wxPoint(panelSize.GetWidth() - diceSize.GetWidth() - 10, centerY - 30));
+  }
 }
 
 void MainGameFrame::OnResize(wxSizeEvent& event) {
@@ -1406,6 +1490,49 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
   highlightedCardIndex = moveController->getSelectedHandIndex();
   // redraw panel including highlight
   panel->Refresh();
+}
+
+void MainGameFrame::OnRulesButtonClicked(wxCommandEvent& event) {
+  wxDialog* rulesDialog =
+      new wxDialog(this, wxID_ANY, "Brändi Dog Rules", wxDefaultPosition,
+                   wxSize(800, 600), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+
+  if (!rulesImageBitmap.IsOk()) {
+    rulesImageBitmap = wxBitmap("../assets/Rules.png", wxBITMAP_TYPE_PNG);
+  }
+
+  if (rulesImageBitmap.IsOk()) {
+    wxScrolledWindow* scrolledWindow =
+        new wxScrolledWindow(rulesDialog, wxID_ANY);
+
+    int imgWidth = rulesImageBitmap.GetWidth();
+    int imgHeight = rulesImageBitmap.GetHeight();
+
+    scrolledWindow->SetVirtualSize(imgWidth, imgHeight);
+    scrolledWindow->SetScrollRate(10, 10);
+
+    wxStaticBitmap* rulesImage = new wxStaticBitmap(
+        scrolledWindow, wxID_ANY, rulesImageBitmap, wxPoint(0, 0));
+
+    wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
+    mainSizer->Add(scrolledWindow, 1, wxEXPAND | wxALL, 5);
+
+    wxButton* closeButton = new wxButton(rulesDialog, wxID_CLOSE, "Close");
+    closeButton->Bind(wxEVT_BUTTON, [rulesDialog](wxCommandEvent&) {
+      rulesDialog->EndModal(wxID_CLOSE);
+    });
+
+    wxBoxSizer* buttonSizer = new wxBoxSizer(wxHORIZONTAL);
+    buttonSizer->Add(closeButton, 0, wxALIGN_CENTER | wxALL, 5);
+    mainSizer->Add(buttonSizer, 0, wxALIGN_CENTER | wxBOTTOM, 10);
+
+    rulesDialog->SetSizer(mainSizer);
+  } else {
+    wxMessageBox("Unable to load rules image.", "Error", wxICON_ERROR);
+  }
+
+  rulesDialog->ShowModal();
+  rulesDialog->Destroy();
 }
 
 BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {
