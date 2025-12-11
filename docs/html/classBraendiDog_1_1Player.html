@@ -154,6 +154,12 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a3b63ebdd4922119def8052996dc7de4d" id="r_a3b63ebdd4922119def8052996dc7de4d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1Player.html#a3b63ebdd4922119def8052996dc7de4d">isHandEmpty</a> () const</td></tr>
 <tr class="memdesc:a3b63ebdd4922119def8052996dc7de4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the player's hand is empty.  <br /></td></tr>
 <tr class="separator:a3b63ebdd4922119def8052996dc7de4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d3575ecace9bf95a69fd0aedebf84cd" id="r_a9d3575ecace9bf95a69fd0aedebf84cd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1Player.html#a9d3575ecace9bf95a69fd0aedebf84cd">hasJokerInHand</a> () const</td></tr>
+<tr class="memdesc:a9d3575ecace9bf95a69fd0aedebf84cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the player has a Joker card in hand.  <br /></td></tr>
+<tr class="separator:a9d3575ecace9bf95a69fd0aedebf84cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae60a8303f4da9470bdc5fef313f397cb" id="r_ae60a8303f4da9470bdc5fef313f397cb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1Player.html#ae60a8303f4da9470bdc5fef313f397cb">hasSevenInHand</a> () const</td></tr>
+<tr class="memdesc:ae60a8303f4da9470bdc5fef313f397cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the player has a Seven card in hand.  <br /></td></tr>
+<tr class="separator:ae60a8303f4da9470bdc5fef313f397cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0bf8f0da5b65e11039201e00b682b5c3" id="r_a0bf8f0da5b65e11039201e00b682b5c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1Player.html#a0bf8f0da5b65e11039201e00b682b5c3">setMarblePosition</a> (size_t marbleIndex, const <a class="el" href="structBraendiDog_1_1Position.html">Position</a> &amp;newPosition)</td></tr>
 <tr class="memdesc:a0bf8f0da5b65e11039201e00b682b5c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the position of a specific marble by index.  <br /></td></tr>
 <tr class="separator:a0bf8f0da5b65e11039201e00b682b5c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -305,7 +311,7 @@ Friends</h2></td></tr>
 <p>Check if the player has finished the game. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if all marbles are in the home position, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00177">177</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00197">197</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -499,6 +505,50 @@ Friends</h2></td></tr>
 
 </div>
 </div>
+<a id="a9d3575ecace9bf95a69fd0aedebf84cd" name="a9d3575ecace9bf95a69fd0aedebf84cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d3575ecace9bf95a69fd0aedebf84cd">&#9670;&#160;</a></span>hasJokerInHand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Player::hasJokerInHand </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the player has a Joker card in hand. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if a Joker card is present, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00143">143</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae60a8303f4da9470bdc5fef313f397cb" name="ae60a8303f4da9470bdc5fef313f397cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae60a8303f4da9470bdc5fef313f397cb">&#9670;&#160;</a></span>hasSevenInHand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Player::hasSevenInHand </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the player has a Seven card in hand. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if a Seven card is present, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00153">153</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a90c14d1b69e8fbcdbab6c74a4a833e11" name="a90c14d1b69e8fbcdbab6c74a4a833e11"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a90c14d1b69e8fbcdbab6c74a4a833e11">&#9670;&#160;</a></span>isActiveInGame()</h2>
 
@@ -612,7 +662,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The card ID that was removed from the hand. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00167">167</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00187">187</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -633,7 +683,7 @@ Friends</h2></td></tr>
 
 <p>Reset the start blocked status of the player. </p>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00161">161</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00181">181</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -661,7 +711,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00155">155</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00175">175</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -689,7 +739,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00152">152</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00172">172</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -717,7 +767,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00164">164</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00184">184</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -756,7 +806,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00143">143</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00163">163</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -785,7 +835,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Use nullopt to indicate not blocked. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00158">158</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8cpp_source.html#l00178">178</a> of file <a class="el" href="game__objects_8cpp_source.html">game_objects.cpp</a>.</p>
 
 </div>
 </div>
@@ -833,7 +883,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00305">305</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00317">317</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
 
 </div>
 </div>
@@ -880,7 +930,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00288">288</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game__objects_8hpp_source.html#l00300">300</a> of file <a class="el" href="game__objects_8hpp_source.html">game_objects.hpp</a>.</p>
 
 </div>
 </div>

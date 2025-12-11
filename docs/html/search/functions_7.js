@@ -7,5 +7,7 @@ var searchData=
   ['handleplaycard_4',['handlePlayCard',['../classServer.html#abc34727bdc6518efb1ab54838825cb70',1,'Server']]],
   ['handleservermessage_5',['handleServerMessage',['../classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7',1,'Client']]],
   ['handleskipturn_6',['handleSkipTurn',['../classServer.html#a3b67377a3b2b391ea6bda64f8e1a0651',1,'Server']]],
-  ['heartbeatmessage_7',['heartbeatmessage',['../classHeartbeatMessage.html#a47c4e8e807bef3ab63c4405efabcabbb',1,'HeartbeatMessage::HeartbeatMessage(size_t id, size_t ts)'],['../classHeartbeatMessage.html#a20fe74c0c5b91010f46a54885ee715d7',1,'HeartbeatMessage::HeartbeatMessage()=default']]]
+  ['hasjokerinhand_7',['hasJokerInHand',['../classBraendiDog_1_1Player.html#a9d3575ecace9bf95a69fd0aedebf84cd',1,'BraendiDog::Player']]],
+  ['hasseveninhand_8',['hasSevenInHand',['../classBraendiDog_1_1Player.html#ae60a8303f4da9470bdc5fef313f397cb',1,'BraendiDog::Player']]],
+  ['heartbeatmessage_9',['heartbeatmessage',['../classHeartbeatMessage.html#a47c4e8e807bef3ab63c4405efabcabbb',1,'HeartbeatMessage::HeartbeatMessage(size_t id, size_t ts)'],['../classHeartbeatMessage.html#a20fe74c0c5b91010f46a54885ee715d7',1,'HeartbeatMessage::HeartbeatMessage()=default']]]
 ];

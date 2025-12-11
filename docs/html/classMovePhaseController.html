@@ -138,9 +138,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2df2f4fc387e98267c18fcc47e014754" id="r_a2df2f4fc387e98267c18fcc47e014754"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a2df2f4fc387e98267c18fcc47e014754">getPossibleDestinations</a> () const</td></tr>
 <tr class="memdesc:a2df2f4fc387e98267c18fcc47e014754"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the possible destination positions based on the current selection.  <br /></td></tr>
 <tr class="separator:a2df2f4fc387e98267c18fcc47e014754"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2658476fc87692b9739cf3d782044091" id="r_a2658476fc87692b9739cf3d782044091"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a2658476fc87692b9739cf3d782044091">setJokerRank</a> (int rank)</td></tr>
-<tr class="memdesc:a2658476fc87692b9739cf3d782044091"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the rank for a Joker card.  <br /></td></tr>
-<tr class="separator:a2658476fc87692b9739cf3d782044091"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37e23f33f5f012ac83402d6e933e173f" id="r_a37e23f33f5f012ac83402d6e933e173f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a37e23f33f5f012ac83402d6e933e173f">setJokerRank</a> (int rank, size_t jokerHandIndex)</td></tr>
+<tr class="memdesc:a37e23f33f5f012ac83402d6e933e173f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the rank for a Joker card.  <br /></td></tr>
+<tr class="separator:a37e23f33f5f012ac83402d6e933e173f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1748751defb3b562c5ee2d6bcbc1a77b" id="r_a1748751defb3b562c5ee2d6bcbc1a77b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a1748751defb3b562c5ee2d6bcbc1a77b">getJokerRank</a> () const</td></tr>
 <tr class="memdesc:a1748751defb3b562c5ee2d6bcbc1a77b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the currently selected Joker rank.  <br /></td></tr>
 <tr class="separator:a1748751defb3b562c5ee2d6bcbc1a77b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -190,6 +190,9 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a0f7775d7ed33cfbfc7074dc50365923b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1094ea83c4ba8e650877f53e2a66506f" id="r_a1094ea83c4ba8e650877f53e2a66506f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a1094ea83c4ba8e650877f53e2a66506f">filteredMoves_</a></td></tr>
 <tr class="separator:a1094ea83c4ba8e650877f53e2a66506f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b0cd14dde952bcd392c53ee7e9fd3e9" id="r_a8b0cd14dde952bcd392c53ee7e9fd3e9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a8b0cd14dde952bcd392c53ee7e9fd3e9">jokerMoves_</a></td></tr>
+<tr class="memdesc:a8b0cd14dde952bcd392c53ee7e9fd3e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joker moves based on selected rank.  <br /></td></tr>
+<tr class="separator:a8b0cd14dde952bcd392c53ee7e9fd3e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abd7922e26fed3715b7cc30e40be7d215" id="r_abd7922e26fed3715b7cc30e40be7d215"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#abd7922e26fed3715b7cc30e40be7d215">selectedHandIndex_</a></td></tr>
 <tr class="memdesc:abd7922e26fed3715b7cc30e40be7d215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the selected card in hand, -1 if none.  <br /></td></tr>
 <tr class="separator:abd7922e26fed3715b7cc30e40be7d215"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -269,7 +272,7 @@ Private Attributes</h2></td></tr>
 
 <p>Clears the selected Joker rank. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00242">242</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00289">289</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -290,7 +293,7 @@ Private Attributes</h2></td></tr>
 
 <p>Clear the current selections (card and marble). </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00223">223</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00249">249</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -312,7 +315,7 @@ Private Attributes</h2></td></tr>
 
 <p>Filter the legal moves based on the current selection - Card only. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00154">154</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00156">156</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -335,7 +338,7 @@ Private Attributes</h2></td></tr>
 <p>Filter the legal moves based on the current selection - Marble only. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if marble has legal moves, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00176">176</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00202">202</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -364,7 +367,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>An optional containing the matching move, or std::nullopt if none found. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00201">201</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00227">227</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -385,7 +388,7 @@ Private Attributes</h2></td></tr>
 
 <p>Fold the current turn, sending a skip turn request to the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00232">232</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00259">259</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -407,7 +410,7 @@ Private Attributes</h2></td></tr>
 <p>Gets the currently selected Joker rank. </p>
 <dl class="section return"><dt>Returns</dt><dd>The selected rank, or -1 if not set </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00240">240</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00287">287</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -429,7 +432,7 @@ Private Attributes</h2></td></tr>
 <p>Get the possible destination positions based on the current selection. </p>
 <dl class="section return"><dt>Returns</dt><dd>A vector of possible destination positions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00045">45</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00046">46</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -451,7 +454,7 @@ Private Attributes</h2></td></tr>
 <p>Get the index of the currently selected card in hand. </p>
 <dl class="section return"><dt>Returns</dt><dd>The index of the selected card, or -1 if no card is selected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00139">139</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00140">140</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -473,7 +476,7 @@ Private Attributes</h2></td></tr>
 <p>Get the currently selected marble identifier. </p>
 <dl class="section return"><dt>Returns</dt><dd>An optional containing the selected marble identifier, or std::nullopt if none is selected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00144">144</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00145">145</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -501,7 +504,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00079">79</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00080">80</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -529,12 +532,12 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00017">17</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00018">18</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
-<a id="a2658476fc87692b9739cf3d782044091" name="a2658476fc87692b9739cf3d782044091"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2658476fc87692b9739cf3d782044091">&#9670;&#160;</a></span>setJokerRank()</h2>
+<a id="a37e23f33f5f012ac83402d6e933e173f" name="a37e23f33f5f012ac83402d6e933e173f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37e23f33f5f012ac83402d6e933e173f">&#9670;&#160;</a></span>setJokerRank()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -543,8 +546,18 @@ Private Attributes</h2></td></tr>
           <td class="memname">void MovePhaseController::setJokerRank </td>
           <td>(</td>
           <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>rank</em></td><td>)</td>
+          <td class="paramname"><em>rank</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>jokerHandIndex</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -557,7 +570,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00238">238</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00265">265</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -585,7 +598,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00148">148</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00149">149</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -667,6 +680,32 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a8b0cd14dde952bcd392c53ee7e9fd3e9" name="a8b0cd14dde952bcd392c53ee7e9fd3e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b0cd14dde952bcd392c53ee7e9fd3e9">&#9670;&#160;</a></span>jokerMoves_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a>&gt; MovePhaseController::jokerMoves_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Joker moves based on selected rank. </p>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00120">120</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+
+</div>
+</div>
 <a id="a3cf06e94d2eab3a68e30282105a07f76" name="a3cf06e94d2eab3a68e30282105a07f76"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3cf06e94d2eab3a68e30282105a07f76">&#9670;&#160;</a></span>jokerSelectedRank_</h2>
 
@@ -691,7 +730,7 @@ Private Attributes</h2></td></tr>
 </div><!-- fragment -->
 <p>The rank selected for a Joker card, -1 if not set. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00125">125</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00127">127</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -768,7 +807,7 @@ Private Attributes</h2></td></tr>
 
 <p>ID of the selected card. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00122">122</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00124">124</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -794,7 +833,7 @@ Private Attributes</h2></td></tr>
 
 <p>Index of the selected card in hand, -1 if none. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00121">121</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00123">123</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -820,7 +859,7 @@ Private Attributes</h2></td></tr>
 
 <p>Selected marble. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00124">124</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00126">126</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>

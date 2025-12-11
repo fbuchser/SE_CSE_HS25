@@ -1,5 +1,10 @@
 var NAVTREEINDEX3 =
 {
+"namespaceBraendiDog.html#aa23e07c7b629ac4232c25daf0810ec9b":[0,0,0,19],
+"namespaceBraendiDog.html#aabf72b0608dce1d3f48fcb7f33ccb980":[0,0,0,15],
+"namespaceBraendiDog.html#ab1068c97dd83442686c12745b96ba214":[0,0,0,20],
+"namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23":[0,0,0,6],
+"namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23a710533dd879dd1202e5c73b27705bf02":[0,0,0,6,0],
 "namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23ab82057c0f8a7631cf533363631986a00":[0,0,0,6,1],
 "namespaceBraendiDog.html#acd533c9470d4fdc4cf2da2055c5e8c23ae73b26e82a742972e6213f965a808795":[0,0,0,6,2],
 "namespaceBraendiDog.html#ae15d85cc44e2c247a823e565f3638fc2":[0,0,0,18],

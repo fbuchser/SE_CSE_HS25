@@ -25,7 +25,7 @@ var searchData=
   ['setactiveinround_22',['setActiveInRound',['../classBraendiDog_1_1Player.html#a511a843d95a3c0b3f679796c43d60e30',1,'BraendiDog::Player']]],
   ['setcurrentplayer_23',['setCurrentPlayer',['../classBraendiDog_1_1GameState.html#ad56a7ba2d3de80065192f3fcf211fd4a',1,'BraendiDog::GameState']]],
   ['sethand_24',['setHand',['../classBraendiDog_1_1Player.html#a4190e7614d30ef4292d6ead5c54887aa',1,'BraendiDog::Player']]],
-  ['setjokerrank_25',['setJokerRank',['../classMovePhaseController.html#a2658476fc87692b9739cf3d782044091',1,'MovePhaseController']]],
+  ['setjokerrank_25',['setJokerRank',['../classMovePhaseController.html#a37e23f33f5f012ac83402d6e933e173f',1,'MovePhaseController']]],
   ['setlastplayedcard_26',['setLastPlayedCard',['../classBraendiDog_1_1GameState.html#a6e7fc7a70dc8bc241640e45ed3e6af3d',1,'BraendiDog::GameState']]],
   ['setlegalmoves_27',['setLegalMoves',['../classMovePhaseController.html#ac6cdcc0ebcc4676e5abdb91d8a0b762f',1,'MovePhaseController']]],
   ['setmarbleposition_28',['setMarblePosition',['../classBraendiDog_1_1Player.html#a0bf8f0da5b65e11039201e00b682b5c3',1,'BraendiDog::Player']]],

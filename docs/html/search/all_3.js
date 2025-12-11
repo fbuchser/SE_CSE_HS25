@@ -25,7 +25,7 @@ var searchData=
   ['clientstate_22',['ClientState',['../classClient.html#a4f1471283bad71772b960e73b565c090',1,'Client']]],
   ['clubs_23',['CLUBS',['../namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804ad85016c04fa090ced22a82729fac4307',1,'BraendiDog']]],
   ['completetransitiontogame_24',['completeTransitionToGame',['../classClient.html#a2ebd7b4d998973babaa808de51463f1c',1,'Client']]],
-  ['computelegalmoves_25',['computeLegalMoves',['../classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782',1,'BraendiDog::GameState']]],
+  ['computelegalmoves_25',['computeLegalMoves',['../classBraendiDog_1_1GameState.html#a64cbd67bceca6201907713a3f500f4e9',1,'BraendiDog::GameState']]],
   ['connectbutton_26',['connectButton',['../classConnectionFrame.html#ad5357683e3e90371b3fb7a923c0c35a5',1,'ConnectionFrame']]],
   ['connection_27',['connection',['../classClient.html#afb5752ddf8e204237a79d16fe6f14849',1,'Client']]],
   ['connectionframe_28',['connectionframe',['../classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178',1,'ConnectionFrame::ConnectionFrame()'],['../classConnectionFrame.html',1,'ConnectionFrame']]],

@@ -11,7 +11,7 @@ var classBraendiDog_1_1GameState =
     [ "checkSimpleMove", "classBraendiDog_1_1GameState.html#abb47690195fbf1459a4e8291a4e55884", null ],
     [ "checkStartMove", "classBraendiDog_1_1GameState.html#a2dd8e1c7547451230e028fcbba8232d7", null ],
     [ "checkSwapMove", "classBraendiDog_1_1GameState.html#ab43c749d80d5a6fceaf84c624f667b37", null ],
-    [ "computeLegalMoves", "classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782", null ],
+    [ "computeLegalMoves", "classBraendiDog_1_1GameState.html#a64cbd67bceca6201907713a3f500f4e9", null ],
     [ "dealCards", "classBraendiDog_1_1GameState.html#afa2c037a39a59e9adeb47a2dcb8aa424", null ],
     [ "endTurn", "classBraendiDog_1_1GameState.html#ad29d0c31f7d3d07737d2ccf348666f4b", null ],
     [ "executeFold", "classBraendiDog_1_1GameState.html#a045e09bdef9fc7727be8f004465c001a", null ],

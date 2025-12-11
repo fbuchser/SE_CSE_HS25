@@ -17,7 +17,7 @@ var searchData=
   ['client_14',['Client',['../classClient.html#aa37ec3775e6419cb9ec2d889f7d73c06',1,'Client']]],
   ['clientrequest_15',['clientrequest',['../classClientRequest.html#a815e7b713388637f746f3089a42f7368',1,'ClientRequest::ClientRequest(MessageType t, size_t id)'],['../classClientRequest.html#aa0e9c3ea864d7c4b12d0288e5164ddce',1,'ClientRequest::ClientRequest()=default']]],
   ['completetransitiontogame_16',['completeTransitionToGame',['../classClient.html#a2ebd7b4d998973babaa808de51463f1c',1,'Client']]],
-  ['computelegalmoves_17',['computeLegalMoves',['../classBraendiDog_1_1GameState.html#ab06cd3575734c10826784dc818321782',1,'BraendiDog::GameState']]],
+  ['computelegalmoves_17',['computeLegalMoves',['../classBraendiDog_1_1GameState.html#a64cbd67bceca6201907713a3f500f4e9',1,'BraendiDog::GameState']]],
   ['connectionframe_18',['ConnectionFrame',['../classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178',1,'ConnectionFrame']]],
   ['connectionrequestmessage_19',['connectionrequestmessage',['../classConnectionRequestMessage.html#a056a3176319d1c139f00aca64ee16a0c',1,'ConnectionRequestMessage::ConnectionRequestMessage(std::string name)'],['../classConnectionRequestMessage.html#aadde2438f7fee82d307469afd9c00a6f',1,'ConnectionRequestMessage::ConnectionRequestMessage()=default']]],
   ['connectionresponsemessage_20',['connectionresponsemessage',['../classConnectionResponseMessage.html#a58cb6fd6929aeba9720657b5886a675b',1,'ConnectionResponseMessage::ConnectionResponseMessage(bool success, std::string err, size_t id)'],['../classConnectionResponseMessage.html#a9159fcb3a3ec1f4b6cbc688c160d33fb',1,'ConnectionResponseMessage::ConnectionResponseMessage()=default']]],
