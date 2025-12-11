@@ -1346,7 +1346,14 @@ void MainGameFrame::takeTurn() const {
   }
 
   std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves();
-  if (possibleMoves_.empty()) {
+  // Add Joker and Seven check
+  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+          .value()
+          .hasJokerInHand()) {
+    // Legal moves can be set as empty player if only Joker is in hand
+    // Joker move handling is done in move controller
+    std::cout << "Joker detected in hand." << std::endl;
+  } else if (possibleMoves_.empty()) {
     std::cout << "No legal moves available." << std::endl;
     moveController->foldTurn();
     return;
@@ -1655,7 +1662,7 @@ bool MainGameFrame::ShowJokerSelectionPopup(int handIndex) {
   if (result == wxID_OK && selectedRank != -1) {
     if (moveController) {
       // Pass the selected rank to the move controller
-      moveController->setJokerRank(selectedRank);
+      moveController->setJokerRank(selectedRank, handIndex);
       std::cout << "Joker will be played as rank: " << selectedRank
                 << std::endl;
     }

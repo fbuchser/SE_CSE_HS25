@@ -218,6 +218,18 @@ class Player {
    */
   bool isHandEmpty() const;
 
+  /**
+   * @brief Check if the player has a Joker card in hand.
+   * @return True if a Joker card is present, false otherwise.
+   */
+  bool hasJokerInHand() const;
+
+  /**
+   * @brief Check if the player has a Seven card in hand.
+   * @return True if a Seven card is present, false otherwise.
+   */
+  bool hasSevenInHand() const;
+
   // Setters
   /**
    * @brief Set the position of a specific marble by index.

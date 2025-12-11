@@ -47,7 +47,7 @@ class MovePhaseController {
    * @brief Sets the rank for a Joker card
    * @param rank The rank value (1-13 for A-K)
    */
-  void setJokerRank(int rank);
+  void setJokerRank(int rank, size_t jokerHandIndex);
 
   /**
    * @brief Gets the currently selected Joker rank
@@ -116,6 +116,8 @@ class MovePhaseController {
                                                  ///< current turn
   std::vector<BraendiDog::Move> filteredMoves_;  ///< Filtered moves based on
                                                  ///< selection
+  std::vector<BraendiDog::Move>
+      jokerMoves_;  ///< Joker moves based on selected rank
 
   // Selection state
   int selectedHandIndex_;  ///< Index of the selected card in hand, -1 if none

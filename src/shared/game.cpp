@@ -683,18 +683,33 @@ GameState::validateMove(const Card& card, const Position& marblePos,
 
 // Compute all legal plays for the current player given their hand and marble
 // positions.
-std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
+std::vector<BraendiDog::Move> GameState::computeLegalMoves(
+    std::optional<std::array<size_t, 3>> jSelection) const {
   std::vector<BraendiDog::Move> legalMoves;
 
   // Access current players hand and marbles
   const Player& currentPlayerObj = players[currentPlayer].value();
-  const std::vector<size_t>& hand = currentPlayerObj.getHand();
   const std::array<Position, 4>& marbles = currentPlayerObj.getMarbles();
+
+  // Make Function work for Joker card as well
+  const std::vector<size_t> hand =
+      jSelection.has_value() ? std::vector<size_t>{jSelection.value()[0]}
+                             : currentPlayerObj.getHand();
 
   // For each card in hand
   for (size_t handIndex = 0; handIndex < hand.size(); ++handIndex) {
     size_t cardID = hand[handIndex];
     const Card& card = deck[cardID];
+
+    size_t toSetHandIndex;
+    size_t toSetCardID;
+    if (jSelection.has_value()) {
+      toSetHandIndex = jSelection.value()[1];
+      toSetCardID = jSelection.value()[2];
+    } else {
+      toSetHandIndex = handIndex;
+      toSetCardID = cardID;
+    }
 
     // For each move rule of the card
     for (const auto& moveRule : card.getMoveRules()) {
@@ -720,7 +735,8 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
               // Create finish option (never has captures)
               std::vector<std::pair<MarbleIdentifier, Position>> finishOption;
               finishOption.push_back(movements[0]);
-              legalMoves.push_back(Move(cardID, handIndex, finishOption));
+              legalMoves.push_back(
+                  Move(toSetCardID, toSetHandIndex, finishOption));
 
               // Create track option (may have capture at index 2)
               std::vector<std::pair<MarbleIdentifier, Position>> trackOption;
@@ -730,9 +746,10 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
                   movements[2].second.boardLocation == BoardLocation::HOME) {
                 trackOption.push_back(movements[2]);
               }
-              legalMoves.push_back(Move(cardID, handIndex, trackOption));
+              legalMoves.push_back(
+                  Move(toSetCardID, toSetHandIndex, trackOption));
             } else {
-              Move move(cardID, handIndex, movements);
+              Move move(toSetCardID, toSetHandIndex, movements);
               legalMoves.push_back(move);
             }
           }
@@ -746,12 +763,10 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
               swapMoveVec.push_back(movedMarbles->at(
                   i));  // moving marble (all playerID = currentPlayer)
               swapMoveVec.push_back(movedMarbles->at(i + 1));  //
-              Move move(cardID, handIndex, swapMoveVec);
+              Move move(toSetCardID, toSetHandIndex, swapMoveVec);
               legalMoves.push_back(move);
             }
           }
-          // TODO: handle other MoveTypes appropriately
-
           // For efficiency skip other marble validations if possible
 
           // if MoveType == START and valid -> no need to check other marbles
@@ -788,7 +803,7 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves() const {
                     players[currentPlayer]->getMarblePosition(mIdx);
                 swapMoveVec.push_back(
                     opponentMovement);  // swapped marble (opponent)
-                Move move(cardID, handIndex, swapMoveVec);
+                Move move(toSetCardID, toSetHandIndex, swapMoveVec);
                 legalMoves.push_back(move);
               }
               mIdx++;
@@ -829,7 +844,9 @@ bool GameState::isValidTurn(const BraendiDog::Move& move) const {
   if (move.getMovements().empty()) {
     // check if player has no legal moves
     auto legalMoves = computeLegalMoves();
-    valid = legalMoves.empty();
+    // If no legal moves exist and player does not have a Joker to play, fold is
+    // valid
+    valid = legalMoves.empty() && !players[currentPlayer]->hasJokerInHand();
     if (!valid) {
       std::cerr
           << "Error: executeFold called when legal moves exist for player "
@@ -855,6 +872,14 @@ bool GameState::isValidTurn(const BraendiDog::Move& move) const {
               << activeMarbleID.playerID << " (current player is "
               << currentPlayer << ")" << std::endl;
     return false;
+  }
+
+  if (cardID == 52 || cardID == 53) {
+    // Joker move validation not yet implemented
+    // Move follows same logic as normal move so lets assume joker moves are not
+    // cheated ;)
+    // TODO: implement proper joker move validation
+    return true;
   }
 
   Position activeMarblePos =

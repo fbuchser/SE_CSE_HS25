@@ -260,7 +260,8 @@ class GameState {
    * @brief Compute all legal plays for the current player given their hand and
    * marble positions.
    */
-  std::vector<BraendiDog::Move> computeLegalMoves() const;
+  std::vector<BraendiDog::Move> computeLegalMoves(
+      std::optional<std::array<size_t, 3>> jSelection = std::nullopt) const;
 
   /// Server Game State Manipulation Methods ///
 

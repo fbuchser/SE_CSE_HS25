@@ -12,7 +12,8 @@ MovePhaseController::MovePhaseController(Client* client, size_t myPlayerIndex,
       selectedCardID_(-1),
       selectedMarble_(std::nullopt),
       legalMoves_({}),
-      filteredMoves_({}) {}
+      filteredMoves_({}),
+      jokerMoves_({}) {}
 
 void MovePhaseController::onCardClicked(int handIndex) {
   if (!gameState_.isMyTurn(myPlayerIndex_)) {
@@ -149,21 +150,46 @@ void MovePhaseController::setLegalMoves(
     const std::vector<BraendiDog::Move> moves) {
   legalMoves_ = moves;
   filteredMoves_.clear();
+  jokerMoves_.clear();
 }
 
 void MovePhaseController::filterByCard(int handIndex) {
   filteredMoves_.clear();
-  // filters legalMoves_ by handIndex
-  for (const auto& move : legalMoves_) {
-    if (move.getHandIndex() == static_cast<size_t>(handIndex)) {
-      filteredMoves_.push_back(move);
-    }
-    // if moves were found and hand index no longer matches break because moves
-    // are grouped by hand index
-    else if (!filteredMoves_.empty()) {
-      break;
+
+  size_t selectedCardID =
+      gameState_.getPlayers()[myPlayerIndex_].value().getHand()[handIndex];
+  const BraendiDog::Card& selectedCard = gameState_.getDeck()[selectedCardID];
+
+  // // DEBUG: Print what card we're actually looking at
+  // std::cout << "DEBUG filterByCard:" << std::endl;
+  // std::cout << "  handIndex: " << handIndex << std::endl;
+  // std::cout << "  selectedCardID: " << selectedCardID << std::endl;
+  // std::cout << "  selectedCard.getRank(): "
+  //           << static_cast<int>(selectedCard.getRank()) << std::endl;
+  // std::cout << "  Is JOKER? "
+  //           << (selectedCard.getRank() == BraendiDog::Rank::JOKER) <<
+  //           std::endl;
+  // std::cout << "  jokerMoves_ size: " << jokerMoves_.size() << std::endl;
+  // std::cout << "  legalMoves_ size: " << legalMoves_.size() << std::endl;
+
+  if (selectedCard.getRank() == BraendiDog::Rank::JOKER) {  // Joker
+    filteredMoves_ = jokerMoves_;
+    std::cout << "  -> Using jokerMoves_" << std::endl;
+  } else {
+    std::cout << "  -> Filtering legalMoves_ by handIndex" << std::endl;
+    // filters legal Moves by handIndex
+    for (const auto& move : legalMoves_) {
+      if (move.getHandIndex() == static_cast<size_t>(handIndex)) {
+        filteredMoves_.push_back(move);
+      } else if (!filteredMoves_.empty()) {
+        break;
+      }
     }
   }
+
+  std::cout << "  Result: filteredMoves_ size: " << filteredMoves_.size()
+            << std::endl;
+
   if (filteredMoves_.empty()) {
     if (statusCallback) statusCallback("No legal moves for selected card.");
   } else {
@@ -224,6 +250,7 @@ void MovePhaseController::clearSelection() {
   selectedHandIndex_ = -1;
   selectedCardID_ = -1;
   jokerSelectedRank_ = -1;
+  jokerMoves_.clear();
   selectedMarble_.reset();
   filteredMoves_.clear();
   if (selectionChangedCallback) selectionChangedCallback();
@@ -235,7 +262,27 @@ void MovePhaseController::foldTurn() {
     statusCallback("No moves available, waiting for server...");
 }
 
-void MovePhaseController::setJokerRank(int rank) { jokerSelectedRank_ = rank; }
+void MovePhaseController::setJokerRank(int rank, size_t jokerHandIndex) {
+  jokerSelectedRank_ = rank;
+
+  // Update joker moves
+  jokerMoves_.clear();
+
+  // If no joker rank selected return
+  if (jokerSelectedRank_ == -1) {
+    return;
+  }
+
+  size_t selectedCardID =
+      jokerSelectedRank_ -
+      1;  // Joker rank to cardID (0-12) (always same suit but arbitrary)
+  size_t jID = gameState_.getPlayers()[myPlayerIndex_]
+                   .value()
+                   .getHand()[jokerHandIndex];  // get joker cardID from hand
+  jokerMoves_ = gameState_.computeLegalMoves(std::array<size_t, 3>{
+      selectedCardID, jokerHandIndex,
+      jID});  // Pass joker cardID and hand index and jID (52 or 53)
+}
 
 int MovePhaseController::getJokerRank() const { return jokerSelectedRank_; }
 
