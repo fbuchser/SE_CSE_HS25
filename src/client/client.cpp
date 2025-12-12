@@ -14,7 +14,7 @@
 
 // Constructor: Establishes a connection to the server
 Client::Client(const std::string& serverAddress, const int port,
-               const std::string playerName) {
+               const std::string playerName): playerName(playerName) {
   // Attempt to connect to the server
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
@@ -155,6 +155,7 @@ void Client::handleServerMessage(const nlohmann::json& message) {
 
         for (const auto& playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
+          player.id = playerInfo.id;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
 
@@ -359,6 +360,10 @@ std::array<PlayerStatus, 4> Client::getPlayerList() const {
   return playerList_;
 }
 
+std::string Client::getPlayerName() const {
+  return playerName;
+}
+
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
   std::cout << "Checking if all players are ready" << std::endl;
@@ -368,6 +373,12 @@ bool Client::areAllPlayersReady() const {
     }
   }
   return true;
+}
+
+//// Setters ////
+void Client::setPlayerIndex(size_t id) {
+  std::cout << "Setting player index from " << playerIndex << " to " << id << std::endl;
+  playerIndex = id;
 }
 
 //// Client Action Methods ////

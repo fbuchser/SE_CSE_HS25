@@ -116,7 +116,6 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
 
   int playerId = -1;
 
-  // Critical section: Check availability and claim slot atomically
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
 
@@ -149,7 +148,6 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
 
     ++numPlayers_;
   }
-  // End critical section - slot is now claimed
 
   // Send client its ID
   ConnectionResponseMessage welcomeMessage(true, "", playerId);
@@ -376,7 +374,7 @@ void Server::handleDisconnect(const size_t playerId) {
 
           updatedPlayers[updatedId] = std::move(p);
           updatedPlayers[updatedId].id = updatedId;
-          updatedPlayers[updatedId].id = updatedId;
+          assignmentIdx++;
         }
       }
       players_ = std::move(updatedPlayers);
@@ -403,7 +401,7 @@ void Server::handleDisconnect(const size_t playerId) {
 }
 
 void Server::handleNewMessage(int playerId) {
-  while (true) {
+  while (players_[playerId].isActive) {
     try {
       char buf[1024];
       ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
@@ -448,15 +446,7 @@ void Server::handleNewMessage(int playerId) {
               StartGameResponseMessage(false, errorMsg);
         }
 
-        if (playerId != 0) {
-          std::string errorMsg =
-              "Start Game request denied: Only the first player can request to "
-              "start game.";
-          logError(errorMsg);
-
-          StartGameResponseMessage resp =
-              StartGameResponseMessage(false, errorMsg);
-        } else if (areAllPlayersReady() && numPlayers_ >= 2) {
+        if (areAllPlayersReady() && numPlayers_ >= 2) {
           log("Starting game with " + std::to_string(numPlayers_));
           startGame();
         } else {

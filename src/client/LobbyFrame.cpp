@@ -32,14 +32,12 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
   mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
-  if (client->getPlayerIndex() == 0) {
-    // Start Game Button (Initially Disabled)
-    startGameButton = new wxButton(this, wxID_ANY, "Start Game");
-    startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
-                          this);
-    startGameButton->Enable(false);
-    mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
-  }
+  // Start Game Button (Initially Disabled)
+  startGameButton = new wxButton(this, wxID_ANY, "Start Game");
+  startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
+                        this);
+  startGameButton->Enable(false);
+  mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   // Bind the GUI to the client's update callback
   client->setUpdateCallback([this](const std::string& message) {
@@ -73,11 +71,20 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::BRDC_PLAYER_LIST: {
       playerList->Clear();
 
+      std::array<PlayerStatus, 4> updatedPlayerList = client->getPlayerList();
+
+      // Update player ID
+      for (auto player : updatedPlayerList) {
+        if (player.name == client->getPlayerName()) {
+          client->setPlayerIndex(player.id);
+        }
+      }
+
       int localIdx = wxNOT_FOUND;
       int myIndexFromClient = client->getPlayerIndex();
       int idx = 0;
 
-      for (const auto& player : client->getPlayerList()) {
+      for (const auto& player : updatedPlayerList) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
 
@@ -93,9 +100,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
         playerList->DeselectAll();
       }
 
-      if (client->getPlayerIndex() == 0) {
-        startGameButton->Enable(client->areAllPlayersReady());
-      }
+      startGameButton->Enable(client->areAllPlayersReady());
       break;
     }
 
@@ -138,11 +143,8 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       // Maybe show a dialog to the user
       break;
     }
-    case MessageType::HEARTBEAT: {
-      // TODO: Optionally handle heartbeat messages if needed
-      break;
-    }
     // These messages shouldn't appear in the lobby context
+    case MessageType::HEARTBEAT:
     case MessageType::BRDC_GAMESTATE_UPDATE:
     case MessageType::BRDC_PLAYER_FINISHED:
     case MessageType::BRDC_RESULTS:

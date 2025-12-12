@@ -16,6 +16,7 @@
  * (not game logic)
  */
 struct PlayerStatus {
+  size_t id;  ///< ID of the player.
   std::string name;  ///< Name of the player.
   bool isReady;      ///< Whether the player is ready.
 };
@@ -108,10 +109,24 @@ class Client {
   int getPlayerIndex() const;
 
   /**
+   * @brief Gets the player's name.
+   * @return Player name as a string.
+   */
+  std::string getPlayerName() const;
+
+  /**
    * @brief Gets the list of players and their readiness status.
    * @return Vector of player structs containing name and readiness status.
    */
   std::array<PlayerStatus, 4> getPlayerList() const;
+
+  //// Setters ////
+
+  /**
+   * @brief Sets the player's assigned index from the server.
+   * @param id The id the Server assigned to the player.
+   */
+  void setPlayerIndex(size_t id);
 
   /**
    * @brief Checks if all players are ready to start the game.
@@ -141,6 +156,7 @@ class Client {
   bool running = true;  ///< Flag for controlling the listener thread loop.
 
   int playerIndex = -1;  ///< Player's assigned index from the server.
+  std::string playerName;
   std::array<PlayerStatus, 4> playerList_;  ///< Local representation of player
                                             ///< list with readiness status.
 
