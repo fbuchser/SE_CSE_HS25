@@ -305,4 +305,14 @@ class MainGameFrame : public wxFrame {
   size_t getCardImageIndex(size_t cardIndex) const {
     return cardIndex + 1;  // image starts from Poker_1
   }
+
+  // ============================================================================
+  // End of game
+  // ============================================================================
+
+  /**
+   * @brief Show results
+   * @param leaderboard 
+   */
+  void ShowResults(const std::array<std::optional<int>, 4>& leaderboard);
 };
