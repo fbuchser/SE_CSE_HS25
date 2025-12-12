@@ -266,7 +266,7 @@ $(document).ready(function(){initNavTree('game__objects_8cpp_source.html',''); i
 <div class="foldopen" id="foldopen00153" data-start="{" data-end="}">
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno"><a class="line" href="classBraendiDog_1_1Player.html#ae60a8303f4da9470bdc5fef313f397cb">  153</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classBraendiDog_1_1Player.html#ae60a8303f4da9470bdc5fef313f397cb">Player::hasSevenInHand</a>()<span class="keyword"> const </span>{</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>  <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; cardId : <a class="code hl_variable" href="classBraendiDog_1_1Player.html#ad6f114bbd794ce8f4f0b4b11423a3d9b">hand</a>) {</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">if</span> (cardId % 13 + 1 == 7) {</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>    <span class="keywordflow">if</span> (cardId % 13 + 1 == 7 &amp;&amp; cardId &lt; 52) {</div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>      <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    }</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>  }</div>

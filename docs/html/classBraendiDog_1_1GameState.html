@@ -212,6 +212,15 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a64cbd67bceca6201907713a3f500f4e9" id="r_a64cbd67bceca6201907713a3f500f4e9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a64cbd67bceca6201907713a3f500f4e9">computeLegalMoves</a> (std::optional&lt; std::array&lt; size_t, 3 &gt; &gt; jSelection=std::nullopt) const</td></tr>
 <tr class="memdesc:a64cbd67bceca6201907713a3f500f4e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute all legal plays for the current player given their hand and marble positions.  <br /></td></tr>
 <tr class="separator:a64cbd67bceca6201907713a3f500f4e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdd38ea54bd23a3139e4fc67a22eeb91" id="r_abdd38ea54bd23a3139e4fc67a22eeb91"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#abdd38ea54bd23a3139e4fc67a22eeb91">validJokerFold</a> () const</td></tr>
+<tr class="memdesc:abdd38ea54bd23a3139e4fc67a22eeb91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if folding with a Joker in Hand is valid for the current player.  <br /></td></tr>
+<tr class="separator:abdd38ea54bd23a3139e4fc67a22eeb91"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae916fe0a25ac5b5fc293255787ec3b63" id="r_ae916fe0a25ac5b5fc293255787ec3b63"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ae916fe0a25ac5b5fc293255787ec3b63">validSevenFold</a> () const</td></tr>
+<tr class="memdesc:ae916fe0a25ac5b5fc293255787ec3b63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if folding with a Seven in Hand is valid for the current player.  <br /></td></tr>
+<tr class="separator:ae916fe0a25ac5b5fc293255787ec3b63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a360ac27e7197abb25debc99a59393da3" id="r_a360ac27e7197abb25debc99a59393da3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a360ac27e7197abb25debc99a59393da3">hasLegalMoves</a> () const</td></tr>
+<tr class="memdesc:a360ac27e7197abb25debc99a59393da3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if the current player has any legal moves.  <br /></td></tr>
+<tr class="separator:a360ac27e7197abb25debc99a59393da3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a677979ba2e08104d7d7414d3d6f6867c" id="r_a677979ba2e08104d7d7414d3d6f6867c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a677979ba2e08104d7d7414d3d6f6867c">isValidTurn</a> (const <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;move=<a class="el" href="structBraendiDog_1_1Move.html">Move</a>()) const</td></tr>
 <tr class="memdesc:a677979ba2e08104d7d7414d3d6f6867c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///.  <br /></td></tr>
 <tr class="separator:a677979ba2e08104d7d7414d3d6f6867c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -602,7 +611,7 @@ Friends</h2></td></tr>
 <p>Perform all Turn-Round-Game logic checks and <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> updates. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pair of booleans indicating (gameEnded, roundEnded). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00980">980</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01194">1194</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -623,7 +632,7 @@ Friends</h2></td></tr>
 
 <p>Update all CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01013">1013</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01227">1227</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -652,7 +661,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the move was the players finish move, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01025">1025</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01239">1239</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -943,6 +952,27 @@ Friends</h2></td></tr>
 
 </div>
 </div>
+<a id="a360ac27e7197abb25debc99a59393da3" name="a360ac27e7197abb25debc99a59393da3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a360ac27e7197abb25debc99a59393da3">&#9670;&#160;</a></span>hasLegalMoves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::hasLegalMoves </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if the current player has any legal moves. </p>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01043">1043</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
 <a id="a48af29c1955dd79de95eaaf023d7ce1d" name="a48af29c1955dd79de95eaaf023d7ce1d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a48af29c1955dd79de95eaaf023d7ce1d">&#9670;&#160;</a></span>isFieldOccupied()</h2>
 
@@ -1020,7 +1050,7 @@ Friends</h2></td></tr>
 
 <p><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00839">839</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01059">1059</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1190,6 +1220,50 @@ Friends</h2></td></tr>
 
 </div>
 </div>
+<a id="abdd38ea54bd23a3139e4fc67a22eeb91" name="abdd38ea54bd23a3139e4fc67a22eeb91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdd38ea54bd23a3139e4fc67a22eeb91">&#9670;&#160;</a></span>validJokerFold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::validJokerFold </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if folding with a Joker in Hand is valid for the current player. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if folding is valid, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00858">858</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae916fe0a25ac5b5fc293255787ec3b63" name="ae916fe0a25ac5b5fc293255787ec3b63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae916fe0a25ac5b5fc293255787ec3b63">&#9670;&#160;</a></span>validSevenFold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BraendiDog::GameState::validSevenFold </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if folding with a Seven in Hand is valid for the current player. </p>
+<dl class="section return"><dt>Returns</dt><dd>True if folding is valid, false otherwise. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00948">948</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Friends And Related Symbol Documentation</h2>
 <a id="addc5c629d05ad8d30f4084b3d42b87b4" name="addc5c629d05ad8d30f4084b3d42b87b4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#addc5c629d05ad8d30f4084b3d42b87b4">&#9670;&#160;</a></span>from_json</h2>
@@ -1234,7 +1308,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00318">318</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00336">336</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -1281,7 +1355,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00302">302</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00320">320</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
