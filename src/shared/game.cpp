@@ -136,23 +136,30 @@ void GameState::setLastPlayedCard(std::optional<size_t> cardID) {
 // Add player to leaderboard as finished
 void GameState::addLeaderBoardFinished(size_t playerID) {
   // get max rank in leaderboard
-  // if all are nullopt or -1, next rank is 0
+  // if all are nullopt or -1, next rank is 1
   // if int >= 0, next rank is max + 1
   int nextRank = std::max_element(leaderBoard.begin(), leaderBoard.end(),
                                   [](const std::optional<int>& a,
                                      const std::optional<int>& b) {
-                                    int valA = a.has_value() ? a.value() : -1;
-                                    int valB = b.has_value() ? b.value() : -1;
+                                    int valA = a.has_value() ? a.value() : 0;
+                                    int valB = b.has_value() ? b.value() : 0;
                                     return valA < valB;
                                   })
-                     ->value_or(-1) +
+                     ->value_or(0) +
                  1;
   leaderBoard[playerID] = nextRank;
 }
 
+// Add player to leaderboard as unfinished
+void GameState::addLeaderBoardUnfinished(size_t playerID) {
+  leaderBoard[playerID] = 0;  // Indicate unfinished with 0
+}
+
 // Add player to leaderboard as disconnected
 void GameState::addLeaderBoardDisconnected(size_t playerID) {
-  leaderBoard[playerID] = -1;  // Indicate disconnection with -1
+  if (!leaderBoard[playerID].has_value()) {
+    leaderBoard[playerID] = -1;  // Indicate disconnection with -1
+  }
 }
 
 /// Methods ///
@@ -905,7 +912,7 @@ std::pair<bool, bool> GameState::endTurn() {
     // Add remaining active player to leaderboard
     size_t remainingPlayer =
         getActivePlayerIndices()[0];  // only one remaining player
-    addLeaderBoardFinished(remainingPlayer);
+    addLeaderBoardUnfinished(remainingPlayer);
   }
   // If round ended but game not ended -> update for next round
   else if (roundEnded) {

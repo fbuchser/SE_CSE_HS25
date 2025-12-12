@@ -155,6 +155,11 @@ class GameState {
    */
   void addLeaderBoardFinished(size_t playerID);
   /**
+   * @brief Add player to leaderboard as unfinished.
+   * @param playerID ID of the player to add.
+   */
+  void addLeaderBoardUnfinished(size_t playerID);
+  /**
    * @brief Add player to leaderboard as disconnected.
    * @param playerID ID of the player to add.
    * TODO: Possibly handle disconect after finish differently.
