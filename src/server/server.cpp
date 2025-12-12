@@ -17,7 +17,6 @@ const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 Server::Server(std::string serverAddress, int port, int connectionTimeout)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
-      connectionTimeout_(std::chrono::seconds(connectionTimeout)),
       acceptor_() {
   if (!acceptor_.open(sockpp::inet_address(port_))) {
     throw std::runtime_error("Error creating the server: " +

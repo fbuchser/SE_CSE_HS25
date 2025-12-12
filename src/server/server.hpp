@@ -105,10 +105,6 @@ class Server {
   bool gameRunning_ = false;  ///< Flag to control game running status
   bool running_ = true;       ///< Flag to control server status
 
-  std::chrono::seconds
-      connectionTimeout_;  ///< Seconds until an unresponsive client is
-                           ///< considered disconnected.
-
   /**
    * @brief Waits for human players to connect.
    * @throws std::runtime_error if connection issues occur.
