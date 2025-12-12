@@ -721,8 +721,9 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves(
         auto movedMarbles = validateMove(card, marblePos, moveRule);
         // Add to legal moves if valid
         if (movedMarbles.has_value()) {
-          // for START and SIMPLE only one movement option for
+          // for START only one movement option for
           // card+cardRule+marble combination
+          // for SIMPLE upto three movement options possible (finish/track+capture)
           if (moveRule.first == MoveType::START ||
               moveRule.first == MoveType::SIMPLE) {
             const auto& movements = movedMarbles.value();
@@ -769,9 +770,30 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves(
           }
           // For efficiency skip other marble validations if possible
 
-          // if MoveType == START and valid -> no need to check other marbles
-          // Start will always move the smallest indexed marble from home
+          // if MoveType == START and valid duplicate for other marbles (where
+          // loc/type comapatible)
           if (moveRule.first == MoveType::START) {
+            // duplicate moved Marbles with other marbles of same location
+            mIdx++;
+            while (mIdx < marbles.size()) {
+              if (players[currentPlayer]
+                      ->getMarblePosition(mIdx)
+                      .boardLocation != BraendiDog::BoardLocation::HOME) {
+                mIdx++;
+                continue;
+              }
+             
+              std::vector<std::pair<MarbleIdentifier, Position>> startMoveVec;
+              auto currMovedMarbles = movedMarbles->at(0);
+              currMovedMarbles.first.marbleIdx = mIdx;  // update marbleIdx
+              startMoveVec.push_back(
+                  currMovedMarbles);  // moving marble (all playerID =
+                                      // currentPlayer)
+              Move move(toSetCardID, toSetHandIndex, startMoveVec);
+              legalMoves.push_back(move);
+              
+              mIdx++;
+            }
             break;
           }
           // if MoveType == SWAP and valid duplicate for other marbles (where
