@@ -70,8 +70,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
       // Meta messages
       case MessageType::ERROR:
         return Message::fromJsonImpl<ErrorMessage>(json);
-      case MessageType::HEARTBEAT:
-        return Message::fromJsonImpl<HeartbeatMessage>(json);
     }
 
     // This should never be reached - all enum values are handled above

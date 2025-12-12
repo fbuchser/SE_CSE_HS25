@@ -94,12 +94,6 @@ class Client {
    */
   void sendDisconnect();
 
-  /**
-   * @brief Sends a heartbeat message to the server to keep the connection
-   * alive.
-   */
-  void sendHeartbeat();
-
   //// Getters ////
 
   /**

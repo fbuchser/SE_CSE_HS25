@@ -70,7 +70,7 @@ class Server {
   /** @brief Player-specific data slot. */
   struct ClientInfo {
     ClientInfo() = default;
-    
+
     // ENABLE MOVE
     ClientInfo(ClientInfo&&) = default;
     ClientInfo& operator=(ClientInfo&&) = default;
@@ -85,8 +85,6 @@ class Server {
     std::string name;       ///< Player name.
     bool isActive = false;  ///< Whether the player is connected.
     bool isReady = false;   ///< Whether the player is ready to start.
-    std::chrono::steady_clock::time_point
-        lastHeartbeat;  ///< Last heartbeat timestamp.
   };
 
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.

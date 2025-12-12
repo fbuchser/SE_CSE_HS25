@@ -140,7 +140,6 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
     p.isActive = true;  // Claim the slot immediately under lock
     p.isReady = false;
-    p.lastHeartbeat = std::chrono::steady_clock::now();
     if (p.name.empty()) {
       p.name =
           "Player " + std::to_string(playerId);  // Default username for players
@@ -395,7 +394,7 @@ void Server::handleDisconnect(const size_t playerId) {
   // MAIN GAME -> update game state
   else {
     // Update gamestate and call gamestate update
-    // game_->disconnectPlayer(playerId);
+    // TODO: game_->disconnectPlayer(playerId);
     broadcastGameState();
   }
 }

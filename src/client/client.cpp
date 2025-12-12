@@ -220,10 +220,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         notifyUpdate(message.dump());
         break;
       }
-      case MessageType::HEARTBEAT: {
-        // Optionally handle heartbeat messages if needed
-        break;
-      }
       // Unexpected message types from server (all REQ_*)
       case MessageType::REQ_CONNECT:
       case MessageType::REQ_READY:
@@ -414,14 +410,6 @@ void Client::sendSkipTurn() {
 // Send disconnect request to server
 void Client::sendDisconnect() {
   DisconnectRequestMessage message(playerIndex);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
-
-// Send hearbeat to server
-void Client::sendHeartbeat() {
-  size_t timestamp = -1;  // <- TODO: Get current timestamp;
-  HeartbeatMessage message(playerIndex, timestamp);
   nlohmann::json actionJson = message.toJson();
   sendAction(actionJson);
 }

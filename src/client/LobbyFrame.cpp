@@ -144,7 +144,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       break;
     }
     // These messages shouldn't appear in the lobby context
-    case MessageType::HEARTBEAT:
     case MessageType::BRDC_GAMESTATE_UPDATE:
     case MessageType::BRDC_PLAYER_FINISHED:
     case MessageType::BRDC_RESULTS:
