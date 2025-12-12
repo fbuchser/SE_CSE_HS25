@@ -214,12 +214,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         notifyUpdate(message.dump());
         break;
       }
-      // META messages from server
-      case MessageType::ERROR: {
-        std::cerr << "Received ERROR message from server." << std::endl;
-        notifyUpdate(message.dump());
-        break;
-      }
       // Unexpected message types from server (all REQ_*)
       case MessageType::REQ_CONNECT:
       case MessageType::REQ_READY:

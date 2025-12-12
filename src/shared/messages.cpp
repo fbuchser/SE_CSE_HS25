@@ -66,10 +66,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
       // Server private messages
       case MessageType::PRIV_CARDS_DEALT:
         return Message::fromJsonImpl<CardsDealtMessage>(json);
-
-      // Meta messages
-      case MessageType::ERROR:
-        return Message::fromJsonImpl<ErrorMessage>(json);
     }
 
     // This should never be reached - all enum values are handled above

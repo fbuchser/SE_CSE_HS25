@@ -137,12 +137,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       this->Destroy();
       break;
     }
-    case MessageType::ERROR: {
-      auto* errorMsg = static_cast<ErrorMessage*>(message.get());
-      std::cerr << "Error in lobby: " << errorMsg->errorMsg << std::endl;
-      // Maybe show a dialog to the user
-      break;
-    }
     // These messages shouldn't appear in the lobby context
     case MessageType::BRDC_GAMESTATE_UPDATE:
     case MessageType::BRDC_PLAYER_FINISHED:
