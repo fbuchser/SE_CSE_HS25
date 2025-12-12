@@ -152,7 +152,7 @@ bool Player::hasJokerInHand() const {
 // Check if Player has Seven in Hand
 bool Player::hasSevenInHand() const {
   for (const auto& cardId : hand) {
-    if (cardId % 13 + 1 == 7) {
+    if (cardId % 13 + 1 == 7 && cardId < 52) {
       return true;
     }
   }

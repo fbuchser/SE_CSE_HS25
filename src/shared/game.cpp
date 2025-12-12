@@ -723,7 +723,8 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves(
         if (movedMarbles.has_value()) {
           // for START only one movement option for
           // card+cardRule+marble combination
-          // for SIMPLE upto three movement options possible (finish/track+capture)
+          // for SIMPLE upto three movement options possible
+          // (finish/track+capture)
           if (moveRule.first == MoveType::START ||
               moveRule.first == MoveType::SIMPLE) {
             const auto& movements = movedMarbles.value();
@@ -782,7 +783,7 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves(
                 mIdx++;
                 continue;
               }
-             
+
               std::vector<std::pair<MarbleIdentifier, Position>> startMoveVec;
               auto currMovedMarbles = movedMarbles->at(0);
               currMovedMarbles.first.marbleIdx = mIdx;  // update marbleIdx
@@ -791,7 +792,7 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves(
                                       // currentPlayer)
               Move move(toSetCardID, toSetHandIndex, startMoveVec);
               legalMoves.push_back(move);
-              
+
               mIdx++;
             }
             break;
@@ -854,27 +855,218 @@ std::vector<BraendiDog::Move> GameState::computeLegalMoves(
   return legalMoves;
 }
 
+bool GameState::validJokerFold() const {
+  // Valid Joker fold only if no marbles are available for swapping
+  // AND each marble is instantly blocked by own marble, blocked start or inner
+  // most finish
+  const Player& currentPlayerObj = players[currentPlayer].value();
+  const std::array<Position, 4>& marbles = currentPlayerObj.getMarbles();
+
+  // If no Joker in hand, valid fold
+  if (!currentPlayerObj.hasJokerInHand()) {
+    return true;
+  }
+
+  std::vector<size_t> blockedStarts;
+  for (size_t pIdx = 0; pIdx < 4; ++pIdx) {
+    const auto& playerOpt = players[pIdx];
+    if (!playerOpt.has_value() && pIdx == currentPlayer) {
+      continue;  // Skip absent players and self
+    }
+    if (playerOpt->isStartBlocked()) {
+      blockedStarts.push_back(playerOpt->getStartField());
+    }
+  }
+
+  for (size_t mIdx = 0; mIdx < marbles.size(); ++mIdx) {
+    const Position& marblePos = marbles[mIdx];
+
+    // Only possible if all marbles outside HOME
+    if (marblePos.boardLocation == BoardLocation::HOME) {
+      return false;  // HOME marbles prevent fold because either they can start
+                     // or there is a marble on start that can move
+    }
+
+    // Check SWAP move possibility
+    if (marblePos.boardLocation == BoardLocation::TRACK) {
+      auto swapMoves = checkSwapMove(marblePos);
+      if (swapMoves.has_value()) {
+        return false;  // Valid swap move found, cannot fold
+      }
+    }
+
+    // If on TRACK or FINISH, check if blocked instantly
+    // by own marble, blocked start or inner most finish
+
+    // Check inner most finish
+    if (marblePos.boardLocation == BoardLocation::FINISH &&
+        marblePos.index == 3) {
+      continue;  // Inner most finish position blocks further movement
+    }
+
+    // Check own marble blocking or blocked start
+    Position nextPos;
+    size_t nextIndex;
+
+    // TRACK (wrap case)
+    if (marblePos.boardLocation == BoardLocation::TRACK &&
+        marblePos.index == 63) {
+      nextIndex = 0;
+    }
+    // every other case (FINISH or TRACK non-wrap)
+    else {
+      nextIndex = marblePos.index + 1;
+    }
+    nextPos = Position(marblePos.boardLocation, nextIndex, currentPlayer);
+
+    // Check for marble blocking
+    auto occupant = isFieldOccupied(nextPos);
+
+    // If no occupant found walking ahead is possible
+    if (!occupant.has_value()) {
+      return false;  // Free field ahead, cannot fold (with Joker)
+    }
+    // If occupant is own marble - valid for fold
+    if (occupant.has_value() && occupant->playerID == currentPlayer) {
+      continue;
+    }
+    // If occupant is start blocked marble - valid for fold
+    if (marblePos.boardLocation == BoardLocation::TRACK &&
+        occupant.has_value()) {
+      if (blockedStarts.end() != std::find(blockedStarts.begin(),
+                                           blockedStarts.end(),
+                                           nextPos.index)) {
+        continue;
+      }
+    }
+    // If we reach here, this marble didn't pass any valid "blocked" check
+    return false;  // Movement possible, cannot fold
+  }
+  return true;
+}
+
+bool GameState::validSevenFold() const {
+  // TODO: as long as Seven move is not implemented, always return true
+  return true;
+
+  // count unblocked fields if >= 7 then cannot fold
+  const Player& currentPlayerObj = players[currentPlayer].value();
+  const std::array<Position, 4>& marbles = currentPlayerObj.getMarbles();
+
+  // If no Seven in hand, valid fold
+  if (!currentPlayerObj.hasSevenInHand()) {
+    return true;
+  }
+
+  std::vector<size_t> blockedStarts;
+  for (size_t pIdx = 0; pIdx < 4; ++pIdx) {
+    const auto& playerOpt = players[pIdx];
+    if (!playerOpt.has_value()) {
+      continue;  // Skip absent players and self
+    }
+    if (playerOpt->isStartBlocked()) {
+      blockedStarts.push_back(playerOpt->getStartField());
+    }
+  }
+
+  size_t unblockedFieldCount = 0;
+  for (size_t mIdx = 0; mIdx < marbles.size(); ++mIdx) {
+    const Position& marblePos = marbles[mIdx];
+
+    // Marbles to exclude from possible walking with Seven
+    // - HOME marbles
+    // - Inner most finish position marble
+    if (marblePos.boardLocation == BoardLocation::HOME) {
+      continue;  // HOME marbles cannot walk with Seven, skip
+    }
+    if (marblePos.boardLocation == BoardLocation::FINISH &&
+        marblePos.index == 3) {
+      continue;  // Inner most finish position blocks further movement
+    }
+
+    Position nextPos;
+    size_t nextIndex = marblePos.index;
+    size_t ownMarblesSkipped = 0;
+    // Check unblocked fields ahead
+    for (int step = 0; step < 8; ++step) {
+      // TRACK (wrap case)
+      if (marblePos.boardLocation == BoardLocation::TRACK && nextIndex == 63) {
+        nextIndex = 0;
+      }
+      // every other case (FINISH or TRACK non-wrap)
+      else {
+        nextIndex++;
+      }
+      if (marblePos.boardLocation == BoardLocation::FINISH && nextIndex == 4) {
+        unblockedFieldCount -= ownMarblesSkipped;
+        break;  // Inner most finish position blocks further movement
+      }
+
+      nextPos = Position(marblePos.boardLocation, nextIndex, currentPlayer);
+
+      // Check blocked start
+      if (nextPos.boardLocation == BoardLocation::TRACK) {
+        if (blockedStarts.end() != std::find(blockedStarts.begin(),
+                                             blockedStarts.end(),
+                                             nextPos.index)) {
+          unblockedFieldCount -= ownMarblesSkipped;
+          break;  // Blocked start field blocks further movement
+        }
+      }
+
+      auto occupant = isFieldOccupied(nextPos);
+
+      // If occupant is own marble update skipped count and continue
+      if (occupant.has_value() && occupant->playerID == currentPlayer) {
+        ownMarblesSkipped++;
+      }
+
+      // If we reach here, field is unblocked
+      unblockedFieldCount++;
+
+      if (unblockedFieldCount >= 7) {
+        return false;  // Enough unblocked fields found, cannot fold
+      }
+    }
+
+    if (unblockedFieldCount >= 7) {
+      return false;  // Enough unblocked fields found, cannot fold
+    }
+  }
+
+  if (unblockedFieldCount >= 7) {
+    return false;  // Enough unblocked fields found, cannot fold
+  }
+  return true;
+}
+
+bool GameState::hasLegalMoves() const {
+  auto legalMoves = computeLegalMoves();
+  bool hasNormalMoves = !legalMoves.empty();
+
+  bool hasJokerMoves = !validJokerFold();
+  bool hasSevenMoves = !validSevenFold();
+  std::cout << "Player " << currentPlayer
+            << " has legal moves: " << (hasNormalMoves ? "Yes" : "No")
+            << ", Joker moves: " << (hasJokerMoves ? "Yes" : "No")
+            << ", Seven moves: " << (hasSevenMoves ? "Yes" : "No") << std::endl;
+  return hasNormalMoves || hasJokerMoves || hasSevenMoves;
+}
+
 /// Server Game State Manipulation Methods ///
 
 // Server Validate Turn
-// Server Validate Turn
 bool GameState::isValidTurn(const BraendiDog::Move& move) const {
-  bool valid = false;
-
   // FOLD
   // function called without passed move
   if (move.getMovements().empty()) {
-    // check if player has no legal moves
-    auto legalMoves = computeLegalMoves();
-    // If no legal moves exist and player does not have a Joker to play, fold is
-    // valid
-    valid = legalMoves.empty() && !players[currentPlayer]->hasJokerInHand();
-    if (!valid) {
+    if (hasLegalMoves()) {
       std::cerr
           << "Error: executeFold called when legal moves exist for player "
           << currentPlayer << std::endl;
+      return false;
     }
-    return valid;
+    return true;
   }
 
   // MOVE

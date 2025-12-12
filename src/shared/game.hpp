@@ -263,8 +263,26 @@ class GameState {
   std::vector<BraendiDog::Move> computeLegalMoves(
       std::optional<std::array<size_t, 3>> jSelection = std::nullopt) const;
 
-  /// Server Game State Manipulation Methods ///
+  /**
+   * @brief Check if folding with a Joker in Hand is valid for the current
+   * player.
+   * @return True if folding is valid, false otherwise.
+   */
+  bool validJokerFold() const;
 
+  /**
+   * @brief Check if folding with a Seven in Hand is valid for the current
+   * player.
+   * @return True if folding is valid, false otherwise.
+   */
+  bool validSevenFold() const;
+
+  /**
+   * @brief Check if the current player has any legal moves.
+   */
+  bool hasLegalMoves() const;
+
+  /// Server Game State Manipulation Methods ///
   /**
 
    */
