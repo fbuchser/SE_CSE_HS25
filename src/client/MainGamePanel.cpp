@@ -1,17 +1,17 @@
 #include "MainGamePanel.hpp"
 
 #include <wx/event.h>
+#include <wx/statline.h>
 
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <iostream>
+#include <optional>
 #include <set>
 
 #include "client/client.hpp"
 #include "shared/messages.hpp"
-
-#include <optional>
-#include <array>
 
 // MainGameFrame
 MainGameFrame::MainGameFrame(const wxString& title, Client* client,
@@ -214,6 +214,16 @@ bool MainGameFrame::LoadPlayerIcons() {
       } else {
         std::cerr << "Failed to load dice image: " << filename << std::endl;
       }
+    }
+    // Load rank icons
+    for (int i = 0; i < 3; ++i) {
+      wxString filename =
+          wxString::Format("../assets/ranks/rank_%d.png", i + 1);
+      wxBitmap bmp(filename, wxBITMAP_TYPE_PNG);
+      if (!bmp.IsOk()) {
+        std::cerr << "Failed to load rank icon: " << filename << std::endl;
+      }
+      rankBitmaps[i] = bmp;
     }
     return true;
   } catch (const std::exception& e) {
@@ -1491,8 +1501,9 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
   std::cout << "Card clicked: " << cardIndex << " with value: " << cardValue
             << std::endl;
 
-  // --- DEBUG ---: std::nullopt (empty), -1 (disconnected), 0 (lost/only player left)
-  std::array<std::optional<int>, 4> fakeLeaderboard = {0, -1, -1, -1};
+  // --- DEBUG ---: std::nullopt (empty), -1 (disconnected), 0 (lost/only player
+  // left)
+  std::array<std::optional<int>, 4> fakeLeaderboard = {1, 3, 2, 0};
   ShowResults(fakeLeaderboard);
   // --- DEBUG ---
 
@@ -1624,34 +1635,50 @@ BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {
                               0);  // playerID doesn't matter for track
 }
 
-void MainGameFrame::ShowResults(const std::array<std::optional<int>, 4>& leaderboard) {
-  wxDialog* dlg = new wxDialog(this,
-                               wxID_ANY,
-                               "Game Over!",
-                               wxDefaultPosition,
-                               wxSize(400, 350),
-                               wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+void MainGameFrame::ShowResults(
+    const std::array<std::optional<int>, 4>& leaderboard) {
+  wxDialog* dlg =
+      new wxDialog(this, wxID_ANY, "Game Over", wxDefaultPosition,
+                   wxSize(400, 350), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+  dlg->SetBackgroundColour(wxColour(203, 163, 110));
 
+  // Initialization
+  wxFont titleFont(20, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
+                   wxFONTWEIGHT_BOLD);
+  wxFont nameFont(12, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL,
+                  wxFONTWEIGHT_BOLD);
+  wxFont statusFont(12, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_ITALIC,
+                    wxFONTWEIGHT_BOLD);
+  const int iconSize = 50;
+  wxSize panelSize(iconSize, iconSize);
   wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
-
-  wxStaticText* title = new wxStaticText(dlg, wxID_ANY, "Rankings");
-  title->SetFont(wxFont(14, wxFONTFAMILY_DEFAULT, wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
-  mainSizer->Add(title, 0, wxALIGN_CENTER | wxALL, 10);
-
   wxBoxSizer* listSizer = new wxBoxSizer(wxVERTICAL);
 
-  // 3 columns: [ Rank | Name | Status ]
-  wxFlexGridSizer* grid = new wxFlexGridSizer(0, 3, 0, 10);
+  // Grid: [ Rank | Name | Status ]
+  wxFlexGridSizer* grid = new wxFlexGridSizer(0, 3, 6, 10);
   grid->AddGrowableCol(1, 1);  // name column can expand
 
-  std::vector<std::pair<int, int>> finishedPlayers;  // won: (rank, player)
-  int unfinishedPlayer = -1;                         // lost (or just one player left)
-  std::vector<int> disconnectedPlayers;              // disconnected
+  auto MakeRankCell = [&](wxWindow* child) -> wxWindow* {
+    wxPanel* p = new wxPanel(dlg, wxID_ANY, wxDefaultPosition, panelSize);
+    p->SetBackgroundColour(dlg->GetBackgroundColour());
+    p->SetMinSize(panelSize);
 
-  // Split into three groups
+    if (child) {
+      child->Reparent(p);
+      child->SetMinSize(wxSize(iconSize, iconSize));
+      child->SetSize(wxSize(iconSize, iconSize));
+      child->Centre();
+    }
+    return p;
+  };
+
+  // Groups
+  std::vector<std::pair<int, int>> finishedPlayers;  // won: (rank, id)
+  int unfinishedPlayer = -2;             // lost/only player left: id
+  std::vector<int> disconnectedPlayers;  // disconnected: id
+
   for (int player = 0; player < 4; ++player) {
-    if (!leaderboard[player].has_value())
-      continue;  // seat was never used
+    if (!leaderboard[player].has_value()) continue;  // seat was never used
 
     int val = leaderboard[player].value();
     if (val > 0) {
@@ -1663,11 +1690,23 @@ void MainGameFrame::ShowResults(const std::array<std::optional<int>, 4>& leaderb
     }
   }
 
+  // Title
+  wxString titleStr = "Results";
+  int value = leaderboard[client->getPlayerIndex()].value();
+  if (value > 0) {
+    titleStr = "Congratulations!";
+  } else if (value == 0 && !finishedPlayers.empty()) {
+    titleStr = "You lost";
+  }
+  wxStaticText* title = new wxStaticText(dlg, wxID_ANY, titleStr);
+  title->SetFont(titleFont);
+  mainSizer->Add(title, 0, wxALIGN_CENTER | wxALL, 20);
+
   // Display finished players
   if (!finishedPlayers.empty()) {
     // Sort by rank
     std::sort(finishedPlayers.begin(), finishedPlayers.end(),
-            [](const auto& a, const auto& b) { return a.first < b.first; });
+              [](const auto& a, const auto& b) { return a.first < b.first; });
     for (const auto& fp : finishedPlayers) {
       int rank = fp.first;
       int finishedPlayer = fp.second;
@@ -1678,50 +1717,88 @@ void MainGameFrame::ShowResults(const std::array<std::optional<int>, 4>& leaderb
       }
 
       // Column 1: rank
-      wxString rankStr = wxString::Format("%d.", rank);
-      wxStaticText* rankText = new wxStaticText(dlg, wxID_ANY, rankStr);
+      wxWindow* rankWidget = nullptr;
+      if (rank >= 1 && rank <= 3 && rankBitmaps[rank - 1].IsOk()) {
+        wxImage img = rankBitmaps[rank - 1].ConvertToImage();
+        img.Rescale(iconSize, iconSize, wxIMAGE_QUALITY_HIGH);
+
+        wxPanel* iconPanel =
+            new wxPanel(dlg, wxID_ANY, wxDefaultPosition, panelSize);
+        iconPanel->SetBackgroundColour(dlg->GetBackgroundColour());
+        iconPanel->SetMinSize(panelSize);
+
+        wxStaticBitmap* bmp =
+            new wxStaticBitmap(iconPanel, wxID_ANY, wxBitmap(img));
+        bmp->SetMinSize(panelSize);
+        int x = 0;
+        int y = -3;
+        bmp->SetPosition(wxPoint(x, y));
+
+        rankWidget = iconPanel;
+      } else {
+        wxString rankStr = wxString::Format("%d.", rank);
+        wxStaticText* rankText = new wxStaticText(dlg, wxID_ANY, rankStr);
+        rankText->SetFont(nameFont);
+        rankText->SetMinSize(wxSize(iconSize, iconSize));
+        rankWidget = MakeRankCell(rankText);
+      }
       // Column 2: name
       wxString nameStr = wxString::FromUTF8(name.c_str());
       wxStaticText* nameText = new wxStaticText(dlg, wxID_ANY, nameStr);
+      nameText->SetFont(nameFont);
       // Column 3: blank
       wxStaticText* statusText = new wxStaticText(dlg, wxID_ANY, "");
+      statusText->SetFont(statusFont);
 
-      grid->Add(rankText, 0, wxALIGN_RIGHT | wxRIGHT, 5);
-      grid->Add(nameText, 0, wxALIGN_LEFT, 0);
-      grid->Add(statusText, 0, wxALIGN_RIGHT | wxLEFT, 5);
+      grid->Add(rankWidget, 0,
+                wxALIGN_CENTER_VERTICAL | wxALIGN_CENTER_HORIZONTAL | wxRIGHT,
+                5);
+      grid->Add(nameText, 0, wxALIGN_CENTER_VERTICAL | wxALIGN_LEFT, 0);
+      grid->Add(statusText, 0,
+                wxALIGN_CENTER_VERTICAL | wxALIGN_CENTER_HORIZONTAL | wxLEFT,
+                5);
     }
   }
 
   // Display unfinished player
-  if (unfinishedPlayer != -1) {
+  if (unfinishedPlayer != -2) {
     std::string name = getPlayerDisplayName(unfinishedPlayer);
     if (name.empty()) {
       name = "Player";
     }
 
-    // Column 1: blank
-    wxStaticText* rankText = new wxStaticText(dlg, wxID_ANY, "");
+    // Column 1: blank rank
+    wxWindow* rankCell = MakeRankCell(nullptr);
     // Column 2: name
     wxString nameStr = wxString::FromUTF8(name.c_str());
     wxStaticText* nameText = new wxStaticText(dlg, wxID_ANY, nameStr);
-    // Column 3: status ("Lost" only if someone finished)
+    nameText->SetFont(nameFont);
+    // Column 3: status
     wxString statusStr = "";
     if (!finishedPlayers.empty()) {
-      statusStr = "Lost";
+      statusStr = "Lost";  // only if someone finished
     }
     wxStaticText* statusText = new wxStaticText(dlg, wxID_ANY, statusStr);
-    if (!statusStr.IsEmpty()) {
-      wxFont f = statusText->GetFont();
-      f.MakeItalic();
-      statusText->SetFont(f);
-    }
+    statusText->SetFont(statusFont);
 
-    grid->Add(rankText, 0, wxALIGN_RIGHT | wxRIGHT, 5);
-    grid->Add(nameText, 0, wxALIGN_LEFT, 0);
-    grid->Add(statusText, 0, wxALIGN_RIGHT | wxLEFT, 5);
+    grid->Add(rankCell, 0,
+              wxALIGN_CENTER_VERTICAL | wxALIGN_CENTER_HORIZONTAL | wxRIGHT, 5);
+    grid->Add(nameText, 0, wxALIGN_CENTER_VERTICAL | wxALIGN_LEFT | wxRIGHT, 5);
+    grid->Add(statusText, 0,
+              wxALIGN_CENTER_VERTICAL | wxALIGN_CENTER_HORIZONTAL | wxLEFT, 5);
+
+    // Display a line if there are disconnected players
+    if (!disconnectedPlayers.empty()) {
+      wxStaticLine* line1 = new wxStaticLine(dlg, wxID_ANY);
+      wxStaticLine* line2 = new wxStaticLine(dlg, wxID_ANY);
+      wxStaticLine* line3 = new wxStaticLine(dlg, wxID_ANY);
+      grid->Add(line1, 0, wxEXPAND | wxTOP | wxBOTTOM, 8);
+      grid->Add(line2, 0, wxEXPAND | wxTOP | wxBOTTOM, 8);
+      grid->Add(line3, 0, wxEXPAND | wxTOP | wxBOTTOM, 8);
+    }
   }
 
-  // --- Disconnected players ---
+  // Display disconnected players
   if (!disconnectedPlayers.empty()) {
     for (int dp : disconnectedPlayers) {
       std::string name = getPlayerDisplayName(dp);
@@ -1730,20 +1807,24 @@ void MainGameFrame::ShowResults(const std::array<std::optional<int>, 4>& leaderb
       }
 
       // Column 1: blank rank
-      wxStaticText* rankText = new wxStaticText(dlg, wxID_ANY, "");
+      wxWindow* rankCell = MakeRankCell(nullptr);
       // Column 2: name
       wxString nameStr = wxString::FromUTF8(name.c_str());
       wxStaticText* nameText = new wxStaticText(dlg, wxID_ANY, nameStr);
-      // Column 3: "Disconnected" (italic)
+      nameText->SetFont(nameFont);
+      // Column 3: status
       wxString statusStr = "Disconnected";
       wxStaticText* statusText = new wxStaticText(dlg, wxID_ANY, statusStr);
-      wxFont f = statusText->GetFont();
-      f.MakeItalic();
-      statusText->SetFont(f);
+      statusText->SetFont(statusFont);
 
-      grid->Add(rankText, 0, wxALIGN_RIGHT | wxRIGHT, 5);
-      grid->Add(nameText, 0, wxALIGN_LEFT, 0);
-      grid->Add(statusText, 0, wxALIGN_RIGHT | wxLEFT, 5);
+      grid->Add(rankCell, 0,
+                wxALIGN_CENTER_VERTICAL | wxALIGN_CENTER_HORIZONTAL | wxRIGHT,
+                5);
+      grid->Add(nameText, 0, wxALIGN_CENTER_VERTICAL | wxALIGN_LEFT | wxRIGHT,
+                5);
+      grid->Add(statusText, 0,
+                wxALIGN_CENTER_VERTICAL | wxALIGN_CENTER_HORIZONTAL | wxLEFT,
+                5);
     }
   }
 
@@ -1753,11 +1834,6 @@ void MainGameFrame::ShowResults(const std::array<std::optional<int>, 4>& leaderb
   // Add the list to the main sizer and let it expand
   mainSizer->Add(listSizer, 1, wxEXPAND);
 
-  // This spacer pushes the button down to the bottom edge
-  // (combined with listSizer having proportion 1 above)
-  // You could omit this because of the proportion=1, but leaving it is fine.
-  // mainSizer->AddStretchSpacer(1);
-
   // Leave button at the bottom
   wxButton* closeBtn = new wxButton(dlg, wxID_ANY, "Leave");
   closeBtn->Bind(wxEVT_BUTTON, [this, dlg](wxCommandEvent&) {
@@ -1765,10 +1841,8 @@ void MainGameFrame::ShowResults(const std::array<std::optional<int>, 4>& leaderb
     this->Close(true);       // closes MainGameFrame
   });
   mainSizer->Add(closeBtn, 0, wxALIGN_CENTER | wxALL, 15);
-
   dlg->SetSizer(mainSizer);
-  mainSizer->SetSizeHints(dlg);   // honor min size
-
+  mainSizer->SetSizeHints(dlg);  // min size based on sizer layout
   dlg->CentreOnParent();
   dlg->ShowModal();
   dlg->Destroy();

@@ -98,6 +98,7 @@ class MainGameFrame : public wxFrame {
   wxBitmap rulesIconBitmap;   ///< Rules icon bitmap
   wxBitmap rulesImageBitmap;  ///< Full rules image bitmap
   wxBitmap diceImages[6];     ///< Dice face images
+  wxBitmap rankBitmaps[3];    ///< Rank icon bitmaps
 
   // ============================================================================
   // Initialization Methods
@@ -312,7 +313,7 @@ class MainGameFrame : public wxFrame {
 
   /**
    * @brief Show results
-   * @param leaderboard 
+   * @param leaderboard
    */
   void ShowResults(const std::array<std::optional<int>, 4>& leaderboard);
 };
