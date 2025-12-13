@@ -86,8 +86,6 @@ int Server::getNumPlayers() const {
 }
 
 void Server::waitForPlayers() {
-  int playerCounter = 0;
-
   while (true) {
     log("Waiting for players to connect");
 
@@ -98,13 +96,13 @@ void Server::waitForPlayers() {
     }
 
     // Handle the new connection
-    int playerId = handleNewConnection(std::move(sock));
-    if (playerId < 0) {
+    int id = handleNewConnection(std::move(sock));
+    if (id < 0) {
       continue;  // Game is full, connection rejected.
     }
 
     // Start a thread to process actions for this client
-    std::thread(&Server::handleNewMessage, this, playerId).detach();
+    std::thread(&Server::handleNewMessage, this, id).detach();
 
     broadcastPlayerList();
   }
@@ -113,7 +111,7 @@ void Server::waitForPlayers() {
 int Server::handleNewConnection(sockpp::tcp_socket sock) {
   log("New connection request received");
 
-  int playerId = -1;
+  int clientId = -1;
 
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
@@ -121,44 +119,45 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     // Search for first non-occupied ID
     for (int id : idAssignmentOrder) {
       if (!players_[id].isActive) {
-        playerId = id;
+        clientId = id;
         break;
       }
     }
-    if (playerId == -1) {
+    if (clientId == -1) {
       sock.shutdown();
       sock.close();
       log("Connection error: maximum players reached.");
       return -1;
     }
 
-    log("Connecting player with ID " + std::to_string(playerId));
+    log("Connecting client with client ID " + std::to_string(clientId));
 
-    ClientInfo& p = players_[playerId];
-    p.id = playerId;
+    ClientInfo& p = players_[clientId];
+    p.threadId = clientId;
+    p.id = clientId;
     p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
     p.isActive = true;  // Claim the slot immediately under lock
     p.isReady = false;
     if (p.name.empty()) {
       p.name =
-          "Player " + std::to_string(playerId);  // Default username for players
+          "Player " + std::to_string(clientId);  // Default username for players
     }
 
     ++numPlayers_;
   }
 
   // Send client its ID
-  ConnectionResponseMessage welcomeMessage(true, "", playerId);
-  messagePlayer(playerId, welcomeMessage.toJson());
+  ConnectionResponseMessage welcomeMessage(true, "", clientId);
+  messagePlayer(clientId, welcomeMessage.toJson());
 
-  log("Player " + std::to_string(playerId) + " connected!");
+  log("Player " + std::to_string(clientId) + " connected!");
 
   // Get player name from the client
   char buf[1024];
-  ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
+  ssize_t n = players_[clientId].socket->read(buf, sizeof(buf));
   if (n <= 0) {
     throw std::runtime_error("Error reading player name: " +
-                             players_[playerId].socket->last_error_str());
+                             players_[clientId].socket->last_error_str());
   }
 
   std::string receivedData(buf, n);
@@ -169,13 +168,13 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   const std::string playerName = setNameMessage->name;
 
   if (isValidName(playerName)) {
-    players_[playerId].name = playerName;
+    players_[clientId].name = playerName;
   }
 
-  log("Player " + std::to_string(playerId) +
-      " connected with name: " + players_[playerId].name);
+  log("Player " + std::to_string(clientId) +
+      " connected with name: " + players_[clientId].name);
 
-  return playerId;
+  return clientId;
 }
 
 void Server::handlePlayCard(size_t handIndex, int playerId,
@@ -372,6 +371,7 @@ void Server::handleDisconnect(const size_t playerId) {
 
           updatedPlayers[updatedId] = std::move(p);
           updatedPlayers[updatedId].id = updatedId;
+          // clientToPlayerId[clientId] = updatedId;
           assignmentIdx++;
         }
       }
@@ -398,7 +398,19 @@ void Server::handleDisconnect(const size_t playerId) {
   }
 }
 
-void Server::handleNewMessage(int playerId) {
+void Server::handleNewMessage(int threadId) {
+  // Find player based on thread ID
+  int playerId = -1;
+  for (auto &p : players_) {
+    if (p.threadId == threadId) {
+      playerId = p.id;
+    }
+  }
+
+  if (playerId < 0) {
+    logError("Received message from invalid thread");
+  }
+
   while (players_[playerId].isActive) {
     try {
       char buf[1024];

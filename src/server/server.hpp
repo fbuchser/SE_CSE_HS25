@@ -79,6 +79,7 @@ class Server {
     ClientInfo(const ClientInfo&) = delete;
     ClientInfo& operator=(const ClientInfo&) = delete;
 
+    int threadId = -1;             ///< ID to identify the listener thread of the client
     int id = -1;  ///< ID of the player
     std::unique_ptr<sockpp::tcp_socket>
         socket;             ///< Connection socket of the client
@@ -98,6 +99,7 @@ class Server {
   int numPlayers_ = 0;  ///< Number of players.
   std::array<ClientInfo, 4>
       players_;  ///< Fixed slots for up to 4 players in the game (IDs 0–3).
+  std::unordered_map<size_t, size_t>threadIdToClientId;
 
   static const std::vector<int> idAssignmentOrder;
 
