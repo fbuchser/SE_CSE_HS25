@@ -478,8 +478,6 @@ void Server::handleNewMessage(int threadId) {
         log("Player " + std::to_string(playerId) +
             " requested to skip their turn");
         handleSkipTurn(playerId);
-      } else if (messageType == MessageType::REQ_DISCONNECT) {
-        log("Player " + std::to_string(playerId) + " requested to disconnect");
       }
     } catch (const std::exception& ex) {
       logError("Error handling action from player " + std::to_string(playerId) +

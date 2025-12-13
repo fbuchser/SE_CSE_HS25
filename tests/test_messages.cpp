@@ -381,18 +381,6 @@ TEST_F(MessageTest, SkipTurnRequestMessage) {
   EXPECT_EQ(m->getPlayerId(), 1);
 }
 
-TEST_F(MessageTest, DisconnectRequestMessage) {
-  DisconnectRequestMessage msg(0);
-  nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "REQ_DISCONNECT");
-  EXPECT_EQ(j["playerId_"], 0);
-
-  auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::REQ_DISCONNECT);
-  auto* m = dynamic_cast<DisconnectRequestMessage*>(parsed.get());
-  EXPECT_EQ(m->getPlayerId(), 0);
-}
-
 // -----------------------------------------------------------------------------
 // SERVER → CLIENT RESPONSES
 // -----------------------------------------------------------------------------

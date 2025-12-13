@@ -221,7 +221,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
       case MessageType::REQ_START_GAME:
       case MessageType::REQ_PLAY_CARD:
       case MessageType::REQ_SKIP_TURN:
-      case MessageType::REQ_DISCONNECT:
       case MessageType::RESP_CONNECT:  // Should not be received here only in
                                        // constructor
         std::cerr << "Unexpected message type from server: "

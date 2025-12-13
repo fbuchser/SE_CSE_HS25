@@ -32,8 +32,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
         return Message::fromJsonImpl<PlayCardRequestMessage>(json);
       case MessageType::REQ_SKIP_TURN:
         return Message::fromJsonImpl<SkipTurnRequestMessage>(json);
-      case MessageType::REQ_DISCONNECT:
-        return Message::fromJsonImpl<DisconnectRequestMessage>(json);
 
       // Server-to-Client responses
       case MessageType::RESP_CONNECT:

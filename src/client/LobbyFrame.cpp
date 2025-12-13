@@ -157,7 +157,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::REQ_START_GAME:
     case MessageType::REQ_PLAY_CARD:
     case MessageType::REQ_SKIP_TURN:
-    case MessageType::REQ_DISCONNECT:
     case MessageType::RESP_CONNECT: {
       std::cerr << "Invalid client-to-server message received in lobby: "
                 << static_cast<int>(messageType) << std::endl;

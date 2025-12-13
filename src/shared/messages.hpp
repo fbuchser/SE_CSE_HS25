@@ -40,7 +40,6 @@ enum class MessageType {
   REQ_START_GAME,  ///< Start game request --MessageType 15
   REQ_PLAY_CARD,   ///< Game move request --MessageType 16
   REQ_SKIP_TURN,   ///< Forced fold request --MessageType 17
-  REQ_DISCONNECT,  ///< Disconnect request --MessageType 18
 };
 
 /**
@@ -89,8 +88,6 @@ inline std::string messageTypeToString(MessageType type) {
       return "REQ_PLAY_CARD";
     case MessageType::REQ_SKIP_TURN:
       return "REQ_SKIP_TURN";
-    case MessageType::REQ_DISCONNECT:
-      return "REQ_DISCONNECT";
   }
   std::cerr << "Unknown MessageType: " << static_cast<int>(type) << std::endl;
   std::abort();
@@ -143,8 +140,6 @@ inline MessageType stringToMessageType(const std::string& s) {
     return MessageType::REQ_PLAY_CARD;
   else if (s == "REQ_SKIP_TURN")
     return MessageType::REQ_SKIP_TURN;
-  else if (s == "REQ_DISCONNECT")
-    return MessageType::REQ_DISCONNECT;
 
   // Unknown string - crash with informative message
   std::cerr << "FATAL ERROR in stringToMessageType(): Unknown msgType string: '"
@@ -258,7 +253,7 @@ class Message {
 
 /**
  * @brief Abstract base class for client-to-server request messages that include
- * a player ID (REQ_START_GAME, REQ_DISCONNECT).
+ * a player ID (REQ_START_GAME).
  *
  * Note: REQ_CONNECT does NOT inherit from this class as it doesn't have a
  * playerId initially (playerId is assigned by the server).
@@ -448,23 +443,6 @@ class StartGameRequestMessage : public ClientRequest {
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameRequestMessage, playerId_)
-};
-
-/**
- * @brief Client request to disconnect from the game.
- */
-class DisconnectRequestMessage : public ClientRequest {
- public:
-  DisconnectRequestMessage(size_t id)
-      : ClientRequest(MessageType::REQ_DISCONNECT, id) {}
-  DisconnectRequestMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::REQ_DISCONNECT;
-  }
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectRequestMessage, playerId_)
 };
 
 // ==================== SERVER-TO-CLIENT MESSAGES ====================
