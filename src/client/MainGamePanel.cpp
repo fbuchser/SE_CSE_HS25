@@ -1401,14 +1401,16 @@ void MainGameFrame::UpdatePositions() {
     wxSize panelSize = panel->GetSize();
     wxSize iconSize = rulesButton->GetSize();
     rulesButton->SetPosition(
-        wxPoint(boardRect.GetRight() + 90, boardRect.GetY() + boardRect.GetHeight() / 2 + 40));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 + 40));
   }
   if (diceIcon) {
     wxSize panelSize = panel->GetSize();
     wxSize diceSize = diceIcon->GetSize();
     int centerY = panelSize.GetHeight() / 2;
     diceIcon->SetPosition(
-        wxPoint(boardRect.GetRight() + 90, boardRect.GetY() + boardRect.GetHeight() / 2 - 30));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 - 30));
   }
 }
 
