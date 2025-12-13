@@ -371,7 +371,6 @@ void Server::handleDisconnect(const size_t playerId) {
 
           updatedPlayers[updatedId] = std::move(p);
           updatedPlayers[updatedId].id = updatedId;
-          // clientToPlayerId[clientId] = updatedId;
           assignmentIdx++;
         }
       }
@@ -409,6 +408,7 @@ void Server::handleNewMessage(int threadId) {
 
   if (playerId < 0) {
     logError("Received message from invalid thread");
+    return;
   }
 
   while (players_[playerId].isActive) {
@@ -426,7 +426,7 @@ void Server::handleNewMessage(int threadId) {
       std::string message(buf, n);
       nlohmann::json messageJson = nlohmann::json::parse(message);
 
-      log("Received message from player " + std::to_string(playerId) + ":\n " +
+      log("Received message from client " + std::to_string(playerId) + ":\n " +
           message);
 
       auto parsedMessage = Message::fromJson(messageJson);
@@ -443,7 +443,7 @@ void Server::handleNewMessage(int threadId) {
           ReadyResponseMessage resp = ReadyResponseMessage(false, errorMsg);
         }
 
-        setPlayerReady(playerId);
+        setPlayerReady(messageJson["playerId_"]);
         broadcastPlayerList();
       } else if (messageType == MessageType::REQ_START_GAME) {
         log("Player " + std::to_string(playerId) + " requested to start game");

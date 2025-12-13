@@ -99,7 +99,6 @@ class Server {
   int numPlayers_ = 0;  ///< Number of players.
   std::array<ClientInfo, 4>
       players_;  ///< Fixed slots for up to 4 players in the game (IDs 0–3).
-  std::unordered_map<size_t, size_t>threadIdToClientId;
 
   static const std::vector<int> idAssignmentOrder;
 
