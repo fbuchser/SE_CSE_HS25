@@ -289,7 +289,11 @@ class GameState {
    */
   bool executeMove(BraendiDog::Move move);
 
-  // TODO: Implement more game logic methods
+  /**
+   * @brief Update a players attributes if disconnected.
+   * @param playerIndex Index of the player to disconnect.
+   */
+  void disconnectPlayer(size_t playerIndex);
 };
 
 // Inline Serialization of GameState to JSON.
