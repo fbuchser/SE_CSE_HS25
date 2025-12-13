@@ -1245,7 +1245,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
 
           panel->Refresh();
         } else {
-          statusText->SetLabel("Invalid move: " + resp->getErrorMsg());
+          statusText->SetLabel(resp->getErrorMsg());
           highlightedCardIndex = -1;
           panel->Refresh();
         }
@@ -1299,6 +1299,10 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
       case MessageType::BRDC_RESULTS: {
         auto* resMsg = static_cast<GameResultsMessage*>(message.get());
         statusText->SetLabel("Game Over!");
+        auto& playerOpt = gameState_.getPlayerByIndex(client->getPlayerIndex());
+        playerOpt.value().setHand({});
+        UpdatePlayerHand();
+        moveController->setLegalMoves({});
         moveController->clearSelection();
         panel->Refresh();
         ShowResults(resMsg->rankings);
@@ -1501,11 +1505,9 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
   std::cout << "Card clicked: " << cardIndex << " with value: " << cardValue
             << std::endl;
 
-  // --- DEBUG ---: std::nullopt (empty), -1 (disconnected), 0 (lost/only player
-  // left)
-  std::array<std::optional<int>, 4> fakeLeaderboard = {1, 3, 2, 0};
-  ShowResults(fakeLeaderboard);
-  // --- DEBUG ---
+  // DEBUG: std::nullopt (empty), -1 (disconn.), 0 (lost/only player)
+  // std::array<std::optional<int>, 4> fakeLeaderboard = {1, 3, 2, 0};
+  // ShowResults(fakeLeaderboard);
 
   if (!moveController) return;
   moveController->onCardClicked(static_cast<int>(cardIndex));
@@ -1696,7 +1698,7 @@ void MainGameFrame::ShowResults(
   if (value > 0) {
     titleStr = "Congratulations!";
   } else if (value == 0 && !finishedPlayers.empty()) {
-    titleStr = "You lost";
+    titleStr = "You Lost";
   }
   wxStaticText* title = new wxStaticText(dlg, wxID_ANY, titleStr);
   title->SetFont(titleFont);
