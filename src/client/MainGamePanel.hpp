@@ -299,6 +299,13 @@ class MainGameFrame : public wxFrame {
    */
   bool IsJokerCard(int handIndex) const;
 
+  /**
+   * @brief Checks if a card at the specified index is a Seven
+   * @param handIndex Index in player's hand
+   * @return True if the card is a Seven
+   */
+  bool IsSevenCard(int handIndex) const;
+
   // ============================================================================
   // Debug & Utility Methods
   // ============================================================================

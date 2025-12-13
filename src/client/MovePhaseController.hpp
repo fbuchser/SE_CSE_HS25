@@ -67,6 +67,52 @@ class MovePhaseController {
    */
   void setLegalMoves(const std::vector<BraendiDog::Move> moves);
 
+  /**
+   * @brief Set the currently built Seven move.
+   * @param move The Seven move being built.
+   */
+  void setBuiltSevenMove(BraendiDog::Move& move);
+
+  /**
+   * @brief Clear the currently built Seven move.
+   */
+  void clearBuiltSevenMove();
+
+  /**
+   * @brief Get the currently built Seven move.
+   * @param move Reference to store the built Seven move.
+   */
+  void getBuiltSevenMove(BraendiDog::Move& move) const;
+
+  /**
+   * @brief Set the possible Seven moves.
+   * @param moves A vector of possible Seven moves.
+   */
+  void setSevenMoves(const std::vector<BraendiDog::Move> moves);
+
+  /**
+   * @brief Clear the possible Seven moves.
+   */
+  void clearSevenMoves();
+
+  /**
+   * @brief Get the possible Seven moves.
+   * @param moves Reference to store the possible Seven moves.
+   */
+  void getSevenMoves(std::vector<BraendiDog::Move>& moves) const;
+
+  /**
+   * @brief Get the temporary game state used during Seven move building
+   * @return Optional containing temp state, or nullopt if not building Seven
+   */
+  std::optional<BraendiDog::GameState> getSevenTempState() const;
+
+  /**
+   * @brief Get the total Seven move value built so far
+   * @return Value from 0-7
+   */
+  size_t getTotalSevenMoveValue() const;
+
   // Filtering of legal moves based on selection
   /**
    * @brief Filter the legal moves based on the current selection - Card only.
@@ -85,6 +131,15 @@ class MovePhaseController {
    */
   std::optional<BraendiDog::Move> findMatchingMove(
       const BraendiDog::Position& dest) const;
+
+  /**
+   * @brief Calculate the number of steps between two positions
+   * @param from Starting position
+   * @param to Destination position
+   * @return Number of steps moved
+   */
+  size_t calculateMoveSteps(const BraendiDog::Position& from,
+                            const BraendiDog::Position& to) const;
 
   /**
    * @brief Fold the current turn, sending a skip turn request to the server.
@@ -118,12 +173,19 @@ class MovePhaseController {
                                                  ///< selection
   std::vector<BraendiDog::Move>
       jokerMoves_;  ///< Joker moves based on selected rank
+  std::vector<BraendiDog::Move>
+      sevenMoves_;  ///< Seven moves based on selected splits
+  std::optional<BraendiDog::GameState>
+      sevenTempGameState_;  ///< Temporary game state during Seven move building
+  BraendiDog::Move builtSevenMove_;  ///< Currently built Seven move
+  size_t
+      totalSevenMoveValue_;  ///< Total value of the currently built Seven move
 
   // Selection state
   int selectedHandIndex_;  ///< Index of the selected card in hand, -1 if none
   int selectedCardID_;     ///< ID of the selected card
   std::optional<BraendiDog::MarbleIdentifier>
-      selectedMarble_;  ///< Selected marble
-  int jokerSelectedRank_ =
-      -1;  ///< The rank selected for a Joker card, -1 if not set
+      selectedMarble_;     ///< Selected marble
+  int jokerSelectedRank_;  ///< The rank selected for a Joker card, -1 if not
+                           ///< set
 };

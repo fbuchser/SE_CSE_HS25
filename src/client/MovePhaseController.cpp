@@ -13,7 +13,12 @@ MovePhaseController::MovePhaseController(Client* client, size_t myPlayerIndex,
       selectedMarble_(std::nullopt),
       legalMoves_({}),
       filteredMoves_({}),
-      jokerMoves_({}) {}
+      jokerMoves_({}),
+      sevenMoves_({}),
+      sevenTempGameState_(std::nullopt),
+      builtSevenMove_(),
+      totalSevenMoveValue_(0),
+      jokerSelectedRank_(-1) {}
 
 void MovePhaseController::onCardClicked(int handIndex) {
   if (!gameState_.isMyTurn(myPlayerIndex_)) {
@@ -21,8 +26,12 @@ void MovePhaseController::onCardClicked(int handIndex) {
     return;
   }
 
-  // If clicking the same card, deselect everything
-  if (selectedHandIndex_ == handIndex) {
+  // If clicking the same card, deselect everything (unless it's a Joker)
+  size_t clickedCardID =
+      gameState_.getPlayers()[myPlayerIndex_].value().getHand()[handIndex];
+  bool isJoker = (clickedCardID == 52 || clickedCardID == 53);
+
+  if (selectedHandIndex_ == handIndex && !isJoker) {
     clearSelection();
     if (statusCallback) statusCallback("Selection cleared.");
     return;
@@ -32,6 +41,26 @@ void MovePhaseController::onCardClicked(int handIndex) {
   selectedHandIndex_ = handIndex;
   selectedCardID_ =
       gameState_.getPlayers()[myPlayerIndex_].value().getHand()[handIndex];
+  const BraendiDog::Card& selectedCard = gameState_.getDeck()[selectedCardID_];
+
+  // Initialize Seven temp state if Seven card OR Joker-as-Seven selected
+  bool isSevenCard = (selectedCard.getRank() == BraendiDog::Rank::SEVEN) ||
+                     (selectedCard.getRank() == BraendiDog::Rank::JOKER &&
+                      jokerSelectedRank_ == 7);
+
+  if (isSevenCard) {
+    sevenTempGameState_ = gameState_;  // Create copy of current state
+    totalSevenMoveValue_ = 0;
+    builtSevenMove_ = BraendiDog::Move();  // Reset built move
+
+    if (statusCallback) {
+      statusCallback(
+          "Seven card selected. Use all 7 steps by selecting marbles.");
+    }
+  } else {
+    sevenTempGameState_.reset();  // Clear temp state if not Seven
+  }
+
   selectedMarble_.reset();  // Clear marble selection when switching cards
 
   // Filter legal moves by selected card
@@ -84,7 +113,11 @@ void MovePhaseController::onBoardPositionClicked(
     return;
   }
 
-  auto marbleId = gameState_.isFieldOccupied(pos);
+  // Use temp state if Seven move is in progress, otherwise use regular state
+  const auto& stateToCheck = sevenTempGameState_.has_value()
+                                 ? sevenTempGameState_.value()
+                                 : gameState_;
+  auto marbleId = stateToCheck.isFieldOccupied(pos);
 
   // CASE 1: No card selected - ignore clicks
   if (selectedHandIndex_ == -1) {
@@ -131,6 +164,113 @@ void MovePhaseController::onBoardPositionClicked(
     return;
   }
 
+  // Check if this is a Seven card
+  size_t selectedCardID = gameState_.getPlayers()[myPlayerIndex_]
+                              .value()
+                              .getHand()[selectedHandIndex_];
+  const BraendiDog::Card& selectedCard = gameState_.getDeck()[selectedCardID];
+
+  bool isSevenMove = (selectedCard.getRank() == BraendiDog::Rank::SEVEN) ||
+                     (selectedCard.getRank() == BraendiDog::Rank::JOKER &&
+                      jokerSelectedRank_ == 7);
+
+  if (isSevenMove) {
+    // Get current position from temp state (or original if first move)
+    const auto& currentPos =
+        sevenTempGameState_.has_value()
+            ? sevenTempGameState_->getPlayers()[selectedMarble_->playerID]
+                  .value()
+                  .getMarblePosition(selectedMarble_->marbleIdx)
+            : gameState_.getPlayers()[selectedMarble_->playerID]
+                  .value()
+                  .getMarblePosition(selectedMarble_->marbleIdx);
+
+    // Calculate steps for this move
+    size_t moveValue = calculateMoveSteps(currentPos, pos);
+    totalSevenMoveValue_ += moveValue;
+
+    std::cout << "DEBUG: clicked pos = (" << static_cast<int>(pos.boardLocation)
+              << ", " << pos.index << ")" << std::endl;
+    std::cout << "DEBUG: calculated moveValue = " << moveValue << std::endl;
+    std::cout << "DEBUG: move has "
+              << matchingMove.value().getMovements().size() << " movements"
+              << std::endl;
+    for (const auto& mv : matchingMove.value().getMovements()) {
+      std::cout << "  Movement: player " << mv.first.playerID << " marble "
+                << mv.first.marbleIdx << " to ("
+                << static_cast<int>(mv.second.boardLocation) << ", "
+                << mv.second.index << ")" << std::endl;
+    }
+
+    // Append to built Seven move
+    if (builtSevenMove_.getMovements().empty()) {
+      builtSevenMove_ = matchingMove.value();
+    } else {
+      auto existingMovements = builtSevenMove_.getMovements();
+      auto newMovements = matchingMove.value().getMovements();
+      existingMovements.insert(existingMovements.end(), newMovements.begin(),
+                               newMovements.end());
+      builtSevenMove_ =
+          BraendiDog::Move(builtSevenMove_.getCardID(),
+                           builtSevenMove_.getHandIndex(), existingMovements);
+    }
+
+    // Apply move to temp state for visual feedback
+    if (sevenTempGameState_.has_value()) {
+      sevenTempGameState_->applyTempSevenMove(matchingMove.value());
+    }
+
+    // Check if Seven is complete
+    if (totalSevenMoveValue_ == 7) {
+      // Submit the complete Seven move
+      client_->sendPlayCard(builtSevenMove_);
+      if (statusCallback) {
+        statusCallback("Seven move completed! Waiting for server...");
+      }
+
+      // Clear Seven state
+      sevenTempGameState_.reset();
+      totalSevenMoveValue_ = 0;
+      builtSevenMove_ = BraendiDog::Move();
+      clearSelection();
+      return;
+    } else if (totalSevenMoveValue_ > 7) {
+      // Invalid
+      std::cerr << "Error: Seven move exceeded 7 steps." << std::endl;
+      if (statusCallback) {
+        statusCallback("Invalid move: exceeded 7 steps. Selection cleared.");
+      }
+      clearSelection();
+    } else {
+      // More steps needed
+      size_t remainingValue = 7 - totalSevenMoveValue_;
+
+      // Based on remaining value find synthetic cardID for Seven computation
+      size_t syntheticCardID = remainingValue - 1;  // 0-6 for 1-7 steps
+
+      // Clear marble selection for next part
+      selectedMarble_.reset();
+
+      // Recompute remaining moves with updated temp state
+      if (sevenTempGameState_.has_value()) {
+        sevenMoves_ = sevenTempGameState_->computeLegalMoves(
+            std::array<size_t, 3>{syntheticCardID,
+                                  static_cast<size_t>(selectedHandIndex_),
+                                  static_cast<size_t>(selectedCardID_)},
+            true);
+        filterByCard(selectedHandIndex_);
+      }
+
+      if (statusCallback) {
+        statusCallback("Seven: " + std::to_string(totalSevenMoveValue_) +
+                       "/7 steps used. Select next marble.");
+      }
+      if (selectionChangedCallback) selectionChangedCallback();
+      return;
+    }
+  }
+
+  // Normal (non-Seven) move submission
   client_->sendPlayCard(matchingMove.value());
   if (statusCallback) statusCallback("Move submitted, waiting for server...");
 
@@ -151,6 +291,10 @@ void MovePhaseController::setLegalMoves(
   legalMoves_ = moves;
   filteredMoves_.clear();
   jokerMoves_.clear();
+  sevenMoves_.clear();
+  builtSevenMove_ = BraendiDog::Move();
+  totalSevenMoveValue_ = 0;
+  sevenTempGameState_.reset();
 }
 
 void MovePhaseController::filterByCard(int handIndex) {
@@ -160,19 +304,15 @@ void MovePhaseController::filterByCard(int handIndex) {
       gameState_.getPlayers()[myPlayerIndex_].value().getHand()[handIndex];
   const BraendiDog::Card& selectedCard = gameState_.getDeck()[selectedCardID];
 
-  // // DEBUG: Print what card we're actually looking at
-  // std::cout << "DEBUG filterByCard:" << std::endl;
-  // std::cout << "  handIndex: " << handIndex << std::endl;
-  // std::cout << "  selectedCardID: " << selectedCardID << std::endl;
-  // std::cout << "  selectedCard.getRank(): "
-  //           << static_cast<int>(selectedCard.getRank()) << std::endl;
-  // std::cout << "  Is JOKER? "
-  //           << (selectedCard.getRank() == BraendiDog::Rank::JOKER) <<
-  //           std::endl;
-  // std::cout << "  jokerMoves_ size: " << jokerMoves_.size() << std::endl;
-  // std::cout << "  legalMoves_ size: " << legalMoves_.size() << std::endl;
+  // Check if this is a Seven card OR a Joker mimicking a Seven
+  bool isSevenMove = (selectedCard.getRank() == BraendiDog::Rank::SEVEN) ||
+                     (selectedCard.getRank() == BraendiDog::Rank::JOKER &&
+                      jokerSelectedRank_ == 7);
 
-  if (selectedCard.getRank() == BraendiDog::Rank::JOKER) {  // Joker
+  if (isSevenMove) {
+    filteredMoves_ = sevenMoves_;
+    std::cout << "  -> Using sevenMoves_" << std::endl;
+  } else if (selectedCard.getRank() == BraendiDog::Rank::JOKER) {  // Joker
     filteredMoves_ = jokerMoves_;
     std::cout << "  -> Using jokerMoves_" << std::endl;
   } else {
@@ -253,6 +393,12 @@ void MovePhaseController::clearSelection() {
   jokerMoves_.clear();
   selectedMarble_.reset();
   filteredMoves_.clear();
+
+  // Clear Seven state
+  sevenTempGameState_.reset();
+  totalSevenMoveValue_ = 0;
+  builtSevenMove_ = BraendiDog::Move();
+
   if (selectionChangedCallback) selectionChangedCallback();
 }
 
@@ -287,3 +433,55 @@ void MovePhaseController::setJokerRank(int rank, size_t jokerHandIndex) {
 int MovePhaseController::getJokerRank() const { return jokerSelectedRank_; }
 
 void MovePhaseController::clearJokerRank() { jokerSelectedRank_ = -1; }
+
+void MovePhaseController::setSevenMoves(std::vector<BraendiDog::Move> moves) {
+  sevenMoves_ = std::move(moves);
+}
+
+std::optional<BraendiDog::GameState> MovePhaseController::getSevenTempState()
+    const {
+  return sevenTempGameState_;
+}
+
+size_t MovePhaseController::getTotalSevenMoveValue() const {
+  return totalSevenMoveValue_;
+}
+
+size_t MovePhaseController::calculateMoveSteps(
+    const BraendiDog::Position& from, const BraendiDog::Position& to) const {
+  // For FINISH area (marble moving within finish)
+  if (from.boardLocation == BraendiDog::BoardLocation::FINISH &&
+      to.boardLocation == BraendiDog::BoardLocation::FINISH) {
+    return to.index - from.index;
+  }
+
+  // For TRACK to FINISH
+  if (from.boardLocation == BraendiDog::BoardLocation::TRACK &&
+      to.boardLocation == BraendiDog::BoardLocation::FINISH) {
+    size_t startIdx =
+        gameState_.getPlayers()[myPlayerIndex_].value().getStartField();
+
+    // Calculate distance to start field
+    size_t distToStart;
+    if (startIdx >= from.index) {
+      distToStart = startIdx - from.index;
+    } else {
+      distToStart = 64 - from.index + startIdx;  // Wrap around
+    }
+
+    // Distance = to start + into finish + 1 (for start field itself)
+    return distToStart + to.index + 1;
+  }
+
+  // For TRACK to TRACK (normal walking)
+  if (from.boardLocation == BraendiDog::BoardLocation::TRACK &&
+      to.boardLocation == BraendiDog::BoardLocation::TRACK) {
+    if (to.index >= from.index) {
+      return to.index - from.index;
+    } else {
+      return 64 - from.index + to.index;  // Wrap around
+    }
+  }
+
+  return 0;
+}

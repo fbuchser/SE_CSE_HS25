@@ -150,9 +150,9 @@ bool Player::hasJokerInHand() const {
 }
 
 // Check if Player has Seven in Hand
-bool Player::hasSevenInHand() const {
+bool Player::hasCardInHand(size_t rank) const {
   for (const auto& cardId : hand) {
-    if (cardId % 13 + 1 == 7 && cardId < 52) {
+    if (cardId % 13 + 1 == rank && cardId < 52) {
       return true;
     }
   }

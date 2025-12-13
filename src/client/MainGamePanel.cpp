@@ -865,7 +865,14 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
   };
 
   const int marbleRadius = 10;
-  const auto& players = gameState_.getPlayers();
+
+  // Use temp state if Seven move is in progress
+  const auto& displayState =
+      (moveController && moveController->getSevenTempState().has_value())
+          ? moveController->getSevenTempState().value()
+          : gameState_;
+
+  const auto& players = displayState.getPlayers();
 
   // get possible destinations and selected marble from move controller
   std::vector<BraendiDog::Position> possibleDests;
@@ -1339,25 +1346,38 @@ void MainGameFrame::takeTurn() const {
     return;
   }
 
+  // At round start waits for priv cards deal call
   if (gameState_.getPlayerByIndex(client->getPlayerIndex())
           .value()
           .isHandEmpty()) {
-    return;  // at round start waits for priv cards deal call
+    return;
   }
 
+  // Compute possible moves
   std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves();
-  // Add Joker and Seven check
-  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
-          .value()
-          .hasJokerInHand()) {
-    // Legal moves can be set as empty player if only Joker is in hand
-    // Joker move handling is done in move controller
-    std::cout << "Joker detected in hand." << std::endl;
-  } else if (possibleMoves_.empty()) {
+  // Check for normal moves and special moves
+  if (possibleMoves_.empty() && !gameState_.hasSpecialMoves().first &&
+      !gameState_.hasSpecialMoves().second) {
     std::cout << "No legal moves available." << std::endl;
     moveController->foldTurn();
     return;
   }
+
+  // Debug output of possible special moves
+  // Add Joker and Seven check output
+  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+          .value()
+          .hasJokerInHand()) {
+    // Joker move handling is done in move controller
+    std::cout << "Joker detected in hand." << std::endl;
+  } else if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+                 .value()
+                 .hasCardInHand(7)) {
+    // Seven move handling is done in move controller
+    std::cout << "Seven detected in hand." << std::endl;
+  }
+
+  // Update legal moves in move controller -> only normal moves here
   moveController->setLegalMoves(std::move(possibleMoves_));
 }
 
@@ -1407,7 +1427,8 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
 }
 
 void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
-  // First check if this is a Joker card
+  // First check for Special Cards
+  // Joker card handling
   if (IsJokerCard(static_cast<int>(cardIndex))) {
     // Show the Joker selection popup
     if (!ShowJokerSelectionPopup(static_cast<int>(cardIndex))) {
@@ -1415,6 +1436,20 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
       return;
     }
     // User selected a rank, continue with normal processing
+  }
+  // Seven card handling
+  else if (IsSevenCard(static_cast<int>(cardIndex))) {
+    size_t cardID = gameState_.getPlayerByIndex(client->getPlayerIndex())
+                        .value()
+                        .getHand()[cardIndex];
+    std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves(
+        std::array<size_t, 3>{cardID, cardIndex, cardID}, true);
+    if (possibleMoves_.empty()) {
+      std::cout << "No legal moves available for Seven card." << std::endl;
+      statusText->SetLabel("No legal moves available for Seven card.");
+      return;
+    }
+    moveController->setSevenMoves(std::move(possibleMoves_));
   }
 
   // Existing card click handling code
@@ -1577,6 +1612,22 @@ bool MainGameFrame::IsJokerCard(int handIndex) const {
   return (cardId == 52 || cardId == 53);
 }
 
+bool MainGameFrame::IsSevenCard(int handIndex) const {
+  const auto& playerOpt = gameState_.getPlayerByIndex(client->getPlayerIndex());
+  if (!playerOpt.has_value()) {
+    return false;
+  }
+
+  const auto& hand = playerOpt.value().getHand();
+  if (static_cast<size_t>(handIndex) >= hand.size()) {
+    return false;
+  }
+
+  size_t cardId = hand[handIndex];
+  size_t rank = cardId % 13 + 1;  // 1-13
+  return (rank == 7);
+}
+
 bool MainGameFrame::ShowJokerSelectionPopup(int handIndex) {
   // Create a dialog for the Joker selection
   wxDialog* jokerDialog =
@@ -1665,7 +1716,27 @@ bool MainGameFrame::ShowJokerSelectionPopup(int handIndex) {
       moveController->setJokerRank(selectedRank, handIndex);
       std::cout << "Joker will be played as rank: " << selectedRank
                 << std::endl;
+      if (selectedRank == 7) {
+        // Seven card handling
+        size_t syntheticCardID = (selectedRank - 1);  // 0-12 for Ace-King
+        size_t cardID = gameState_.getPlayerByIndex(client->getPlayerIndex())
+                            .value()
+                            .getHand()[handIndex];
+        std::vector<BraendiDog::Move> possibleMoves_ =
+            gameState_.computeLegalMoves(
+                std::array<size_t, 3>{syntheticCardID,
+                                      static_cast<size_t>(handIndex), cardID},
+                true);
+        if (possibleMoves_.empty()) {
+          std::cout << "No legal moves available for Seven card." << std::endl;
+          statusText->SetLabel("No legal moves available for Seven card.");
+          return false;
+        }
+
+        moveController->setSevenMoves(std::move(possibleMoves_));
+      }
     }
+
     jokerDialog->Destroy();
     return true;
   }
