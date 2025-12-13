@@ -392,7 +392,7 @@ void Server::handleDisconnect(const size_t playerId) {
   // MAIN GAME -> update game state
   else {
     // Update gamestate and call gamestate update
-    // TODO: game_->disconnectPlayer(playerId);
+    game_->disconnectPlayer(playerId);
     broadcastGameState();
   }
 }
