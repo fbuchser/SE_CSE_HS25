@@ -20,7 +20,6 @@ enum class MessageType {
   RESP_START_GAME,  ///< Response to start game request --MessageType 2
   RESP_PLAY_CARD,   ///< Response to play card request --MessageType 3
   RESP_SKIP_TURN,   ///< Response to skip turn request --MessageType 4
-  RESP_DISCONNECT,  ///< Response to disconnect request --MessageType 5
 
   // Server broadcast messages
   BRDC_PLAYER_LIST,  ///< Notification of player joining --MessageType 6
@@ -59,8 +58,6 @@ inline std::string messageTypeToString(MessageType type) {
       return "RESP_PLAY_CARD";
     case MessageType::RESP_SKIP_TURN:
       return "RESP_SKIP_TURN";
-    case MessageType::RESP_DISCONNECT:
-      return "RESP_DISCONNECT";
 
     case MessageType::BRDC_PLAYER_LIST:
       return "BRDC_PLAYER_LIST";
@@ -111,8 +108,6 @@ inline MessageType stringToMessageType(const std::string& s) {
     return MessageType::RESP_PLAY_CARD;
   else if (s == "RESP_SKIP_TURN")
     return MessageType::RESP_SKIP_TURN;
-  else if (s == "RESP_DISCONNECT")
-    return MessageType::RESP_DISCONNECT;
 
   else if (s == "BRDC_PLAYER_LIST")
     return MessageType::BRDC_PLAYER_LIST;
@@ -510,23 +505,6 @@ class StartGameResponseMessage : public ServerResponse {
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameResponseMessage, success_, errorMsg_)
-};
-
-/**
- * @brief Server response confirming disconnection.
- */
-class DisconnectResponseMessage : public ServerResponse {
- public:
-  DisconnectResponseMessage(bool success, std::string err = "")
-      : ServerResponse(MessageType::RESP_DISCONNECT, success, std::move(err)) {}
-  DisconnectResponseMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::RESP_DISCONNECT;
-  }
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectResponseMessage, success_, errorMsg_)
 };
 
 // ==================== SERVER BROADCAST MESSAGES ====================

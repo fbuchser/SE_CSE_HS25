@@ -210,10 +210,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         notifyUpdate(message.dump());
         break;
       }
-      case MessageType::RESP_DISCONNECT: {
-        notifyUpdate(message.dump());
-        break;
-      }
       // Unexpected message types from server (all REQ_*)
       case MessageType::REQ_CONNECT:
       case MessageType::REQ_READY:
@@ -396,13 +392,6 @@ void Client::sendPlayCard(BraendiDog::Move move) {
 // Send skip turn request to server
 void Client::sendSkipTurn() {
   SkipTurnRequestMessage message(playerIndex);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
-
-// Send disconnect request to server
-void Client::sendDisconnect() {
-  DisconnectRequestMessage message(playerIndex);
   nlohmann::json actionJson = message.toJson();
   sendAction(actionJson);
 }

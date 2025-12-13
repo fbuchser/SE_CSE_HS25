@@ -437,19 +437,6 @@ TEST_F(MessageTest, SkipTurnResponseMessage) {
   EXPECT_NE(dynamic_cast<SkipTurnResponseMessage*>(parsed.get()), nullptr);
 }
 
-TEST_F(MessageTest, DisconnectResponseMessage) {
-  DisconnectResponseMessage msg(true, "");
-  nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "RESP_DISCONNECT");
-  EXPECT_TRUE(j["success_"]);
-
-  auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::RESP_DISCONNECT);
-  auto* m = dynamic_cast<DisconnectResponseMessage*>(parsed.get());
-  ASSERT_NE(m, nullptr);
-  EXPECT_TRUE(m->getSuccess());
-}
-
 // -----------------------------------------------------------------------------
 // SERVER BROADCAST MESSAGES
 // -----------------------------------------------------------------------------

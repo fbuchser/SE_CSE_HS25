@@ -89,11 +89,6 @@ class Client {
    */
   void sendSkipTurn();
 
-  /**
-   * @brief Sends a disconnect request to the server.
-   */
-  void sendDisconnect();
-
   //// Getters ////
 
   /**

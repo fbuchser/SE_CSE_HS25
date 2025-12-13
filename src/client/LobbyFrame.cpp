@@ -147,7 +147,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::RESP_START_GAME:
     case MessageType::RESP_PLAY_CARD:
     case MessageType::RESP_SKIP_TURN:
-    case MessageType::RESP_DISCONNECT:
       std::cerr << "Unexpected game message in lobby: "
                 << static_cast<int>(messageType) << std::endl;
       break;
