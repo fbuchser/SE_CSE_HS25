@@ -148,11 +148,11 @@ void MainGameFrame::CreateUIComponents() {
   }
 
   if (rulesIconBitmap.IsOk()) {
-    int centerY = panelSize.GetHeight() / 2;
+    wxRect boardRect = GetBoardRect();
     rulesButton = new wxStaticBitmap(
         panel, wxID_ANY, rulesIconBitmap,
-        wxPoint(panelSize.GetWidth() - rulesIconBitmap.GetWidth() - 3,
-                centerY + 40));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 + 40));
     rulesButton->SetToolTip("Show Game Rules");
 
     // Bind click event to rules button
@@ -164,11 +164,11 @@ void MainGameFrame::CreateUIComponents() {
 
   // Create dice icon (independent of rules button)
   if (diceImages[5].IsOk()) {
-    int centerY = panelSize.GetHeight() / 2;
+    wxRect boardRect = GetBoardRect();
     diceIcon = new wxStaticBitmap(
         panel, wxID_ANY, diceImages[5],
-        wxPoint(panelSize.GetWidth() - diceImages[5].GetWidth() - 10,
-                centerY - 30));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 - 30));
     diceIcon->SetToolTip("Current deal: 6 cards per player");
   }
 }
@@ -1394,21 +1394,21 @@ void MainGameFrame::UpdatePositions() {
   wxSize size = this->GetClientSize();
   int newY = size.GetHeight() - 30;
   playerInfoText->SetPosition(wxPoint(10, newY));
+  wxRect boardRect = GetBoardRect();
 
-  // Update rules button position at top-right corner
+  // Update rules button position at right corner
   if (rulesButton) {
     wxSize panelSize = panel->GetSize();
     wxSize iconSize = rulesButton->GetSize();
-    int centerY = panelSize.GetHeight() / 2;
     rulesButton->SetPosition(
-        wxPoint(panelSize.GetWidth() - iconSize.GetWidth() - 3, centerY + 40));
+        wxPoint(boardRect.GetRight() + 90, boardRect.GetY() + boardRect.GetHeight() / 2 + 40));
   }
   if (diceIcon) {
     wxSize panelSize = panel->GetSize();
     wxSize diceSize = diceIcon->GetSize();
     int centerY = panelSize.GetHeight() / 2;
     diceIcon->SetPosition(
-        wxPoint(panelSize.GetWidth() - diceSize.GetWidth() - 10, centerY - 30));
+        wxPoint(boardRect.GetRight() + 90, boardRect.GetY() + boardRect.GetHeight() / 2 - 30));
   }
 }
 
