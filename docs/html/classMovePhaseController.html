@@ -111,11 +111,13 @@ Collaboration diagram for MovePhaseController:</div>
 <div class="dyncontent">
 <div class="center"><img src="classMovePhaseController__coll__graph.png" border="0" usemap="#aMovePhaseController_coll__map" alt="Collaboration graph"/></div>
 <map name="aMovePhaseController_coll__map" id="aMovePhaseController_coll__map">
-<area shape="rect" title=" " alt="" coords="27,93,188,119"/>
+<area shape="rect" title=" " alt="" coords="99,93,260,119"/>
 <area shape="rect" href="classClient.html" title="Handles the client&#45;side networking and communication with the server." alt="" coords="5,5,65,31"/>
-<area shape="poly" title=" " alt="" coords="56,39,99,91,95,95,52,43"/>
+<area shape="poly" title=" " alt="" coords="68,35,161,91,158,95,65,40"/>
 <area shape="rect" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game." alt="" coords="90,5,269,31"/>
-<area shape="poly" title=" " alt="" coords="163,43,119,95,115,91,159,39"/>
+<area shape="poly" title=" " alt="" coords="182,45,182,93,177,93,177,45"/>
+<area shape="rect" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it." alt="" coords="293,5,436,31"/>
+<area shape="poly" title=" " alt="" coords="333,40,268,72,211,96,209,91,266,67,330,35"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
@@ -150,6 +152,30 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ac6cdcc0ebcc4676e5abdb91d8a0b762f" id="r_ac6cdcc0ebcc4676e5abdb91d8a0b762f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ac6cdcc0ebcc4676e5abdb91d8a0b762f">setLegalMoves</a> (const std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt; moves)</td></tr>
 <tr class="memdesc:ac6cdcc0ebcc4676e5abdb91d8a0b762f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the legal moves available for the current turn.  <br /></td></tr>
 <tr class="separator:ac6cdcc0ebcc4676e5abdb91d8a0b762f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab16da60a54acffeda2358570d8f9dcbb" id="r_ab16da60a54acffeda2358570d8f9dcbb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ab16da60a54acffeda2358570d8f9dcbb">setBuiltSevenMove</a> (<a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;move)</td></tr>
+<tr class="memdesc:ab16da60a54acffeda2358570d8f9dcbb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the currently built Seven move.  <br /></td></tr>
+<tr class="separator:ab16da60a54acffeda2358570d8f9dcbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae87e696d9cc5ff3459654b683b69237e" id="r_ae87e696d9cc5ff3459654b683b69237e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ae87e696d9cc5ff3459654b683b69237e">clearBuiltSevenMove</a> ()</td></tr>
+<tr class="memdesc:ae87e696d9cc5ff3459654b683b69237e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the currently built Seven move.  <br /></td></tr>
+<tr class="separator:ae87e696d9cc5ff3459654b683b69237e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa8b96a651875179a9e95df4b392c05b2" id="r_aa8b96a651875179a9e95df4b392c05b2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#aa8b96a651875179a9e95df4b392c05b2">getBuiltSevenMove</a> (<a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;move) const</td></tr>
+<tr class="memdesc:aa8b96a651875179a9e95df4b392c05b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the currently built Seven move.  <br /></td></tr>
+<tr class="separator:aa8b96a651875179a9e95df4b392c05b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a492c23799b2f0d9a6d21fa300a0f2478" id="r_a492c23799b2f0d9a6d21fa300a0f2478"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a492c23799b2f0d9a6d21fa300a0f2478">setSevenMoves</a> (const std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt; moves)</td></tr>
+<tr class="memdesc:a492c23799b2f0d9a6d21fa300a0f2478"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the possible Seven moves.  <br /></td></tr>
+<tr class="separator:a492c23799b2f0d9a6d21fa300a0f2478"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a579ddf6c4aa4cace0aa2e2eb2e8dad24" id="r_a579ddf6c4aa4cace0aa2e2eb2e8dad24"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a579ddf6c4aa4cace0aa2e2eb2e8dad24">clearSevenMoves</a> ()</td></tr>
+<tr class="memdesc:a579ddf6c4aa4cace0aa2e2eb2e8dad24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the possible Seven moves.  <br /></td></tr>
+<tr class="separator:a579ddf6c4aa4cace0aa2e2eb2e8dad24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8a432d10bb9eefb18571cff7553e14c" id="r_ab8a432d10bb9eefb18571cff7553e14c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ab8a432d10bb9eefb18571cff7553e14c">getSevenMoves</a> (std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt; &amp;moves) const</td></tr>
+<tr class="memdesc:ab8a432d10bb9eefb18571cff7553e14c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the possible Seven moves.  <br /></td></tr>
+<tr class="separator:ab8a432d10bb9eefb18571cff7553e14c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea14e7ad26345506023dd6102e687adc" id="r_aea14e7ad26345506023dd6102e687adc"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#aea14e7ad26345506023dd6102e687adc">getSevenTempState</a> () const</td></tr>
+<tr class="memdesc:aea14e7ad26345506023dd6102e687adc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the temporary game state used during Seven move building.  <br /></td></tr>
+<tr class="separator:aea14e7ad26345506023dd6102e687adc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a2a225388f05f2bbaf4e56d5aae4786" id="r_a8a2a225388f05f2bbaf4e56d5aae4786"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a8a2a225388f05f2bbaf4e56d5aae4786">getTotalSevenMoveValue</a> () const</td></tr>
+<tr class="memdesc:a8a2a225388f05f2bbaf4e56d5aae4786"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the total Seven move value built so far.  <br /></td></tr>
+<tr class="separator:a8a2a225388f05f2bbaf4e56d5aae4786"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abbdd54083e064c0639b519e0455233c6" id="r_abbdd54083e064c0639b519e0455233c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#abbdd54083e064c0639b519e0455233c6">filterByCard</a> (int handIndex)</td></tr>
 <tr class="memdesc:abbdd54083e064c0639b519e0455233c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filter the legal moves based on the current selection - Card only.  <br /></td></tr>
 <tr class="separator:abbdd54083e064c0639b519e0455233c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -159,6 +185,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a5d4ef2596eefde3fd36ef275183df5e4" id="r_a5d4ef2596eefde3fd36ef275183df5e4"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a5d4ef2596eefde3fd36ef275183df5e4">findMatchingMove</a> (const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;dest) const</td></tr>
 <tr class="memdesc:a5d4ef2596eefde3fd36ef275183df5e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find a matching move for a given destination position.  <br /></td></tr>
 <tr class="separator:a5d4ef2596eefde3fd36ef275183df5e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae87c818ebea63dfc16883be7eee990ee" id="r_ae87c818ebea63dfc16883be7eee990ee"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#ae87c818ebea63dfc16883be7eee990ee">calculateMoveSteps</a> (const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;from, const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;to) const</td></tr>
+<tr class="memdesc:ae87c818ebea63dfc16883be7eee990ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the number of steps between two positions.  <br /></td></tr>
+<tr class="separator:ae87c818ebea63dfc16883be7eee990ee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b691d295e4e032f60c10de05eb2df3f" id="r_a9b691d295e4e032f60c10de05eb2df3f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a9b691d295e4e032f60c10de05eb2df3f">foldTurn</a> ()</td></tr>
 <tr class="memdesc:a9b691d295e4e032f60c10de05eb2df3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fold the current turn, sending a skip turn request to the server.  <br /></td></tr>
 <tr class="separator:a9b691d295e4e032f60c10de05eb2df3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -193,6 +222,18 @@ Private Attributes</h2></td></tr>
 <tr class="memitem:a8b0cd14dde952bcd392c53ee7e9fd3e9" id="r_a8b0cd14dde952bcd392c53ee7e9fd3e9"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a8b0cd14dde952bcd392c53ee7e9fd3e9">jokerMoves_</a></td></tr>
 <tr class="memdesc:a8b0cd14dde952bcd392c53ee7e9fd3e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Joker moves based on selected rank.  <br /></td></tr>
 <tr class="separator:a8b0cd14dde952bcd392c53ee7e9fd3e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adbb972e5eb7b70dc4721be4d108d1414" id="r_adbb972e5eb7b70dc4721be4d108d1414"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#adbb972e5eb7b70dc4721be4d108d1414">sevenMoves_</a></td></tr>
+<tr class="memdesc:adbb972e5eb7b70dc4721be4d108d1414"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seven moves based on selected splits.  <br /></td></tr>
+<tr class="separator:adbb972e5eb7b70dc4721be4d108d1414"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26c442ffcaebfce231f7d57ed47bc03d" id="r_a26c442ffcaebfce231f7d57ed47bc03d"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a26c442ffcaebfce231f7d57ed47bc03d">sevenTempGameState_</a></td></tr>
+<tr class="memdesc:a26c442ffcaebfce231f7d57ed47bc03d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Temporary game state during Seven move building.  <br /></td></tr>
+<tr class="separator:a26c442ffcaebfce231f7d57ed47bc03d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f06902c7297d1d5982492015f75baa4" id="r_a0f06902c7297d1d5982492015f75baa4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a0f06902c7297d1d5982492015f75baa4">builtSevenMove_</a></td></tr>
+<tr class="memdesc:a0f06902c7297d1d5982492015f75baa4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Currently built Seven move.  <br /></td></tr>
+<tr class="separator:a0f06902c7297d1d5982492015f75baa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af361e5b18f8d809e421e22ea8bd764c6" id="r_af361e5b18f8d809e421e22ea8bd764c6"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#af361e5b18f8d809e421e22ea8bd764c6">totalSevenMoveValue_</a></td></tr>
+<tr class="memdesc:af361e5b18f8d809e421e22ea8bd764c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total value of the currently built Seven move.  <br /></td></tr>
+<tr class="separator:af361e5b18f8d809e421e22ea8bd764c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abd7922e26fed3715b7cc30e40be7d215" id="r_abd7922e26fed3715b7cc30e40be7d215"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#abd7922e26fed3715b7cc30e40be7d215">selectedHandIndex_</a></td></tr>
 <tr class="memdesc:abd7922e26fed3715b7cc30e40be7d215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of the selected card in hand, -1 if none.  <br /></td></tr>
 <tr class="separator:abd7922e26fed3715b7cc30e40be7d215"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -203,7 +244,6 @@ Private Attributes</h2></td></tr>
 <tr class="memdesc:a152d4a4a0f7819aeaae34e37fc9f96ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Selected marble.  <br /></td></tr>
 <tr class="separator:a152d4a4a0f7819aeaae34e37fc9f96ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3cf06e94d2eab3a68e30282105a07f76" id="r_a3cf06e94d2eab3a68e30282105a07f76"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classMovePhaseController.html#a3cf06e94d2eab3a68e30282105a07f76">jokerSelectedRank_</a></td></tr>
-<tr class="memdesc:a3cf06e94d2eab3a68e30282105a07f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rank selected for a Joker card, -1 if not set.  <br /></td></tr>
 <tr class="separator:a3cf06e94d2eab3a68e30282105a07f76"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -255,6 +295,65 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="ae87c818ebea63dfc16883be7eee990ee" name="ae87c818ebea63dfc16883be7eee990ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87c818ebea63dfc16883be7eee990ee">&#9670;&#160;</a></span>calculateMoveSteps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t MovePhaseController::calculateMoveSteps </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structBraendiDog_1_1Position.html">BraendiDog::Position</a> &amp;&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculate the number of steps between two positions. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">from</td><td>Starting position </td></tr>
+    <tr><td class="paramname">to</td><td>Destination position </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Number of steps moved </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00450">450</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ae87e696d9cc5ff3459654b683b69237e" name="ae87e696d9cc5ff3459654b683b69237e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae87e696d9cc5ff3459654b683b69237e">&#9670;&#160;</a></span>clearBuiltSevenMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::clearBuiltSevenMove </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear the currently built Seven move. </p>
+
+</div>
+</div>
 <a id="ac32e0861cdef478ae8bb11e07aefb933" name="ac32e0861cdef478ae8bb11e07aefb933"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac32e0861cdef478ae8bb11e07aefb933">&#9670;&#160;</a></span>clearJokerRank()</h2>
 
@@ -272,7 +371,7 @@ Private Attributes</h2></td></tr>
 
 <p>Clears the selected Joker rank. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00289">289</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00435">435</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -293,7 +392,26 @@ Private Attributes</h2></td></tr>
 
 <p>Clear the current selections (card and marble). </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00249">249</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00389">389</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a579ddf6c4aa4cace0aa2e2eb2e8dad24" name="a579ddf6c4aa4cace0aa2e2eb2e8dad24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a579ddf6c4aa4cace0aa2e2eb2e8dad24">&#9670;&#160;</a></span>clearSevenMoves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::clearSevenMoves </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Clear the possible Seven moves. </p>
 
 </div>
 </div>
@@ -315,7 +433,7 @@ Private Attributes</h2></td></tr>
 
 <p>Filter the legal moves based on the current selection - Card only. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00156">156</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00300">300</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -338,7 +456,7 @@ Private Attributes</h2></td></tr>
 <p>Filter the legal moves based on the current selection - Marble only. </p>
 <dl class="section return"><dt>Returns</dt><dd>true if marble has legal moves, false otherwise </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00202">202</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00342">342</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -367,7 +485,7 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>An optional containing the matching move, or std::nullopt if none found. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00227">227</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00367">367</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -388,7 +506,33 @@ Private Attributes</h2></td></tr>
 
 <p>Fold the current turn, sending a skip turn request to the server. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00259">259</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00405">405</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="aa8b96a651875179a9e95df4b392c05b2" name="aa8b96a651875179a9e95df4b392c05b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8b96a651875179a9e95df4b392c05b2">&#9670;&#160;</a></span>getBuiltSevenMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::getBuiltSevenMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;&#160;</td>
+          <td class="paramname"><em>move</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the currently built Seven move. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">move</td><td>Reference to store the built Seven move. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -410,7 +554,7 @@ Private Attributes</h2></td></tr>
 <p>Gets the currently selected Joker rank. </p>
 <dl class="section return"><dt>Returns</dt><dd>The selected rank, or -1 if not set </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00287">287</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00433">433</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -432,7 +576,7 @@ Private Attributes</h2></td></tr>
 <p>Get the possible destination positions based on the current selection. </p>
 <dl class="section return"><dt>Returns</dt><dd>A vector of possible destination positions. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00046">46</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00075">75</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -454,7 +598,7 @@ Private Attributes</h2></td></tr>
 <p>Get the index of the currently selected card in hand. </p>
 <dl class="section return"><dt>Returns</dt><dd>The index of the selected card, or -1 if no card is selected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00140">140</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00280">280</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -476,7 +620,77 @@ Private Attributes</h2></td></tr>
 <p>Get the currently selected marble identifier. </p>
 <dl class="section return"><dt>Returns</dt><dd>An optional containing the selected marble identifier, or std::nullopt if none is selected. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00145">145</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00285">285</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab8a432d10bb9eefb18571cff7553e14c" name="ab8a432d10bb9eefb18571cff7553e14c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8a432d10bb9eefb18571cff7553e14c">&#9670;&#160;</a></span>getSevenMoves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::getSevenMoves </td>
+          <td>(</td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>moves</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the possible Seven moves. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">moves</td><td>Reference to store the possible Seven moves. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aea14e7ad26345506023dd6102e687adc" name="aea14e7ad26345506023dd6102e687adc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea14e7ad26345506023dd6102e687adc">&#9670;&#160;</a></span>getSevenTempState()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a> &gt; MovePhaseController::getSevenTempState </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the temporary game state used during Seven move building. </p>
+<dl class="section return"><dt>Returns</dt><dd>Optional containing temp state, or nullopt if not building Seven </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00441">441</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a8a2a225388f05f2bbaf4e56d5aae4786" name="a8a2a225388f05f2bbaf4e56d5aae4786"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a2a225388f05f2bbaf4e56d5aae4786">&#9670;&#160;</a></span>getTotalSevenMoveValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t MovePhaseController::getTotalSevenMoveValue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get the total Seven move value built so far. </p>
+<dl class="section return"><dt>Returns</dt><dd>Value from 0-7 </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00446">446</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -504,7 +718,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00080">80</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00109">109</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -532,7 +746,33 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00018">18</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00023">23</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ab16da60a54acffeda2358570d8f9dcbb" name="ab16da60a54acffeda2358570d8f9dcbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab16da60a54acffeda2358570d8f9dcbb">&#9670;&#160;</a></span>setBuiltSevenMove()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::setBuiltSevenMove </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &amp;&#160;</td>
+          <td class="paramname"><em>move</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the currently built Seven move. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">move</td><td>The Seven move being built. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -570,7 +810,7 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00265">265</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00411">411</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
@@ -598,11 +838,65 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00149">149</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00289">289</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
+
+</div>
+</div>
+<a id="a492c23799b2f0d9a6d21fa300a0f2478" name="a492c23799b2f0d9a6d21fa300a0f2478"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a492c23799b2f0d9a6d21fa300a0f2478">&#9670;&#160;</a></span>setSevenMoves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void MovePhaseController::setSevenMoves </td>
+          <td>(</td>
+          <td class="paramtype">const std::vector&lt; <a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> &gt;&#160;</td>
+          <td class="paramname"><em>moves</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the possible Seven moves. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">moves</td><td>A vector of possible Seven moves. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8cpp_source.html#l00437">437</a> of file <a class="el" href="MovePhaseController_8cpp_source.html">MovePhaseController.cpp</a>.</p>
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0f06902c7297d1d5982492015f75baa4" name="a0f06902c7297d1d5982492015f75baa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f06902c7297d1d5982492015f75baa4">&#9670;&#160;</a></span>builtSevenMove_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> MovePhaseController::builtSevenMove_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Currently built Seven move. </p>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00180">180</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ae32eafdb2ac936d332f8bed8e4b7c7c2" name="ae32eafdb2ac936d332f8bed8e4b7c7c2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae32eafdb2ac936d332f8bed8e4b7c7c2">&#9670;&#160;</a></span>client_</h2>
 
@@ -625,7 +919,7 @@ Private Attributes</h2></td></tr>
 
 <p>Pointer to the client for sending messages. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00111">111</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00166">166</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -650,7 +944,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Filtered moves based on selection </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00117">117</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00172">172</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -676,7 +970,7 @@ Private Attributes</h2></td></tr>
 
 <p>Reference to the current game state. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00113">113</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00168">168</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -702,7 +996,7 @@ Private Attributes</h2></td></tr>
 
 <p>Joker moves based on selected rank. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00120">120</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00175">175</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -725,12 +1019,9 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">=</div>
-<div class="line">      -1</div>
-</div><!-- fragment -->
-<p>The rank selected for a Joker card, -1 if not set. </p>
+<p>The rank selected for a Joker card, -1 if not set </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00127">127</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00189">189</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -755,7 +1046,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Cached legal moves for the current turn </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00115">115</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00170">170</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -781,7 +1072,7 @@ Private Attributes</h2></td></tr>
 
 <p>Index of the local player. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00112">112</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00167">167</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -807,7 +1098,7 @@ Private Attributes</h2></td></tr>
 
 <p>ID of the selected card. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00124">124</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00186">186</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -833,7 +1124,7 @@ Private Attributes</h2></td></tr>
 
 <p>Index of the selected card in hand, -1 if none. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00123">123</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00185">185</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -859,7 +1150,7 @@ Private Attributes</h2></td></tr>
 
 <p>Selected marble. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00126">126</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00188">188</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -877,7 +1168,59 @@ Private Attributes</h2></td></tr>
 
 <p>Callback function to notify when the selection has changed. </p>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00103">103</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00158">158</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+
+</div>
+</div>
+<a id="adbb972e5eb7b70dc4721be4d108d1414" name="adbb972e5eb7b70dc4721be4d108d1414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adbb972e5eb7b70dc4721be4d108d1414">&#9670;&#160;</a></span>sevenMoves_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;<a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a>&gt; MovePhaseController::sevenMoves_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Seven moves based on selected splits. </p>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00177">177</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+
+</div>
+</div>
+<a id="a26c442ffcaebfce231f7d57ed47bc03d" name="a26c442ffcaebfce231f7d57ed47bc03d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26c442ffcaebfce231f7d57ed47bc03d">&#9670;&#160;</a></span>sevenTempGameState_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt;<a class="el" href="classBraendiDog_1_1GameState.html">BraendiDog::GameState</a>&gt; MovePhaseController::sevenTempGameState_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Temporary game state during Seven move building. </p>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00179">179</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>
@@ -901,7 +1244,33 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00099">99</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00154">154</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
+
+</div>
+</div>
+<a id="af361e5b18f8d809e421e22ea8bd764c6" name="af361e5b18f8d809e421e22ea8bd764c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af361e5b18f8d809e421e22ea8bd764c6">&#9670;&#160;</a></span>totalSevenMoveValue_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">size_t MovePhaseController::totalSevenMoveValue_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Total value of the currently built Seven move. </p>
+
+<p class="definition">Definition at line <a class="el" href="MovePhaseController_8hpp_source.html#l00182">182</a> of file <a class="el" href="MovePhaseController_8hpp_source.html">MovePhaseController.hpp</a>.</p>
 
 </div>
 </div>

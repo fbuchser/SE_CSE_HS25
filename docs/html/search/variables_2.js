@@ -9,5 +9,6 @@ var searchData=
   ['boardminy_6',['boardMinY',['../classMainGameFrame.html#a7fe4aaf2b9e2bb5ffa76e551ca87153c',1,'MainGameFrame']]],
   ['boardscalefactor_7',['boardScaleFactor',['../classMainGameFrame.html#a3dc324889de23c549643660394baf0c1',1,'MainGameFrame']]],
   ['boardspots_8',['boardSpots',['../classMainGameFrame.html#abe25b26045fe34ad08733b8b0279fe48',1,'MainGameFrame']]],
-  ['boardwidth_9',['boardWidth',['../classMainGameFrame.html#a8b437af58d73a7c75eef126bf856f4d5',1,'MainGameFrame']]]
+  ['boardwidth_9',['boardWidth',['../classMainGameFrame.html#a8b437af58d73a7c75eef126bf856f4d5',1,'MainGameFrame']]],
+  ['builtsevenmove_5f_10',['builtSevenMove_',['../classMovePhaseController.html#a0f06902c7297d1d5982492015f75baa4',1,'MovePhaseController']]]
 ];

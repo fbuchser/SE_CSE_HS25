@@ -16,6 +16,7 @@ var classMainGameFrame =
     [ "getRotatedSlotForPlayer", "classMainGameFrame.html#aa82ff889f50c9eaf3a7bb472cd77ea82", null ],
     [ "InitializeBoardData", "classMainGameFrame.html#aa88802ec648e9b6bb0e974f52bbcc8db", null ],
     [ "IsJokerCard", "classMainGameFrame.html#ad4e8cb9948729cfaf1e1c4a89cea6cbe", null ],
+    [ "IsSevenCard", "classMainGameFrame.html#a4c8496b6d3e65b527a92ccd8fe83c9e3", null ],
     [ "LoadPlayerIcons", "classMainGameFrame.html#a9a3ae325d6d221e08601c37548b471e8", null ],
     [ "OnHandCardClicked", "classMainGameFrame.html#ab3c0a3b05d9494332bf1293f68137ef0", null ],
     [ "OnMarbleClicked", "classMainGameFrame.html#a95cd958f4ef05d7e82d4807e9dfb107e", null ],

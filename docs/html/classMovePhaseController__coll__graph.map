@@ -1,7 +1,9 @@
 <map id="MovePhaseController" name="MovePhaseController">
-<area shape="rect" id="Node000001" title=" " alt="" coords="27,93,188,119"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="99,93,260,119"/>
 <area shape="rect" id="Node000002" href="$classClient.html" title="Handles the client&#45;side networking and communication with the server." alt="" coords="5,5,65,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,39,99,91,95,95,52,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,35,161,91,158,95,65,40"/>
 <area shape="rect" id="Node000003" href="$classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game." alt="" coords="90,5,269,31"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,43,119,95,115,91,159,39"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="182,45,182,93,177,93,177,45"/>
+<area shape="rect" id="Node000004" href="$structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it." alt="" coords="293,5,436,31"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="333,40,268,72,211,96,209,91,266,67,330,35"/>
 </map>

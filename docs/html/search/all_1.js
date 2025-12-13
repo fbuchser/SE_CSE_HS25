@@ -8,5 +8,6 @@ var searchData=
   ['addleaderboardfinished_5',['addLeaderBoardFinished',['../classBraendiDog_1_1GameState.html#a49580c9b9ea09db9d94dc36e16a145e5',1,'BraendiDog::GameState']]],
   ['addmessagetype_6',['addMessageType',['../classMessage.html#ab1fc7cd169cb8dd8040b8facd001a6a6',1,'Message']]],
   ['adl_5fserializer_3c_20std_3a_3aoptional_3c_20t_20_3e_20_3e_7',['adl_serializer&lt; std::optional&lt; T &gt; &gt;',['../structnlohmann_1_1adl__serializer_3_01std_1_1optional_3_01T_01_4_01_4.html',1,'nlohmann']]],
-  ['areallplayersready_8',['areallplayersready',['../classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba',1,'Client::areAllPlayersReady()'],['../classServer.html#a1b4cc9a975377c0b50653883ae7282f2',1,'Server::areAllPlayersReady()']]]
+  ['applytempsevenmove_8',['applyTempSevenMove',['../classBraendiDog_1_1GameState.html#a3837d2427189dd7dff676b0b3db7c70c',1,'BraendiDog::GameState']]],
+  ['areallplayersready_9',['areallplayersready',['../classClient.html#a3cc33a42f3100bb9cbcb9778aea099ba',1,'Client::areAllPlayersReady()'],['../classServer.html#a1b4cc9a975377c0b50653883ae7282f2',1,'Server::areAllPlayersReady()']]]
 ];
