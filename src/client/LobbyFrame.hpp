@@ -38,13 +38,6 @@ class LobbyFrame : public wxFrame {
    */
   void OnStartGameButtonClicked(wxCommandEvent& event);
 
-  // /**
-  //  * @brief The function that is called when the "Set AI Player" button is
-  //  * pressed.
-  //  * @param event The specific event that triggered the function call.
-  //  */
-  // void OnSetAIButtonClicked(wxCommandEvent& event);
-
   /**
    * @brief Callback function that is triggered when the server sends an update
    * (like update the player list).
