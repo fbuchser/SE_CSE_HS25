@@ -660,7 +660,8 @@ void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
 }
 
 void Server::broadcastMessage(const nlohmann::json& message) const {
-  // Collect active player IDs under lock to avoid race conditions with ID reassignment
+  // Collect active player IDs under lock to avoid race conditions with ID
+  // reassignment
   std::vector<int> activePlayerIds;
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
@@ -670,7 +671,7 @@ void Server::broadcastMessage(const nlohmann::json& message) const {
       }
     }
   }
-  
+
   // Send messages without holding the lock (I/O should not block mutex)
   for (int playerId : activePlayerIds) {
     messagePlayer(playerId, message);
