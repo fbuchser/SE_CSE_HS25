@@ -378,6 +378,7 @@ void Server::handleGameEnd() {
   gameRunning_ = false;
   running_ = false;
 
+  std::this_thread::sleep_for(std::chrono::seconds(300));
   acceptor_.shutdown();
   acceptor_.close();
 }

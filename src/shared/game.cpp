@@ -183,6 +183,16 @@ void GameState::disconnectPlayer(size_t playerIndex) {
     // Add to leaderboard as disconnected
     addLeaderBoardDisconnected(playerIndex);
   }
+
+  bool gameEnded = checkGameEnd();
+
+  // Check if game has ended
+  if (gameEnded) {
+    // Add remaining active player to leaderboard
+    size_t remainingPlayer =
+        getActivePlayerIndices()[0];  // only one remaining player
+    addLeaderBoardUnfinished(remainingPlayer);
+  }
 }
 
 /// Methods ///
