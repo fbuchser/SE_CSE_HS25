@@ -89,7 +89,7 @@ int Server::getNumPlayers() const {
 void Server::waitForPlayers() {
   int playerCounter = 0;
 
-  while (true) {
+  while (running_) {
     log("Waiting for players to connect");
 
     sockpp::tcp_socket sock = acceptor_.accept();
@@ -113,6 +113,11 @@ void Server::waitForPlayers() {
 
 int Server::handleNewConnection(sockpp::tcp_socket sock) {
   log("New connection request received");
+
+  if (!running_) {
+    log("Cannot accept new connections: server is not running");
+    return -1;
+  }
 
   int playerId = -1;
 
@@ -334,14 +339,8 @@ void Server::handleGameEnd() {
   GameResultsMessage resultsMsg(leaderboard);
   broadcastMessage(resultsMsg.toJson());
 
-  // ISSUE: game set to not running and stop
-  // Messages are still being processed after this point
-  // the results broadcast and everything else needs to happen before this
-  // gameRunning_ = false;
-
-  // TODO: Implement post game logic
-  // For now, just stop server from running
-  // stop();
+  gameRunning_ = false;
+  stop();
 }
 
 void Server::handleDisconnect(const size_t playerId) {
@@ -361,18 +360,20 @@ void Server::handleDisconnect(const size_t playerId) {
     p.isReady = false;
     p.socket = nullptr;
 
-    if (numPlayers_ > 0) {
-      numPlayers_--;
-    }
+    numPlayers_--;
 
     log("Cleaned up after disconnected player " + std::to_string(playerId));
+
+    if (numPlayers_ <= 1) {
+      handleGameEnd();
+    }
   }
 
   broadcastPlayerList();
 }
 
 void Server::handleNewMessage(int playerId) {
-  while (true) {
+  while (running_) {
     try {
       char buf[1024];
       ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
