@@ -7,6 +7,8 @@
 #include <mutex>
 #include <nlohmann/json.hpp>
 #include <unordered_map>
+#include <atomic>
+#include <thread>
 
 #include "shared/game.hpp"
 #include "shared/messages.hpp"
