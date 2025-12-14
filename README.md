@@ -1,7 +1,8 @@
-![Lama-logo](./assets/lama_logo.png)
+# Brändi Dog
+![Brändi-Dog-logo](./assets/braendi_dog_logo.png)
 
-[![Tests](https://gitlab.inf.ethz.ch/PRV-LECTURERS/exercises/se_cse/2025-lama-project/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/PRV-LECTURERS/exercises/se_cse/2025-lama-project/-/pipelines)
-[![Coverage](https://gitlab.inf.ethz.ch/PRV-LECTURERS/exercises/se_cse/2025-lama-project/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/PRV-LECTURERS/exercises/se_cse/2025-lama-project/-/pipelines)
+[![Tests](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/pipelines)
+[![Coverage](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/pipelines)
 
 This project is a C++ implementation of the card game *LAMA*®️ by AMIGO™️. It is open-source and serves as a template for the project in the ETH course *Software Engineering*. All parts of this template may be reused for your own game project.
 
