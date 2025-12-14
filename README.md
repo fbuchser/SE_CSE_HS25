@@ -284,6 +284,7 @@ clang-format -style=google -i $(find src tests -name "*.cpp" -o -name "*.hpp")
 ```
 
 --- -->
+---
 
 ## Documentation
 
@@ -334,14 +335,14 @@ CPMAddPackage(
 The images used in the project were sourced from the following websites:
 
 * The dice icon and the rules icon: https://game-icons.net/
-* the user icons:
+* The user icons:
 https://www.drawio.com/
-* Brändi dog logo:
+* The Brändi dog logo:
 https://www.braendi-dog.de/
 * The poker card set:
 https://gitcode.com/open-source-toolkit/e7c8d.git
 * The board and the marbles are created by the-hounds using WxWidgets
-
+---
 ## Authors
 The Plane Chess project was developed by the **The Hounds** team:
 - **Fabienne Buchser**
