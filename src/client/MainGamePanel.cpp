@@ -536,46 +536,6 @@ void MainGameFrame::CalculateUserIconPositions() {
     PlaceIconAlongLine(i, slot, centerX, centerY, target, iconSize);
   }
 
-  /* auto placeForGroup = [&](int playerIndex, const std::string &groupName) {
-    auto it = spotGroups.find(groupName);
-    if (it == spotGroups.end() || it->second.empty()) return;
-
-    // compute center of mass of a home group
-    double sumX = 0.0, sumY = 0.0;
-    int count = 0;
-
-    for (int idx : it->second) {
-      if (idx < 0 || idx >= static_cast<int>(boardSpots.size())) continue;
-      sumX += boardSpots[idx].x;
-      sumY += boardSpots[idx].y;
-      ++count;
-    }
-    if (count == 0) return;
-
-    wxPoint target(static_cast<int>(std::round(sumX / count)),
-  static_cast<int>(std::round(sumY / count)));
-
-    PlaceIconAlongLine(playerIndex, centerX, centerY, target, iconSize);
-  };
-
-  // Map players to their home groups (colors)
-  for (int i = 0; i < static_cast<int>(numPlayers) && i < 4; ++i) {
-    switch (i) {
-      case 0:
-        placeForGroup(0, "blue_home");
-        break;
-      case 1:
-        placeForGroup(1, "green_home");
-        break;
-      case 2:
-        placeForGroup(2, "red_home");
-        break;
-      case 3:
-        placeForGroup(3, "yellow_home");
-        break;
-    }
-  } */
-
   UpdatePlayerNameLabelsPositions(iconSize);
 }  // 1113
 
@@ -615,25 +575,6 @@ void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
   //              +X = right, +Y = down
   int offsetX = 0;
   int offsetY = 0;
-
-  /* switch (slot) {
-    case 0:  // bottom-left
-      offsetX = static_cast<int>(-2.9 * scaledIconSize_);
-      offsetY = 0;
-      break;
-    case 1:  // bottom-right
-      offsetX = static_cast<int>(0.1 * scaledIconSize_);
-      offsetY = static_cast<int>(2.4 * scaledIconSize_);
-      break;
-    case 2:  // top-right
-      offsetX = static_cast<int>(2.6 * scaledIconSize_);
-      offsetY = static_cast<int>(-0.2 * scaledIconSize_);
-      break;
-    case 3:  // top-left
-      offsetX = static_cast<int>(-0.5 * scaledIconSize_);
-      offsetY = static_cast<int>(-2.6 * scaledIconSize_);
-      break;
-  } */
 
   switch (slot) {
     case 0:            // bottom-left (your own POV seat)

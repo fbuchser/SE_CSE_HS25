@@ -15,18 +15,6 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   playerList = new wxListBox(this, wxID_ANY);
   mainSizer->Add(playerList, 1, wxALL | wxEXPAND, 10);
 
-  // // Computer Player Count Controls
-  // aiCountField = new wxSpinCtrl(
-  //     this, 1, "Number of Computer Players", wxDefaultPosition, wxSize(150,
-  //     -1), wxSP_ARROW_KEYS, 0, 6, 0);  // Change to SpinCtrl
-  // auto setAIButton = new wxButton(this, wxID_ANY, "Set Computer Players");
-  // setAIButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnSetAIButtonClicked, this);
-
-  // auto aiSizer = new wxBoxSizer(wxHORIZONTAL);
-  // aiSizer->Add(aiCountField, 1, wxALL | wxEXPAND, 5);
-  // aiSizer->Add(setAIButton, 0, wxALL, 5);
-  // mainSizer->Add(aiSizer, 0, wxALL | wxEXPAND, 0);
-
   // Ready Button
   auto readyButton = new wxButton(this, wxID_ANY, "Ready");
   readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
