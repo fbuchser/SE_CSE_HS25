@@ -439,7 +439,6 @@ void Server::handleDisconnect(const size_t playerId) {
     // Update gamestate and call gamestate update
     game_->disconnectPlayer(playerId);
     broadcastGameState();
-    broadcastPlayerList();
 
     if (!shuttingDown_ && numPlayers_ <= 1) {
       handleGameEnd();
