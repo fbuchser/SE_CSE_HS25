@@ -344,7 +344,7 @@ https://gitcode.com/open-source-toolkit/e7c8d.git
 * The board and the marbles are created by the-hounds using WxWidgets
 ---
 ## Authors
-The Plane Chess project was developed by the **The Hounds** team:
+The Brändi Dog project was developed by the **The Hounds** team:
 - **Fabienne Buchser**
 - **Koukou Luo**
 - **Na Wang Chu Ki Arutsang**
