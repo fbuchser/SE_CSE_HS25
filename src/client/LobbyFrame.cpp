@@ -1,5 +1,6 @@
 #include "LobbyFrame.hpp"
 
+#include <queue>
 #include <string>
 
 #include "shared/messages.hpp"
@@ -7,25 +8,32 @@
 // Lobby Frame
 LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
     : wxFrame(nullptr, wxID_ANY, "Game Lobby", wxDefaultPosition,
-              wxSize(500, 400)),
+              wxSize(700, 300)),
       client(client) {
-  // Background panel
-  wxPanel* panel = new wxPanel(this);
-  panel->SetBackgroundColour(wxColour(203, 163, 110));
-
   auto mainSizer = new wxBoxSizer(wxVERTICAL);
 
-  playerList = new wxListBox(panel, wxID_ANY);
-  playerList->SetBackgroundColour(wxColour(240, 212, 175));
+  playerList = new wxListBox(this, wxID_ANY);
   mainSizer->Add(playerList, 1, wxALL | wxEXPAND, 10);
 
+  // // Computer Player Count Controls
+  // aiCountField = new wxSpinCtrl(
+  //     this, 1, "Number of Computer Players", wxDefaultPosition, wxSize(150,
+  //     -1), wxSP_ARROW_KEYS, 0, 6, 0);  // Change to SpinCtrl
+  // auto setAIButton = new wxButton(this, wxID_ANY, "Set Computer Players");
+  // setAIButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnSetAIButtonClicked, this);
+
+  // auto aiSizer = new wxBoxSizer(wxHORIZONTAL);
+  // aiSizer->Add(aiCountField, 1, wxALL | wxEXPAND, 5);
+  // aiSizer->Add(setAIButton, 0, wxALL, 5);
+  // mainSizer->Add(aiSizer, 0, wxALL | wxEXPAND, 0);
+
   // Ready Button
-  auto readyButton = new wxButton(panel, wxID_ANY, "Ready");
+  auto readyButton = new wxButton(this, wxID_ANY, "Ready");
   readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
   mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   // Start Game Button (Initially Disabled)
-  startGameButton = new wxButton(panel, wxID_ANY, "Start Game");
+  startGameButton = new wxButton(this, wxID_ANY, "Start Game");
   startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
                         this);
   startGameButton->Enable(false);
@@ -39,13 +47,7 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   });
 
   this->Bind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
-
-  panel->SetSizer(mainSizer);
-  auto frameSizer = new wxBoxSizer(wxVERTICAL);
-  frameSizer->Add(panel, 1, wxEXPAND);  // make panel fill the frame
-  this->SetSizer(frameSizer);
-  this->SetMinSize(wxSize(500, 400));
-  this->Layout();
+  this->SetSizer(mainSizer);
 }
 
 void LobbyFrame::OnReadyButtonClicked(wxCommandEvent& event) {
@@ -72,7 +74,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       std::array<PlayerStatus, 4> updatedPlayerList = client->getPlayerList();
 
       // Update player ID
-      for (const auto& player : updatedPlayerList) {
+      for (auto player : updatedPlayerList) {
         if (player.name == client->getPlayerName()) {
           client->setPlayerIndex(player.id);
         }
@@ -83,7 +85,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       int idx = 0;
 
       for (const auto& player : updatedPlayerList) {
-        if (player.name.empty()) continue;
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
 
