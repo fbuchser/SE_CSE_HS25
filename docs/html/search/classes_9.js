@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['maingameframe_0',['MainGameFrame',['../classMainGameFrame.html',1,'']]],
-  ['marbleidentifier_1',['MarbleIdentifier',['../structBraendiDog_1_1MarbleIdentifier.html',1,'BraendiDog']]],
-  ['message_2',['Message',['../classMessage.html',1,'']]],
-  ['metamessage_3',['MetaMessage',['../classMetaMessage.html',1,'']]],
-  ['move_4',['Move',['../structBraendiDog_1_1Move.html',1,'BraendiDog']]],
-  ['movephasecontroller_5',['MovePhaseController',['../classMovePhaseController.html',1,'']]]
+  ['server_0',['Server',['../classServer.html',1,'']]],
+  ['serverresponse_1',['ServerResponse',['../classServerResponse.html',1,'']]],
+  ['skipturnrequestmessage_2',['SkipTurnRequestMessage',['../classSkipTurnRequestMessage.html',1,'']]],
+  ['skipturnresponsemessage_3',['SkipTurnResponseMessage',['../classSkipTurnResponseMessage.html',1,'']]],
+  ['startgamerequestmessage_4',['StartGameRequestMessage',['../classStartGameRequestMessage.html',1,'']]],
+  ['startgameresponsemessage_5',['StartGameResponseMessage',['../classStartGameResponseMessage.html',1,'']]]
 ];

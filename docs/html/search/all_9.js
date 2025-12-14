@@ -1,7 +1,7 @@
 var searchData=
 [
   ['icondistancemultiplier_5f_0',['iconDistanceMultiplier_',['../classMainGameFrame.html#a91bc02d011d752c5e6fd25c79e5b4553',1,'MainGameFrame']]],
-  ['id_1',['id',['../structServer_1_1ClientInfo.html#a35e0bb59de265fd8fdfc1e46d78c3d3d',1,'Server::ClientInfo::id'],['../classBraendiDog_1_1Player.html#ad526c524839861329f487bcb784fd103',1,'BraendiDog::Player::id'],['../structPlayerInfo.html#a2e00186c5de37208cac16157b9db918a',1,'PlayerInfo::id']]],
+  ['id_1',['id',['../structPlayerStatus.html#aff0f65ce5f42959f4582dbbc65ea62f7',1,'PlayerStatus::id'],['../structServer_1_1ClientInfo.html#a35e0bb59de265fd8fdfc1e46d78c3d3d',1,'Server::ClientInfo::id'],['../classBraendiDog_1_1Player.html#ad526c524839861329f487bcb784fd103',1,'BraendiDog::Player::id'],['../structPlayerInfo.html#a2e00186c5de37208cac16157b9db918a',1,'PlayerInfo::id']]],
   ['idassignmentorder_2',['idAssignmentOrder',['../classServer.html#a95e419c22b1bbfe9e96580b2c16987a4',1,'Server']]],
   ['imagepanel_3',['imagepanel',['../classImagePanel.html',1,'ImagePanel'],['../classImagePanel.html#a4c61917b72759c2c075ea05a138fdf15',1,'ImagePanel::ImagePanel()']]],
   ['implement_5fempty_5fmessage_5ftojson_4',['IMPLEMENT_EMPTY_MESSAGE_TOJSON',['../messages_8hpp.html#a6187b3a1b101367f57900df630748fb0',1,'messages.hpp']]],
