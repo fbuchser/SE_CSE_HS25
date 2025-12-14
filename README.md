@@ -1,4 +1,4 @@
-# Brändi Dog 🐕
+# Brändi Dog 
 
 *Where marbles race, cards rule, and friendships are temporarily ruined!*
 
@@ -15,10 +15,10 @@ This project is a C++ implementation of the swiss game Brändi Dog. It is design
 ## Project Structure
 
 * [`assets`](assets): Contains image files for the graphical user interface (GUI) and the documentation website.
-* [`help`](help): Additional documentation and guides. Includes a quick checklist and suggested improvements to better understand the project structure.
+<!-- * [`help`](help): Additional documentation and guides. Includes a quick checklist and suggested improvements to better understand the project structure. -->
 * [`src`](src): Source code of the Brändi Dog game (.cpp and .hpp files).
 * [`tests`](tests): Unit tests for the core game logic.
-* [`diagrams`](diagrams): UML diagrams that visualize how the classes interact.
+<!-- * [`diagrams`](diagrams): UML diagrams that visualize how the classes interact. -->
 * **Root files**:
 
   * [`CMakeLists.txt`](CMakeLists.txt): Build configuration file.
