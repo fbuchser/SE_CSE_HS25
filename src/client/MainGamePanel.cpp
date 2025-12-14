@@ -845,10 +845,8 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
   // highlight colors for players
   const wxColour playerHighlightColors[4] = {
       wxColour(100, 170, 255),  // soft blue
-      wxColour(100, 170, 255),
-      wxColour(100, 170, 255),
-      wxColour(100, 170, 255)
-  };
+      wxColour(100, 170, 255), wxColour(100, 170, 255),
+      wxColour(100, 170, 255)};
 
   const int marbleRadius = 10;
 
