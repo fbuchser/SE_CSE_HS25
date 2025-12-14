@@ -15,39 +15,39 @@ ConnectionFrame::ConnectionFrame(wxWindow* parent)
     : wxFrame(nullptr, wxID_ANY, "Connect to Server", wxDefaultPosition,
               wxSize(400, 550)) {
   // Background panel
-  wxPanel* panel = new wxPanel(this);
-  panel->SetBackgroundColour(wxColour(203, 163, 110));
+  this->panel = new wxPanel(this);
+  this->panel->SetBackgroundColour(wxColour(203, 163, 110));
 
   auto verticalLayout = new wxBoxSizer(wxVERTICAL);
 
   auto logo =
-      new ImagePanel(panel, "../assets/braendi_dog_logo.png", wxBITMAP_TYPE_ANY,
-                     wxDefaultPosition, wxSize(200, 250));
+      new ImagePanel(this->panel, "../assets/braendi_dog_logo.png",
+                     wxBITMAP_TYPE_ANY, wxDefaultPosition, wxSize(200, 250));
   verticalLayout->Add(logo, 0, wxALIGN_CENTER | wxTOP | wxLEFT | wxRIGHT, 10);
 
   this->serverAddressField =
-      new InputField(panel, "Server Address:", 125, "127.0.0.1", 240);
+      new InputField(this->panel, "Server Address:", 125, "127.0.0.1", 240);
   verticalLayout->Add(this->serverAddressField, 0,
                       wxEXPAND | wxTOP | wxLEFT | wxRIGHT, 10);
 
-  this->portField = new InputField(panel, "Port:", 125, "12345", 240);
+  this->portField = new InputField(this->panel, "Port:", 125, "12345", 240);
   verticalLayout->Add(this->portField, 0, wxEXPAND | wxTOP | wxLEFT | wxRIGHT,
                       10);
 
-  this->playerNameField =
-      new InputField(panel, "Player Name:", 125, randNameGenerator(), 240);
+  this->playerNameField = new InputField(this->panel, "Player Name:", 125,
+                                         randNameGenerator(), 240);
   verticalLayout->Add(this->playerNameField, 0,
                       wxEXPAND | wxTOP | wxLEFT | wxRIGHT, 10);
 
-  auto connectButton = new wxButton(panel, wxID_ANY, "Connect",
-                                    wxDefaultPosition, wxDefaultSize);
-  connectButton->Bind(wxEVT_BUTTON, &ConnectionFrame::OnConnectButtonClicked,
-                      this);
-  verticalLayout->Add(connectButton, 0, wxALIGN_CENTER | wxALL, 10);
+  this->connectButton = new wxButton(this->panel, wxID_ANY, "Connect",
+                                     wxDefaultPosition, wxDefaultSize);
+  this->connectButton->Bind(wxEVT_BUTTON,
+                            &ConnectionFrame::OnConnectButtonClicked, this);
+  verticalLayout->Add(this->connectButton, 0, wxALIGN_CENTER | wxALL, 10);
 
-  panel->SetSizer(verticalLayout);
+  this->panel->SetSizer(verticalLayout);
   auto frameSizer = new wxBoxSizer(wxVERTICAL);
-  frameSizer->Add(panel, 1, wxEXPAND);
+  frameSizer->Add(this->panel, 1, wxEXPAND);
   this->SetSizer(frameSizer);
   this->Layout();
   this->SetClientSize(wxSize(400, 550));

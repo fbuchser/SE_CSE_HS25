@@ -4,8 +4,10 @@
 #include <sockpp/tcp_acceptor.h>
 #include <sockpp/tcp_socket.h>
 
+#include <atomic>
 #include <mutex>
 #include <nlohmann/json.hpp>
+#include <thread>
 #include <unordered_map>
 
 #include "shared/game.hpp"
@@ -79,8 +81,8 @@ class Server {
     ClientInfo(const ClientInfo&) = delete;
     ClientInfo& operator=(const ClientInfo&) = delete;
 
-    int threadId = -1;             ///< ID to identify the listener thread of the client
-    int id = -1;  ///< ID of the player
+    int threadId = -1;  ///< ID to identify the listener thread of the client
+    int id = -1;        ///< ID of the player
     std::unique_ptr<sockpp::tcp_socket>
         socket;             ///< Connection socket of the client
     std::string name;       ///< Player name.
@@ -106,12 +108,13 @@ class Server {
   bool gameRunning_ = false;  ///< Flag to control game running status
   bool running_ = true;       ///< Flag to control server status
 
-  std::atomic<bool> shuttingDown_{false};       ///< Atomic flag to control server shutdown status
+  std::atomic<bool> shuttingDown_{
+      false};  ///< Atomic flag to control server shutdown status
 
   std::vector<std::thread> clientThreads_;
   std::mutex threadsMutex_;
-  
-    std::chrono::seconds
+
+  std::chrono::seconds
       connectionTimeout_;  ///< Seconds until an unresponsive client is
                            ///< considered disconnected.
 

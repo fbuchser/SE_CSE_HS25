@@ -1,6 +1,5 @@
 #include "LobbyFrame.hpp"
 
-#include <queue>
 #include <string>
 
 #include "shared/messages.hpp"
@@ -26,7 +25,7 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   // Start Game Button (Initially Disabled)
-  startGameButton = new wxButton(this, wxID_ANY, "Start Game");
+  startGameButton = new wxButton(panel, wxID_ANY, "Start Game");
   startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
                         this);
   startGameButton->Enable(false);
@@ -73,7 +72,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       std::array<PlayerStatus, 4> updatedPlayerList = client->getPlayerList();
 
       // Update player ID
-      for (auto player : updatedPlayerList) {
+      for (const auto& player : updatedPlayerList) {
         if (player.name == client->getPlayerName()) {
           client->setPlayerIndex(player.id);
         }
@@ -84,6 +83,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       int idx = 0;
 
       for (const auto& player : updatedPlayerList) {
+        if (player.name.empty()) continue;
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
 

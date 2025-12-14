@@ -8,7 +8,6 @@
 #include <cmath>
 #include <iostream>
 #include <optional>
-#include <set>
 
 #include "client/client.hpp"
 #include "shared/messages.hpp"
@@ -73,12 +72,6 @@ MainGameFrame::MainGameFrame(const wxString& title, Client* client,
     std::cout << "Creating UI components..." << std::endl;
     CreateUIComponents();
 
-    // initialize wasPreviouslyConnected_
-    auto players = client->getPlayerList();
-    for (int i = 0; i < 4; i++) {
-      wasPreviouslyConnected_[i] = !players[i].name.empty();
-    }
-
     // 6. Set up move controller
     std::cout << "Setting up move controller..." << std::endl;
     moveController = std::make_unique<MovePhaseController>(
@@ -136,8 +129,9 @@ void MainGameFrame::CreateUIComponents() {
 
   // Player name labels
   for (int i = 0; i < 4; i++) {
+    // Skip empty player slots
     if (client->getPlayerList()[i].name.empty()) {
-      continue;  // skip empty player slots
+      continue;
     }
     std::string name = getPlayerDisplayName(i);
     wxString playerName = wxString::FromUTF8(name.c_str());
@@ -148,8 +142,6 @@ void MainGameFrame::CreateUIComponents() {
     playerNameLabels[i]->SetFont(wxFont(10, wxFONTFAMILY_DEFAULT,
                                         wxFONTSTYLE_NORMAL, wxFONTWEIGHT_BOLD));
   }
-
-  wxSize panelSize = panel->GetSize();
 
   // Rules button
   if (!rulesIconBitmap.IsOk()) {
@@ -500,12 +492,9 @@ void MainGameFrame::CalculateUserIconPositions() {
   int iconSize = scaledIconSize_;
 
   for (int i = 0; i < 4; ++i) {
-    bool disconnected =
-        (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
-                   i) != disconnectedPlayers_.end());
-
-    if (client->getPlayerList()[i].name.empty() && !disconnected) {
-      continue;  // skip truly empty slots, but NOT disconnected players
+    // Skip empty player slots
+    if (client->getPlayerList()[i].name.empty()) {
+      continue;
     }
 
     // Get this player's ACTUAL slot after board rotation
@@ -537,7 +526,7 @@ void MainGameFrame::CalculateUserIconPositions() {
   }
 
   UpdatePlayerNameLabelsPositions(iconSize);
-}  // 1113
+}
 
 // place along line from center to target point
 void MainGameFrame::PlaceIconAlongLine(int playerIndex, int slot, int centerX,
@@ -612,11 +601,8 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
   for (int player = 0; player < 4; ++player) {
     if (!playerNameLabels[player]) continue;
 
-    bool disconnected =
-        (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
-                   player) != disconnectedPlayers_.end());
-
-    if (client->getPlayerList()[player].name.empty() && !disconnected) {
+    // Skip empty player slots
+    if (client->getPlayerList()[player].name.empty()) {
       playerNameLabels[player]->Hide();
       continue;
     }
@@ -648,8 +634,8 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
     }
 
     // Place just below the icon (tweak "+ 10" to move closer/further)
-    int labelY;
-    switch (slot) {
+    int labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
+    /* switch (slot) {
       case 0:
         labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
         break;
@@ -662,12 +648,12 @@ void MainGameFrame::UpdatePlayerNameLabelsPositions(int iconSize) {
       case 3:
         labelY = iconPos.y + iconSize - labelSize.GetHeight() - 3;
         break;
-    }
+    } */
 
     playerNameLabels[player]->SetPosition(wxPoint(labelX, labelY));
     playerNameLabels[player]->Show();  // ensure visible
   }
-}  // 1113
+}
 
 void MainGameFrame::OnPaint(wxPaintEvent& event) {
   wxPaintDC dc(panel);
@@ -756,8 +742,9 @@ void MainGameFrame::DrawBoard(wxDC& dc) {
         (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
                    player) != disconnectedPlayers_.end());
 
-    if (client->getPlayerList()[player].name.empty() && !disconnected) {
-      continue;  // skip empty player slots
+    // Skip empty player slots
+    if (client->getPlayerList()[player].name.empty()) {
+      continue;
     }
     const wxPoint& pos = userIconPositions[player];
 
@@ -1046,7 +1033,7 @@ void MainGameFrame::UpdatePlayerHand() {
   }
 
   panel->Refresh();
-}  // 1118
+}
 
 void MainGameFrame::UpdateDiceIcon(int cardCount) {
   if (!diceIcon) return;
@@ -1245,7 +1232,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         auto* resMsg = static_cast<GameResultsMessage*>(message.get());
         statusText->SetLabel("Game Over!");
         auto& playerOpt = gameState_.getPlayerByIndex(client->getPlayerIndex());
-        playerOpt.value().setHand({});
+        if (playerOpt.has_value()) playerOpt.value().setHand({});
         UpdatePlayerHand();
         moveController->setLegalMoves({});
         moveController->clearSelection();
@@ -1253,32 +1240,22 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         ShowResults(resMsg->rankings);
         break;
       }
-      /// ? ///
-      case MessageType::BRDC_PLAYER_LIST: {
-        auto* listMsg = static_cast<PlayerListUpdateMessage*>(message.get());
+      /// DISCONNECTION DETECTION ///
+      case MessageType::BRDC_PLAYER_DISCONNECTED: {
+        auto* discMsg = static_cast<PlayerDisconnectedMessage*>(message.get());
+        int id = static_cast<int>(discMsg->playerId);
 
-        auto players = client->getPlayerList();
-
-        // 2. Re-render name labels & icon positions
-        for (int i = 0; i < 4; i++) {
-          bool isNowConnected = !players[i].name.empty();
-
-          // Detect disconnect: previously connected → now not connected
-          if (wasPreviouslyConnected_[i] && !isNowConnected) {
-            if (std::find(disconnectedPlayers_.begin(),
-                          disconnectedPlayers_.end(),
-                          i) == disconnectedPlayers_.end()) {
-              disconnectedPlayers_.push_back(i);
-            }
+        if (id >= 0 && id <= 3) {
+          if (std::find(disconnectedPlayers_.begin(),
+                        disconnectedPlayers_.end(),
+                        id) == disconnectedPlayers_.end()) {
+            disconnectedPlayers_.push_back(id);
           }
 
-          // Update previous connection state
-          wasPreviouslyConnected_[i] = isNowConnected;
+          // CalculateUserIconPositions();
+          UpdateGamestate();
+          panel->Refresh();
         }
-
-        CalculateUserIconPositions();
-        UpdateGamestate();
-        panel->Refresh();
         break;
       }
       default: {
@@ -1305,15 +1282,20 @@ void MainGameFrame::UpdateGamestate() {
 
   // Update player info text
   std::string playerInfo = "Player information: ";
+  int printed = 0;
   for (size_t i = 0; i < 4; i++) {
+    // Skip empty player slots
     if (client->getPlayerList()[i].name.empty()) {
-      continue;  // skip empty player slots
+      continue;
+    }
+    if (printed > 0) {
+      playerInfo += " | ";
     }
     playerInfo += getPlayerDisplayName(i);
     if (i == static_cast<size_t>(client->getPlayerIndex())) {
       playerInfo += " (You)";
     }
-    if (i < numPlayers - 1) playerInfo += " | ";
+    printed++;
   }
   playerInfoText->SetLabel(playerInfo);
 
@@ -1323,14 +1305,13 @@ void MainGameFrame::UpdateGamestate() {
         (std::find(disconnectedPlayers_.begin(), disconnectedPlayers_.end(),
                    i) != disconnectedPlayers_.end());
 
-    if (client->getPlayerList()[i].name.empty() && !disconnected) {
-      continue;  // skip empty player slots
+    // Skip empty player slots
+    if (client->getPlayerList()[i].name.empty()) {
+      continue;
     }
     std::string name = getPlayerDisplayName(i);
-    if (name.empty() && disconnected) {
-      // Optional: fallback if server cleared name before we saved it
-      name = "Player";
-    }
+
+    if (!playerNameLabels[i]) continue;
 
     if (disconnected) {
       name += " (Disconnected)";

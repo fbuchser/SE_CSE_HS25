@@ -16,7 +16,7 @@
  * (not game logic)
  */
 struct PlayerStatus {
-  size_t id;  ///< ID of the player.
+  size_t id;         ///< ID of the player.
   std::string name;  ///< Name of the player.
   bool isReady;      ///< Whether the player is ready.
 };
