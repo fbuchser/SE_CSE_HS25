@@ -25,14 +25,12 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
   mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
-  if (client->getPlayerIndex() == 0) {
-    // Start Game Button (Initially Disabled)
-    startGameButton = new wxButton(panel, wxID_ANY, "Start Game");
-    startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
-                          this);
-    startGameButton->Enable(false);
-    mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
-  }
+  // Start Game Button (Initially Disabled)
+  startGameButton = new wxButton(this, wxID_ANY, "Start Game");
+  startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
+                        this);
+  startGameButton->Enable(false);
+  mainSizer->Add(startGameButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   // Bind the GUI to the client's update callback
   client->setUpdateCallback([this](const std::string& message) {
@@ -72,11 +70,20 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::BRDC_PLAYER_LIST: {
       playerList->Clear();
 
+      std::array<PlayerStatus, 4> updatedPlayerList = client->getPlayerList();
+
+      // Update player ID
+      for (auto player : updatedPlayerList) {
+        if (player.name == client->getPlayerName()) {
+          client->setPlayerIndex(player.id);
+        }
+      }
+
       int localIdx = wxNOT_FOUND;
       int myIndexFromClient = client->getPlayerIndex();
       int idx = 0;
 
-      for (const auto& player : client->getPlayerList()) {
+      for (const auto& player : updatedPlayerList) {
         playerList->AppendString(player.name +
                                  (player.isReady ? " (Ready)" : ""));
 
@@ -92,9 +99,7 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
         playerList->DeselectAll();
       }
 
-      if (client->getPlayerIndex() == 0) {
-        startGameButton->Enable(client->areAllPlayersReady());
-      }
+      startGameButton->Enable(client->areAllPlayersReady());
       break;
     }
 
@@ -131,16 +136,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
       this->Destroy();
       break;
     }
-    case MessageType::ERROR: {
-      auto* errorMsg = static_cast<ErrorMessage*>(message.get());
-      std::cerr << "Error in lobby: " << errorMsg->errorMsg << std::endl;
-      // Maybe show a dialog to the user
-      break;
-    }
-    case MessageType::HEARTBEAT: {
-      // TODO: Optionally handle heartbeat messages if needed
-      break;
-    }
     // These messages shouldn't appear in the lobby context
     case MessageType::BRDC_GAMESTATE_UPDATE:
     case MessageType::BRDC_PLAYER_FINISHED:
@@ -151,7 +146,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::RESP_START_GAME:
     case MessageType::RESP_PLAY_CARD:
     case MessageType::RESP_SKIP_TURN:
-    case MessageType::RESP_DISCONNECT:
       std::cerr << "Unexpected game message in lobby: "
                 << static_cast<int>(messageType) << std::endl;
       break;
@@ -161,7 +155,6 @@ void LobbyFrame::OnServerUpdate(wxThreadEvent& event) {
     case MessageType::REQ_START_GAME:
     case MessageType::REQ_PLAY_CARD:
     case MessageType::REQ_SKIP_TURN:
-    case MessageType::REQ_DISCONNECT:
     case MessageType::RESP_CONNECT: {
       std::cerr << "Invalid client-to-server message received in lobby: "
                 << static_cast<int>(messageType) << std::endl;

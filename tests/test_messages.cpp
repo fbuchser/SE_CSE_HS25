@@ -381,18 +381,6 @@ TEST_F(MessageTest, SkipTurnRequestMessage) {
   EXPECT_EQ(m->getPlayerId(), 1);
 }
 
-TEST_F(MessageTest, DisconnectRequestMessage) {
-  DisconnectRequestMessage msg(0);
-  nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "REQ_DISCONNECT");
-  EXPECT_EQ(j["playerId_"], 0);
-
-  auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::REQ_DISCONNECT);
-  auto* m = dynamic_cast<DisconnectRequestMessage*>(parsed.get());
-  EXPECT_EQ(m->getPlayerId(), 0);
-}
-
 // -----------------------------------------------------------------------------
 // SERVER → CLIENT RESPONSES
 // -----------------------------------------------------------------------------
@@ -447,19 +435,6 @@ TEST_F(MessageTest, SkipTurnResponseMessage) {
   auto parsed = Message::fromJson(j);
   EXPECT_EQ(parsed->getMessageType(), MessageType::RESP_SKIP_TURN);
   EXPECT_NE(dynamic_cast<SkipTurnResponseMessage*>(parsed.get()), nullptr);
-}
-
-TEST_F(MessageTest, DisconnectResponseMessage) {
-  DisconnectResponseMessage msg(true, "");
-  nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "RESP_DISCONNECT");
-  EXPECT_TRUE(j["success_"]);
-
-  auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::RESP_DISCONNECT);
-  auto* m = dynamic_cast<DisconnectResponseMessage*>(parsed.get());
-  ASSERT_NE(m, nullptr);
-  EXPECT_TRUE(m->getSuccess());
 }
 
 // -----------------------------------------------------------------------------
@@ -563,40 +538,3 @@ TEST_F(MessageTest, PlayerDisconnectedMessage) {
 //   ASSERT_NE(m, nullptr);
 //   EXPECT_EQ(m->cards.size(), 3);
 // }
-
-// -----------------------------------------------------------------------------
-// META MESSAGES
-// -----------------------------------------------------------------------------
-
-TEST_F(MessageTest, ErrorMessage) {
-  ErrorMessage msg(422, "Invalid move");
-  nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "ERROR");
-  EXPECT_EQ(j["errorCode"], 422);
-  EXPECT_EQ(j["errorMsg"], "Invalid move");
-
-  auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::ERROR);
-  auto* m = dynamic_cast<ErrorMessage*>(parsed.get());
-  ASSERT_NE(m, nullptr);
-  EXPECT_EQ(m->errorCode, 422);
-  EXPECT_EQ(m->errorMsg, "Invalid move");
-}
-
-TEST_F(MessageTest, HeartbeatMessage) {
-  auto now = std::chrono::steady_clock::now();
-  size_t ts = std::chrono::duration_cast<std::chrono::milliseconds>(
-                  now.time_since_epoch())
-                  .count();
-  HeartbeatMessage msg = HeartbeatMessage(1, ts);
-  nlohmann::json j = msg.toJson();
-  EXPECT_EQ(j["msgType"], "HEARTBEAT");
-  EXPECT_EQ(j["playerId"], 1);
-  EXPECT_EQ(j["timestamp"], ts);
-
-  auto parsed = Message::fromJson(j);
-  EXPECT_EQ(parsed->getMessageType(), MessageType::HEARTBEAT);
-  auto* m = dynamic_cast<HeartbeatMessage*>(parsed.get());
-  EXPECT_EQ(m->playerId, 1);
-  EXPECT_EQ(m->timestamp, ts);
-}

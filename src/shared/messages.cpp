@@ -32,8 +32,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
         return Message::fromJsonImpl<PlayCardRequestMessage>(json);
       case MessageType::REQ_SKIP_TURN:
         return Message::fromJsonImpl<SkipTurnRequestMessage>(json);
-      case MessageType::REQ_DISCONNECT:
-        return Message::fromJsonImpl<DisconnectRequestMessage>(json);
 
       // Server-to-Client responses
       case MessageType::RESP_CONNECT:
@@ -46,8 +44,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
         return Message::fromJsonImpl<PlayCardResponseMessage>(json);
       case MessageType::RESP_SKIP_TURN:
         return Message::fromJsonImpl<SkipTurnResponseMessage>(json);
-      case MessageType::RESP_DISCONNECT:
-        return Message::fromJsonImpl<DisconnectResponseMessage>(json);
 
       // Server broadcast messages
       case MessageType::BRDC_PLAYER_LIST:
@@ -66,12 +62,6 @@ std::unique_ptr<Message> Message::fromJson(const nlohmann::json& json) {
       // Server private messages
       case MessageType::PRIV_CARDS_DEALT:
         return Message::fromJsonImpl<CardsDealtMessage>(json);
-
-      // Meta messages
-      case MessageType::ERROR:
-        return Message::fromJsonImpl<ErrorMessage>(json);
-      case MessageType::HEARTBEAT:
-        return Message::fromJsonImpl<HeartbeatMessage>(json);
     }
 
     // This should never be reached - all enum values are handled above

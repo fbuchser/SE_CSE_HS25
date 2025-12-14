@@ -14,7 +14,7 @@
 
 // Constructor: Establishes a connection to the server
 Client::Client(const std::string& serverAddress, const int port,
-               const std::string playerName) {
+               const std::string playerName): playerName(playerName) {
   // Attempt to connect to the server
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
@@ -155,6 +155,7 @@ void Client::handleServerMessage(const nlohmann::json& message) {
 
         for (const auto& playerInfo : playerListMessage->playersList) {
           PlayerStatus player;
+          player.id = playerInfo.id;
           player.name = playerInfo.name;
           player.isReady = playerInfo.ready;
 
@@ -209,20 +210,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
         notifyUpdate(message.dump());
         break;
       }
-      case MessageType::RESP_DISCONNECT: {
-        notifyUpdate(message.dump());
-        break;
-      }
-      // META messages from server
-      case MessageType::ERROR: {
-        std::cerr << "Received ERROR message from server." << std::endl;
-        notifyUpdate(message.dump());
-        break;
-      }
-      case MessageType::HEARTBEAT: {
-        // Optionally handle heartbeat messages if needed
-        break;
-      }
       // Unexpected message types from server (all REQ_*)
       case MessageType::REQ_CONNECT:
       case MessageType::REQ_READY:
@@ -230,7 +217,6 @@ void Client::handleServerMessage(const nlohmann::json& message) {
       case MessageType::REQ_START_GAME:
       case MessageType::REQ_PLAY_CARD:
       case MessageType::REQ_SKIP_TURN:
-      case MessageType::REQ_DISCONNECT:
       case MessageType::RESP_CONNECT:  // Should not be received here only in
                                        // constructor
         std::cerr << "Unexpected message type from server: "
@@ -359,6 +345,10 @@ std::array<PlayerStatus, 4> Client::getPlayerList() const {
   return playerList_;
 }
 
+std::string Client::getPlayerName() const {
+  return playerName;
+}
+
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
   std::cout << "Checking if all players are ready" << std::endl;
@@ -368,6 +358,12 @@ bool Client::areAllPlayersReady() const {
     }
   }
   return true;
+}
+
+//// Setters ////
+void Client::setPlayerIndex(size_t id) {
+  std::cout << "Setting player index from " << playerIndex << " to " << id << std::endl;
+  playerIndex = id;
 }
 
 //// Client Action Methods ////
@@ -396,21 +392,6 @@ void Client::sendPlayCard(BraendiDog::Move move) {
 // Send skip turn request to server
 void Client::sendSkipTurn() {
   SkipTurnRequestMessage message(playerIndex);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
-
-// Send disconnect request to server
-void Client::sendDisconnect() {
-  DisconnectRequestMessage message(playerIndex);
-  nlohmann::json actionJson = message.toJson();
-  sendAction(actionJson);
-}
-
-// Send hearbeat to server
-void Client::sendHeartbeat() {
-  size_t timestamp = -1;  // <- TODO: Get current timestamp;
-  HeartbeatMessage message(playerIndex, timestamp);
   nlohmann::json actionJson = message.toJson();
   sendAction(actionJson);
 }

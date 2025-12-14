@@ -17,7 +17,6 @@ const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 Server::Server(std::string serverAddress, int port, int connectionTimeout)
     : serverAddress_(std::move(serverAddress)),
       port_(port),
-      connectionTimeout_(std::chrono::seconds(connectionTimeout)),
       acceptor_() {
   if (!acceptor_.open(sockpp::inet_address(port_))) {
     throw std::runtime_error("Error creating the server: " +
@@ -121,8 +120,6 @@ int Server::getNumPlayers() const {
 }
 
 void Server::waitForPlayers() {
-  int playerCounter = 0;
-
   while (running_) {
     log("Waiting for players to connect");
 
@@ -139,8 +136,8 @@ void Server::waitForPlayers() {
     }
 
     // Handle the new connection
-    int playerId = handleNewConnection(std::move(sock));
-    if (playerId < 0) {
+    int id = handleNewConnection(std::move(sock));
+    if (id < 0) {
       continue;  // Game is full, connection rejected.
     }
 
@@ -165,53 +162,51 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
 
   int playerId = -1;
 
-  // Critical section: Check availability and claim slot atomically
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
 
     // Search for first non-occupied ID
     for (int id : idAssignmentOrder) {
       if (!players_[id].isActive) {
-        playerId = id;
+        clientId = id;
         break;
       }
     }
-    if (playerId == -1) {
+    if (clientId == -1) {
       sock.shutdown();
       sock.close();
       log("Connection error: maximum players reached.");
       return -1;
     }
 
-    log("Connecting player with ID " + std::to_string(playerId));
+    log("Connecting client with client ID " + std::to_string(clientId));
 
-    ClientInfo& p = players_[playerId];
-    p.id = playerId;
+    ClientInfo& p = players_[clientId];
+    p.threadId = clientId;
+    p.id = clientId;
     p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
     p.isActive = true;  // Claim the slot immediately under lock
     p.isReady = false;
-    p.lastHeartbeat = std::chrono::steady_clock::now();
     if (p.name.empty()) {
       p.name =
-          "Player " + std::to_string(playerId);  // Default username for players
+          "Player " + std::to_string(clientId);  // Default username for players
     }
 
     ++numPlayers_;
   }
-  // End critical section - slot is now claimed
 
   // Send client its ID
-  ConnectionResponseMessage welcomeMessage(true, "", playerId);
-  messagePlayer(playerId, welcomeMessage.toJson());
+  ConnectionResponseMessage welcomeMessage(true, "", clientId);
+  messagePlayer(clientId, welcomeMessage.toJson());
 
-  log("Player " + std::to_string(playerId) + " connected!");
+  log("Player " + std::to_string(clientId) + " connected!");
 
   // Get player name from the client
   char buf[1024];
-  ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
+  ssize_t n = players_[clientId].socket->read(buf, sizeof(buf));
   if (n <= 0) {
     throw std::runtime_error("Error reading player name: " +
-                             players_[playerId].socket->last_error_str());
+                             players_[clientId].socket->last_error_str());
   }
 
   std::string receivedData(buf, n);
@@ -222,13 +217,13 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   const std::string playerName = setNameMessage->name;
 
   if (isValidName(playerName)) {
-    players_[playerId].name = playerName;
+    players_[clientId].name = playerName;
   }
 
-  log("Player " + std::to_string(playerId) +
-      " connected with name: " + players_[playerId].name);
+  log("Player " + std::to_string(clientId) +
+      " connected with name: " + players_[clientId].name);
 
-  return playerId;
+  return clientId;
 }
 
 void Server::handlePlayCard(size_t handIndex, int playerId,
@@ -409,18 +404,64 @@ void Server::handleDisconnect(const size_t playerId) {
 
     numPlayers_--;
 
+    // Re-arrange Player ID's if game hasn't started
+    if (!gameRunning_) {
+      std::array<ClientInfo, 4> updatedPlayers;
+
+      int assignmentIdx = 0;
+      
+      for (auto &p : players_) {
+        if (p.isActive) {
+          size_t updatedId = idAssignmentOrder[assignmentIdx];
+
+          updatedPlayers[updatedId] = std::move(p);
+          updatedPlayers[updatedId].id = updatedId;
+          assignmentIdx++;
+        }
+      }
+      players_ = std::move(updatedPlayers);
+    }
+
     log("Cleaned up after disconnected player " + std::to_string(playerId));
+
   }
 
-  broadcastPlayerList();
+  // Send disconnect message to remaining players
+  PlayerDisconnectedMessage disconnectMsg(playerId);
+  broadcastMessage(disconnectMsg.toJson());
 
-   if (!shuttingDown_ && numPlayers_ <= 1) {
+  // LOBBY -> update player list
+  if (!gameRunning_) {
+    broadcastPlayerList();
+  } 
+  // MAIN GAME -> update game state
+  else {
+    // Update gamestate and call gamestate update
+    game_->disconnectPlayer(playerId);
+    broadcastGameState();
+    broadcastPlayerList();
+
+    if (!shuttingDown_ && numPlayers_ <= 1) {
       handleGameEnd();
     }
+  }
 }
 
-void Server::handleNewMessage(int playerId) {
-  while (running_) {
+void Server::handleNewMessage(int threadId) {
+  // Find player based on thread ID
+  int playerId = -1;
+  for (auto &p : players_) {
+    if (p.threadId == threadId) {
+      playerId = p.id;
+    }
+  }
+
+  if (playerId < 0) {
+    logError("Received message from invalid thread");
+    return;
+  }
+
+  while (players_[playerId].isActive) {
     try {
       sockpp::tcp_socket* socket = nullptr;
 
@@ -445,7 +486,7 @@ void Server::handleNewMessage(int playerId) {
       std::string message(buf, n);
       nlohmann::json messageJson = nlohmann::json::parse(message);
 
-      log("Received message from player " + std::to_string(playerId) + ":\n " +
+      log("Received message from client " + std::to_string(playerId) + ":\n " +
           message);
 
       auto parsedMessage = Message::fromJson(messageJson);
@@ -462,7 +503,7 @@ void Server::handleNewMessage(int playerId) {
           ReadyResponseMessage resp = ReadyResponseMessage(false, errorMsg);
         }
 
-        setPlayerReady(playerId);
+        setPlayerReady(messageJson["playerId_"]);
         broadcastPlayerList();
       } else if (messageType == MessageType::REQ_START_GAME) {
         log("Player " + std::to_string(playerId) + " requested to start game");
@@ -475,15 +516,7 @@ void Server::handleNewMessage(int playerId) {
               StartGameResponseMessage(false, errorMsg);
         }
 
-        if (playerId != 0) {
-          std::string errorMsg =
-              "Start Game request denied: Only the first player can request to "
-              "start game.";
-          logError(errorMsg);
-
-          StartGameResponseMessage resp =
-              StartGameResponseMessage(false, errorMsg);
-        } else if (areAllPlayersReady() && numPlayers_ >= 2) {
+        if (areAllPlayersReady() && numPlayers_ >= 2) {
           log("Starting game with " + std::to_string(numPlayers_));
           startGame();
         } else {
@@ -505,8 +538,6 @@ void Server::handleNewMessage(int playerId) {
         log("Player " + std::to_string(playerId) +
             " requested to skip their turn");
         handleSkipTurn(playerId);
-      } else if (messageType == MessageType::REQ_DISCONNECT) {
-        log("Player " + std::to_string(playerId) + " requested to disconnect");
       }
     } catch (const std::exception& ex) {
       logError("Error handling action from player " + std::to_string(playerId) +
@@ -636,6 +667,8 @@ void Server::broadcastGameState() const {
 }
 
 void Server::broadcastPlayerList() const {
+  log("Broadcasting player list");
+
   std::vector<PlayerInfo> playersInfo;
 
   {
@@ -670,33 +703,4 @@ void Server::logPlayerAction(int playerId,
                              const nlohmann::json& actionJson) const {
   std::cout << "[Action] Player " << playerId << ": " << actionJson.dump()
             << std::endl;
-}
-
-void Server::checkConnections() {
-  using namespace std::chrono;
-
-  const auto now = steady_clock::now();
-
-  std::lock_guard<std::mutex> lock(playersMutex_);
-
-  for (auto& player : players_) {
-    // Not connected, continue
-    if (!player.isActive || !player.socket) continue;
-
-    if (player.lastHeartbeat.time_since_epoch().count() == 0) continue;
-
-    if (now - player.lastHeartbeat > connectionTimeout_) {
-      log("Player " + std::to_string(player.id) + " timed out.");
-      player.socket->shutdown();
-      player.socket->close();
-      player.isActive = false;
-      player.isReady = false;
-
-      if (numPlayers_ > 0) {
-        --numPlayers_;
-      }
-
-      broadcastPlayerList();
-    }
-  }
 }

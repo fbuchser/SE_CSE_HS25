@@ -162,6 +162,29 @@ void GameState::addLeaderBoardDisconnected(size_t playerID) {
   }
 }
 
+// Update a players attributes if disconnected
+void GameState::disconnectPlayer(size_t playerIndex) {
+  auto& playerOpt = players[playerIndex];
+  if (playerOpt.has_value()) {
+    Player& player = playerOpt.value();
+    player.setActiveInGame(false);
+    player.setActiveInRound(false);
+    // Clear player's hand and reset marbles
+    player.setHand({});
+    // Set all track marbles to home
+    for (size_t mIdx = 0; mIdx < 4; ++mIdx) {
+      if (player.getMarblePosition(mIdx).boardLocation !=
+          BoardLocation::TRACK) {
+        continue;  // Only reset marbles on track
+      }
+      Position homePos(BoardLocation::HOME, mIdx, playerIndex);
+      player.setMarblePosition(mIdx, homePos);
+    }
+    // Add to leaderboard as disconnected
+    addLeaderBoardDisconnected(playerIndex);
+  }
+}
+
 /// Methods ///
 
 // Is it the turn of the specified player

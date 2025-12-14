@@ -69,14 +69,23 @@ class Server {
  private:
   /** @brief Player-specific data slot. */
   struct ClientInfo {
+    ClientInfo() = default;
+
+    // ENABLE MOVE
+    ClientInfo(ClientInfo&&) = default;
+    ClientInfo& operator=(ClientInfo&&) = default;
+
+    // DELETE COPY
+    ClientInfo(const ClientInfo&) = delete;
+    ClientInfo& operator=(const ClientInfo&) = delete;
+
+    int threadId = -1;             ///< ID to identify the listener thread of the client
     int id = -1;  ///< ID of the player
     std::unique_ptr<sockpp::tcp_socket>
         socket;             ///< Connection socket of the client
     std::string name;       ///< Player name.
     bool isActive = false;  ///< Whether the player is connected.
     bool isReady = false;   ///< Whether the player is ready to start.
-    std::chrono::steady_clock::time_point
-        lastHeartbeat;  ///< Last heartbeat timestamp.
   };
 
   sockpp::tcp_acceptor acceptor_;  ///< TCP acceptor for handling connections.

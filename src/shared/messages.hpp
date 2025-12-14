@@ -20,7 +20,6 @@ enum class MessageType {
   RESP_START_GAME,  ///< Response to start game request --MessageType 2
   RESP_PLAY_CARD,   ///< Response to play card request --MessageType 3
   RESP_SKIP_TURN,   ///< Response to skip turn request --MessageType 4
-  RESP_DISCONNECT,  ///< Response to disconnect request --MessageType 5
 
   // Server broadcast messages
   BRDC_PLAYER_LIST,  ///< Notification of player joining --MessageType 6
@@ -40,11 +39,6 @@ enum class MessageType {
   REQ_START_GAME,  ///< Start game request --MessageType 15
   REQ_PLAY_CARD,   ///< Game move request --MessageType 16
   REQ_SKIP_TURN,   ///< Forced fold request --MessageType 17
-  REQ_DISCONNECT,  ///< Disconnect request --MessageType 18
-
-  // Meta
-  ERROR,      ///< Error message --MessageType 19
-  HEARTBEAT,  ///< Heartbeat message --MessageType 20
 };
 
 /**
@@ -64,8 +58,6 @@ inline std::string messageTypeToString(MessageType type) {
       return "RESP_PLAY_CARD";
     case MessageType::RESP_SKIP_TURN:
       return "RESP_SKIP_TURN";
-    case MessageType::RESP_DISCONNECT:
-      return "RESP_DISCONNECT";
 
     case MessageType::BRDC_PLAYER_LIST:
       return "BRDC_PLAYER_LIST";
@@ -93,13 +85,6 @@ inline std::string messageTypeToString(MessageType type) {
       return "REQ_PLAY_CARD";
     case MessageType::REQ_SKIP_TURN:
       return "REQ_SKIP_TURN";
-    case MessageType::REQ_DISCONNECT:
-      return "REQ_DISCONNECT";
-
-    case MessageType::ERROR:
-      return "ERROR";
-    case MessageType::HEARTBEAT:
-      return "HEARTBEAT";
   }
   std::cerr << "Unknown MessageType: " << static_cast<int>(type) << std::endl;
   std::abort();
@@ -123,8 +108,6 @@ inline MessageType stringToMessageType(const std::string& s) {
     return MessageType::RESP_PLAY_CARD;
   else if (s == "RESP_SKIP_TURN")
     return MessageType::RESP_SKIP_TURN;
-  else if (s == "RESP_DISCONNECT")
-    return MessageType::RESP_DISCONNECT;
 
   else if (s == "BRDC_PLAYER_LIST")
     return MessageType::BRDC_PLAYER_LIST;
@@ -152,13 +135,6 @@ inline MessageType stringToMessageType(const std::string& s) {
     return MessageType::REQ_PLAY_CARD;
   else if (s == "REQ_SKIP_TURN")
     return MessageType::REQ_SKIP_TURN;
-  else if (s == "REQ_DISCONNECT")
-    return MessageType::REQ_DISCONNECT;
-
-  else if (s == "ERROR")
-    return MessageType::ERROR;
-  else if (s == "HEARTBEAT")
-    return MessageType::HEARTBEAT;
 
   // Unknown string - crash with informative message
   std::cerr << "FATAL ERROR in stringToMessageType(): Unknown msgType string: '"
@@ -272,7 +248,7 @@ class Message {
 
 /**
  * @brief Abstract base class for client-to-server request messages that include
- * a player ID (REQ_START_GAME, REQ_DISCONNECT).
+ * a player ID (REQ_START_GAME).
  *
  * Note: REQ_CONNECT does NOT inherit from this class as it doesn't have a
  * playerId initially (playerId is assigned by the server).
@@ -410,31 +386,6 @@ class PrivateMessage : public Message {
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PrivateMessage, playerId_)
 };
 
-/**
- * @brief Abstract base class for meta/utility messages (e.g., ERROR,
- * HEARTBEAT). Used for connection monitoring and error reporting.
- */
-class MetaMessage : public Message {
- protected:
-  MessageType msgType_;
-
- public:
-  /**
-   * @brief Constructs a meta message.
-   * @param t Message type
-   */
-  MetaMessage(MessageType t) : msgType_(t) {}
-  MetaMessage() = default;
-
-  /**
-   * @brief Gets the message type.
-   * @return MessageType of the meta message
-   */
-  MessageType getMessageType() const override { return msgType_; }
-
-  IMPLEMENT_EMPTY_MESSAGE_TOJSON()
-};
-
 // ==================== CLIENT-TO-SERVER MESSAGES ====================
 
 /**
@@ -487,23 +438,6 @@ class StartGameRequestMessage : public ClientRequest {
 
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameRequestMessage, playerId_)
-};
-
-/**
- * @brief Client request to disconnect from the game.
- */
-class DisconnectRequestMessage : public ClientRequest {
- public:
-  DisconnectRequestMessage(size_t id)
-      : ClientRequest(MessageType::REQ_DISCONNECT, id) {}
-  DisconnectRequestMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::REQ_DISCONNECT;
-  }
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectRequestMessage, playerId_)
 };
 
 // ==================== SERVER-TO-CLIENT MESSAGES ====================
@@ -573,23 +507,6 @@ class StartGameResponseMessage : public ServerResponse {
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(StartGameResponseMessage, success_, errorMsg_)
 };
 
-/**
- * @brief Server response confirming disconnection.
- */
-class DisconnectResponseMessage : public ServerResponse {
- public:
-  DisconnectResponseMessage(bool success, std::string err = "")
-      : ServerResponse(MessageType::RESP_DISCONNECT, success, std::move(err)) {}
-  DisconnectResponseMessage() = default;
-
-  MessageType getMessageType() const override {
-    return MessageType::RESP_DISCONNECT;
-  }
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(DisconnectResponseMessage, success_, errorMsg_)
-};
-
 // ==================== SERVER BROADCAST MESSAGES ====================
 
 /**
@@ -650,47 +567,6 @@ class PlayerDisconnectedMessage : public BroadcastMessage {
   IMPLEMENT_MESSAGE_TOJSON()
   NLOHMANN_DEFINE_TYPE_INTRUSIVE(PlayerDisconnectedMessage, playerId)
 };
-
-// *** Meta Messages ***
-
-/**
- * @brief Meta message for error reporting.
- */
-class ErrorMessage : public MetaMessage {
- public:
-  size_t errorCode;      ///< Numeric error code (400, 401, 500, 503)
-  std::string errorMsg;  ///< Human-readable error description
-
-  ErrorMessage(size_t code, std::string msg)
-      : MetaMessage(MessageType::ERROR),
-        errorCode(code),
-        errorMsg(std::move(msg)) {}
-  ErrorMessage() = default;
-
-  MessageType getMessageType() const override { return MessageType::ERROR; }
-
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(ErrorMessage, errorCode, errorMsg)
-};
-
-/**
- * @brief Heartbeat message for connection health monitoring.
- * TODO: Implement according to spec section 4.1.18
- */
-class HeartbeatMessage : public MetaMessage {
- public:
-  size_t playerId;
-  size_t timestamp;
-
-  HeartbeatMessage(size_t id, size_t ts)
-      : MetaMessage(MessageType::HEARTBEAT), playerId(id), timestamp(ts) {}
-  HeartbeatMessage() = default;
-  MessageType getMessageType() const override { return MessageType::HEARTBEAT; }
-  IMPLEMENT_MESSAGE_TOJSON()
-  NLOHMANN_DEFINE_TYPE_INTRUSIVE(HeartbeatMessage, playerId, timestamp)
-};
-
-// **TO BE IMPLEMENTED MESSAGES**
 
 /**
  * @brief Client request to play a card and execute a move.
