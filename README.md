@@ -52,7 +52,7 @@ Players move their marbles around the cross-shaped board according to the cards 
 * The dice on the right indicates how many cards are distributed in each round (6 cards in 1st round, 5 in 2nd, and so on until 2 cards in 5th round, then starts again with 6)
 * Marbles in the finish fields cannot be jumped over - you need to use your cards to move the marbles within the finish area and fill up the fields
 * The first player to get all 4 marbles to the finish wins!
-* **Special Rule**: For a more exciting gameplay experience, we allow players to go backwards to reach the finish! Use your **FOUR** wisely! (Same as there are many in UNO this is an unofficial-official rule.)
+* **Special Rule**: For a more exciting gameplay experience, we allow players to go backwards to reach the finish! Use your **FOUR** wisely! 
 
 ### Card Values
 
@@ -273,7 +273,7 @@ Once compiled, the following executables will appear in the `build/` directory:
 ---
 Alternatively, you can run the bash script `start.sh`, which will start the server and two clients.
 
-## Code Formatting
+<!-- ## Code Formatting
 
 We follow the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html) and use `clang-format`.
 
@@ -283,7 +283,7 @@ To format the code:
 clang-format -style=google -i $(find src tests -name "*.cpp" -o -name "*.hpp")
 ```
 
----
+--- -->
 
 ## Documentation
 
@@ -316,7 +316,7 @@ See the [`help`](help) directory for:
 * [Getting started checklist](help/getting-started.md)
 
 --- -->
-
+<!-- 
 ## Dependency Management
 
 We use [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake), a modern C++ package manager that integrates with CMake.
@@ -329,4 +329,24 @@ CPMAddPackage(
     GITHUB_REPOSITORY <GitHub-Repository>
     VERSION <Version>
 )
-```
+``` -->
+## Images
+The images used in the project were sourced from the following websites:
+
+* The dice icon and the rules icon: https://game-icons.net/
+* the user icons:
+https://www.drawio.com/
+* Brändi dog logo:
+https://www.braendi-dog.de/
+* The poker card set:
+https://gitcode.com/open-source-toolkit/e7c8d.git
+* The board and the marbles are created by the-hounds using WxWidgets
+
+## Authors
+The Plane Chess project was developed by the **The Hounds** team:
+- **Fabienne Buchser**
+- **Koukou Luo**
+- **Na Wang Chu Ki Arutsang**
+- **Sophie Xie**
+
+---
