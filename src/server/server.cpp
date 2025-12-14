@@ -19,7 +19,7 @@ Server::Server(std::string serverAddress, int port, int connectionTimeout)
       port_(port),
       connectionTimeout_(std::chrono::seconds(connectionTimeout)),
       acceptor_() {
-  if (!acceptor_.open(sockpp::inet_address(port_))) {
+  if (!acceptor_.open(sockpp::inet_address(serverAddress_, port_))) {
     throw std::runtime_error("Error creating the server: " +
                              acceptor_.last_error_str());
   }
