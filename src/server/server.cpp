@@ -15,9 +15,7 @@ const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 // Constructor: Initializes the server with the given address, port, and
 // connection timeout limit
 Server::Server(std::string serverAddress, int port, int connectionTimeout)
-    : serverAddress_(std::move(serverAddress)),
-      port_(port),
-      acceptor_() {
+    : serverAddress_(std::move(serverAddress)), port_(port), acceptor_() {
   if (!acceptor_.open(sockpp::inet_address(serverAddress_, port_))) {
     throw std::runtime_error("Error creating the server: " +
                              acceptor_.last_error_str());
@@ -54,7 +52,7 @@ void Server::stop() {
   if (stopped.exchange(true)) {
     return;
   }
-  
+
   log("Shutting down server");
   shuttingDown_ = true;
 
@@ -74,7 +72,7 @@ void Server::stop() {
   }
 
   // Clean up threads
-    {
+  {
     std::lock_guard<std::mutex> lock(threadsMutex_);
     auto self = std::this_thread::get_id();
 
@@ -125,10 +123,9 @@ void Server::waitForPlayers() {
 
     sockpp::tcp_socket sock = acceptor_.accept();
     if (!sock) {
-
       // Check if server is running
       if (!running_) {
-        return ;
+        return;
       }
 
       throw std::runtime_error("Error accepting connection: " +
@@ -409,8 +406,8 @@ void Server::handleDisconnect(const size_t playerId) {
       std::array<ClientInfo, 4> updatedPlayers;
 
       int assignmentIdx = 0;
-      
-      for (auto &p : players_) {
+
+      for (auto& p : players_) {
         if (p.isActive) {
           size_t updatedId = idAssignmentOrder[assignmentIdx];
 
@@ -423,7 +420,6 @@ void Server::handleDisconnect(const size_t playerId) {
     }
 
     log("Cleaned up after disconnected player " + std::to_string(playerId));
-
   }
 
   // Send disconnect message to remaining players
@@ -433,7 +429,7 @@ void Server::handleDisconnect(const size_t playerId) {
   // LOBBY -> update player list
   if (!gameRunning_) {
     broadcastPlayerList();
-  } 
+  }
   // MAIN GAME -> update game state
   else {
     // Update gamestate and call gamestate update
@@ -449,7 +445,7 @@ void Server::handleDisconnect(const size_t playerId) {
 void Server::handleNewMessage(int threadId) {
   // Find player based on thread ID
   int playerId = -1;
-  for (auto &p : players_) {
+  for (auto& p : players_) {
     if (p.threadId == threadId) {
       playerId = p.id;
     }

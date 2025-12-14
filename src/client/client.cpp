@@ -14,7 +14,8 @@
 
 // Constructor: Establishes a connection to the server
 Client::Client(const std::string& serverAddress, const int port,
-               const std::string playerName): playerName(playerName) {
+               const std::string playerName)
+    : playerName(playerName) {
   // Attempt to connect to the server
   connection =
       sockpp::tcp_connector({serverAddress, static_cast<in_port_t>(port)});
@@ -345,9 +346,7 @@ std::array<PlayerStatus, 4> Client::getPlayerList() const {
   return playerList_;
 }
 
-std::string Client::getPlayerName() const {
-  return playerName;
-}
+std::string Client::getPlayerName() const { return playerName; }
 
 // Checks if all players are marked as ready
 bool Client::areAllPlayersReady() const {
@@ -362,7 +361,8 @@ bool Client::areAllPlayersReady() const {
 
 //// Setters ////
 void Client::setPlayerIndex(size_t id) {
-  std::cout << "Setting player index from " << playerIndex << " to " << id << std::endl;
+  std::cout << "Setting player index from " << playerIndex << " to " << id
+            << std::endl;
   playerIndex = id;
 }
 
