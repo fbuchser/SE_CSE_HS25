@@ -144,7 +144,7 @@ void Server::waitForPlayers() {
     // Start a thread to process actions for this client
     {
       std::lock_guard<std::mutex> lock(threadsMutex_);
-      clientThreads_.emplace_back(&Server::handleNewMessage, this, playerId);
+      clientThreads_.emplace_back(&Server::handleNewMessage, this, id);
     }
     // std::thread(&Server::handleNewMessage, this, playerId).detach();
 
@@ -160,7 +160,7 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     return -1;
   }
 
-  int playerId = -1;
+  int clientId = -1;
 
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
