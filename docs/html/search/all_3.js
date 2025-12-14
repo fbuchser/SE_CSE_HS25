@@ -35,12 +35,10 @@ var searchData=
   ['connectionframe_32',['connectionframe',['../classConnectionFrame.html#a8e8ade8bbb433cc8542d6ccd168fe178',1,'ConnectionFrame::ConnectionFrame()'],['../classConnectionFrame.html',1,'ConnectionFrame']]],
   ['connectionframe_2ecpp_33',['ConnectionFrame.cpp',['../ConnectionFrame_8cpp.html',1,'']]],
   ['connectionframe_2ehpp_34',['ConnectionFrame.hpp',['../ConnectionFrame_8hpp.html',1,'']]],
-  ['connectionid_35',['connectionId',['../structServer_1_1ClientInfo.html#a69a20922ecb4f6bc3aaca34a8d89fa55',1,'Server::ClientInfo']]],
-  ['connectionrequestmessage_36',['connectionrequestmessage',['../classConnectionRequestMessage.html#a056a3176319d1c139f00aca64ee16a0c',1,'ConnectionRequestMessage::ConnectionRequestMessage(std::string name)'],['../classConnectionRequestMessage.html#aadde2438f7fee82d307469afd9c00a6f',1,'ConnectionRequestMessage::ConnectionRequestMessage()=default'],['../classConnectionRequestMessage.html',1,'ConnectionRequestMessage']]],
-  ['connectionresponsemessage_37',['connectionresponsemessage',['../classConnectionResponseMessage.html',1,'ConnectionResponseMessage'],['../classConnectionResponseMessage.html#a58cb6fd6929aeba9720657b5886a675b',1,'ConnectionResponseMessage::ConnectionResponseMessage(bool success, std::string err, size_t id)'],['../classConnectionResponseMessage.html#a9159fcb3a3ec1f4b6cbc688c160d33fb',1,'ConnectionResponseMessage::ConnectionResponseMessage()=default']]],
-  ['connectiontimeout_5f_38',['connectionTimeout_',['../classServer.html#a36458d5c251bff8ce6cfb8e4cf806fc9',1,'Server']]],
-  ['connectiontoplayer_5f_39',['connectionToPlayer_',['../classServer.html#a707c65df7b89ec248c11a96cca9e4eb4',1,'Server']]],
-  ['createuicomponents_40',['CreateUIComponents',['../classMainGameFrame.html#add4ce35460821719bf8196ceb4f1d3f5',1,'MainGameFrame']]],
-  ['currentplayer_41',['currentPlayer',['../classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f',1,'BraendiDog::GameState']]],
-  ['currentscalefactor_5f_42',['currentScaleFactor_',['../classMainGameFrame.html#ad2318e70c74d2690b190dff292dd48bd',1,'MainGameFrame']]]
+  ['connectionrequestmessage_35',['connectionrequestmessage',['../classConnectionRequestMessage.html#a056a3176319d1c139f00aca64ee16a0c',1,'ConnectionRequestMessage::ConnectionRequestMessage(std::string name)'],['../classConnectionRequestMessage.html#aadde2438f7fee82d307469afd9c00a6f',1,'ConnectionRequestMessage::ConnectionRequestMessage()=default'],['../classConnectionRequestMessage.html',1,'ConnectionRequestMessage']]],
+  ['connectionresponsemessage_36',['connectionresponsemessage',['../classConnectionResponseMessage.html',1,'ConnectionResponseMessage'],['../classConnectionResponseMessage.html#a58cb6fd6929aeba9720657b5886a675b',1,'ConnectionResponseMessage::ConnectionResponseMessage(bool success, std::string err, size_t id)'],['../classConnectionResponseMessage.html#a9159fcb3a3ec1f4b6cbc688c160d33fb',1,'ConnectionResponseMessage::ConnectionResponseMessage()=default']]],
+  ['connectiontimeout_5f_37',['connectionTimeout_',['../classServer.html#a36458d5c251bff8ce6cfb8e4cf806fc9',1,'Server']]],
+  ['createuicomponents_38',['CreateUIComponents',['../classMainGameFrame.html#add4ce35460821719bf8196ceb4f1d3f5',1,'MainGameFrame']]],
+  ['currentplayer_39',['currentPlayer',['../classBraendiDog_1_1GameState.html#a24278e1037c05a7b809f0d258f97d29f',1,'BraendiDog::GameState']]],
+  ['currentscalefactor_5f_40',['currentScaleFactor_',['../classMainGameFrame.html#ad2318e70c74d2690b190dff292dd48bd',1,'MainGameFrame']]]
 ];
