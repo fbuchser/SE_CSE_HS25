@@ -236,7 +236,7 @@ class GameState {
    * @brief Check Seven Move validity and end position(s).
    */
   std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
-  checkSevenMove() const;
+  checkSevenMove(const Position& marblePos, int moveValue) const;
 
   /**
    * @brief Check Swap Move validity and end position(s).
@@ -259,16 +259,49 @@ class GameState {
    */
   std::optional<std::vector<std::pair<MarbleIdentifier, Position>>>
   validateMove(const Card& card, const Position& marblePos,
-               const std::pair<MoveType, int>& moveRule) const;
+               const std::pair<MoveType, int>& moveRule,
+               bool sevenCall = false) const;
 
   /**
    * @brief Compute all legal plays for the current player given their hand and
    * marble positions.
    */
-  std::vector<BraendiDog::Move> computeLegalMoves() const;
+  std::vector<BraendiDog::Move> computeLegalMoves(
+      std::optional<std::array<size_t, 3>> Special = std::nullopt,
+      bool sevenCall = false) const;
+
+  /**
+   * @brief Check if folding with a Joker in Hand is valid for the current
+   * player.
+   * @return True if folding is valid, false otherwise.
+   */
+  bool validJokerFold() const;
+
+  /**
+   * @brief Check if folding with a Seven in Hand is valid for the current
+   * player.
+   * @return True if folding is valid, false otherwise.
+   */
+  bool validSevenFold() const;
+
+  /**
+   * @brief Check if the current player has any special moves.
+   */
+  std::pair<bool, bool> hasSpecialMoves() const;
+
+  /**
+   * @brief Check if the current player has any legal moves.
+   */
+  bool hasLegalMoves() const;
+
+  /**
+   * @brief Apply a move to update marble positions (client-side preview)
+   * @param move The move to apply
+   * @note This does not validate the move, only updates positions
+   */
+  void applyTempSevenMove(const Move& move);
 
   /// Server Game State Manipulation Methods ///
-
   /**
 
    */

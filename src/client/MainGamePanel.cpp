@@ -157,11 +157,11 @@ void MainGameFrame::CreateUIComponents() {
   }
 
   if (rulesIconBitmap.IsOk()) {
-    int centerY = panelSize.GetHeight() / 2;
+    wxRect boardRect = GetBoardRect();
     rulesButton = new wxStaticBitmap(
         panel, wxID_ANY, rulesIconBitmap,
-        wxPoint(panelSize.GetWidth() - rulesIconBitmap.GetWidth() - 3,
-                centerY + 40));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 + 40));
     rulesButton->SetToolTip("Show Game Rules");
 
     // Bind click event to rules button
@@ -173,11 +173,11 @@ void MainGameFrame::CreateUIComponents() {
 
   // Create dice icon (independent of rules button)
   if (diceImages[5].IsOk()) {
-    int centerY = panelSize.GetHeight() / 2;
+    wxRect boardRect = GetBoardRect();
     diceIcon = new wxStaticBitmap(
         panel, wxID_ANY, diceImages[5],
-        wxPoint(panelSize.GetWidth() - diceImages[5].GetWidth() - 10,
-                centerY - 30));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 - 30));
     diceIcon->SetToolTip("Current deal: 6 cards per player");
   }
 }
@@ -910,7 +910,14 @@ void MainGameFrame::DrawMarbles(wxDC& dc) {
   };
 
   const int marbleRadius = 10;
-  const auto& players = gameState_.getPlayers();
+
+  // Use temp state if Seven move is in progress
+  const auto& displayState =
+      (moveController && moveController->getSevenTempState().has_value())
+          ? moveController->getSevenTempState().value()
+          : gameState_;
+
+  const auto& players = displayState.getPlayers();
 
   // get possible destinations and selected marble from move controller
   std::vector<BraendiDog::Position> possibleDests;
@@ -1436,18 +1443,38 @@ void MainGameFrame::takeTurn() const {
     return;
   }
 
+  // At round start waits for priv cards deal call
   if (gameState_.getPlayerByIndex(client->getPlayerIndex())
           .value()
           .isHandEmpty()) {
-    return;  // at round start waits for priv cards deal call
+    return;
   }
 
+  // Compute possible moves
   std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves();
-  if (possibleMoves_.empty()) {
+  // Check for normal moves and special moves
+  if (possibleMoves_.empty() && !gameState_.hasSpecialMoves().first &&
+      !gameState_.hasSpecialMoves().second) {
     std::cout << "No legal moves available." << std::endl;
     moveController->foldTurn();
     return;
   }
+
+  // Debug output of possible special moves
+  // Add Joker and Seven check output
+  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+          .value()
+          .hasJokerInHand()) {
+    // Joker move handling is done in move controller
+    std::cout << "Joker detected in hand." << std::endl;
+  } else if (gameState_.getPlayerByIndex(client->getPlayerIndex())
+                 .value()
+                 .hasCardInHand(7)) {
+    // Seven move handling is done in move controller
+    std::cout << "Seven detected in hand." << std::endl;
+  }
+
+  // Update legal moves in move controller -> only normal moves here
   moveController->setLegalMoves(std::move(possibleMoves_));
 }
 
@@ -1464,21 +1491,23 @@ void MainGameFrame::UpdatePositions() {
   wxSize size = this->GetClientSize();
   int newY = size.GetHeight() - 30;
   playerInfoText->SetPosition(wxPoint(10, newY));
+  wxRect boardRect = GetBoardRect();
 
-  // Update rules button position at top-right corner
+  // Update rules button position at right corner
   if (rulesButton) {
     wxSize panelSize = panel->GetSize();
     wxSize iconSize = rulesButton->GetSize();
-    int centerY = panelSize.GetHeight() / 2;
     rulesButton->SetPosition(
-        wxPoint(panelSize.GetWidth() - iconSize.GetWidth() - 3, centerY + 40));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 + 40));
   }
   if (diceIcon) {
     wxSize panelSize = panel->GetSize();
     wxSize diceSize = diceIcon->GetSize();
     int centerY = panelSize.GetHeight() / 2;
     diceIcon->SetPosition(
-        wxPoint(panelSize.GetWidth() - diceSize.GetWidth() - 10, centerY - 30));
+        wxPoint(boardRect.GetRight() + 90,
+                boardRect.GetY() + boardRect.GetHeight() / 2 - 30));
   }
 }
 
@@ -1497,17 +1526,44 @@ void MainGameFrame::OnResize(wxSizeEvent& event) {
 }
 
 void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
-  size_t cardValue;
-  if (gameState_.getPlayerByIndex(client->getPlayerIndex())
-          .value()
-          .getHand()[cardIndex] > 51)
-    cardValue = 14;  // Joker
-  else
-    cardValue = gameState_.getPlayerByIndex(client->getPlayerIndex())
+  // First check for Special Cards
+  // Joker card handling
+  if (IsJokerCard(static_cast<int>(cardIndex))) {
+    // Show the Joker selection popup
+    if (!ShowJokerSelectionPopup(static_cast<int>(cardIndex))) {
+      // User canceled, do nothing
+      return;
+    }
+    // User selected a rank, continue with normal processing
+  }
+  // Seven card handling
+  else if (IsSevenCard(static_cast<int>(cardIndex))) {
+    size_t cardID = gameState_.getPlayerByIndex(client->getPlayerIndex())
                         .value()
-                        .getHand()[cardIndex] %
-                    13 +
-                1;  // 1-13
+                        .getHand()[cardIndex];
+    std::vector<BraendiDog::Move> possibleMoves_ = gameState_.computeLegalMoves(
+        std::array<size_t, 3>{cardID, cardIndex, cardID}, true);
+    if (possibleMoves_.empty()) {
+      std::cout << "No legal moves available for Seven card." << std::endl;
+      statusText->SetLabel("No legal moves available for Seven card.");
+      return;
+    }
+    moveController->setSevenMoves(std::move(possibleMoves_));
+  }
+
+  // Existing card click handling code
+  size_t cardValue;
+  if (IsJokerCard(static_cast<int>(cardIndex)))
+    cardValue = 14;  // Joker
+  else {
+    const auto& playerOpt =
+        gameState_.getPlayerByIndex(client->getPlayerIndex());
+    if (playerOpt.has_value()) {
+      const auto& hand = playerOpt.value().getHand();
+      cardValue = hand[cardIndex] % 13 + 1;  // 1-13
+    }
+  }
+
   std::cout << "Card clicked: " << cardIndex << " with value: " << cardValue
             << std::endl;
 
@@ -1518,9 +1574,9 @@ void MainGameFrame::OnHandCardClicked(size_t cardIndex) {
   if (!moveController) return;
   moveController->onCardClicked(static_cast<int>(cardIndex));
 
-  // read the updated selection
+  // Read the updated selection
   highlightedCardIndex = moveController->getSelectedHandIndex();
-  // redraw panel including highlight
+  // Redraw panel including highlight
   panel->Refresh();
 }
 
@@ -1641,6 +1697,159 @@ BraendiDog::Position MainGameFrame::spotIndexToPosition(int spotIndex) const {
   return BraendiDog::Position(BraendiDog::BoardLocation::TRACK,
                               static_cast<size_t>(spotIndex),
                               0);  // playerID doesn't matter for track
+}
+
+bool MainGameFrame::IsJokerCard(int handIndex) const {
+  const auto& playerOpt = gameState_.getPlayerByIndex(client->getPlayerIndex());
+  if (!playerOpt.has_value()) {
+    return false;
+  }
+
+  const auto& hand = playerOpt.value().getHand();
+  if (static_cast<size_t>(handIndex) >= hand.size()) {
+    return false;
+  }
+
+  // Card IDs 52 and 53 are jokers
+  size_t cardId = hand[handIndex];
+  return (cardId == 52 || cardId == 53);
+}
+
+bool MainGameFrame::IsSevenCard(int handIndex) const {
+  const auto& playerOpt = gameState_.getPlayerByIndex(client->getPlayerIndex());
+  if (!playerOpt.has_value()) {
+    return false;
+  }
+
+  const auto& hand = playerOpt.value().getHand();
+  if (static_cast<size_t>(handIndex) >= hand.size()) {
+    return false;
+  }
+
+  size_t cardId = hand[handIndex];
+  size_t rank = cardId % 13 + 1;  // 1-13
+  return (rank == 7);
+}
+
+bool MainGameFrame::ShowJokerSelectionPopup(int handIndex) {
+  // Create a dialog for the Joker selection
+  wxDialog* jokerDialog =
+      new wxDialog(this, wxID_ANY, "Select Joker Value", wxDefaultPosition,
+                   wxSize(700, 350), wxDEFAULT_DIALOG_STYLE);
+
+  // Create a scrolled window to hold the card options
+  wxScrolledWindow* scrollPanel = new wxScrolledWindow(jokerDialog, wxID_ANY);
+  wxBoxSizer* cardSizer = new wxBoxSizer(wxHORIZONTAL);
+
+  // Card dimensions
+  int cardWidth = 70;
+  int cardHeight = 105;
+
+  // Track which card rank was selected
+  int selectedRank = -1;
+
+  // Create an option for each card rank (Ace through King)
+  for (int rank = 1; rank <= 13; rank++) {
+    // Load the card image
+    wxString imagePath = wxString::Format("../assets/cards/Poker_%d.png", rank);
+    wxBitmap bitmap(imagePath, wxBITMAP_TYPE_PNG);
+
+    if (bitmap.IsOk()) {
+      // Scale the image
+      wxImage img = bitmap.ConvertToImage();
+      img.Rescale(cardWidth, cardHeight, wxIMAGE_QUALITY_HIGH);
+      bitmap = wxBitmap(img);
+
+      // Create a panel for this card
+      wxPanel* cardPanel = new wxPanel(scrollPanel, wxID_ANY, wxDefaultPosition,
+                                       wxSize(cardWidth, cardHeight));
+
+      // Store the rank in the panel's client data
+      cardPanel->SetClientData(
+          reinterpret_cast<void*>(static_cast<intptr_t>(rank)));
+
+      // Paint the card on the panel
+      cardPanel->Bind(wxEVT_PAINT, [bitmap](wxPaintEvent& evt) {
+        wxPaintDC dc(static_cast<wxPanel*>(evt.GetEventObject()));
+        dc.DrawBitmap(bitmap, 0, 0, true);
+      });
+
+      // Handle click events
+      cardPanel->Bind(wxEVT_LEFT_DOWN, [&selectedRank, jokerDialog,
+                                        cardPanel](wxMouseEvent& evt) {
+        // Get the rank from client data
+        selectedRank = static_cast<int>(
+            reinterpret_cast<intptr_t>(cardPanel->GetClientData()));
+        jokerDialog->EndModal(wxID_OK);
+      });
+
+      // Add margins around each card
+      cardSizer->Add(cardPanel, 0, wxALL, 5);
+    }
+  }
+
+  scrollPanel->SetSizer(cardSizer);
+  scrollPanel->FitInside();
+  scrollPanel->SetScrollRate(10, 10);
+
+  // Add the scrolled panel to the main dialog
+  wxBoxSizer* mainSizer = new wxBoxSizer(wxVERTICAL);
+
+  // Add instruction text
+  wxStaticText* instructionText = new wxStaticText(
+      jokerDialog, wxID_ANY, "Select which card the Joker should mimic:");
+  mainSizer->Add(instructionText, 0, wxALL | wxALIGN_CENTER, 10);
+
+  // Add the card panel
+  mainSizer->Add(scrollPanel, 1, wxEXPAND | wxALL, 5);
+
+  // Add cancel button
+  wxButton* cancelButton = new wxButton(jokerDialog, wxID_CANCEL, "Cancel");
+  mainSizer->Add(cancelButton, 0, wxALL | wxALIGN_CENTER, 10);
+
+  jokerDialog->SetSizer(mainSizer);
+
+  // Show the dialog and wait for user input
+  int result = jokerDialog->ShowModal();
+
+  // Process the result
+  if (result == wxID_OK && selectedRank != -1) {
+    if (moveController) {
+      // Pass the selected rank to the move controller
+      moveController->setJokerRank(selectedRank, handIndex);
+      std::cout << "Joker will be played as rank: " << selectedRank
+                << std::endl;
+      if (selectedRank == 7) {
+        // Seven card handling
+        size_t syntheticCardID = (selectedRank - 1);  // 0-12 for Ace-King
+        size_t cardID = gameState_.getPlayerByIndex(client->getPlayerIndex())
+                            .value()
+                            .getHand()[handIndex];
+        std::vector<BraendiDog::Move> possibleMoves_ =
+            gameState_.computeLegalMoves(
+                std::array<size_t, 3>{syntheticCardID,
+                                      static_cast<size_t>(handIndex), cardID},
+                true);
+        if (possibleMoves_.empty()) {
+          std::cout << "No legal moves available for Seven card." << std::endl;
+          statusText->SetLabel("No legal moves available for Seven card.");
+          return false;
+        }
+
+        moveController->setSevenMoves(std::move(possibleMoves_));
+      }
+    }
+
+    jokerDialog->Destroy();
+    return true;
+  }
+
+  if (moveController) {
+    moveController->clearJokerRank();
+  }
+
+  jokerDialog->Destroy();
+  return false;
 }
 
 void MainGameFrame::ShowResults(

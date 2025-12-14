@@ -139,6 +139,26 @@ const std::vector<size_t>& Player::getHand() const { return hand; }
 // Check if Player's Hand is Empty
 bool Player::isHandEmpty() const { return hand.empty(); }
 
+// Check if Player has Joker in Hand
+bool Player::hasJokerInHand() const {
+  for (const auto& cardId : hand) {
+    if (cardId == 52 || cardId == 53) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Check if Player has Seven in Hand
+bool Player::hasCardInHand(size_t rank) const {
+  for (const auto& cardId : hand) {
+    if (cardId % 13 + 1 == rank && cardId < 52) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // Set Marble Position by Index
 void Player::setMarblePosition(size_t marbleIndex,
                                const Position& newPosition) {
