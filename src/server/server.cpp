@@ -451,7 +451,7 @@ void Server::handleNewMessage(int threadId) {
     // Find current player by threadId and get socket - all under lock
     {
       std::lock_guard<std::mutex> lock(playersMutex_);
-      
+
       // Find player based on thread ID
       for (auto& p : players_) {
         if (p.threadId == threadId && p.isActive) {
@@ -459,22 +459,21 @@ void Server::handleNewMessage(int threadId) {
           break;
         }
       }
-      
+
       // Exit if player not found or inactive
       if (playerId < 0) {
         return;
       }
-      
+
       // Exit if no socket
       if (!players_[playerId].socket) {
         return;
       }
-      
+
       socket = players_[playerId].socket.get();
     }
 
     try {
-
       char buf[1024];
       ssize_t n = socket->read(buf, sizeof(buf));
 

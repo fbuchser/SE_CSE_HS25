@@ -12,6 +12,7 @@ InputField::InputField(wxWindow* parent, const wxString& label, int labelWidth,
 
   this->textCtrl = new wxTextCtrl(this, wxID_ANY, fieldValue, wxDefaultPosition,
                                   wxSize(fieldWidth, -1));
+  this->textCtrl->SetBackgroundColour(wxColour(240, 212, 175));
   horizontalLayout->Add(this->textCtrl, 1, wxEXPAND);
 
   this->SetSizerAndFit(horizontalLayout);

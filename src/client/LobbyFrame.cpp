@@ -10,9 +10,11 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
     : wxFrame(nullptr, wxID_ANY, "Game Lobby", wxDefaultPosition,
               wxSize(700, 300)),
       client(client) {
+  this->SetBackgroundColour(wxColour(203, 163, 110));
   auto mainSizer = new wxBoxSizer(wxVERTICAL);
 
   playerList = new wxListBox(this, wxID_ANY);
+  playerList->SetBackgroundColour(wxColour(240, 212, 175));
   mainSizer->Add(playerList, 1, wxALL | wxEXPAND, 10);
 
   // // Computer Player Count Controls
