@@ -10,6 +10,5 @@ var searchData=
   ['hascardinhand_7',['hasCardInHand',['../classBraendiDog_1_1Player.html#a1467d8f23013ae1a3e930dd6ea04c821',1,'BraendiDog::Player']]],
   ['hasjokerinhand_8',['hasJokerInHand',['../classBraendiDog_1_1Player.html#a9d3575ecace9bf95a69fd0aedebf84cd',1,'BraendiDog::Player']]],
   ['haslegalmoves_9',['hasLegalMoves',['../classBraendiDog_1_1GameState.html#a360ac27e7197abb25debc99a59393da3',1,'BraendiDog::GameState']]],
-  ['hasspecialmoves_10',['hasSpecialMoves',['../classBraendiDog_1_1GameState.html#a981e3221492be66faf70c49f6cf2561d',1,'BraendiDog::GameState']]],
-  ['heartbeatmessage_11',['heartbeatmessage',['../classHeartbeatMessage.html#a47c4e8e807bef3ab63c4405efabcabbb',1,'HeartbeatMessage::HeartbeatMessage(size_t id, size_t ts)'],['../classHeartbeatMessage.html#a20fe74c0c5b91010f46a54885ee715d7',1,'HeartbeatMessage::HeartbeatMessage()=default']]]
+  ['hasspecialmoves_10',['hasSpecialMoves',['../classBraendiDog_1_1GameState.html#a981e3221492be66faf70c49f6cf2561d',1,'BraendiDog::GameState']]]
 ];

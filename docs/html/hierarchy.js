@@ -16,23 +16,17 @@ var hierarchy =
         [ "PlayerListUpdateMessage", "classPlayerListUpdateMessage.html", null ]
       ] ],
       [ "ClientRequest", "classClientRequest.html", [
-        [ "DisconnectRequestMessage", "classDisconnectRequestMessage.html", null ],
         [ "PlayCardRequestMessage", "classPlayCardRequestMessage.html", null ],
         [ "ReadyMessage", "classReadyMessage.html", null ],
         [ "SkipTurnRequestMessage", "classSkipTurnRequestMessage.html", null ],
         [ "StartGameRequestMessage", "classStartGameRequestMessage.html", null ]
       ] ],
       [ "ConnectionRequestMessage", "classConnectionRequestMessage.html", null ],
-      [ "MetaMessage", "classMetaMessage.html", [
-        [ "ErrorMessage", "classErrorMessage.html", null ],
-        [ "HeartbeatMessage", "classHeartbeatMessage.html", null ]
-      ] ],
       [ "PrivateMessage", "classPrivateMessage.html", [
         [ "CardsDealtMessage", "classCardsDealtMessage.html", null ]
       ] ],
       [ "ServerResponse", "classServerResponse.html", [
         [ "ConnectionResponseMessage", "classConnectionResponseMessage.html", null ],
-        [ "DisconnectResponseMessage", "classDisconnectResponseMessage.html", null ],
         [ "PlayCardResponseMessage", "classPlayCardResponseMessage.html", null ],
         [ "ReadyResponseMessage", "classReadyResponseMessage.html", null ],
         [ "SkipTurnResponseMessage", "classSkipTurnResponseMessage.html", null ],

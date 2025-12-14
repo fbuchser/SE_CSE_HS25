@@ -1,17 +1,15 @@
 <map id="Message" name="Message">
-<area shape="rect" id="Node000001" title="Base class for all messages in the client&#45;server communication." alt="" coords="5,537,85,563"/>
+<area shape="rect" id="Node000001" title="Base class for all messages in the client&#45;server communication." alt="" coords="5,449,85,475"/>
 <area shape="rect" id="Node000002" href="$classBroadcastMessage.html" title="Abstract base class for all server&#45;to&#45;all&#45;clients broadcast messages (BRDC_*). Used for updates that ..." alt="" coords="164,153,309,179"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,524,227,178,231,180,61,526"/>
-<area shape="rect" id="Node000009" href="$classClientRequest.html" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME,..." alt="" coords="180,424,293,449"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="78,528,212,447,215,452,81,533"/>
-<area shape="rect" id="Node000015" href="$classConnectionRequestMessage.html" title="Client request to connect to the server." alt="" coords="133,512,340,537"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="99,540,140,535,141,540,100,546"/>
-<area shape="rect" id="Node000016" href="$classMetaMessage.html" title="Abstract base class for meta/utility messages (e.g., ERROR, HEARTBEAT). Used for connection monitorin..." alt="" coords="180,561,293,587"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="99,554,180,564,179,570,99,559"/>
-<area shape="rect" id="Node000019" href="$classPrivateMessage.html" title="Abstract base class for all server&#45;to&#45;specific&#45;client messages (PRIV_*). Used for messages that only ..." alt="" coords="173,623,300,648"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="81,567,134,596,197,620,195,625,132,600,78,572"/>
-<area shape="rect" id="Node000021" href="$classServerResponse.html" title="Abstract base class for all server&#45;to&#45;client response messages (RESP_*). Responses include success or..." alt="" coords="173,795,300,820"/>
-<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="66,572,228,793,224,796,62,575"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,437,225,177,230,180,64,439"/>
+<area shape="rect" id="Node000009" href="$classClientRequest.html" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME)." alt="" coords="180,400,293,425"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="98,444,133,434,179,423,180,428,134,439,99,449"/>
+<area shape="rect" id="Node000014" href="$classConnectionRequestMessage.html" title="Client request to connect to the server." alt="" coords="133,449,340,475"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="99,459,133,459,133,465,99,465"/>
+<area shape="rect" id="Node000015" href="$classPrivateMessage.html" title="Abstract base class for all server&#45;to&#45;specific&#45;client messages (PRIV_*). Used for messages that only ..." alt="" coords="173,499,300,524"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="99,474,134,483,184,496,182,501,133,489,98,479"/>
+<area shape="rect" id="Node000017" href="$classServerResponse.html" title="Abstract base class for all server&#45;to&#45;client response messages (RESP_*). Responses include success or..." alt="" coords="173,621,300,647"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="73,482,223,619,219,623,69,486"/>
 <area shape="rect" id="Node000003" href="$classGameResultsMessage.html" title="Broadcast with final game results. TODO: Implement according to spec section 4.1.17." alt="" coords="413,5,579,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,141,312,90,348,63,387,40,416,28,418,33,389,44,351,67,315,94,260,145"/>
 <area shape="rect" id="Node000004" href="$classGameStartMessage.html" title="Broadcast announcing game start." alt="" coords="421,55,571,80"/>
@@ -24,32 +22,24 @@
 <area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="318,179,429,200,428,205,317,184"/>
 <area shape="rect" id="Node000008" href="$classPlayerListUpdateMessage.html" title="Broadcast message updating the player list when a player joins." alt="" coords="401,252,591,277"/>
 <area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="273,183,327,210,389,237,432,249,430,254,387,242,325,215,271,188"/>
-<area shape="rect" id="Node000010" href="$classDisconnectRequestMessage.html" title="Client request to disconnect from the game." alt="" coords="393,301,599,327"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="262,413,318,374,387,336,421,324,423,329,389,340,320,378,265,418"/>
-<area shape="rect" id="Node000011" href="$classPlayCardRequestMessage.html" title="Client request to play a card and execute a move." alt="" coords="401,351,591,376"/>
-<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="285,417,387,385,433,373,434,379,389,390,287,422"/>
-<area shape="rect" id="Node000012" href="$classReadyMessage.html" title="Client request to mark player as ready." alt="" coords="435,400,557,425"/>
-<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="307,428,435,416,435,421,308,433"/>
-<area shape="rect" id="Node000013" href="$classSkipTurnRequestMessage.html" title="Client request to skip a turn." alt="" coords="402,449,590,475"/>
-<area shape="poly" id="edge12_Node000009_Node000013" title=" " alt="" coords="307,441,402,450,401,455,307,446"/>
-<area shape="rect" id="Node000014" href="$classStartGameRequestMessage.html" title="Client request to start a new game." alt="" coords="395,499,597,524"/>
-<area shape="poly" id="edge13_Node000009_Node000014" title=" " alt="" coords="288,451,389,483,438,496,436,501,387,489,286,456"/>
-<area shape="rect" id="Node000017" href="$classErrorMessage.html" title="Meta message for error reporting." alt="" coords="441,548,551,573"/>
-<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="307,568,440,561,441,566,308,573"/>
-<area shape="rect" id="Node000018" href="$classHeartbeatMessage.html" title="Heartbeat message for connection health monitoring. TODO: Implement according to spec section 4...." alt="" coords="423,597,569,623"/>
-<area shape="poly" id="edge17_Node000016_Node000018" title=" " alt="" coords="307,581,423,597,423,603,307,586"/>
-<area shape="rect" id="Node000020" href="$classCardsDealtMessage.html" title="Private message delivering cards to a specific player." alt="" coords="420,647,572,672"/>
-<area shape="poly" id="edge19_Node000019_Node000020" title=" " alt="" coords="314,640,420,650,420,655,313,645"/>
-<area shape="rect" id="Node000022" href="$classConnectionResponseMessage.html" title="Server response acknowledging a connection attempt." alt="" coords="388,696,604,721"/>
-<area shape="poly" id="edge21_Node000021_Node000022" title=" " alt="" coords="270,785,324,757,387,730,426,719,428,724,389,735,326,762,273,790"/>
-<area shape="rect" id="Node000023" href="$classDisconnectResponseMessage.html" title="Server response confirming disconnection." alt="" coords="389,745,603,771"/>
-<area shape="poly" id="edge22_Node000021_Node000023" title=" " alt="" coords="313,790,428,768,429,773,314,795"/>
-<area shape="rect" id="Node000024" href="$classPlayCardResponseMessage.html" title="Server response to a card play action." alt="" coords="395,795,597,820"/>
-<area shape="poly" id="edge23_Node000021_Node000024" title=" " alt="" coords="314,805,395,805,395,810,314,810"/>
-<area shape="rect" id="Node000025" href="$classReadyResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="404,844,588,869"/>
-<area shape="poly" id="edge24_Node000021_Node000025" title=" " alt="" coords="314,819,429,841,428,847,313,824"/>
-<area shape="rect" id="Node000026" href="$classSkipTurnResponseMessage.html" title="Server response to a skip turn request." alt="" coords="397,893,595,919"/>
-<area shape="poly" id="edge25_Node000021_Node000026" title=" " alt="" coords="273,824,327,852,389,878,432,891,430,896,387,883,325,857,271,829"/>
-<area shape="rect" id="Node000027" href="$classStartGameResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="389,943,603,968"/>
-<area shape="poly" id="edge26_Node000021_Node000027" title=" " alt="" coords="261,828,316,879,351,905,389,928,422,940,420,945,387,932,348,910,313,883,257,832"/>
+<area shape="rect" id="Node000010" href="$classPlayCardRequestMessage.html" title="Client request to play a card and execute a move." alt="" coords="401,301,591,327"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="270,391,324,362,387,335,426,324,428,329,389,341,326,367,273,395"/>
+<area shape="rect" id="Node000011" href="$classReadyMessage.html" title="Client request to mark player as ready." alt="" coords="435,351,557,376"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="306,397,435,372,436,377,307,402"/>
+<area shape="rect" id="Node000012" href="$classSkipTurnRequestMessage.html" title="Client request to skip a turn." alt="" coords="402,400,590,425"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="307,410,402,410,402,415,307,415"/>
+<area shape="rect" id="Node000013" href="$classStartGameRequestMessage.html" title="Client request to start a new game." alt="" coords="395,449,597,475"/>
+<area shape="poly" id="edge12_Node000009_Node000013" title=" " alt="" coords="308,423,429,447,428,452,307,429"/>
+<area shape="rect" id="Node000016" href="$classCardsDealtMessage.html" title="Private message delivering cards to a specific player." alt="" coords="420,499,572,524"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="314,509,420,509,420,514,314,514"/>
+<area shape="rect" id="Node000018" href="$classConnectionResponseMessage.html" title="Server response acknowledging a connection attempt." alt="" coords="388,548,604,573"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="285,614,387,582,433,571,434,576,389,587,287,619"/>
+<area shape="rect" id="Node000019" href="$classPlayCardResponseMessage.html" title="Server response to a card play action." alt="" coords="395,597,597,623"/>
+<area shape="poly" id="edge18_Node000017_Node000019" title=" " alt="" coords="313,624,395,617,395,622,314,630"/>
+<area shape="rect" id="Node000020" href="$classReadyResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="404,647,588,672"/>
+<area shape="poly" id="edge19_Node000017_Node000020" title=" " alt="" coords="314,639,404,648,404,653,313,644"/>
+<area shape="rect" id="Node000021" href="$classSkipTurnResponseMessage.html" title="Server response to a skip turn request." alt="" coords="397,696,595,721"/>
+<area shape="poly" id="edge20_Node000017_Node000021" title=" " alt="" coords="288,649,389,681,438,693,436,698,387,686,286,654"/>
+<area shape="rect" id="Node000022" href="$classStartGameResponseMessage.html" title="Server response confirming the start of a game." alt="" coords="389,745,603,771"/>
+<area shape="poly" id="edge21_Node000017_Node000022" title=" " alt="" coords="266,653,321,693,389,730,426,743,424,748,387,735,318,697,263,658"/>
 </map>

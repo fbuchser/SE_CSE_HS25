@@ -7,10 +7,9 @@ var searchData=
   ['diceicon_4',['diceIcon',['../classMainGameFrame.html#a2a0d1c03c747483bc3856f25bd3a5206',1,'MainGameFrame']]],
   ['diceimages_5',['diceImages',['../classMainGameFrame.html#ab7157d837b6fa4a9a07d7069b30d0fd2',1,'MainGameFrame']]],
   ['disconnectedplayers_5f_6',['disconnectedPlayers_',['../classMainGameFrame.html#abcc012e2d570d0ff44c19d744885bfbb',1,'MainGameFrame']]],
-  ['disconnectrequestmessage_7',['disconnectrequestmessage',['../classDisconnectRequestMessage.html#ad5bd02635a72ead3d1f4819a9621ed07',1,'DisconnectRequestMessage::DisconnectRequestMessage(size_t id)'],['../classDisconnectRequestMessage.html#a5cd75f9d74f6e0034b06bc63fabe9037',1,'DisconnectRequestMessage::DisconnectRequestMessage()=default'],['../classDisconnectRequestMessage.html',1,'DisconnectRequestMessage']]],
-  ['disconnectresponsemessage_8',['disconnectresponsemessage',['../classDisconnectResponseMessage.html#a9fead2b7f3140dbd36cab84437e07ae0',1,'DisconnectResponseMessage::DisconnectResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classDisconnectResponseMessage.html#a76cf3beab641c305203e56426742eb84',1,'DisconnectResponseMessage::DisconnectResponseMessage()=default'],['../classDisconnectResponseMessage.html',1,'DisconnectResponseMessage']]],
-  ['drawboard_9',['DrawBoard',['../classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8',1,'MainGameFrame']]],
-  ['drawcardhighlight_10',['DrawCardHighlight',['../classMainGameFrame.html#aeb5020a492a226d84b8d6a5a9d570f61',1,'MainGameFrame']]],
-  ['drawlastplayedcard_11',['DrawLastPlayedCard',['../classMainGameFrame.html#a7ed23724d3b3a0140a734e8bf52faf27',1,'MainGameFrame']]],
-  ['drawmarbles_12',['DrawMarbles',['../classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8',1,'MainGameFrame']]]
+  ['disconnectplayer_7',['disconnectPlayer',['../classBraendiDog_1_1GameState.html#ac63a2ab1831260c1e483fb3928ce609a',1,'BraendiDog::GameState']]],
+  ['drawboard_8',['DrawBoard',['../classMainGameFrame.html#abbcae2d10394e88dac9ab9de155f26d8',1,'MainGameFrame']]],
+  ['drawcardhighlight_9',['DrawCardHighlight',['../classMainGameFrame.html#aeb5020a492a226d84b8d6a5a9d570f61',1,'MainGameFrame']]],
+  ['drawlastplayedcard_10',['DrawLastPlayedCard',['../classMainGameFrame.html#a7ed23724d3b3a0140a734e8bf52faf27',1,'MainGameFrame']]],
+  ['drawmarbles_11',['DrawMarbles',['../classMainGameFrame.html#acd8f8498834056a77094a1969fe72bc8',1,'MainGameFrame']]]
 ];

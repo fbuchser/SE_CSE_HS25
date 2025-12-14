@@ -104,7 +104,7 @@ $(document).ready(function(){initNavTree('classClientRequest.html',''); initResi
 </div><!--header-->
 <div class="contents">
 
-<p>Abstract base class for client-to-server request messages that include a player ID (REQ_START_GAME, REQ_DISCONNECT).  
+<p>Abstract base class for client-to-server request messages that include a player ID (REQ_START_GAME).  
  <a href="classClientRequest.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="messages_8hpp_source.html">messages.hpp</a>&gt;</code></p>
@@ -113,19 +113,17 @@ Inheritance diagram for ClientRequest:</div>
 <div class="dyncontent">
 <div class="center"><img src="classClientRequest__inherit__graph.png" border="0" usemap="#aClientRequest_inherit__map" alt="Inheritance graph"/></div>
 <map name="aClientRequest_inherit__map" id="aClientRequest_inherit__map">
-<area shape="rect" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME,..." alt="" coords="133,104,247,129"/>
-<area shape="rect" href="classDisconnectRequestMessage.html" title="Client request to disconnect from the game." alt="" coords="295,5,500,31"/>
-<area shape="poly" title=" " alt="" coords="214,92,250,65,294,40,325,28,327,33,296,44,253,69,218,97"/>
-<area shape="rect" href="classPlayCardRequestMessage.html" title="Client request to play a card and execute a move." alt="" coords="302,55,493,80"/>
-<area shape="poly" title=" " alt="" coords="255,98,294,89,341,77,342,83,295,94,257,103"/>
-<area shape="rect" href="classReadyMessage.html" title="Client request to mark player as ready." alt="" coords="337,104,458,129"/>
-<area shape="poly" title=" " alt="" coords="260,114,337,114,337,119,260,119"/>
-<area shape="rect" href="classSkipTurnRequestMessage.html" title="Client request to skip a turn." alt="" coords="303,153,491,179"/>
-<area shape="poly" title=" " alt="" coords="257,130,295,139,342,151,341,156,294,145,255,135"/>
-<area shape="rect" href="classStartGameRequestMessage.html" title="Client request to start a new game." alt="" coords="296,203,499,228"/>
-<area shape="poly" title=" " alt="" coords="218,137,253,164,296,189,327,200,325,205,294,194,250,169,214,141"/>
-<area shape="rect" href="classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="5,104,85,129"/>
-<area shape="poly" title=" " alt="" coords="99,114,133,114,133,119,99,119"/>
+<area shape="rect" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME)." alt="" coords="313,79,427,104"/>
+<area shape="rect" href="classPlayCardRequestMessage.html" title="Client request to play a card and execute a move." alt="" coords="5,152,196,177"/>
+<area shape="poly" title=" " alt="" coords="314,110,145,154,144,149,313,105"/>
+<area shape="rect" href="classReadyMessage.html" title="Client request to mark player as ready." alt="" coords="220,152,341,177"/>
+<area shape="poly" title=" " alt="" coords="347,115,297,154,294,150,343,110"/>
+<area shape="rect" href="classSkipTurnRequestMessage.html" title="Client request to skip a turn." alt="" coords="365,152,553,177"/>
+<area shape="poly" title=" " alt="" coords="397,110,446,150,443,154,393,115"/>
+<area shape="rect" href="classStartGameRequestMessage.html" title="Client request to start a new game." alt="" coords="578,152,781,177"/>
+<area shape="poly" title=" " alt="" coords="433,104,630,149,629,154,432,110"/>
+<area shape="rect" href="classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="330,5,410,31"/>
+<area shape="poly" title=" " alt="" coords="373,44,373,79,367,79,367,44"/>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
@@ -133,7 +131,7 @@ Collaboration diagram for ClientRequest:</div>
 <div class="dyncontent">
 <div class="center"><img src="classClientRequest__coll__graph.png" border="0" usemap="#aClientRequest_coll__map" alt="Collaboration graph"/></div>
 <map name="aClientRequest_coll__map" id="aClientRequest_coll__map">
-<area shape="rect" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME,..." alt="" coords="5,79,119,104"/>
+<area shape="rect" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME)." alt="" coords="5,79,119,104"/>
 <area shape="rect" href="classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="22,5,102,31"/>
 <area shape="poly" title=" " alt="" coords="65,44,65,79,59,79,59,44"/>
 </map>
@@ -187,10 +185,10 @@ Additional Inherited Members</h2></td></tr>
 <tr class="separator:ab1fc7cd169cb8dd8040b8facd001a6a6 inherit pro_static_methods_classMessage"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Abstract base class for client-to-server request messages that include a player ID (REQ_START_GAME, REQ_DISCONNECT). </p>
+<div class="textblock"><p>Abstract base class for client-to-server request messages that include a player ID (REQ_START_GAME). </p>
 <p>Note: REQ_CONNECT does NOT inherit from this class as it doesn't have a playerId initially (playerId is assigned by the server). </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00280">280</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00256">256</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a815e7b713388637f746f3089a42f7368" name="a815e7b713388637f746f3089a42f7368"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a815e7b713388637f746f3089a42f7368">&#9670;&#160;</a></span>ClientRequest() <span class="overload">[1/2]</span></h2>
@@ -235,7 +233,7 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00291">291</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00267">267</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -293,9 +291,9 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Implements <a class="el" href="classMessage.html#a1a1178775820eee87dedba2ab0fc7c5c">Message</a>.</p>
 
-<p>Reimplemented in <a class="el" href="classReadyMessage.html#a070bcdeb22adae2087af81177e300fa2">ReadyMessage</a>, <a class="el" href="classStartGameRequestMessage.html#a0826a48e2a907b92564d3f8acac713c2">StartGameRequestMessage</a>, <a class="el" href="classDisconnectRequestMessage.html#aa9419604d51f7753d717ffa9379d7e3b">DisconnectRequestMessage</a>, <a class="el" href="classPlayCardRequestMessage.html#a1d08961299259498debc4be5e3d948e5">PlayCardRequestMessage</a>, and <a class="el" href="classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab">SkipTurnRequestMessage</a>.</p>
+<p>Reimplemented in <a class="el" href="classReadyMessage.html#a070bcdeb22adae2087af81177e300fa2">ReadyMessage</a>, <a class="el" href="classStartGameRequestMessage.html#a0826a48e2a907b92564d3f8acac713c2">StartGameRequestMessage</a>, <a class="el" href="classPlayCardRequestMessage.html#a1d08961299259498debc4be5e3d948e5">PlayCardRequestMessage</a>, and <a class="el" href="classSkipTurnRequestMessage.html#a8634417e7f737ac661df1580746c76ab">SkipTurnRequestMessage</a>.</p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00304">304</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00280">280</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -325,7 +323,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Gets the player ID of the sender. </p>
 <dl class="section return"><dt>Returns</dt><dd><a class="el" href="structPlayer.html" title="Represents a player in the game, including their name, and readiness (not game logic)">Player</a> ID </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00298">298</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00274">274</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -350,7 +348,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00282">282</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00258">258</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>
@@ -376,7 +374,7 @@ Additional Inherited Members</h2></td></tr>
 
 <p>ID of the player sending this request. </p>
 
-<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00283">283</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="messages_8hpp_source.html#l00259">259</a> of file <a class="el" href="messages_8hpp_source.html">messages.hpp</a>.</p>
 
 </div>
 </div>

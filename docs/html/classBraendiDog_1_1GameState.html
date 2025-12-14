@@ -242,6 +242,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2c029525718d4ae235dd0aae269e1607" id="r_a2c029525718d4ae235dd0aae269e1607"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#a2c029525718d4ae235dd0aae269e1607">executeMove</a> (<a class="el" href="structBraendiDog_1_1Move.html">BraendiDog::Move</a> move)</td></tr>
 <tr class="memdesc:a2c029525718d4ae235dd0aae269e1607"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update all <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> and CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move.  <br /></td></tr>
 <tr class="separator:a2c029525718d4ae235dd0aae269e1607"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac63a2ab1831260c1e483fb3928ce609a" id="r_ac63a2ab1831260c1e483fb3928ce609a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBraendiDog_1_1GameState.html#ac63a2ab1831260c1e483fb3928ce609a">disconnectPlayer</a> (size_t playerIndex)</td></tr>
+<tr class="memdesc:ac63a2ab1831260c1e483fb3928ce609a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update a players attributes if disconnected.  <br /></td></tr>
+<tr class="separator:ac63a2ab1831260c1e483fb3928ce609a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -446,7 +449,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>This does not validate the move, only updates positions </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01305">1305</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01328">1328</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -468,7 +471,7 @@ Friends</h2></td></tr>
 <p>Check if the game has ended. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the game has ended, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00200">200</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00223">223</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -489,7 +492,7 @@ Friends</h2></td></tr>
 
 <p>Check Joker <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s). </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00810">810</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00833">833</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -511,7 +514,7 @@ Friends</h2></td></tr>
 <p>Check if the current round has ended. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if the round has ended, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00195">195</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00218">218</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -546,7 +549,7 @@ Friends</h2></td></tr>
 <p>FINISH area move (from FINISH to FINISH) ///</p>
 <p>TRACK area move (from TRACK to TRACK &amp; from TRACK to FINISH) ///</p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00626">626</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00649">649</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -581,7 +584,7 @@ Friends</h2></td></tr>
 <p>FINISH area move (from FINISH to FINISH) ///</p>
 <p>TRACK area move (from TRACK to TRACK &amp; from TRACK to FINISH) ///</p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00303">303</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00326">326</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -603,7 +606,7 @@ Friends</h2></td></tr>
 
 <p>Check Start <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00296">296</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00319">319</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -625,7 +628,7 @@ Friends</h2></td></tr>
 
 <p>Check Swap <a class="el" href="structBraendiDog_1_1Move.html" title="Represents one game move and the card utilised for it.">Move</a> validity and end position(s). </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00571">571</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00594">594</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -658,7 +661,7 @@ Friends</h2></td></tr>
 <p>Compute all legal plays for the current player given their hand and marble positions. </p>
 <p>For efficiency skip other marble validations if possible</p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00878">878</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00901">901</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -680,7 +683,35 @@ Friends</h2></td></tr>
 <p>Deal cards to players. </p>
 <dl class="section return"><dt>Returns</dt><dd>A map of active player IDs to a vector of their dealt card IDs. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00216">216</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00239">239</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+
+</div>
+</div>
+<a id="ac63a2ab1831260c1e483fb3928ce609a" name="ac63a2ab1831260c1e483fb3928ce609a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac63a2ab1831260c1e483fb3928ce609a">&#9670;&#160;</a></span>disconnectPlayer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BraendiDog::GameState::disconnectPlayer </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>playerIndex</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Update a players attributes if disconnected. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">playerIndex</td><td>Index of the player to disconnect. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00166">166</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -702,7 +733,7 @@ Friends</h2></td></tr>
 <p>Perform all Turn-Round-Game logic checks and <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> updates. </p>
 <dl class="section return"><dt>Returns</dt><dd>Pair of booleans indicating (gameEnded, roundEnded). </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01477">1477</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01500">1500</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -723,7 +754,7 @@ Friends</h2></td></tr>
 
 <p>Update all CurrentPlayer related <a class="el" href="classBraendiDog_1_1GameState.html" title="GameState implementation holding the full state of a BraendiDog game.">GameState</a> attributes according to the given move. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01510">1510</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01533">1533</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -752,7 +783,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if the move was the players finish move, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01522">1522</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01545">1545</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -773,7 +804,7 @@ Friends</h2></td></tr>
 
 <p>Get count of active players in game. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00184">184</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00207">207</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -794,7 +825,7 @@ Friends</h2></td></tr>
 
 <p>Get count of active players in round. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00173">173</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00196">196</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -816,7 +847,7 @@ Friends</h2></td></tr>
 <p>Get indices of active players in game. </p>
 <dl class="section return"><dt>Returns</dt><dd>A vector of indices of active players. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00205">205</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00228">228</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1060,7 +1091,7 @@ Friends</h2></td></tr>
 
 <p>Check if the current player has any legal moves. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01293">1293</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01316">1316</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1081,7 +1112,7 @@ Friends</h2></td></tr>
 
 <p>Check if the current player has any special moves. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01287">1287</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01310">1310</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1110,7 +1141,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Optional <a class="el" href="structBraendiDog_1_1MarbleIdentifier.html" title="Represents a marble identifier for moves.">MarbleIdentifier</a> of occupying marble, nullopt if unoccupied. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00262">262</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00285">285</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1140,7 +1171,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>True if it's the player's turn, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00168">168</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00191">191</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1162,7 +1193,7 @@ Friends</h2></td></tr>
 
 <p><a class="el" href="classServer.html" title="Handles the game server, including client connections and invoking game logic.">Server</a> Game State Manipulation Methods ///. </p>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01335">1335</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01358">1358</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1334,7 +1365,7 @@ Friends</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Optional end position(s) if the move is valid, nullopt otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00816">816</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l00839">839</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1356,7 +1387,7 @@ Friends</h2></td></tr>
 <p>Check if folding with a Joker in Hand is valid for the current player. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if folding is valid, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01102">1102</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01125">1125</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1378,7 +1409,7 @@ Friends</h2></td></tr>
 <p>Check if folding with a Seven in Hand is valid for the current player. </p>
 <dl class="section return"><dt>Returns</dt><dd>True if folding is valid, false otherwise. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01192">1192</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8cpp_source.html#l01215">1215</a> of file <a class="el" href="game_8cpp_source.html">game.cpp</a>.</p>
 
 </div>
 </div>
@@ -1426,7 +1457,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00355">355</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00359">359</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>
@@ -1473,7 +1504,7 @@ Friends</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00339">339</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="game_8hpp_source.html#l00343">343</a> of file <a class="el" href="game_8hpp_source.html">game.hpp</a>.</p>
 
 </div>
 </div>

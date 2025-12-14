@@ -1,6 +1,6 @@
 <map id="ReadyMessage" name="ReadyMessage">
 <area shape="rect" id="Node000001" title="Client request to mark player as ready." alt="" coords="5,152,127,177"/>
-<area shape="rect" id="Node000002" href="$classClientRequest.html" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME,..." alt="" coords="9,79,123,104"/>
+<area shape="rect" id="Node000002" href="$classClientRequest.html" title="Abstract base class for client&#45;to&#45;server request messages that include a player ID (REQ_START_GAME)." alt="" coords="9,79,123,104"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,118,69,152,63,152,63,118"/>
 <area shape="rect" id="Node000003" href="$classMessage.html" title="Base class for all messages in the client&#45;server communication." alt="" coords="26,5,106,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,44,69,79,63,79,63,44"/>
