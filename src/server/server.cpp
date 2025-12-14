@@ -15,8 +15,10 @@ const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 // Constructor: Initializes the server with the given address, port, and
 // connection timeout limit
 Server::Server(std::string serverAddress, int port, int connectionTimeout)
-    : serverAddress_(std::move(serverAddress)), port_(port), acceptor_() {
-  if (!acceptor_.open(sockpp::inet_address(port_))) {
+    : serverAddress_(std::move(serverAddress)),
+      port_(port),
+      acceptor_() {
+  if (!acceptor_.open(sockpp::inet_address(serverAddress_, port_))) {
     throw std::runtime_error("Error creating the server: " +
                              acceptor_.last_error_str());
   }

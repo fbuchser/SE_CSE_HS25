@@ -31,44 +31,42 @@ This project is a C++ implementation of the swiss game Brändi Dog. It is design
 ## 🎮 Game Overview
 
 Players move their marbles around the cross-shaped board according to the cards they play. The game combines tactical decision-making with the luck of the draw, creating a balanced and engaging experience.
-<!-- ![Brändi Dog Board](./assets/braendi_dog_logo.png) -->
-
 
 ### ✨ Key Features:
 
 * **2-4 Players**: Simple to learn but with deep strategic elements
 * **Card-Driven Movement**: Use cards like Aces, Kings, Jacks and number cards to navigate the board
-* **Special Actions**: Exchange marbles with opponents, send opponents back to the kennel, or use special shortcuts
-* **Multiple Strategies**: Decide whether to rush forward, block opponents, or play defensively
+* **Special Actions**: Exchange marbles with opponents, send opponents back home, or use special walking cards
 
 ### 📝 Game Rules
 
-* Each player starts with 4 marbles in their kennel
+* Each player starts with 4 marbles in their home
 * Players use cards to move their marbles around the board
-* To get a marble out of the kennel, you need an **ACE**, **KING**, or **JOKER**
-* The first marble placed on a start position creates a blockade that cannot be passed
-* If two marbles land on the same space, the first one is sent back to the kennel
+* To get a marble out of the home, you need an **ACE**, **KING**, or **JOKER**
+* The first marble placed on a start position creates a blockade that cannot be passed, even by ones own marbles
+* If a marble's move lands on the same space an opponent already occupies, the opponent is sent back to it's home
 * Use the **SEVEN** card to split moves between multiple marbles
 * Use the **JACK** card to exchange positions with another player's marble
 * Players must use all available cards in their hand each round
-* If a player has no valid moves, their hand is automatically cleared and they wait for others to complete the round
+* If a player has no valid moves, their hand is automatically cleared and they wait for others to complete the round until new cards are distributed
 * The dice on the right indicates how many cards are distributed in each round (6 cards in 1st round, 5 in 2nd, and so on until 2 cards in 5th round, then starts again with 6)
-* Marbles at the finish cannot be jumped over - you need to use your cards to move marbles within the finish area
+* Marbles in the finish fields cannot be jumped over - you need to use your cards to move the marbles within the finish area and fill up the fields
 * The first player to get all 4 marbles to the finish wins!
-* **Special Rule**: For a more exciting gameplay experience, we allow players to go backwards to reach the finish! Use your **FOUR** wisely!🕺
+* **Special Rule**: For a more exciting gameplay experience, we allow players to go backwards to reach the finish! Use your **FOUR** wisely! (Same as there are many in UNO this is an unofficial-official rule.)
 
 ### 🃏 Card Values
 
 * **ACE**: Start or move 1 or 11 spaces
 * **KING**: Start or move 13 spaces
 * **QUEEN**: Move 12 spaces
-* **JACK**: Exchange one of your marbles with an opponent's marble
-* **Number cards 2-10**: Move the corresponding number of spaces
-* **FOUR**: Can move forward OR backward
-* **SEVEN**: Can be split between multiple moves
-* **JOKER**: Use as any card value
+* **JACK**: Exchange one of your marbles with an opponent's marble, if your marble is blocked on start you cannot swap it away
+* **Number cards 2-10**: Move the corresponding number of spaces (Special: 4 or 7)
+* **FOUR**: Can move 4 forward OR backward
+* **SEVEN**: Can be split however many times between multiple marbles for a sum of 7 fields walked forward (no less, no more)
+* **JOKER**: Use as any other card value and function
 
 For a complete overview, refer to the official [Brändi Dog rulebook](https://www.connexxion24.com/downloads/anleitungen-braendi-dog/Spielregeln-braendi-dog-englisch.pdf).
+All rules described above are implemented, they should be viewed as reference even if the official rules my slightly diverge.
 
 
 ---
@@ -91,6 +89,46 @@ We recommend **Ubuntu** as the primary platform, but the project also works on *
 ### Ubuntu
 
 Tested on **Ubuntu 24.04**, but other versions should also work.
+
+#### Option 1: Using Build Scripts (Recommended)
+
+We provide automated build and run scripts for convenience.
+
+**Setup:**
+
+```sh
+cd <your/local/folder>
+git clone https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds.git
+cd the-hounds
+chmod +x build.sh run.sh
+```
+
+**Build the project:**
+
+```sh
+./build.sh
+```
+
+This script will automatically:
+- Install all system dependencies (clang-format, cmake, git, gnupg, g++, clang, libgtk-3-dev)
+- Install documentation tools (doxygen, graphviz)
+- Configure and build the project using CMake
+
+**Run the game:**
+
+```sh
+./run.sh
+```
+
+By default, this starts one server and two clients. You can customize:
+
+```sh
+./run.sh -n 4
+```
+
+Press `Ctrl+C` to stop all processes.
+
+#### Option 2: Manual Setup
 
 **Install system dependencies:**
 
@@ -129,6 +167,12 @@ make -j$(nproc)
 ./Server 127.0.0.1 12345
 ```
 
+OR simply (for the above defaults):
+
+```sh
+./Server
+```
+
 **Run a client (in a second terminal):**
 
 ```sh
@@ -160,8 +204,8 @@ Use the default Ubuntu distribution.
 
 **Recommended clone locations:**
 
-* **WSL 1**: Clone to `C:\Users\<You>\Documents\Lama`
-* **WSL 2**: Clone to `~/lama` within the Linux environment
+* **WSL 1**: Clone to `C:\Users\<You>\Documents\The-Hounds`
+* **WSL 2**: Clone to `~/the-hounds` within the Linux environment
 
 Once cloned, start WSL, navigate to the folder, and follow the Ubuntu instructions above.
 
@@ -257,7 +301,7 @@ You can then view the documentation by:
 * Opening `docs/html/index.html` in a browser, or
 * Installing the "Live Server" extension in VSCode and selecting “Go Live” on the file
 
-If your pipeline runs successfully, GitLab will also serve the latest version of your documentation under [<your-GitLab-Repo-URL>/-/tree/site/docs/](https://gitlab.inf.ethz.ch/PRV-LECTURERS/exercises/se_cse/2025-lama-project/-/tree/site/docs). You can download it as a zip and browse it similarily as if you had generated it yourself.
+If your pipeline runs successfully, GitLab will also serve the latest version of your documentation under [<your-GitLab-Repo-URL>/-/tree/site/docs/](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/tree/site/docs). You can download it as a zip and browse it similarily as if you had generated it yourself.
 
 ---
 

@@ -325,8 +325,6 @@ TEST(MoveComputation, computeLegalMoves) {
   EXPECT_GE(legalMoves.size(), 2);
 }
 
-/// AUTO GENERATED TESTS FOR SERVER VALIDATE TURN ///
-
 TEST(ServerValidation, ValidFold) {
   std::array<std::optional<std::string>, 4> playerNames = {
       "ID0", "ID1", std::nullopt, std::nullopt};
@@ -477,28 +475,6 @@ TEST(ServerValidation, ValidSwapMove) {
   EXPECT_TRUE(gameState.isValidTurn(validMove));
 }
 
-/* TEST(ServerValidation, InvalidMoveMissingKickoutMovement) {
-  std::array<std::optional<std::string>, 4> playerNames = {
-      "ID0", "ID1", std::nullopt, std::nullopt};
-  BraendiDog::GameState gameState(playerNames);
-
-  Position player0Pos(BoardLocation::TRACK, 5, 0);
-  Position targetPos(BoardLocation::TRACK, 10, 0);
-
-  // Setup: Player 1 marble at target position (should be kicked)
-  gameState.getPlayers()[0]->setMarblePosition(0, player0Pos);
-  gameState.getPlayers()[1]->setMarblePosition(0, targetPos);
-  gameState.getPlayers()[0]->setHand({4});  // FIVE card
-
-  // Create move WITHOUT kickout movement (missing second movement)
-  std::vector<std::pair<MarbleIdentifier, Position>> movements = {
-      {{0, 0}, targetPos}  // Only moving marble, not including kicked marble
-  };
-  Move invalidMove(4, 0, movements);
-
-  EXPECT_FALSE(gameState.isValidTurn(invalidMove));
-} */
-
 TEST(MoveLogic, StartFieldBlocking) {
   std::array<std::optional<std::string>, 4> playerNames = {
       "ID0", "ID1", std::nullopt, std::nullopt};
@@ -587,28 +563,6 @@ TEST(MoveLogic, CannotCrossBlockedStartField) {
 
   EXPECT_FALSE(moveResult.has_value());  // Move should be blocked
 }
-
-/* TEST(MoveLogic, EnteringFinishZone) {
-  std::array<std::optional<std::string>, 4> playerNames = {
-      "ID0", "ID1", std::nullopt, std::nullopt};
-  BraendiDog::GameState gameState(playerNames);
-
-  size_t startField = gameState.getPlayers()[0]->getStartField();
-
-  // Position marble 2 steps before finish entry
-  Position beforeFinish(BoardLocation::TRACK, (startField - 2 + 64) % 64,
-                        0);  // Fixed wraparound
-  gameState.getPlayers()[0]->setMarblePosition(0, beforeFinish);
-  gameState.getPlayers()[0]->setHand({3});  // FOUR card
-
-  // Move should enter finish zone
-  auto moveResult = gameState.validateMove(Card(Rank::FOUR, Suit::CLUBS),
-                                           beforeFinish, {MoveType::SIMPLE, 4});
-
-  ASSERT_TRUE(moveResult.has_value());
-  EXPECT_EQ(moveResult->at(0).second.boardLocation, BoardLocation::FINISH);
-  EXPECT_EQ(moveResult->at(0).second.index, 2);  // 2 steps into finish
-} */
 
 TEST(MoveLogic, MovingWithinFinishZone) {
   std::array<std::optional<std::string>, 4> playerNames = {

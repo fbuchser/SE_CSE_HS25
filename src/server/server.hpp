@@ -9,6 +9,8 @@
 #include <nlohmann/json.hpp>
 #include <thread>
 #include <unordered_map>
+#include <atomic>
+#include <thread>
 
 #include "shared/game.hpp"
 #include "shared/messages.hpp"
