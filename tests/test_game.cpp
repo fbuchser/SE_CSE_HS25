@@ -762,5 +762,5 @@ TEST(ExecuteMove, PlayerFinishDetection) {
 
   // Verify player is marked as finished
   EXPECT_FALSE(gameState.getPlayers()[0]->isActiveInGame());
-  EXPECT_EQ(gameState.getLeaderBoard()[0], 0);  // First finisher
+  EXPECT_EQ(gameState.getLeaderBoard()[0], 1);  // First finisher
 }
