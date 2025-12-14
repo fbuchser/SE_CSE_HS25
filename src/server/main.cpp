@@ -6,28 +6,31 @@
 
 // Function to print usage instructions for running the server
 void printUsage(const char* programName) {
-  std::cout << "Usage: " << programName << " <ServerAddress> <port>"
-            << std::endl;
-  std::cout << "  <ServerAddress>: Default server host address." << std::endl;
-  std::cout << "  <port>: Port number the server listens on." << std::endl;
+    std::cout << "Usage: " << programName << " [ServerAddress] [port]\n";
+    std::cout << "If no arguments are provided, the server defaults to running on 127.0.0.1 12345\n";
 }
 
 int main(int argc, char* argv[]) {
-  // Ensure the correct number of command-line arguments is provided
-  if (argc != 3) {
-    printUsage(argv[0]);  // Print usage instructions
-    return EXIT_FAILURE;  // Exit with error status
-  }
+  // Defaults
+    std::string serverAddress = "127.0.0.1";
+    int port = 12345;
 
   try {
-    // Convert command-line arguments from strings to integers
-    std::string serverAddress = argv[1];
-    int port = std::stoi(argv[2]);
+    if (argc == 1) {
+      // Do nothing, default
+    }
+    else if (argc == 3) {
+      serverAddress = argv[1];
+      port = std::stoi(argv[2]);
 
-    // Validate input values to ensure they are reasonable
-    if (port < 1024 || port > 65535) {
-      throw std::invalid_argument(
-          "Invalid port number. Port must be between 1024 and 65535.");
+      if (port < 1024 || port > 65535) {
+          throw std::invalid_argument(
+              "Invalid port number. Must be between 1024 and 65535.");
+      }
+    }
+    else {
+        printUsage(argv[0]);
+        return EXIT_FAILURE;
     }
 
     // Create a server instance with the given parameters
