@@ -4,14 +4,19 @@
 InputField::InputField(wxWindow* parent, const wxString& label, int labelWidth,
                        const wxString& fieldValue, int fieldWidth)
     : wxPanel(parent, wxID_ANY) {
+  this->SetBackgroundColour(wxColour(203, 163, 110));
   auto horizontalLayout = new wxBoxSizer(wxHORIZONTAL);
 
   this->label = new wxStaticText(this, wxID_ANY, label, wxDefaultPosition,
                                  wxSize(labelWidth, -1));
+  this->label->SetForegroundColour(*wxBLACK);
   horizontalLayout->Add(this->label, 0, wxALIGN_CENTER);
 
-  this->textCtrl = new wxTextCtrl(this, wxID_ANY, fieldValue, wxDefaultPosition,
-                                  wxSize(fieldWidth, -1));
+  this->textCtrl =
+      new wxTextCtrl(this, wxID_ANY, fieldValue, wxDefaultPosition);
+  this->textCtrl->SetBackgroundColour(wxColour(240, 212, 175));
+  this->textCtrl->SetForegroundColour(*wxBLACK);
+
   horizontalLayout->Add(this->textCtrl, 1, wxEXPAND);
 
   this->SetSizerAndFit(horizontalLayout);

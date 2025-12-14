@@ -8,21 +8,26 @@
 // Lobby Frame
 LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
     : wxFrame(nullptr, wxID_ANY, "Game Lobby", wxDefaultPosition,
-              wxSize(700, 300)),
+              wxSize(500, 400)),
       client(client) {
+  // Background panel
+  wxPanel* panel = new wxPanel(this);
+  panel->SetBackgroundColour(wxColour(203, 163, 110));
+
   auto mainSizer = new wxBoxSizer(wxVERTICAL);
 
-  playerList = new wxListBox(this, wxID_ANY);
+  playerList = new wxListBox(panel, wxID_ANY);
+  playerList->SetBackgroundColour(wxColour(240, 212, 175));
   mainSizer->Add(playerList, 1, wxALL | wxEXPAND, 10);
 
   // Ready Button
-  auto readyButton = new wxButton(this, wxID_ANY, "Ready");
+  auto readyButton = new wxButton(panel, wxID_ANY, "Ready");
   readyButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnReadyButtonClicked, this);
   mainSizer->Add(readyButton, 0, wxALIGN_CENTER | wxALL, 5);
 
   if (client->getPlayerIndex() == 0) {
     // Start Game Button (Initially Disabled)
-    startGameButton = new wxButton(this, wxID_ANY, "Start Game");
+    startGameButton = new wxButton(panel, wxID_ANY, "Start Game");
     startGameButton->Bind(wxEVT_BUTTON, &LobbyFrame::OnStartGameButtonClicked,
                           this);
     startGameButton->Enable(false);
@@ -37,7 +42,13 @@ LobbyFrame::LobbyFrame(wxWindow* parent, Client* client)
   });
 
   this->Bind(wxEVT_THREAD, &LobbyFrame::OnServerUpdate, this);
-  this->SetSizer(mainSizer);
+
+  panel->SetSizer(mainSizer);
+  auto frameSizer = new wxBoxSizer(wxVERTICAL);
+  frameSizer->Add(panel, 1, wxEXPAND);  // make panel fill the frame
+  this->SetSizer(frameSizer);
+  this->SetMinSize(wxSize(500, 400));
+  this->Layout();
 }
 
 void LobbyFrame::OnReadyButtonClicked(wxCommandEvent& event) {
