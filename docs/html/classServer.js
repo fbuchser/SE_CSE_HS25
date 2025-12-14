@@ -31,7 +31,6 @@ var classServer =
     [ "stop", "classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4", null ],
     [ "waitForPlayers", "classServer.html#a51e70a4e47fd22661b0cda716d617de7", null ],
     [ "acceptor_", "classServer.html#abceb98d2ad2920fe6a91b198c492c0a1", null ],
-    [ "clientThreads_", "classServer.html#ae096df0a36a5dd6896491a091276b523", null ],
     [ "connectionTimeout_", "classServer.html#a36458d5c251bff8ce6cfb8e4cf806fc9", null ],
     [ "game_", "classServer.html#ade67049a1ee3f700741a7c7e8ac019e3", null ],
     [ "gameRunning_", "classServer.html#a331db833a96cfef4848aed20b23940b0", null ],
@@ -40,7 +39,5 @@ var classServer =
     [ "playersMutex_", "classServer.html#a7d85223906b617592e31864f7a7d1690", null ],
     [ "port_", "classServer.html#afae16357ea27fbd44c37e63cc9481c13", null ],
     [ "running_", "classServer.html#a47ffa90071b4fd66156ca624c628f3c1", null ],
-    [ "serverAddress_", "classServer.html#a0e3a55e91c596e3574af291f26debf9e", null ],
-    [ "shuttingDown_", "classServer.html#ae1ace7af9251c177023728a435ad7df8", null ],
-    [ "threadsMutex_", "classServer.html#abe4a47f02e8d493c2db4d0efbaf454f8", null ]
+    [ "serverAddress_", "classServer.html#a0e3a55e91c596e3574af291f26debf9e", null ]
 ];

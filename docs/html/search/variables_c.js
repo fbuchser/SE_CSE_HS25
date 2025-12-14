@@ -8,6 +8,6 @@ var searchData=
   ['movecontroller_5',['moveController',['../classMainGameFrame.html#a785e79d34147cc7c55ef5226354c95af',1,'MainGameFrame']]],
   ['movements_6',['movements',['../structBraendiDog_1_1Move.html#a0a9a87806308489c8ae52c03431eea06',1,'BraendiDog::Move']]],
   ['moverules_7',['moveRules',['../classBraendiDog_1_1Card.html#a33f57e43a8bc3b6e77c8bfdafac48f7e',1,'BraendiDog::Card']]],
-  ['msgtype_5f_8',['msgtype_',['../classClientRequest.html#aab7fe9223efacde031d36401ab937e5e',1,'ClientRequest::msgType_'],['../classServerResponse.html#a385d75b7de7cfd0c1d493f9f7d0af4b7',1,'ServerResponse::msgType_'],['../classBroadcastMessage.html#a06674a5b09931b0cb5e658a5ba88aded',1,'BroadcastMessage::msgType_'],['../classPrivateMessage.html#a720fe0eea571a172e8cd8a1f0159da1c',1,'PrivateMessage::msgType_']]],
+  ['msgtype_5f_8',['msgtype_',['../classClientRequest.html#aab7fe9223efacde031d36401ab937e5e',1,'ClientRequest::msgType_'],['../classServerResponse.html#a385d75b7de7cfd0c1d493f9f7d0af4b7',1,'ServerResponse::msgType_'],['../classBroadcastMessage.html#a06674a5b09931b0cb5e658a5ba88aded',1,'BroadcastMessage::msgType_'],['../classPrivateMessage.html#a720fe0eea571a172e8cd8a1f0159da1c',1,'PrivateMessage::msgType_'],['../classMetaMessage.html#a5c2c450c76e7d612103158f3d25a4931',1,'MetaMessage::msgType_']]],
   ['myplayerindex_5f_9',['myPlayerIndex_',['../classMovePhaseController.html#a53ed9bbb3f2ee5e6b0b5406fbe4ed945',1,'MovePhaseController']]]
 ];

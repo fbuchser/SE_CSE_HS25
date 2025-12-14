@@ -15,6 +15,5 @@ var searchData=
   ['onstartgamebuttonclicked_12',['OnStartGameButtonClicked',['../classLobbyFrame.html#ae872486b9e40554c5acef79775bfd190',1,'LobbyFrame']]],
   ['onsuccessfulconnection_13',['onSuccessfulConnection',['../classServer.html#a87247b8c3575afbe67885dd71afbb9d9',1,'Server']]],
   ['operator_21_3d_14',['operator!=',['../classBraendiDog_1_1Card.html#ab8c25bcbd74a43bd7f04eb909bfa8843',1,'BraendiDog::Card::operator!=()'],['../structBraendiDog_1_1Position.html#aa2bdd6f5b3a7f4359870f7c57cd326d7',1,'BraendiDog::Position::operator!=()']]],
-  ['operator_3d_15',['operator=',['../structServer_1_1ClientInfo.html#ac89e8df49baa3a845f38e4d113c6e320',1,'Server::ClientInfo::operator=(ClientInfo &amp;&amp;)=default'],['../structServer_1_1ClientInfo.html#af4420967f579410ace35078c106da6e6',1,'Server::ClientInfo::operator=(const ClientInfo &amp;)=delete']]],
-  ['operator_3d_3d_16',['operator==',['../classBraendiDog_1_1Card.html#a1de1ab9c0482b7613126928add186cc9',1,'BraendiDog::Card::operator==()'],['../structBraendiDog_1_1Position.html#a78d540266d29ed97cd4a5732ea7e9a28',1,'BraendiDog::Position::operator==()']]]
+  ['operator_3d_3d_15',['operator==',['../classBraendiDog_1_1Card.html#a1de1ab9c0482b7613126928add186cc9',1,'BraendiDog::Card::operator==()'],['../structBraendiDog_1_1Position.html#a78d540266d29ed97cd4a5732ea7e9a28',1,'BraendiDog::Position::operator==()']]]
 ];

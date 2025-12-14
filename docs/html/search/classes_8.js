@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['readymessage_0',['ReadyMessage',['../classReadyMessage.html',1,'']]],
-  ['readyresponsemessage_1',['ReadyResponseMessage',['../classReadyResponseMessage.html',1,'']]]
+  ['lobbyframe_0',['LobbyFrame',['../classLobbyFrame.html',1,'']]]
 ];
