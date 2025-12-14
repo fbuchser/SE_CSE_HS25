@@ -1,12 +1,14 @@
-# Brändi Dog
+# Brändi Dog 🐕
+
+*Where marbles race, cards rule, and friendships are temporarily ruined!*
+
 ![Brändi-Dog-logo](./assets/braendi_dog_logo.png)
 
 [![Tests](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/pipelines)
 [![Coverage](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/pipelines)
 
-This project is a C++ implementation of the card game *LAMA*®️ by AMIGO™️. It is open-source and serves as a template for the project in the ETH course *Software Engineering*. All parts of this template may be reused for your own game project.
+This project is a C++ implementation of the swiss game Brändi Dog. It is designed for 2-4 players.
 
-> Quick Note: Although the correct spelling of the camel like animal in English is Lama, in Spanish, one would write it with two l's, i.e., llama. Which is pronounced I-ama.
 
 ---
 
@@ -14,7 +16,7 @@ This project is a C++ implementation of the card game *LAMA*®️ by AMIGO™️
 
 * [`assets`](assets): Contains image files for the graphical user interface (GUI) and the documentation website.
 * [`help`](help): Additional documentation and guides. Includes a quick checklist and suggested improvements to better understand the project structure.
-* [`src`](src): Source code of the LAMA game (.cpp and .hpp files).
+* [`src`](src): Source code of the Brändi Dog game (.cpp and .hpp files).
 * [`tests`](tests): Unit tests for the core game logic.
 * [`diagrams`](diagrams): UML diagrams that visualize how the classes interact.
 * **Root files**:
@@ -26,27 +28,48 @@ This project is a C++ implementation of the card game *LAMA*®️ by AMIGO™️
 
 ---
 
-## Game Rules
+## 🎮 Game Overview
 
-For a complete overview, refer to the official [LAMA rulebook](https://www.amigo.games/wp-content/uploads/2024/08/19420-031-2019-Lama_Manual_002_LAYOUT1.pdf).
+Players move their marbles around the cross-shaped board according to the cards they play. The game combines tactical decision-making with the luck of the draw, creating a balanced and engaging experience.
+<!-- ![Brändi Dog Board](./assets/braendi_dog_logo.png) -->
 
-The game consists of cards with values from 1 to 6, plus special lama cards. On each turn, players choose one of three actions:
 
-* Play a card
-* Draw a card
-* Quit the round
+### ✨ Key Features:
 
-A card can be played only if it matches the top discard in value or is exactly one higher (e.g., a 3 can follow a 2 or another 3).
-lama cards can follow a 6 or another lama, and 1s can be played on top of lamas.
+* **2-4 Players**: Simple to learn but with deep strategic elements
+* **Card-Driven Movement**: Use cards like Aces, Kings, Jacks and number cards to navigate the board
+* **Special Actions**: Exchange marbles with opponents, send opponents back to the kennel, or use special shortcuts
+* **Multiple Strategies**: Decide whether to rush forward, block opponents, or play defensively
 
-The round ends when:
+### 📝 Game Rules
 
-* A player has played all their cards, or
-* All players have quit
+* Each player starts with 4 marbles in their kennel
+* Players use cards to move their marbles around the board
+* To get a marble out of the kennel, you need an **ACE**, **KING**, or **JOKER**
+* The first marble placed on a start position creates a blockade that cannot be passed
+* If two marbles land on the same space, the first one is sent back to the kennel
+* Use the **SEVEN** card to split moves between multiple marbles
+* Use the **JACK** card to exchange positions with another player's marble
+* Players must use all available cards in their hand each round
+* If a player has no valid moves, their hand is automatically cleared and they wait for others to complete the round
+* The dice on the right indicates how many cards are distributed in each round (6 cards in 1st round, 5 in 2nd, and so on until 2 cards in 5th round, then starts again with 6)
+* Marbles at the finish cannot be jumped over - you need to use your cards to move marbles within the finish area
+* The first player to get all 4 marbles to the finish wins!
+* **Special Rule**: For a more exciting gameplay experience, we allow players to go backwards to reach the finish! Use your **FOUR** wisely!🕺
 
-Unplayed cards count as penalty points — but each value only counts once per round. lama cards are worth 10 points.
-If a player discards all their cards, they may deduct one penalty point.
-The game ends when a player reaches 40 points. The winner is the player with the fewest points.
+### 🃏 Card Values
+
+* **ACE**: Start or move 1 or 11 spaces
+* **KING**: Start or move 13 spaces
+* **QUEEN**: Move 12 spaces
+* **JACK**: Exchange one of your marbles with an opponent's marble
+* **Number cards 2-10**: Move the corresponding number of spaces
+* **FOUR**: Can move forward OR backward
+* **SEVEN**: Can be split between multiple moves
+* **JOKER**: Use as any card value
+
+For a complete overview, refer to the official [Brändi Dog rulebook](https://www.connexxion24.com/downloads/anleitungen-braendi-dog/Spielregeln-braendi-dog-englisch.pdf).
+
 
 ---
 
@@ -56,11 +79,6 @@ The game ends when a player reaches 40 points. The winner is the player with the
 * **sockpp** – TCP networking
 * **nlohmann/json** – JSON serialization
 * **googletest** – Unit testing
-
-To adapt this template to a different game, basic knowledge of **wxWidgets** and **JSON serialization** is sufficient.
-If issues arise, consult the teaching assistants during the exercise sessions.
-
-> **Tip**: Install and familiarize yourself with **Doxygen** and **Graphviz** to generate the documentation. See the *Documentation* section.
 
 ---
 
@@ -91,7 +109,7 @@ sudo apt install doxygen graphviz
 
 ```sh
 cd <your/local/folder>
-git clone https://gitlab.inf.ethz.ch/PRV-LECTURERS/exercises/se_cse/2025-lama-project.git
+git clone https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds.git
 ```
 
 **First-Time Compilation:**
@@ -180,7 +198,7 @@ make
 
 ---
 
-## Using CLion
+<!-- ## Using CLion
 
 [CLion](https://www.jetbrains.com/clion/) is a full-featured C++ IDE. ETH students can access it for free.
 Follow the setup guide [here](https://readme.phys.ethz.ch/documentation/jetbrains_edu_account/).
@@ -197,7 +215,7 @@ CLion offers many quality-of-life features for C++ development. We recommend get
 * `Build > Build All in 'Debug'`
 * Wait for compilation of `Server`, `Client`, and `test_game` executables
 
----
+--- -->
 
 ## Running the Game & Tests
 
@@ -243,7 +261,7 @@ If your pipeline runs successfully, GitLab will also serve the latest version of
 
 ---
 
-## Guides
+<!-- ## Guides
 
 See the [`help`](help) directory for:
 
@@ -253,7 +271,7 @@ See the [`help`](help) directory for:
 * [Other testing ideas](help/other-testing-ideas.md)
 * [Getting started checklist](help/getting-started.md)
 
----
+--- -->
 
 ## Dependency Management
 
