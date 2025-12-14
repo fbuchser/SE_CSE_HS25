@@ -18,7 +18,7 @@ This project is a C++ implementation of the swiss game Brändi Dog. It is design
 <!-- * [`help`](help): Additional documentation and guides. Includes a quick checklist and suggested improvements to better understand the project structure. -->
 * [`src`](src): Source code of the Brändi Dog game (.cpp and .hpp files).
 * [`tests`](tests): Unit tests for the core game logic.
-<!-- * [`diagrams`](diagrams): UML diagrams that visualize how the classes interact. -->
+* [`diagrams`](diagrams): UML diagrams that visualize how the classes interact.
 * **Root files**:
 
   * [`CMakeLists.txt`](CMakeLists.txt): Build configuration file.
@@ -28,17 +28,17 @@ This project is a C++ implementation of the swiss game Brändi Dog. It is design
 
 ---
 
-## 🎮 Game Overview
+## Game Overview
 
 Players move their marbles around the cross-shaped board according to the cards they play. The game combines tactical decision-making with the luck of the draw, creating a balanced and engaging experience.
 
-### ✨ Key Features:
+### Key Features:
 
 * **2-4 Players**: Simple to learn but with deep strategic elements
 * **Card-Driven Movement**: Use cards like Aces, Kings, Jacks and number cards to navigate the board
 * **Special Actions**: Exchange marbles with opponents, send opponents back home, or use special walking cards
 
-### 📝 Game Rules
+### Game Rules
 
 * Each player starts with 4 marbles in their home
 * Players use cards to move their marbles around the board
@@ -54,7 +54,7 @@ Players move their marbles around the cross-shaped board according to the cards 
 * The first player to get all 4 marbles to the finish wins!
 * **Special Rule**: For a more exciting gameplay experience, we allow players to go backwards to reach the finish! Use your **FOUR** wisely! (Same as there are many in UNO this is an unofficial-official rule.)
 
-### 🃏 Card Values
+### Card Values
 
 * **ACE**: Start or move 1 or 11 spaces
 * **KING**: Start or move 13 spaces
