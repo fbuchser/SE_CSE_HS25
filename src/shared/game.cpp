@@ -763,6 +763,13 @@ GameState::checkSevenMove(const Position& marblePos, int moveValue) const {
 
           // Add sent home opponent marble as well
           for (const MarbleIdentifier& oppMarble : sentHomeMarbles) {
+            // access opponent player
+            const auto& opponentPlayerOpt = players[oppMarble.playerID];
+            if (opponentPlayerOpt->getMarblePosition(oppMarble.marbleIdx)
+                    .index > ourStartIdx) {
+              continue;  // skip adding opponent marble if it is after our start
+                         // (for finish entry)
+            }
             walkingOptions.push_back(
                 {oppMarble, Position(BoardLocation::HOME, oppMarble.marbleIdx,
                                      oppMarble.playerID)});
@@ -770,7 +777,7 @@ GameState::checkSevenMove(const Position& marblePos, int moveValue) const {
         }
       }
 
-      // FOURTH: Add track position ONLY if not occupied by own marble
+      // Add track position ONLY if not occupied by own marble
       if (occupant.has_value() && occupant->playerID == currentPlayer) {
         continue;  // skip adding track position if occupied by own marble
       }
