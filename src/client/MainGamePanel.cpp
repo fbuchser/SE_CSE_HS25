@@ -1283,8 +1283,7 @@ void MainGameFrame::OnServerUpdate(wxThreadEvent& event) {
         auto* finMsg = static_cast<PlayerFinishedMessage*>(message.get());
         const size_t pId = finMsg->playerId;
         std::string playerName = getPlayerDisplayName(pId);
-        statusText->SetLabel("Player " + playerName +
-                             " has finished the game!");
+        statusText->SetLabel(playerName + " has finished the game!");
         if (pId == static_cast<size_t>(client->getPlayerIndex())) {
           // Update pop card in local copy of gamestate
           auto& playerOpt = gameState_.getPlayerByIndex(pId);
@@ -1584,6 +1583,7 @@ void MainGameFrame::OnRulesButtonClicked(wxCommandEvent& event) {
   wxDialog* rulesDialog =
       new wxDialog(this, wxID_ANY, "Brändi Dog Rules", wxDefaultPosition,
                    wxSize(800, 600), wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER);
+  rulesDialog->SetBackgroundColour(wxColour(203, 163, 110));
 
   if (!rulesImageBitmap.IsOk()) {
     rulesImageBitmap = wxBitmap("../assets/Rules.png", wxBITMAP_TYPE_PNG);
@@ -1734,8 +1734,9 @@ bool MainGameFrame::IsSevenCard(int handIndex) const {
 bool MainGameFrame::ShowJokerSelectionPopup(int handIndex) {
   // Create a dialog for the Joker selection
   wxDialog* jokerDialog =
-      new wxDialog(this, wxID_ANY, "Select Joker Value", wxDefaultPosition,
-                   wxSize(700, 350), wxDEFAULT_DIALOG_STYLE);
+      new wxDialog(this, wxID_ANY, "Joker", wxDefaultPosition, wxSize(700, 350),
+                   wxDEFAULT_DIALOG_STYLE);
+  jokerDialog->SetBackgroundColour(wxColour(203, 163, 110));
 
   // Create a scrolled window to hold the card options
   wxScrolledWindow* scrollPanel = new wxScrolledWindow(jokerDialog, wxID_ANY);
