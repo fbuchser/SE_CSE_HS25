@@ -47,25 +47,59 @@ void Server::start() {
       ", waiting for players...");
 
   waitForPlayers();
+  stop();
 }
 
 void Server::stop() {
-  if (!running_) {
+  static std::atomic<bool> stopped{false};
+  if (stopped.exchange(true)) {
     return;
   }
+  
+  log("Shutting down server");
+  shuttingDown_ = true;
 
-  running_ = false;
-  acceptor_.shutdown();  // Prevent further connections
-
-  // Close all client connections
-  for (auto& player : players_) {
-    // Gracefully close the connection
-    player.socket->shutdown();
-    player.socket->close();
-    player.isActive = false;
-    player.isReady = false;
+  if (acceptor_.is_open()) {
+    acceptor_.shutdown();
+    acceptor_.close();
   }
-  numPlayers_ = 0;
+
+  // Close sockets
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    for (auto& player : players_) {
+      if (player.socket) {
+        player.socket->shutdown();
+      }
+    }
+  }
+
+  // Clean up threads
+    {
+    std::lock_guard<std::mutex> lock(threadsMutex_);
+    auto self = std::this_thread::get_id();
+
+    for (auto& t : clientThreads_) {
+      if (t.joinable() && t.get_id() != self) {
+        t.join();
+      }
+    }
+    clientThreads_.clear();
+  }
+
+  // Clean up players
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    for (auto& player : players_) {
+      if (player.socket) {
+        player.socket->close();
+        player.socket.reset();
+      }
+      player.isActive = false;
+      player.isReady = false;
+    }
+  }
+
   log("Server stopped.");
 }
 
@@ -94,6 +128,12 @@ void Server::waitForPlayers() {
 
     sockpp::tcp_socket sock = acceptor_.accept();
     if (!sock) {
+
+      // Check if server is running
+      if (!running_) {
+        return ;
+      }
+
       throw std::runtime_error("Error accepting connection: " +
                                acceptor_.last_error_str());
     }
@@ -105,7 +145,11 @@ void Server::waitForPlayers() {
     }
 
     // Start a thread to process actions for this client
-    std::thread(&Server::handleNewMessage, this, playerId).detach();
+    {
+      std::lock_guard<std::mutex> lock(threadsMutex_);
+      clientThreads_.emplace_back(&Server::handleNewMessage, this, playerId);
+    }
+    // std::thread(&Server::handleNewMessage, this, playerId).detach();
 
     broadcastPlayerList();
   }
@@ -340,7 +384,10 @@ void Server::handleGameEnd() {
   broadcastMessage(resultsMsg.toJson());
 
   gameRunning_ = false;
-  stop();
+  running_ = false;
+
+  acceptor_.shutdown();
+  acceptor_.close();
 }
 
 void Server::handleDisconnect(const size_t playerId) {
@@ -363,20 +410,30 @@ void Server::handleDisconnect(const size_t playerId) {
     numPlayers_--;
 
     log("Cleaned up after disconnected player " + std::to_string(playerId));
-
-    if (numPlayers_ <= 1) {
-      handleGameEnd();
-    }
   }
 
   broadcastPlayerList();
+
+   if (!shuttingDown_ && numPlayers_ <= 1) {
+      handleGameEnd();
+    }
 }
 
 void Server::handleNewMessage(int playerId) {
   while (running_) {
     try {
+      sockpp::tcp_socket* socket = nullptr;
+
+      {
+        std::lock_guard<std::mutex> lock(playersMutex_);
+        if (!players_[playerId].isActive || !players_[playerId].socket) {
+          return;
+        }
+        socket = players_[playerId].socket.get();
+      }
+
       char buf[1024];
-      ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
+      ssize_t n = socket->read(buf, sizeof(buf));
 
       // Connection closed or error reading from socket
       if (n <= 0) {
@@ -536,6 +593,11 @@ void Server::startGame() {
 }
 
 void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
+  if (!running_ || shuttingDown_) {
+    log("Server not running, cannot send message");
+    return;
+  }
+
   if (playerId < 0 || playerId >= 4) {
     log("Sending message to invalid player ID.");
     return;

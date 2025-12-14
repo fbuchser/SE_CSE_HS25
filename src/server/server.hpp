@@ -97,7 +97,12 @@ class Server {
   bool gameRunning_ = false;  ///< Flag to control game running status
   bool running_ = true;       ///< Flag to control server status
 
-  std::chrono::seconds
+  std::atomic<bool> shuttingDown_{false};       ///< Atomic flag to control server shutdown status
+
+  std::vector<std::thread> clientThreads_;
+  std::mutex threadsMutex_;
+  
+    std::chrono::seconds
       connectionTimeout_;  ///< Seconds until an unresponsive client is
                            ///< considered disconnected.
 
