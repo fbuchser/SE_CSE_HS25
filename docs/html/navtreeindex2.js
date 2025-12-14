@@ -1,5 +1,12 @@
 var NAVTREEINDEX2 =
 {
+"classPlayerFinishedMessage.html#a837413123c25cb03ecd19200a3cfa4ad":[1,0,28,3],
+"classPlayerFinishedMessage.html#abba79f24cb0a8e030e9dae4153e20ea1":[1,0,28,1],
+"classPlayerListUpdateMessage.html":[1,0,30],
+"classPlayerListUpdateMessage.html#a02435f5adb7be3fc86189ca48451eacd":[1,0,30,3],
+"classPlayerListUpdateMessage.html#a62eb35960b363afbc2b9513de18140cb":[1,0,30,1],
+"classPlayerListUpdateMessage.html#a8911f86248891a81cf54fb7e9a21ea54":[1,0,30,2],
+"classPlayerListUpdateMessage.html#af0019f8fa0175f43abf66f6ea11aea45":[1,0,30,0],
 "classPrivateMessage.html":[1,0,32],
 "classPrivateMessage.html#a07eaf5c9cf59ca75bf8c0140b2701206":[1,0,32,5],
 "classPrivateMessage.html#a393e0b32be40e9d6acdfdf89021f2484":[1,0,32,2],
@@ -242,12 +249,5 @@ var NAVTREEINDEX2 =
 "namespaceBraendiDog.html":[0,0,0],
 "namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dce":[0,0,0,7],
 "namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dcea46fc23bc4e4d57e5469a39658a6dd3e8":[0,0,0,7,2],
-"namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac":[0,0,0,7,4],
-"namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dcead87e694304035b0809656ca967f51c7c":[0,0,0,7,3],
-"namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceae5564829e2f85f6a6873a9d5c4f26d09":[0,0,0,7,0],
-"namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceaebcf71d9bbc715c43f24a10cce77dab4":[0,0,0,7,1],
-"namespaceBraendiDog.html#a1395127f1bc3566fdfe4269dd28ed025":[0,0,0,17],
-"namespaceBraendiDog.html#a17aa0f11ddd0a31387644d2bbd44b8f1":[0,0,0,21],
-"namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488":[0,0,0,8],
-"namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488a02d144e18eda99bcb94f3a764756805e":[0,0,0,8,11]
+"namespaceBraendiDog.html#a0918decf86a9d7bd47421a6d9ca71dceab078ffd28db767c502ac367053f6e0ac":[0,0,0,7,4]
 };

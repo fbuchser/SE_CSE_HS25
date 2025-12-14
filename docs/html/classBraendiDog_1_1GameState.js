@@ -4,6 +4,7 @@ var classBraendiDog_1_1GameState =
     [ "GameState", "classBraendiDog_1_1GameState.html#a914bfb153c3868f7cf70a13b000739e5", null ],
     [ "addLeaderBoardDisconnected", "classBraendiDog_1_1GameState.html#a44f1d3f39b1a3c31fd35deca5a327fe4", null ],
     [ "addLeaderBoardFinished", "classBraendiDog_1_1GameState.html#a49580c9b9ea09db9d94dc36e16a145e5", null ],
+    [ "addLeaderBoardUnfinished", "classBraendiDog_1_1GameState.html#a7d2ee33147480e640aa45501f6d6fc2b", null ],
     [ "applyTempSevenMove", "classBraendiDog_1_1GameState.html#a3837d2427189dd7dff676b0b3db7c70c", null ],
     [ "checkGameEnd", "classBraendiDog_1_1GameState.html#ace703911986baf046808e9df4e905b5b", null ],
     [ "checkJokerMove", "classBraendiDog_1_1GameState.html#aa9b9961e6ee20e091ce91fc97e1531e9", null ],

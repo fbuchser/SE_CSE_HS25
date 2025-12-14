@@ -24,13 +24,14 @@ var searchData=
   ['setstartblocked_21',['setStartBlocked',['../classBraendiDog_1_1Player.html#a903d8dad4713cd3e6ea13d6cba5fa3fb',1,'BraendiDog::Player']]],
   ['setupdatecallback_22',['setUpdateCallback',['../classClient.html#a7f73e02bcf5e128fe7d645a32a73a441',1,'Client']]],
   ['showjokerselectionpopup_23',['ShowJokerSelectionPopup',['../classMainGameFrame.html#a854e8a6dfa6e5c40d9ee33b72ce91253',1,'MainGameFrame']]],
-  ['skipturnrequestmessage_24',['skipturnrequestmessage',['../classSkipTurnRequestMessage.html#ad0e0d97ed252d518a26d36bfb2506db7',1,'SkipTurnRequestMessage::SkipTurnRequestMessage(size_t id)'],['../classSkipTurnRequestMessage.html#abac521b7cb6654d8b347b4b7eb4c8fcf',1,'SkipTurnRequestMessage::SkipTurnRequestMessage()=default']]],
-  ['skipturnresponsemessage_25',['skipturnresponsemessage',['../classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341',1,'SkipTurnResponseMessage::SkipTurnResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classSkipTurnResponseMessage.html#ae0770207d03c4393f4c508f3184240e8',1,'SkipTurnResponseMessage::SkipTurnResponseMessage()=default']]],
-  ['spotindextoposition_26',['spotIndexToPosition',['../classMainGameFrame.html#a6b56cf850e58fbf53ec1140ec029a3d6',1,'MainGameFrame']]],
-  ['start_27',['start',['../classServer.html#a7eac07d2582fa01c2671362efa955b31',1,'Server']]],
-  ['startgame_28',['startGame',['../classServer.html#aa1574f3bedbb825909ce77fe986c87a8',1,'Server']]],
-  ['startgamerequestmessage_29',['startgamerequestmessage',['../classStartGameRequestMessage.html#a529462d98ac63c38d278699771aabbcf',1,'StartGameRequestMessage::StartGameRequestMessage(size_t id)'],['../classStartGameRequestMessage.html#a0e33e4d4714f77d2ba035fbf64bdeae9',1,'StartGameRequestMessage::StartGameRequestMessage()=default']]],
-  ['startgameresponsemessage_30',['startgameresponsemessage',['../classStartGameResponseMessage.html#a711934d3b3bf321c020f21711215ff3c',1,'StartGameResponseMessage::StartGameResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classStartGameResponseMessage.html#a29d6e5032f9a79a342ac6e4ac1eb6040',1,'StartGameResponseMessage::StartGameResponseMessage()=default']]],
-  ['stop_31',['stop',['../classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4',1,'Server']]],
-  ['stringtomessagetype_32',['stringToMessageType',['../messages_8hpp.html#a938b9f13040ed28987a99796b437041b',1,'messages.hpp']]]
+  ['showresults_24',['ShowResults',['../classMainGameFrame.html#a7d73c99f281708d12ccf79ed8ba6171a',1,'MainGameFrame']]],
+  ['skipturnrequestmessage_25',['skipturnrequestmessage',['../classSkipTurnRequestMessage.html#ad0e0d97ed252d518a26d36bfb2506db7',1,'SkipTurnRequestMessage::SkipTurnRequestMessage(size_t id)'],['../classSkipTurnRequestMessage.html#abac521b7cb6654d8b347b4b7eb4c8fcf',1,'SkipTurnRequestMessage::SkipTurnRequestMessage()=default']]],
+  ['skipturnresponsemessage_26',['skipturnresponsemessage',['../classSkipTurnResponseMessage.html#ae0770207d03c4393f4c508f3184240e8',1,'SkipTurnResponseMessage::SkipTurnResponseMessage()=default'],['../classSkipTurnResponseMessage.html#ac1dc90de3086d29c3a8a0d2d70563341',1,'SkipTurnResponseMessage::SkipTurnResponseMessage(bool success, std::string err=&quot;&quot;)']]],
+  ['spotindextoposition_27',['spotIndexToPosition',['../classMainGameFrame.html#a6b56cf850e58fbf53ec1140ec029a3d6',1,'MainGameFrame']]],
+  ['start_28',['start',['../classServer.html#a7eac07d2582fa01c2671362efa955b31',1,'Server']]],
+  ['startgame_29',['startGame',['../classServer.html#aa1574f3bedbb825909ce77fe986c87a8',1,'Server']]],
+  ['startgamerequestmessage_30',['startgamerequestmessage',['../classStartGameRequestMessage.html#a529462d98ac63c38d278699771aabbcf',1,'StartGameRequestMessage::StartGameRequestMessage(size_t id)'],['../classStartGameRequestMessage.html#a0e33e4d4714f77d2ba035fbf64bdeae9',1,'StartGameRequestMessage::StartGameRequestMessage()=default']]],
+  ['startgameresponsemessage_31',['startgameresponsemessage',['../classStartGameResponseMessage.html#a711934d3b3bf321c020f21711215ff3c',1,'StartGameResponseMessage::StartGameResponseMessage(bool success, std::string err=&quot;&quot;)'],['../classStartGameResponseMessage.html#a29d6e5032f9a79a342ac6e4ac1eb6040',1,'StartGameResponseMessage::StartGameResponseMessage()=default']]],
+  ['stop_32',['stop',['../classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4',1,'Server']]],
+  ['stringtomessagetype_33',['stringToMessageType',['../messages_8hpp.html#a938b9f13040ed28987a99796b437041b',1,'messages.hpp']]]
 ];
