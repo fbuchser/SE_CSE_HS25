@@ -167,6 +167,10 @@ void GameState::disconnectPlayer(size_t playerIndex) {
   auto& playerOpt = players[playerIndex];
   if (playerOpt.has_value()) {
     Player& player = playerOpt.value();
+    if (player.getId() == playerIndex) {
+      // Update current player to next active in round
+      updateCurrentPlayer();
+    }
     player.setActiveInGame(false);
     player.setActiveInRound(false);
     // Clear player's hand and reset marbles

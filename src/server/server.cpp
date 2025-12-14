@@ -472,7 +472,7 @@ void Server::handleNewMessage(int threadId) {
       
       socket = players_[playerId].socket.get();
     }
-    
+
     try {
 
       char buf[1024];
@@ -636,15 +636,22 @@ void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
     return;
   }
 
-  auto& p = players_[playerId];
-  if (!p.isActive || !p.socket) {
-    log("Sending message to inactive player.");
-    return;
+  // Get socket pointer under lock to prevent race conditions
+  sockpp::tcp_socket* socket = nullptr;
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    auto& p = players_[playerId];
+    if (!p.isActive || !p.socket) {
+      log("Sending message to inactive player.");
+      return;
+    }
+    socket = p.socket.get();
   }
 
+  // Send message without holding lock (I/O should not block mutex)
   try {
     std::string data = message.dump() + "\n";
-    p.socket->write(data);
+    socket->write(data);
 
     log("Sending message to " + std::to_string(playerId) + ": " + data);
   } catch (const std::exception& e) {
@@ -654,10 +661,20 @@ void Server::messagePlayer(int playerId, const nlohmann::json& message) const {
 }
 
 void Server::broadcastMessage(const nlohmann::json& message) const {
-  for (auto& p : players_) {
-    if (p.isActive) {
-      messagePlayer(p.id, message);
+  // Collect active player IDs under lock to avoid race conditions with ID reassignment
+  std::vector<int> activePlayerIds;
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    for (const auto& p : players_) {
+      if (p.isActive) {
+        activePlayerIds.push_back(p.id);
+      }
     }
+  }
+  
+  // Send messages without holding the lock (I/O should not block mutex)
+  for (int playerId : activePlayerIds) {
+    messagePlayer(playerId, message);
   }
 }
 
