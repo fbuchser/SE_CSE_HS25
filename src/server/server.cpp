@@ -444,30 +444,36 @@ void Server::handleDisconnect(const size_t playerId) {
 }
 
 void Server::handleNewMessage(int threadId) {
-  // Find player based on thread ID
-  int playerId = -1;
-  for (auto& p : players_) {
-    if (p.threadId == threadId) {
-      playerId = p.id;
-    }
-  }
+  while (true) {
+    int playerId = -1;
+    sockpp::tcp_socket* socket = nullptr;
 
-  if (playerId < 0) {
-    logError("Received message from invalid thread");
-    return;
-  }
-
-  while (players_[playerId].isActive) {
-    try {
-      sockpp::tcp_socket* socket = nullptr;
-
-      {
-        std::lock_guard<std::mutex> lock(playersMutex_);
-        if (!players_[playerId].isActive || !players_[playerId].socket) {
-          return;
+    // Find current player by threadId and get socket - all under lock
+    {
+      std::lock_guard<std::mutex> lock(playersMutex_);
+      
+      // Find player based on thread ID
+      for (auto& p : players_) {
+        if (p.threadId == threadId && p.isActive) {
+          playerId = p.id;
+          break;
         }
-        socket = players_[playerId].socket.get();
       }
+      
+      // Exit if player not found or inactive
+      if (playerId < 0) {
+        return;
+      }
+      
+      // Exit if no socket
+      if (!players_[playerId].socket) {
+        return;
+      }
+      
+      socket = players_[playerId].socket.get();
+    }
+    
+    try {
 
       char buf[1024];
       ssize_t n = socket->read(buf, sizeof(buf));
