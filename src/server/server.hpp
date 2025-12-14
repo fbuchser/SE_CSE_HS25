@@ -81,8 +81,10 @@ class Server {
     ClientInfo(const ClientInfo&) = delete;
     ClientInfo& operator=(const ClientInfo&) = delete;
 
-    int threadId = -1;  ///< ID to identify the listener thread of the client
-    int id = -1;        ///< ID of the player
+    int connectionId =
+        -1;       ///< Immutable connection identifier (for thread tracking)
+    int id = -1;  ///< Mutable game player ID (0-3, can change on lobby
+                  ///< rearrangement)
     std::unique_ptr<sockpp::tcp_socket>
         socket;             ///< Connection socket of the client
     std::string name;       ///< Player name.
@@ -95,14 +97,19 @@ class Server {
   std::string serverAddress_;  ///< Address of the server.
   int port_;                   ///< Port number for the server.
 
-  mutable std::mutex playersMutex_;  ///< Protects players_ and numPlayers_ from
-                                     ///< race conditions
+  mutable std::mutex playersMutex_;  ///< Protects players_,
+                                     ///< connectionToPlayer_, and numPlayers_
 
   int numPlayers_ = 0;  ///< Number of players.
   std::array<ClientInfo, 4>
       players_;  ///< Fixed slots for up to 4 players in the game (IDs 0–3).
 
   static const std::vector<int> idAssignmentOrder;
+  static std::atomic<int>
+      nextConnectionId_;  ///< Counter for unique connection IDs
+
+  std::unordered_map<int, int>
+      connectionToPlayer_;  ///< Maps immutable connectionId -> mutable playerId
 
   std::unique_ptr<BraendiDog::GameState> game_;  ///< Game instance.
   bool gameRunning_ = false;  ///< Flag to control game running status
@@ -127,7 +134,8 @@ class Server {
   /**
    * @brief Handles when a new player joins the server.
    * @param sock The connection to the user provided by Sockpp.
-   * @return Returns the ID of the newly connected player.
+   * @return Returns the connectionId of the newly connected player (for thread
+   * creation).
    */
   int handleNewConnection(sockpp::tcp_socket sock);
 
@@ -161,9 +169,10 @@ class Server {
 
   /**
    * @brief Processes actions from a connected player.
-   * @param playerId The ID of the player.
+   * @param connectionId The immutable connection ID identifying this client
+   * thread.
    */
-  void handleNewMessage(int playerId);
+  void handleNewMessage(int connectionId);
 
   /**
    * @brief Broadcasts the game state to all connected players.

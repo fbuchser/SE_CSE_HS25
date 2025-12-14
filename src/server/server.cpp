@@ -12,10 +12,16 @@
 // ID Assignment order for new connections
 const std::vector<int> Server::idAssignmentOrder{0, 2, 1, 3};
 
+// Static atomic counter for unique connection IDs
+std::atomic<int> Server::nextConnectionId_{0};
+
 // Constructor: Initializes the server with the given address, port, and
 // connection timeout limit
 Server::Server(std::string serverAddress, int port, int connectionTimeout)
-    : serverAddress_(std::move(serverAddress)), port_(port), acceptor_() {
+    : serverAddress_(std::move(serverAddress)),
+      port_(port),
+      acceptor_(),
+      connectionTimeout_(std::chrono::seconds(connectionTimeout)) {
   if (!acceptor_.open(sockpp::inet_address(serverAddress_, port_))) {
     throw std::runtime_error("Error creating the server: " +
                              acceptor_.last_error_str());
@@ -95,6 +101,7 @@ void Server::stop() {
       player.isActive = false;
       player.isReady = false;
     }
+    connectionToPlayer_.clear();
   }
 
   log("Server stopped.");
@@ -132,18 +139,19 @@ void Server::waitForPlayers() {
                                acceptor_.last_error_str());
     }
 
-    // Handle the new connection
-    int id = handleNewConnection(std::move(sock));
-    if (id < 0) {
+    // Handle the new connection - returns connectionId
+    int connectionId = handleNewConnection(std::move(sock));
+    if (connectionId < 0) {
       continue;  // Game is full, connection rejected.
     }
 
-    // Start a thread to process actions for this client
+    // Start a thread to process actions for this client with immutable
+    // connectionId
     {
       std::lock_guard<std::mutex> lock(threadsMutex_);
-      clientThreads_.emplace_back(&Server::handleNewMessage, this, id);
+      clientThreads_.emplace_back(&Server::handleNewMessage, this,
+                                  connectionId);
     }
-    // std::thread(&Server::handleNewMessage, this, playerId).detach();
 
     broadcastPlayerList();
   }
@@ -157,53 +165,61 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
     return -1;
   }
 
-  int clientId = -1;
+  // Generate unique, immutable connection ID
+  int connectionId = nextConnectionId_++;
+  int playerId = -1;
 
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
 
-    // Search for first non-occupied ID
+    // Search for first non-occupied player slot ID
     for (int id : idAssignmentOrder) {
       if (!players_[id].isActive) {
-        clientId = id;
+        playerId = id;
         break;
       }
     }
-    if (clientId == -1) {
+
+    if (playerId == -1) {
       sock.shutdown();
       sock.close();
       log("Connection error: maximum players reached.");
       return -1;
     }
 
-    log("Connecting client with client ID " + std::to_string(clientId));
+    log("Connecting client with connection ID " + std::to_string(connectionId) +
+        " to player slot " + std::to_string(playerId));
 
-    ClientInfo& p = players_[clientId];
-    p.threadId = clientId;
-    p.id = clientId;
+    ClientInfo& p = players_[playerId];
+    p.connectionId = connectionId;  // Store immutable connection ID
+    p.id = playerId;
     p.socket = std::make_unique<sockpp::tcp_socket>(std::move(sock));
     p.isActive = true;  // Claim the slot immediately under lock
     p.isReady = false;
     if (p.name.empty()) {
       p.name =
-          "Player " + std::to_string(clientId);  // Default username for players
+          "Player " + std::to_string(playerId);  // Default username for players
     }
+
+    // Map connection to player
+    connectionToPlayer_[connectionId] = playerId;
 
     ++numPlayers_;
   }
 
-  // Send client its ID
-  ConnectionResponseMessage welcomeMessage(true, "", clientId);
-  messagePlayer(clientId, welcomeMessage.toJson());
+  // Send client its current player ID
+  ConnectionResponseMessage welcomeMessage(true, "", playerId);
+  messagePlayer(playerId, welcomeMessage.toJson());
 
-  log("Player " + std::to_string(clientId) + " connected!");
+  log("Player " + std::to_string(playerId) + " connected (connection " +
+      std::to_string(connectionId) + ")!");
 
   // Get player name from the client
   char buf[1024];
-  ssize_t n = players_[clientId].socket->read(buf, sizeof(buf));
+  ssize_t n = players_[playerId].socket->read(buf, sizeof(buf));
   if (n <= 0) {
     throw std::runtime_error("Error reading player name: " +
-                             players_[clientId].socket->last_error_str());
+                             players_[playerId].socket->last_error_str());
   }
 
   std::string receivedData(buf, n);
@@ -214,13 +230,13 @@ int Server::handleNewConnection(sockpp::tcp_socket sock) {
   const std::string playerName = setNameMessage->name;
 
   if (isValidName(playerName)) {
-    players_[clientId].name = playerName;
+    players_[playerId].name = playerName;
   }
 
-  log("Player " + std::to_string(clientId) +
-      " connected with name: " + players_[clientId].name);
+  log("Player " + std::to_string(playerId) +
+      " connected with name: " + players_[playerId].name);
 
-  return clientId;
+  return connectionId;  // Return connectionId for thread creation
 }
 
 void Server::handlePlayCard(size_t handIndex, int playerId,
@@ -384,10 +400,13 @@ void Server::handleGameEnd() {
 }
 
 void Server::handleDisconnect(const size_t playerId) {
+  int connectionId = -1;
+
   {
     std::lock_guard<std::mutex> lock(playersMutex_);
 
     auto& p = players_[playerId];
+    connectionId = p.connectionId;
 
     // Close socket
     if (p.socket) {
@@ -402,22 +421,40 @@ void Server::handleDisconnect(const size_t playerId) {
 
     numPlayers_--;
 
-    // Re-arrange Player ID's if game hasn't started
+    // Remove from connection map
+    connectionToPlayer_.erase(connectionId);
+
+    // Re-arrange Player IDs if game hasn't started
     if (!gameRunning_) {
       std::array<ClientInfo, 4> updatedPlayers;
 
+      // Initialize all slots with correct default IDs
+      for (int i = 0; i < 4; ++i) {
+        updatedPlayers[i].id = i;
+      }
+
+      std::unordered_map<int, int> newConnectionMap;
+
       int assignmentIdx = 0;
 
-      for (auto& p : players_) {
-        if (p.isActive) {
-          size_t updatedId = idAssignmentOrder[assignmentIdx];
+      for (auto& player : players_) {
+        if (player.isActive) {
+          size_t newPlayerId = idAssignmentOrder[assignmentIdx];
 
-          updatedPlayers[updatedId] = std::move(p);
-          updatedPlayers[updatedId].id = updatedId;
+          // Move player to new slot
+          updatedPlayers[newPlayerId] = std::move(player);
+          updatedPlayers[newPlayerId].id = newPlayerId;
+
+          // Update connection mapping with new player ID
+          int connId = updatedPlayers[newPlayerId].connectionId;
+          newConnectionMap[connId] = newPlayerId;
+
           assignmentIdx++;
         }
       }
+
       players_ = std::move(updatedPlayers);
+      connectionToPlayer_ = std::move(newConnectionMap);
     }
 
     log("Cleaned up after disconnected player " + std::to_string(playerId));
@@ -443,25 +480,26 @@ void Server::handleDisconnect(const size_t playerId) {
   }
 }
 
-void Server::handleNewMessage(int threadId) {
+void Server::handleNewMessage(int connectionId) {
   while (true) {
     int playerId = -1;
     sockpp::tcp_socket* socket = nullptr;
 
-    // Find current player by threadId and get socket - all under lock
+    // Look up current player ID from immutable connectionId
     {
       std::lock_guard<std::mutex> lock(playersMutex_);
 
-      // Find player based on thread ID
-      for (auto& p : players_) {
-        if (p.threadId == threadId && p.isActive) {
-          playerId = p.id;
-          break;
-        }
+      // Find current player ID from connection map
+      auto it = connectionToPlayer_.find(connectionId);
+      if (it == connectionToPlayer_.end()) {
+        // Connection no longer mapped (disconnected), thread should exit
+        return;
       }
 
-      // Exit if player not found or inactive
-      if (playerId < 0) {
+      playerId = it->second;
+
+      // Verify player is still active
+      if (playerId < 0 || playerId >= 4 || !players_[playerId].isActive) {
         return;
       }
 
@@ -502,10 +540,12 @@ void Server::handleNewMessage(int threadId) {
               "Game is already in progress, cannot set player as ready";
           logError(errorMsg);
           ReadyResponseMessage resp = ReadyResponseMessage(false, errorMsg);
+          // Original code creates response but doesn't send it
+        } else {
+          // Use server-determined playerId from connectionId (security fix)
+          setPlayerReady(playerId);
+          broadcastPlayerList();
         }
-
-        setPlayerReady(messageJson["playerId_"]);
-        broadcastPlayerList();
       } else if (messageType == MessageType::REQ_START_GAME) {
         log("Player " + std::to_string(playerId) + " requested to start game");
 
@@ -515,19 +555,42 @@ void Server::handleNewMessage(int threadId) {
           logError(errorMsg);
           StartGameResponseMessage resp =
               StartGameResponseMessage(false, errorMsg);
-        }
-
-        if (areAllPlayersReady() && numPlayers_ >= 2) {
-          log("Starting game with " + std::to_string(numPlayers_));
-          startGame();
+          // Original code creates response but doesn't send it
         } else {
-          std::string errorMsg =
-              "Start Game request denied: Not all players are ready. Current "
-              "number of players: " +
-              std::to_string(numPlayers_);
-          logError(errorMsg);
-          StartGameResponseMessage resp =
-              StartGameResponseMessage(false, errorMsg);
+          // Check conditions under single lock to prevent race conditions
+          bool canStart = false;
+          int currentNumPlayers = 0;
+          {
+            std::lock_guard<std::mutex> lock(playersMutex_);
+            currentNumPlayers = numPlayers_;
+
+            // Check if all active players are ready
+            bool allReady = true;
+            for (const auto& p : players_) {
+              if (p.isActive && !p.isReady) {
+                allReady = false;
+                break;
+              }
+            }
+
+            canStart = allReady && currentNumPlayers >= 2;
+          }
+
+          if (canStart) {
+            log("Starting game with " + std::to_string(currentNumPlayers) +
+                " players");
+            startGame();
+            // Original code doesn't send success response
+          } else {
+            std::string errorMsg =
+                "Start Game request denied: Not all players are ready. Current "
+                "number of players: " +
+                std::to_string(currentNumPlayers);
+            logError(errorMsg);
+            StartGameResponseMessage resp =
+                StartGameResponseMessage(false, errorMsg);
+            // Original code creates response but doesn't send it
+          }
         }
       } else if (messageType == MessageType::REQ_PLAY_CARD) {
         auto* msg = static_cast<PlayCardRequestMessage*>(parsedMessage.get());
@@ -606,12 +669,21 @@ bool Server::areAllPlayersReady() const {
 void Server::startGame() {
   log("All players ready, starting game...");
 
+  // Prevent multiple simultaneous game starts
+  {
+    std::lock_guard<std::mutex> lock(playersMutex_);
+    if (gameRunning_) {
+      log("Game already started by another thread, skipping");
+      return;
+    }
+    gameRunning_ = true;
+  }
+
   // Build list of players for GameState
   auto gamePlayers = getPlayerNames();
 
   // Initialize Game
   game_ = std::make_unique<BraendiDog::GameState>(gamePlayers);
-  gameRunning_ = true;
 
   // Notify clients game is starting
   GameStartMessage startMsg(numPlayers_);
