@@ -3,7 +3,7 @@ var searchData=
   ['handledisconnect_0',['handleDisconnect',['../classServer.html#a79a4cbebe52d125b5307c6f0c7833ca2',1,'Server']]],
   ['handlegameend_1',['handleGameEnd',['../classServer.html#a05dbe49d14eddd13fc1f785f11dbccec',1,'Server']]],
   ['handlenewconnection_2',['handleNewConnection',['../classServer.html#a5febc149ece13c32064f5d55e09cfaa7',1,'Server']]],
-  ['handlenewmessage_3',['handleNewMessage',['../classServer.html#a1a5be4aec3fc149b1d9555873333a8cd',1,'Server']]],
+  ['handlenewmessage_3',['handleNewMessage',['../classServer.html#a012e6926bfdaf517c58ae013002b65ed',1,'Server']]],
   ['handleplaycard_4',['handlePlayCard',['../classServer.html#abc34727bdc6518efb1ab54838825cb70',1,'Server']]],
   ['handleservermessage_5',['handleServerMessage',['../classClient.html#adcb8fbaa3bb23e335f07410535b1a3e7',1,'Client']]],
   ['handleskipturn_6',['handleSkipTurn',['../classServer.html#a3b67377a3b2b391ea6bda64f8e1a0651',1,'Server']]],
