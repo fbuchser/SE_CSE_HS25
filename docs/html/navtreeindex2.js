@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classServer.html":[1,0,30],
 "classServer.html#a05dbe49d14eddd13fc1f785f11dbccec":[1,0,30,12],
 "classServer.html#a07c45a7e101a3926d8f9685c3c5d14e4":[1,0,30,28],
 "classServer.html#a0e3a55e91c596e3574af291f26debf9e":[1,0,30,40],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "namespaceBraendiDog.html#a1b9f6a7592c50d77d632bec767258488aebcf71d9bbc715c43f24a10cce77dab4":[0,0,0,8,6],
 "namespaceBraendiDog.html#a240404da7a6f34d37afd2620130a0e10":[0,0,0,11],
 "namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804":[0,0,0,9],
-"namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06":[0,0,0,9,3],
-"namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804a6ada586d0768a1f9c8d67e819f9c70af":[0,0,0,9,1]
+"namespaceBraendiDog.html#a43e22cb3167e916bb8f59640fa230804a46a3bd9b0bb333d0b7521054dd6f8a06":[0,0,0,9,3]
 };
