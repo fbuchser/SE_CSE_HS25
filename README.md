@@ -4,9 +4,6 @@
 
 ![Brändi-Dog-logo](./assets/braendi_dog_logo.png)
 
-[![Tests](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/raw/site/testing-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/pipelines)
-[![Coverage](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/raw/site/coverage-badge.svg)](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/pipelines)
-
 This project is a C++ implementation of the swiss game Brändi Dog. It is designed for 2-4 players.
 
 
@@ -22,7 +19,7 @@ This project is a C++ implementation of the swiss game Brändi Dog. It is design
 * **Root files**:
 
   * [`CMakeLists.txt`](CMakeLists.txt): Build configuration file.
-  * [`.gitlab-ci.yml`](.gitlab-ci.yml): GitLab CI pipeline config. It builds the project, runs tests, generates badges (see top), and updates the documentation on GitLab Pages.
+  * [`.gitlab-ci.yml`](.gitlab-ci.yml): GitLab CI pipeline configuration used during development.
   * [`Doxyfile`](Doxyfile): Configuration file for Doxygen documentation.
   * [`.gitignore`](.gitignore): Lists files and folders to exclude from version control.
 
@@ -98,8 +95,8 @@ We provide automated build and run scripts for convenience.
 
 ```sh
 cd <your/local/folder>
-git clone https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds.git
-cd the-hounds
+git clone https://github.com/fbuchser/SE_CSE_HS25.git
+cd SE_CSE_HS25
 chmod +x build.sh run.sh
 ```
 
@@ -147,7 +144,7 @@ sudo apt install doxygen graphviz
 
 ```sh
 cd <your/local/folder>
-git clone https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds.git
+git clone https://github.com/fbuchser/SE_CSE_HS25.git
 ```
 
 **First-Time Compilation:**
@@ -302,8 +299,6 @@ You can then view the documentation by:
 * Opening `docs/html/index.html` in a browser, or
 * Installing the "Live Server" extension in VSCode and selecting “Go Live” on the file
 
-If your pipeline runs successfully, GitLab will also serve the latest version of your documentation under [<your-GitLab-Repo-URL>/-/tree/site/docs/](https://gitlab.inf.ethz.ch/course-secse-2025/the-hounds/-/tree/site/docs). You can download it as a zip and browse it similarily as if you had generated it yourself.
-
 ---
 
 <!-- ## Guides
@@ -342,12 +337,15 @@ https://www.braendi-dog.de/
 * The poker card set:
 https://gitcode.com/open-source-toolkit/e7c8d.git
 * The board and the marbles are created by the-hounds using WxWidgets
+
 ---
 ## Authors
 The Brändi Dog project was developed by the **The Hounds** team:
-- **Fabienne Buchser**
-- **Koukou Luo**
-- **Na Wang Chu Ki Arutsang**
-- **Sophie Xie**
+- **Fabienne Buchser** — Core game logic design and implementation, 
+  marble movement and board mechanics, move validation, legal move computation, 
+  and special card logic and client-side handling including the Seven (split-move) and Joker systems. 
+- **Koukou Luo** — Client UI
+- **Na Wang Chu Ki Arutsang** — Client UI
+- **Sophie Xie** — Server-side implementation and messages
 
 ---
